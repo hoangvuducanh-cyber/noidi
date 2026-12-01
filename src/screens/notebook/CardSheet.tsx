@@ -13,6 +13,7 @@ const SOURCE_LABELS: Record<Source, string> = {
   video: 'Video',
   ai: 'Hội thoại AI',
   manual: 'Tự thêm',
+  vocab: 'Từ vựng',
 }
 
 interface Props {

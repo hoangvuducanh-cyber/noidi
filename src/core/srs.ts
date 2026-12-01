@@ -19,6 +19,6 @@ export function markSpoken(card: Card, day: string): Card {
   return card.spokenDays.includes(day) ? card : { ...card, spokenDays: [...card.spokenDays, day] }
 }
 
-export function newCard(p: Pick<Card, 'id' | 'en' | 'vi' | 'source' | 'situationId'>, now = Date.now()): Card {
+export function newCard(p: Pick<Card, 'id' | 'en' | 'vi' | 'source'> & Partial<Card>, now = Date.now()): Card {
   return { ...p, level: 0, due: now, wrong: 0, spokenDays: [], createdAt: now, updatedAt: now }
 }

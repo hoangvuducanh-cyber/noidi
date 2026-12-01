@@ -1,39 +1,54 @@
 /* Design tokens — every screen uses these, no hard-coded colors. */
+/* Palette sampled from MochiVocab: sky blue + sunny yellow, orange, purple, green, warm brown ink. */
 :root {
-  --bg: #fbf7f1;
+  --bg: #eef9fe;
   --surface: #ffffff;
-  --surface-2: #f3ede4;
-  --text: #2b2420;
-  --muted: #7a6f66;
-  --border: #e8dfd3;
-  --accent: #e8613c;          /* main action */
+  --surface-2: #e3f4fc;
+  --text: #4a2a16;            /* warm brown ink */
+  --muted: #8a7466;
+  --border: #d3ecf7;
+  --accent: #12a2e3;          /* main action: sky blue */
+  --accent-2: #4fc8f0;
   --accent-ink: #ffffff;
-  --accent-soft: #fde6dd;
-  --good: #2f9e6b;
-  --good-soft: #def3e8;
-  --bad: #d64545;
-  --bad-soft: #fbe1e1;
-  --gold: #f2b33d;
-  --radius: 16px;
-  --radius-sm: 10px;
-  --shadow: 0 1px 2px rgb(0 0 0 / .05), 0 4px 14px rgb(0 0 0 / .06);
-  --nav-h: 64px;
+  --accent-soft: #d6f1fc;
+  --accent-shade: #0b7fb4;    /* 3D bottom edge of buttons */
+  --sun: #ffc80a;             /* highlight / XP / stars */
+  --sun-soft: #fff3c4;
+  --sun-shade: #d9a300;
+  --orange: #ff9a00;
+  --orange-soft: #ffe8c7;
+  --purple: #b673f5;
+  --purple-soft: #f1e4fe;
+  --good: #3bb81c;
+  --good-soft: #e1f6d8;
+  --good-shade: #2b8a13;
+  --bad: #f2554d;
+  --bad-soft: #ffe2df;
+  --bad-shade: #c23a33;
+  --gold: var(--sun);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --shadow: 0 2px 0 rgb(18 162 227 / .10), 0 8px 24px rgb(18 120 180 / .10);
+  --nav-h: 66px;
   --safe-b: env(safe-area-inset-bottom);
   --safe-t: env(safe-area-inset-top);
-  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font: 'Quicksand', -apple-system, system-ui, sans-serif;
+  --font-display: 'Baloo 2', 'Quicksand', system-ui, sans-serif;
   color-scheme: light dark;
-  font: 17px/1.45 var(--font);
+  font: 500 17px/1.45 var(--font);
   color: var(--text);
   background: var(--bg);
   -webkit-text-size-adjust: 100%;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #17130f; --surface: #221c17; --surface-2: #2c251f; --text: #f3ebe2; --muted: #a8998b;
-    --border: #3a3129; --accent: #f07a55; --accent-soft: #3d2419; --good: #4cc08a; --good-soft: #1b3328;
-    --bad: #ef6b6b; --bad-soft: #3d1d1d; --shadow: none;
+    --bg: #0d1b24; --surface: #152836; --surface-2: #1c3444; --text: #f3ece6; --muted: #9fb3bf;
+    --border: #24445a; --accent: #35b8ef; --accent-2: #5fd0f5; --accent-soft: #123a50; --accent-shade: #0a6f9c;
+    --sun-soft: #3d3310; --orange-soft: #3f2c10; --purple-soft: #2f2240;
+    --good: #52cc33; --good-soft: #17331a; --bad: #ff6b63; --bad-soft: #3d1a1a; --shadow: none;
   }
 }
+h1, h2, h3, .big, .btn, .display { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; overscroll-behavior-y: none; }
@@ -70,11 +85,13 @@ p { margin: 0 0 .6em; }
 .muted { color: var(--muted); }
 .small { font-size: .85rem; }
 .big { font-size: 1.35rem; font-weight: 700; line-height: 1.3; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 20px;
+.btn { box-shadow: 0 3px 0 var(--border); display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 20px;
   border-radius: 14px; border: 1px solid var(--border); background: var(--surface); font-weight: 650; transition: transform .1s; }
 .btn:active { transform: scale(.97); }
-.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
-.btn.good { background: var(--good); color: #fff; border-color: transparent; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; box-shadow: 0 4px 0 var(--accent-shade); }
+.btn.primary:active, .btn.good:active, .btn.sun:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--accent-shade); }
+.btn.sun { background: var(--sun); color: #4a2a16; border-color: transparent; box-shadow: 0 4px 0 var(--sun-shade); }
+.btn.good { background: var(--good); color: #fff; border-color: transparent; box-shadow: 0 4px 0 var(--good-shade); }
 .btn.ghost { background: transparent; border-color: transparent; }
 .btn.block { width: 100%; }
 .btn:disabled { opacity: .45; }
@@ -85,9 +102,19 @@ p { margin: 0 0 .6em; }
 .chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .tag { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--surface-2); font-size: .75rem; font-weight: 700; color: var(--muted); }
 .ok { color: var(--good); } .no { color: var(--bad); }
-.hl { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+/* Highlighted key word: yellow marker stroke */
+.hl { background: linear-gradient(transparent 55%, var(--sun) 55%, var(--sun) 92%, transparent 92%); padding: 0 2px; border-radius: 3px; font-weight: 700; }
+.hl-blue { color: var(--accent); font-weight: 700; }
 .progress { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
 .progress > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .3s; }
 .input { width: 100%; min-height: 50px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
 .input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 .sticky-bottom { position: sticky; bottom: calc(12px + var(--safe-b)); }
+
+/* Mascot with speech bubble */
+.mascot { display: flex; align-items: flex-end; gap: 10px; }
+.mascot img { flex: none; animation: mascot-bob 2.4s ease-in-out infinite; filter: drop-shadow(0 4px 6px rgb(0 0 0 / .12)); }
+.mascot-bubble { position: relative; background: var(--surface); border: 2px solid var(--border); border-radius: 16px 16px 16px 4px;
+  padding: 10px 14px; font-weight: 700; font-family: var(--font-display); line-height: 1.3; }
+@keyframes mascot-bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
+@media (prefers-reduced-motion: reduce) { .mascot img { animation: none } }

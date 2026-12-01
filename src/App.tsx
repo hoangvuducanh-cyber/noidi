@@ -4,13 +4,14 @@ import Learn from './screens/Learn'
 import Listen from './screens/Listen'
 import Talk from './screens/Talk'
 import Notebook from './screens/Notebook'
+import Vocab from './screens/Vocab'
 
 const TABS = [
   { to: '/', ico: '☀️', label: 'Hôm nay' },
-  { to: '/learn', ico: '💬', label: 'Học câu' },
+  { to: '/vocab', ico: '🧠', label: 'Từ vựng' },
+  { to: '/learn', ico: '💬', label: 'Câu' },
   { to: '/listen', ico: '🎧', label: 'Nghe' },
   { to: '/talk', ico: '🎙️', label: 'Nói' },
-  { to: '/notebook', ico: '📒', label: 'Sổ tay' },
 ]
 
 function TabBar() {
@@ -33,6 +34,7 @@ export default function App() {
     <HashRouter>
       <Routes>
         <Route path="/" element={<Today />} />
+        <Route path="/vocab/*" element={<Vocab />} />
         <Route path="/learn/*" element={<Learn />} />
         <Route path="/listen/*" element={<Listen />} />
         <Route path="/talk/*" element={<Talk />} />

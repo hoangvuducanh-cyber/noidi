@@ -26,12 +26,31 @@ export interface VideoLine { start: number; end: number; text: string }
 export interface Video { id: string; youtubeId: string; title: string; level: string; category: string; lines: VideoLine[] }
 export interface VideoIndex { videos: Omit<Video, 'lines'>[] }
 
-// User data (IndexedDB) ------------------------------------------------------
-export type Source = 'lesson' | 'video' | 'ai' | 'manual'
-export interface Card {
-  id: string            // phrase id, or `v:${videoId}:${line}` / `u:${uuid}`
-  en: string
+// Vocabulary (public/vocab/<situationId>.json): key words of each situation
+export interface Word {
+  id: string            // `w-${slug(word)}` — shared across situations so a word is learned once
+  word: string
+  ipa: string
+  pos: string           // n | v | adj | adv | phr ...
   vi: string
+  emoji: string         // picture for the card
+  example: string       // everyday sentence using the word (prefer a sentence from the situation)
+  exampleVi: string
+}
+export interface VocabSet { situationId: string; words: Word[] }
+
+// User data (IndexedDB) ------------------------------------------------------
+export type Source = 'lesson' | 'video' | 'ai' | 'manual' | 'vocab'
+export interface Card {
+  id: string            // phrase id, word id `w-...`, `v:${videoId}:${line}` / `u:${uuid}`
+  kind?: 'sentence' | 'word' // missing = sentence (cards saved before vocab existed)
+  en: string            // sentence, or the word itself
+  vi: string
+  ipa?: string
+  pos?: string
+  emoji?: string
+  example?: string
+  exampleVi?: string
   source: Source
   situationId?: string
   level: number         // 0 new .. 5
