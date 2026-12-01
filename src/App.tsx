@@ -5,6 +5,7 @@ import Listen from './screens/Listen'
 import Talk from './screens/Talk'
 import Notebook from './screens/Notebook'
 import Vocab from './screens/Vocab'
+import Settings from './screens/Settings'
 
 const TABS = [
   { to: '/', ico: '☀️', label: 'Hôm nay' },
@@ -39,6 +40,7 @@ export default function App() {
         <Route path="/listen/*" element={<Listen />} />
         <Route path="/talk/*" element={<Talk />} />
         <Route path="/notebook/*" element={<Notebook />} />
+        <Route path="/settings/*" element={<Settings />} />
       </Routes>
       <TabBar />
     </HashRouter>

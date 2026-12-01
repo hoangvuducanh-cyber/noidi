@@ -15,6 +15,9 @@ import '@fontsource/quicksand/vietnamese-700.css'
 import './index.css'
 import App from './App.tsx'
 import { registerSW } from 'virtual:pwa-register'
+import { startAutoSync } from './core/cloud'
+
+startAutoSync()
 
 // iOS home-screen apps resume instead of reloading, so check for a new version on every resume and reload into it.
 const updateSW = registerSW({
