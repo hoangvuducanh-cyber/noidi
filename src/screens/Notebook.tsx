@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, exportBackup, importBackup } from '../core/db'
+import { Mascot } from '../core/Mascot'
 import { speak } from '../core/speech'
 import { isSpeakable, MAX_LEVEL } from '../core/srs'
 import { today } from '../core/text'
@@ -13,12 +14,12 @@ import CardSheet from './notebook/CardSheet'
 
 type Segment = 'all' | 'hard' | 'speakable' | 'video' | 'ai'
 
-const SEGMENTS: { key: Segment; label: string }[] = [
-  { key: 'all', label: 'Tất cả' },
-  { key: 'hard', label: 'Hay sai' },
-  { key: 'speakable', label: 'Nói được' },
-  { key: 'video', label: 'Từ video' },
-  { key: 'ai', label: 'Từ AI' },
+const SEGMENTS: { key: Segment; label: string; emoji: string }[] = [
+  { key: 'all', label: 'Tất cả', emoji: '📚' },
+  { key: 'hard', label: 'Hay sai', emoji: '🔥' },
+  { key: 'speakable', label: 'Nói được', emoji: '🌟' },
+  { key: 'video', label: 'Từ video', emoji: '🎬' },
+  { key: 'ai', label: 'Từ AI', emoji: '🤖' },
 ]
 
 function downloadBlob(content: string, filename: string, mime: string) {
@@ -113,11 +114,13 @@ export default function Notebook() {
   }
 
   return (
-    <main className="page stack">
-      <header className="row" style={{ justifyContent: 'space-between' }}>
+    <main className="page stack" style={{ gap: 14 }}>
+      <header className="nb-hero">
         <div>
-          <h1 style={{ margin: 0 }}>Sổ tay</h1>
-          <span className="small muted">{list.length} câu đã lưu</span>
+          <h1 style={{ margin: 0 }}>Sổ tay 📒</h1>
+          <span className="small muted" style={{ fontWeight: 600 }}>
+            {list.length} thẻ đã lưu · {counts.speakable} nói được
+          </span>
         </div>
         <div className="row" style={{ gap: 8 }}>
           <button
@@ -170,10 +173,12 @@ export default function Notebook() {
             type="button"
             role="tab"
             aria-selected={segment === seg.key}
-            className={`chip ${segment === seg.key ? 'on' : ''}`}
+            className={`nb-seg-chip seg-${seg.key} ${segment === seg.key ? 'on' : ''}`}
             onClick={() => setSegment(seg.key)}
           >
-            {seg.label} ({counts[seg.key]})
+            <span aria-hidden>{seg.emoji}</span>
+            <span>{seg.label}</span>
+            <span className="nb-seg-count">{counts[seg.key]}</span>
           </button>
         ))}
       </div>
@@ -183,17 +188,21 @@ export default function Notebook() {
         type="search"
         value={query}
         onChange={e => setQuery(e.target.value)}
-        placeholder="Tìm câu tiếng Anh hoặc nghĩa tiếng Việt…"
+        placeholder="Tìm từ vựng, câu tiếng Anh hoặc nghĩa tiếng Việt…"
         aria-label="Tìm kiếm trong sổ tay"
       />
 
       {filtered.length === 0 ? (
-        <div className="card stack" style={{ textAlign: 'center', padding: 24 }}>
-          <p className="muted" style={{ margin: 0 }}>
-            {list.length === 0
-              ? 'Sổ tay chưa có câu nào. Học bài hoặc bấm ＋ để tự thêm câu nhé!'
-              : 'Không có câu nào khớp với bộ lọc này.'}
-          </p>
+        <div className="nb-empty">
+          <Mascot
+            mood="empty"
+            size={84}
+            line={
+              list.length === 0
+                ? 'Sổ tay trống trơn nè… học thêm vài câu hoặc bấm ＋ tự thêm nha!'
+                : 'Không thấy thẻ nào khớp bộ lọc này hết á 👀'
+            }
+          />
           {list.length === 0 && (
             <button type="button" className="btn primary" onClick={() => setShowAdd(true)}>
               ＋ Thêm câu đầu tiên
@@ -204,14 +213,29 @@ export default function Notebook() {
         <div className="stack" style={{ gap: 10 }}>
           {filtered.map(card => {
             const speakable = isSpeakable(card)
+            const isWord = card.kind === 'word'
             return (
-              <div key={card.id} className="nb-row">
+              <div key={card.id} className={`nb-row${isWord ? ' is-word' : ''}`}>
+                {isWord && (
+                  <span className="nb-word-emoji" aria-hidden>
+                    {card.emoji || '✨'}
+                  </span>
+                )}
                 <button
                   type="button"
                   className="nb-row-main"
                   onClick={() => setSelectedId(card.id)}
                 >
-                  <strong style={{ fontSize: '1.02rem' }}>{card.en}</strong>
+                  <div className="row" style={{ flexWrap: 'wrap', gap: 6 }}>
+                    <strong
+                      className={isWord ? 'display hl' : 'display'}
+                      style={{ fontSize: '1.05rem' }}
+                    >
+                      {card.en}
+                    </strong>
+                    {isWord && card.ipa && <span className="nb-ipa">{card.ipa}</span>}
+                    {isWord && card.pos && <span className="nb-pos">{card.pos}</span>}
+                  </div>
                   <span className="small muted">{card.vi}</span>
                   <span className="nb-dots" aria-label={`Cấp độ ${card.level} trên ${MAX_LEVEL}`}>
                     {Array.from({ length: MAX_LEVEL }, (_, i) => (
@@ -222,7 +246,7 @@ export default function Notebook() {
                     ))}
                     {speakable && (
                       <span className="small ok" style={{ marginLeft: 4, fontWeight: 700 }}>
-                        Nói được
+                        🌟 Nói được
                       </span>
                     )}
                   </span>

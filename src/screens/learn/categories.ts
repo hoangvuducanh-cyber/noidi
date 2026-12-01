@@ -34,6 +34,24 @@ export const CATEGORY_EMOJI: Record<string, string> = {
   health: '🩺',
 }
 
+export type CategoryTone = 'accent' | 'sun' | 'orange' | 'purple' | 'good'
+
+export const CATEGORY_TONE: Record<string, CategoryTone> = {
+  food: 'orange',
+  daily: 'sun',
+  travel: 'accent',
+  social: 'purple',
+  shopping: 'orange',
+  work: 'accent',
+  online: 'purple',
+  interview: 'sun',
+  health: 'good',
+}
+
+export function categoryTone(category: string): CategoryTone {
+  return CATEGORY_TONE[category] ?? 'accent'
+}
+
 export function categoryLabel(category: string): string {
   return CATEGORY_LABELS[category] ?? category
 }

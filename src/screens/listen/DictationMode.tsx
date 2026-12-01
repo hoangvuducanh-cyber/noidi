@@ -1,5 +1,7 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { bump } from '../../core/db'
+import { Confetti, sfx } from '../../core/fx'
+import { Mascot, mascotLine, mascotSrc } from '../../core/Mascot'
 import { diff, type WordMark } from '../../core/text'
 import type { VideoLine } from '../../core/types'
 
@@ -17,6 +19,7 @@ interface LineResult {
   marks: WordMark[]
   score: number
   typed: string
+  lineMsg: string
 }
 
 function firstLetterHint(text: string): string {
@@ -29,6 +32,26 @@ function firstLetterHint(text: string): string {
       return `${pre}${first}${'_'.repeat(Math.min(rest.length, 5))}${post}`
     })
     .join(' ')
+}
+
+function useCountUp(target: number, active: boolean) {
+  const reduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  const [val, setVal] = useState(0)
+  useEffect(() => {
+    if (!active || target <= 0 || reduced) return
+    let raf = 0
+    const start = performance.now()
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / 360)
+      setVal(Math.round(target * t))
+      if (t < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [target, active, reduced])
+  return !active ? 0 : reduced || target <= 0 ? target : val
 }
 
 export default function DictationMode({
@@ -45,6 +68,14 @@ export default function DictationMode({
   const [results, setResults] = useState<Record<number, LineResult>>({})
   const [xpAwarded, setXpAwarded] = useState<Record<number, boolean>>({})
   const [finished, setFinished] = useState(false)
+  const [animKey, setAnimKey] = useState(0)
+
+  const totalXp = Object.keys(xpAwarded).length * 2
+  const displayXp = useCountUp(totalXp, finished)
+
+  useEffect(() => {
+    if (finished) sfx.done()
+  }, [finished])
 
   const line = lines[activeIndex]
   const currentResult = results[activeIndex]
@@ -59,33 +90,39 @@ export default function DictationMode({
     const avg = doneScores.length
       ? Math.round((doneScores.reduce((a, b) => a + b, 0) / doneScores.length) * 100)
       : 0
+    const isPerfect = avg >= 90
 
     return (
-      <div className="card stack" style={{ textAlign: 'center', padding: '24px 16px' }}>
-        <div className="muted small">Hoàn thành chép chính tả</div>
-        <div className="score-ring">{avg}%</div>
-        <p className="muted">
-          Điểm trung bình qua {completedCount}/{lines.length} câu (+{Object.keys(xpAwarded).length * 2} XP)
-        </p>
-        <div className="stack">
-          <button
-            type="button"
-            className="btn primary block"
-            onClick={() => {
-              setResults({})
-              setDrafts({})
-              setFinished(false)
-              setHintFor(null)
-              onPlayLine(0)
-            }}
-          >
-            Chép lại từ đầu
-          </button>
-          <button type="button" className="btn block" onClick={onBackToList}>
-            Quay lại danh sách video
-          </button>
+      <>
+        <Confetti />
+        <div className="listen-finish-card">
+          <span className="listen-mode-chip dictation">✍️ Hoàn thành chép chính tả</span>
+          <Mascot mood={isPerfect ? 'perfect' : 'done'} size={90} />
+          <div className={`score-ring${isPerfect ? ' perfect' : ''}`}>{avg}%</div>
+          <span className="listen-xp-pill">⚡ +{displayXp} XP</span>
+          <p className="muted small" style={{ margin: 0 }}>
+            Điểm trung bình qua {completedCount}/{lines.length} câu
+          </p>
+          <div className="stack" style={{ width: '100%', marginTop: 4 }}>
+            <button
+              type="button"
+              className="btn primary block"
+              onClick={() => {
+                setResults({})
+                setDrafts({})
+                setFinished(false)
+                setHintFor(null)
+                onPlayLine(0)
+              }}
+            >
+              🔁 Chép lại từ đầu
+            </button>
+            <button type="button" className="btn sun block" onClick={onBackToList}>
+              Quay lại danh sách video
+            </button>
+          </div>
         </div>
-      </div>
+      </>
     )
   }
 
@@ -93,7 +130,12 @@ export default function DictationMode({
     e.preventDefault()
     if (!input.trim()) return
     const res = diff(line.text, input)
-    setResults(prev => ({ ...prev, [activeIndex]: { ...res, typed: input.trim() } }))
+    const good = res.score >= 0.8
+    const lineMsg = mascotLine(good ? 'correct' : 'wrong')
+    if (good) sfx.correct()
+    else sfx.wrong()
+    setAnimKey(k => k + 1)
+    setResults(prev => ({ ...prev, [activeIndex]: { ...res, typed: input.trim(), lineMsg } }))
     if (!xpAwarded[activeIndex]) {
       setXpAwarded(prev => ({ ...prev, [activeIndex]: true }))
       void bump({ xp: 2 })
@@ -113,10 +155,16 @@ export default function DictationMode({
 
   return (
     <div className="stack">
-      <div className="row">
-        <span className="small muted">Câu {activeIndex + 1} / {lines.length}</span>
-        <div className="progress grow"><i style={{ width: `${pct}%` }} /></div>
+      <div className="row" style={{ justifyContent: 'space-between' }}>
+        <span className="listen-mode-chip dictation">✍️ Chép chính tả</span>
         <span className="tag">{completedCount}/{lines.length} xong</span>
+      </div>
+
+      <div className="row">
+        <span className="small muted" style={{ fontWeight: 700 }}>
+          Câu {activeIndex + 1}/{lines.length}
+        </span>
+        <div className="listen-progress grow"><i style={{ width: `${pct}%` }} /></div>
       </div>
 
       <div className="card stack">
@@ -156,8 +204,11 @@ export default function DictationMode({
           <div className="row">
             <button
               type="button"
-              className="btn"
-              onClick={() => setHintFor(h => (h === activeIndex ? null : activeIndex))}
+              className="btn sun"
+              onClick={() => {
+                sfx.flip()
+                setHintFor(h => (h === activeIndex ? null : activeIndex))
+              }}
             >
               💡 {showHint ? 'Ẩn gợi ý' : 'Gợi ý'}
             </button>
@@ -173,9 +224,21 @@ export default function DictationMode({
       </div>
 
       {currentResult && (
-        <div className="card stack">
-          <div className="row">
-            <strong>Kết quả câu {activeIndex + 1}</strong>
+        <div
+          key={animKey}
+          className={`card listen-result-card ${currentResult.score >= 0.8 ? 'good' : 'bad'} stack`}
+        >
+          <div className="row" style={{ justifyContent: 'space-between' }}>
+            <div className="listen-mascot-row grow">
+              <img
+                src={mascotSrc(currentResult.score >= 0.8 ? 'cat-happy' : 'cat-weary')}
+                width={44}
+                height={44}
+                alt=""
+                draggable={false}
+              />
+              <div className="listen-mascot-line">{currentResult.lineMsg}</div>
+            </div>
             <span className={`tag ${currentResult.score >= 0.8 ? 'ok' : 'no'}`}>
               {Math.round(currentResult.score * 100)}%
             </span>

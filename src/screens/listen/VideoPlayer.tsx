@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { loadVideo } from '../../core/content'
 import { saveCard } from '../../core/db'
+import { sfx } from '../../core/fx'
 import { speak } from '../../core/speech'
 import { newCard } from '../../core/srs'
 import type { Video } from '../../core/types'
@@ -208,6 +209,7 @@ function VideoPlayerSession({ id }: { id: string }) {
     const line = video.lines[index]
     if (!line) return
     await saveCard(newCard({ id: `v:${video.id}:${index}`, en: line.text, vi: '', source: 'video' }))
+    sfx.flip()
     setSavedIds(prev => ({ ...prev, [index]: true }))
     showToast('Đã lưu vào Sổ tay')
   }

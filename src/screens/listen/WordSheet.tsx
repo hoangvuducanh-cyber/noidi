@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { define, type Definition } from '../../core/ai'
 import { saveCard } from '../../core/db'
+import { sfx } from '../../core/fx'
 import { speak } from '../../core/speech'
 import { newCard } from '../../core/srs'
 
@@ -43,6 +44,7 @@ export default function WordSheet({ word, context, onClose, onSaved }: Props) {
 
   async function handleSaveExample(en: string, vi: string, key: string) {
     await saveCard(newCard({ id: `u:${crypto.randomUUID()}`, en, vi, source: 'video' }))
+    sfx.correct()
     setSavedSet(prev => ({ ...prev, [key]: true }))
     onSaved()
   }
@@ -59,8 +61,8 @@ export default function WordSheet({ word, context, onClose, onSaved }: Props) {
         <div className="row">
           <div className="grow">
             <div className="row">
-              <strong className="big">{data?.term ?? word}</strong>
-              {data?.ipa && <span className="muted small">{data.ipa}</span>}
+              <strong className="big hl">{data?.term ?? word}</strong>
+              {data?.ipa && <span className="tag">{data.ipa}</span>}
             </div>
           </div>
           <button
@@ -88,9 +90,9 @@ export default function WordSheet({ word, context, onClose, onSaved }: Props) {
 
         {!loading && !error && data && (
           <div className="stack">
-            <div className="card">
+            <div className="sheet-meaning-card">
               <div className="muted small">Nghĩa tiếng Việt</div>
-              <div style={{ fontWeight: 650, marginTop: 4 }}>{data.vi}</div>
+              <div style={{ fontWeight: 700, marginTop: 4 }}>{data.vi}</div>
             </div>
 
             {data.collocations.length > 0 && (
