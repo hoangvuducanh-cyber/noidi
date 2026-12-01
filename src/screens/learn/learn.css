@@ -1,0 +1,450 @@
+/* Styles for Today, Learn, Lesson, and Review — using only src/index.css variables. */
+
+.nd-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.nd-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.nd-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.nd-hero-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nd-stat-hero {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.nd-stat-num {
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.nd-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.nd-mini-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  width: 100%;
+}
+
+.nd-chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nd-chip-wrap .chip {
+  min-height: 44px;
+}
+
+/* Deck list */
+.nd-cat-title {
+  margin-top: 8px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.nd-deck-item {
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 76px;
+}
+
+.nd-deck-item:active {
+  transform: scale(0.985);
+}
+
+.nd-deck-emoji {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+
+/* Focused session layout */
+.nd-session {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: calc(12px + var(--safe-t)) 16px calc(16px + var(--safe-b));
+  gap: 16px;
+}
+
+.nd-session-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nd-session-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.nd-session-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.nd-step-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.nd-phrase-en {
+  font-size: 1.55rem;
+  font-weight: 750;
+  line-height: 1.38;
+}
+
+.nd-chunk-btn {
+  background: transparent;
+  border: none;
+  padding: 2px 3px;
+  margin: -2px -1px;
+  border-radius: 6px;
+  display: inline;
+  font: inherit;
+  color: inherit;
+  line-height: inherit;
+}
+
+.nd-chunk-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.nd-popover {
+  background: var(--surface-2);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nd-alt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nd-alt-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+/* Mic & speaking */
+.nd-mic-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.nd-mic-btn {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow);
+  transition: transform 0.12s;
+}
+
+.nd-mic-btn:active {
+  transform: scale(0.94);
+}
+
+.nd-mic-btn.recording {
+  background: var(--bad);
+  animation: nd-pulse 1.2s ease-in-out infinite;
+}
+
+.nd-mic-btn:disabled {
+  opacity: 0.5;
+}
+
+@keyframes nd-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--bad-soft); }
+  50% { box-shadow: 0 0 0 14px var(--bad-soft); }
+}
+
+/* Word marks */
+.nd-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.nd-word-mark {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-weight: 650;
+  font-size: 0.95rem;
+}
+
+.nd-word-mark.ok {
+  background: var(--good-soft);
+  color: var(--good);
+}
+
+.nd-word-mark.no {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+/* Feedback box */
+.nd-feedback {
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nd-feedback.good {
+  background: var(--good-soft);
+  border: 1px solid var(--good);
+}
+
+.nd-feedback.bad {
+  background: var(--bad-soft);
+  border: 1px solid var(--bad);
+}
+
+.nd-feedback.neutral {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+/* Tiles (Ráp câu) */
+.nd-build-zone {
+  min-height: 80px;
+  padding: 12px;
+  border-radius: var(--radius);
+  border: 2px dashed var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+}
+
+.nd-tile {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.nd-tile.placed {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.nd-tile:active {
+  transform: scale(0.96);
+}
+
+.nd-shake {
+  animation: nd-shake 0.35s ease-in-out;
+}
+
+@keyframes nd-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+/* Multiple choice */
+.nd-choice {
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-align: left;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nd-choice.correct {
+  background: var(--good-soft);
+  border-color: var(--good);
+  color: var(--good);
+}
+
+.nd-choice.wrong {
+  background: var(--bad-soft);
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+/* Inline blank input */
+.nd-blank-sentence {
+  font-size: 1.3rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.nd-blank-slot {
+  display: inline-block;
+  min-width: 90px;
+  padding: 2px 10px;
+  border-bottom: 2px solid var(--accent);
+  color: var(--accent);
+  text-align: center;
+}
+
+/* Dialog overlay */
+.nd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--text) 45%, transparent);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+  padding-bottom: calc(16px + var(--safe-b));
+}
+
+.nd-dialog {
+  width: 100%;
+  max-width: 520px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nd-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.nd-summary-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.nd-summary-val {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nd-mic-btn.recording,
+  .nd-shake {
+    animation: none;
+  }
+}

@@ -1,3 +1,290 @@
+import { useMemo, useRef, useState } from 'react'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { db, exportBackup, importBackup } from '../core/db'
+import { speak } from '../core/speech'
+import { isSpeakable, MAX_LEVEL } from '../core/srs'
+import { today } from '../core/text'
+import type { Card } from '../core/types'
+import './learn/learn.css'
+import './notebook/notebook.css'
+import { cardsToCsv } from './learn/lessonHelpers'
+import AddCardSheet from './notebook/AddCardSheet'
+import CardSheet from './notebook/CardSheet'
+
+type Segment = 'all' | 'hard' | 'speakable' | 'video' | 'ai'
+
+const SEGMENTS: { key: Segment; label: string }[] = [
+  { key: 'all', label: 'Tất cả' },
+  { key: 'hard', label: 'Hay sai' },
+  { key: 'speakable', label: 'Nói được' },
+  { key: 'video', label: 'Từ video' },
+  { key: 'ai', label: 'Từ AI' },
+]
+
+function downloadBlob(content: string, filename: string, mime: string) {
+  const blob = new Blob([content], { type: mime })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = filename
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
 export default function Notebook() {
-  return <main className="page"><h1>Sổ tay</h1><p className="muted">Đang xây…</p></main>
+  const cards = useLiveQuery(() => db.cards.orderBy('updatedAt').reverse().toArray(), [])
+  const [segment, setSegment] = useState<Segment>('all')
+  const [query, setQuery] = useState('')
+  const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [showAdd, setShowAdd] = useState(false)
+  const [showMenu, setShowMenu] = useState(false)
+  const [notice, setNotice] = useState<{ kind: 'good' | 'bad'; text: string } | null>(null)
+  const fileInputRef = useRef<HTMLInputElement | null>(null)
+
+  const list = useMemo(() => cards ?? [], [cards])
+
+  const counts = useMemo<Record<Segment, number>>(
+    () => ({
+      all: list.length,
+      hard: list.filter(c => c.wrong >= 2).length,
+      speakable: list.filter(isSpeakable).length,
+      video: list.filter(c => c.source === 'video').length,
+      ai: list.filter(c => c.source === 'ai').length,
+    }),
+    [list],
+  )
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    return list.filter(c => {
+      if (segment === 'hard' && c.wrong < 2) return false
+      if (segment === 'speakable' && !isSpeakable(c)) return false
+      if (segment === 'video' && c.source !== 'video') return false
+      if (segment === 'ai' && c.source !== 'ai') return false
+      if (q) {
+        const hay = `${c.en} ${c.vi} ${c.note ?? ''}`.toLowerCase()
+        if (!hay.includes(q)) return false
+      }
+      return true
+    })
+  }, [list, segment, query])
+
+  const selectedCard: Card | undefined = selectedId
+    ? list.find(c => c.id === selectedId)
+    : undefined
+
+  function handleExportCsv() {
+    const csv = cardsToCsv(list)
+    downloadBlob(csv, `noi-di-so-tay-${today()}.csv`, 'text/csv;charset=utf-8')
+    setShowMenu(false)
+    setNotice({ kind: 'good', text: `Đã xuất ${list.length} câu ra file CSV (dùng được cho Anki).` })
+  }
+
+  async function handleBackup() {
+    try {
+      const json = await exportBackup()
+      downloadBlob(json, `noi-di-backup-${today()}.json`, 'application/json')
+      setShowMenu(false)
+      setNotice({ kind: 'good', text: 'Đã tải file sao lưu về máy.' })
+    } catch {
+      setShowMenu(false)
+      setNotice({ kind: 'bad', text: 'Không tạo được file sao lưu lúc này.' })
+    }
+  }
+
+  async function handleRestoreFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    try {
+      const text = await file.text()
+      await importBackup(text)
+      setShowMenu(false)
+      setNotice({ kind: 'good', text: 'Đã khôi phục dữ liệu thành công!' })
+    } catch (err) {
+      setShowMenu(false)
+      setNotice({
+        kind: 'bad',
+        text: err instanceof Error ? err.message : 'File khôi phục không hợp lệ.',
+      })
+    }
+  }
+
+  return (
+    <main className="page stack">
+      <header className="row" style={{ justifyContent: 'space-between' }}>
+        <div>
+          <h1 style={{ margin: 0 }}>Sổ tay</h1>
+          <span className="small muted">{list.length} câu đã lưu</span>
+        </div>
+        <div className="row" style={{ gap: 8 }}>
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label="Thêm câu mới"
+            onClick={() => setShowAdd(true)}
+          >
+            ＋
+          </button>
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label="Mở menu xuất và sao lưu"
+            onClick={() => setShowMenu(true)}
+          >
+            ⋯
+          </button>
+        </div>
+      </header>
+
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept=".json,application/json"
+        style={{ display: 'none' }}
+        onChange={e => void handleRestoreFile(e)}
+      />
+
+      {notice && (
+        <div className={`nd-feedback ${notice.kind} small`} role="status">
+          <div className="row" style={{ justifyContent: 'space-between' }}>
+            <span>{notice.text}</span>
+            <button
+              type="button"
+              className="btn ghost small"
+              style={{ minHeight: 44, padding: '0 8px' }}
+              onClick={() => setNotice(null)}
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
+
+      <div className="nb-segments" role="tablist" aria-label="Bộ lọc sổ tay">
+        {SEGMENTS.map(seg => (
+          <button
+            key={seg.key}
+            type="button"
+            role="tab"
+            aria-selected={segment === seg.key}
+            className={`chip ${segment === seg.key ? 'on' : ''}`}
+            onClick={() => setSegment(seg.key)}
+          >
+            {seg.label} ({counts[seg.key]})
+          </button>
+        ))}
+      </div>
+
+      <input
+        className="input"
+        type="search"
+        value={query}
+        onChange={e => setQuery(e.target.value)}
+        placeholder="Tìm câu tiếng Anh hoặc nghĩa tiếng Việt…"
+        aria-label="Tìm kiếm trong sổ tay"
+      />
+
+      {filtered.length === 0 ? (
+        <div className="card stack" style={{ textAlign: 'center', padding: 24 }}>
+          <p className="muted" style={{ margin: 0 }}>
+            {list.length === 0
+              ? 'Sổ tay chưa có câu nào. Học bài hoặc bấm ＋ để tự thêm câu nhé!'
+              : 'Không có câu nào khớp với bộ lọc này.'}
+          </p>
+          {list.length === 0 && (
+            <button type="button" className="btn primary" onClick={() => setShowAdd(true)}>
+              ＋ Thêm câu đầu tiên
+            </button>
+          )}
+        </div>
+      ) : (
+        <div className="stack" style={{ gap: 10 }}>
+          {filtered.map(card => {
+            const speakable = isSpeakable(card)
+            return (
+              <div key={card.id} className="nb-row">
+                <button
+                  type="button"
+                  className="nb-row-main"
+                  onClick={() => setSelectedId(card.id)}
+                >
+                  <strong style={{ fontSize: '1.02rem' }}>{card.en}</strong>
+                  <span className="small muted">{card.vi}</span>
+                  <span className="nb-dots" aria-label={`Cấp độ ${card.level} trên ${MAX_LEVEL}`}>
+                    {Array.from({ length: MAX_LEVEL }, (_, i) => (
+                      <span
+                        key={i}
+                        className={`nb-dot ${i < card.level ? (speakable ? 'speakable' : 'on') : ''}`}
+                      />
+                    ))}
+                    {speakable && (
+                      <span className="small ok" style={{ marginLeft: 4, fontWeight: 700 }}>
+                        Nói được
+                      </span>
+                    )}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className="icon-btn"
+                  aria-label={`Nghe câu ${card.en}`}
+                  onClick={() => void speak(card.en, 1)}
+                >
+                  🔊
+                </button>
+              </div>
+            )
+          })}
+        </div>
+      )}
+
+      {selectedCard && (
+        <CardSheet card={selectedCard} onClose={() => setSelectedId(null)} />
+      )}
+
+      {showAdd && <AddCardSheet onClose={() => setShowAdd(false)} />}
+
+      {showMenu && (
+        <div
+          className="nb-sheet-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu sổ tay"
+          onClick={e => {
+            if (e.target === e.currentTarget) setShowMenu(false)
+          }}
+        >
+          <div className="nb-sheet">
+            <div className="nb-sheet-head">
+              <h2 style={{ margin: 0 }}>Xuất &amp; sao lưu</h2>
+              <button
+                type="button"
+                className="icon-btn"
+                aria-label="Đóng menu"
+                onClick={() => setShowMenu(false)}
+              >
+                ✕
+              </button>
+            </div>
+            <button type="button" className="btn nb-menu-btn" onClick={handleExportCsv}>
+              📄 Xuất CSV (nhập vào Anki)
+            </button>
+            <button type="button" className="btn nb-menu-btn" onClick={() => void handleBackup()}>
+              💾 Sao lưu toàn bộ (.json)
+            </button>
+            <button
+              type="button"
+              className="btn nb-menu-btn"
+              onClick={() => fileInputRef.current?.click()}
+            >
+              📂 Khôi phục từ file sao lưu
+            </button>
+          </div>
+        </div>
+      )}
+    </main>
+  )
 }
