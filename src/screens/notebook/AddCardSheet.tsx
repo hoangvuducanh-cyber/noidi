@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { saveCard } from '../../core/db'
+import { sfx } from '../../core/fx'
 import { newCard } from '../../core/srs'
 
 interface Props {
@@ -32,6 +33,7 @@ export default function AddCardSheet({ onClose }: Props) {
       })
       if (note.trim()) card.note = note.trim()
       await saveCard(card)
+      sfx.correct()
       onClose()
     } finally {
       setSaving(false)

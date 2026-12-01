@@ -16,60 +16,70 @@
       "word": "order",
       "ipa": "/ˈɔːrdər/",
       "pos": "v",
-      "vi": "gọi món",
-      "emoji": "📋",
-      "example": "I didn't order this dish.",
-      "exampleVi": "Mình không có gọi món này."
+      "vi": "đặt, gọi món",
+      "emoji": "🍽️",
+      "example": "This isn't what I ordered.",
+      "exampleVi": "Món này không phải món mình gọi."
     },
     {
       "id": "w-lukewarm",
       "word": "lukewarm",
-      "ipa": "/ˌluːkˈwɔːrm/",
+      "ipa": "/ˈluːkwɔːrm/",
       "pos": "adj",
-      "vi": "nguội / âm ấm",
-      "emoji": "🥣",
+      "vi": "nguội, chỉ còn âm ấm",
+      "emoji": "🍲",
       "example": "Sorry, my soup came out lukewarm.",
       "exampleVi": "Xin lỗi, súp của mình bị nguội rồi."
     },
     {
       "id": "w-cilantro",
       "word": "cilantro",
-      "ipa": "/sɪˈlæntroʊ/",
+      "ipa": "/sɪˈlɑːntroʊ/",
       "pos": "n",
-      "vi": "rau mùi / ngò rí",
+      "vi": "ngò rí, rau mùi",
       "emoji": "🌿",
       "example": "I asked for no cilantro.",
       "exampleVi": "Lúc nãy mình có dặn không bỏ ngò."
-    },
-    {
-      "id": "w-swap",
-      "word": "swap",
-      "ipa": "/swɑːp/",
-      "pos": "v",
-      "vi": "đổi (lấy món khác)",
-      "emoji": "🔄",
-      "example": "Could we swap this for something else?",
-      "exampleVi": "Mình đổi món này sang món khác được không?"
     },
     {
       "id": "w-fix",
       "word": "fix",
       "ipa": "/fɪks/",
       "pos": "v",
-      "vi": "sửa / xử lý lại",
-      "emoji": "🛠️",
+      "vi": "sửa lại, xử lý lại",
+      "emoji": "🔧",
       "example": "I'm so sorry about that. Let me fix it.",
       "exampleVi": "Em xin lỗi nhiều ạ. Để em đổi lại ngay."
     },
     {
+      "id": "w-swap",
+      "word": "swap",
+      "ipa": "/swɑːp/",
+      "pos": "v",
+      "vi": "đổi sang cái khác",
+      "emoji": "🔄",
+      "example": "Could we swap this for something else?",
+      "exampleVi": "Mình đổi món này sang món khác được không?"
+    },
+    {
       "id": "w-on-the-house",
       "word": "on the house",
-      "ipa": "/ɒn ðə haʊs/",
+      "ipa": "/ɑːn ðə haʊs/",
       "pos": "phr",
-      "vi": "quán mời / miễn phí",
+      "vi": "quán mời, miễn phí",
       "emoji": "🎁",
       "example": "It's on the house tonight.",
       "exampleVi": "Món này tối nay quán mời nhé."
+    },
+    {
+      "id": "w-charged",
+      "word": "charged",
+      "ipa": "/tʃɑːrdʒd/",
+      "pos": "adj",
+      "vi": "bị tính tiền",
+      "emoji": "💸",
+      "example": "I think we got charged twice for drinks.",
+      "exampleVi": "Hình như tụi mình bị tính tiền nước hai lần."
     },
     {
       "id": "w-no-worries",
@@ -77,7 +87,17 @@
       "ipa": "/noʊ ˈwɜːriz/",
       "pos": "phr",
       "vi": "không sao đâu",
-      "emoji": "😌",
+      "emoji": "😊",
+      "example": "No worries, thanks for sorting it out.",
+      "exampleVi": "Không sao đâu, cảm ơn bạn đã xử lý giúp nhé."
+    },
+    {
+      "id": "w-sorting-it-out",
+      "word": "sorting it out",
+      "ipa": "/ˈsɔːrtɪŋ ɪt aʊt/",
+      "pos": "phr",
+      "vi": "giải quyết êm xuôi",
+      "emoji": "✅",
       "example": "No worries, thanks for sorting it out.",
       "exampleVi": "Không sao đâu, cảm ơn bạn đã xử lý giúp nhé."
     }

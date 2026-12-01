@@ -1,0 +1,105 @@
+{
+  "situationId": "phone-call-basics",
+  "words": [
+    {
+      "id": "w-appointment",
+      "word": "appointment",
+      "ipa": "/əˈpɔɪntmənt/",
+      "pos": "n",
+      "vi": "lịch hẹn",
+      "emoji": "📅",
+      "example": "Hi, this is Minh calling about my appointment.",
+      "exampleVi": "Chào bạn, mình là Minh gọi để hỏi về lịch hẹn."
+    },
+    {
+      "id": "w-hang-on",
+      "word": "hang on",
+      "ipa": "/hæŋ ɑːn/",
+      "pos": "phr",
+      "vi": "đợi một chút nhé",
+      "emoji": "✋",
+      "example": "Hang on, let me put you on hold.",
+      "exampleVi": "Đợi chút nha, để mình giữ máy cho bạn."
+    },
+    {
+      "id": "w-on-hold",
+      "word": "on hold",
+      "ipa": "/ɑːn hoʊld/",
+      "pos": "phr",
+      "vi": "ở chế độ chờ máy",
+      "emoji": "⏳",
+      "example": "Hang on, let me put you on hold.",
+      "exampleVi": "Đợi chút nha, để mình giữ máy cho bạn."
+    },
+    {
+      "id": "w-breaking-up",
+      "word": "breaking up",
+      "ipa": "/ˈbreɪkɪŋ ʌp/",
+      "pos": "phr",
+      "vi": "sóng yếu, tiếng bị chập chờn",
+      "emoji": "📶",
+      "example": "Sorry, you're breaking up a little.",
+      "exampleVi": "Xin lỗi, tín hiệu bên bạn hơi bị chập chờn."
+    },
+    {
+      "id": "w-spell-that-out",
+      "word": "spell that out",
+      "ipa": "/spɛl ðæt aʊt/",
+      "pos": "phr",
+      "vi": "đánh vần từng chữ cái",
+      "emoji": "🔤",
+      "example": "Could you spell that out for me?",
+      "exampleVi": "Bạn đánh vần giùm mình từ đó được không?"
+    },
+    {
+      "id": "w-tied-up",
+      "word": "tied up",
+      "ipa": "/taɪd ʌp/",
+      "pos": "adj",
+      "vi": "đang bận bịu, kẹt việc",
+      "emoji": "📞",
+      "example": "He's tied up right now. Want to leave a message?",
+      "exampleVi": "Anh ấy đang bận rồi. Bạn có muốn nhắn lại gì không?"
+    },
+    {
+      "id": "w-leave-a-message",
+      "word": "leave a message",
+      "ipa": "/liːv ə ˈmɛsɪdʒ/",
+      "pos": "phr",
+      "vi": "để lại lời nhắn",
+      "emoji": "📝",
+      "example": "He's tied up right now. Want to leave a message?",
+      "exampleVi": "Anh ấy đang bận rồi. Bạn có muốn nhắn lại gì không?"
+    },
+    {
+      "id": "w-call-me-back",
+      "word": "call me back",
+      "ipa": "/kɔːl miː bæk/",
+      "pos": "phr",
+      "vi": "gọi lại cho tôi",
+      "emoji": "📲",
+      "example": "Could you have him call me back?",
+      "exampleVi": "Bạn nhắn ảnh gọi lại cho mình được không?"
+    },
+    {
+      "id": "w-reach",
+      "word": "reach",
+      "ipa": "/riːtʃ/",
+      "pos": "v",
+      "vi": "liên lạc được với ai",
+      "emoji": "☎️",
+      "example": "The best number to reach me is this one.",
+      "exampleVi": "Số tiện liên lạc với mình nhất là số này luôn."
+    },
+    {
+      "id": "w-reschedule",
+      "word": "reschedule",
+      "ipa": "/ˌriːˈskɛdʒuːl/",
+      "pos": "v",
+      "vi": "dời lịch hẹn",
+      "emoji": "🗓️",
+      "example": "Can we reschedule for Thursday afternoon?",
+      "exampleVi": "Mình dời lịch sang chiều thứ Năm được không?"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "situationId": "first-day-at-work",
+  "words": [
+    {
+      "id": "w-welcome-aboard",
+      "word": "welcome aboard",
+      "ipa": "/ˈwɛlkəm əˈbɔːrd/",
+      "pos": "phr",
+      "vi": "chào mừng gia nhập đội",
+      "emoji": "🎉",
+      "example": "Welcome aboard! Let me show you around.",
+      "exampleVi": "Chào mừng gia nhập đội nhé! Để mình dẫn bạn đi xem quanh đây."
+    },
+    {
+      "id": "w-show-you-around",
+      "word": "show you around",
+      "ipa": "/ʃoʊ juː əˈraʊnd/",
+      "pos": "phr",
+      "vi": "dẫn bạn đi tham quan một vòng",
+      "emoji": "🗺️",
+      "example": "Welcome aboard! Let me show you around.",
+      "exampleVi": "Chào mừng gia nhập đội nhé! Để mình dẫn bạn đi xem quanh đây."
+    },
+    {
+      "id": "w-join",
+      "word": "join",
+      "ipa": "/dʒɔɪn/",
+      "pos": "v",
+      "vi": "gia nhập",
+      "emoji": "🤝",
+      "example": "I'm joining the design team as a junior.",
+      "exampleVi": "Mình vào team thiết kế ở vị trí junior."
+    },
+    {
+      "id": "w-junior",
+      "word": "junior",
+      "ipa": "/ˈdʒuːnjər/",
+      "pos": "n",
+      "vi": "nhân viên mới vào nghề",
+      "emoji": "🌱",
+      "example": "I'm joining the design team as a junior.",
+      "exampleVi": "Mình vào team thiết kế ở vị trí junior."
+    },
+    {
+      "id": "w-restroom",
+      "word": "restroom",
+      "ipa": "/ˈrɛstruːm/",
+      "pos": "n",
+      "vi": "nhà vệ sinh",
+      "emoji": "🚻",
+      "example": "Where's the kitchen and the restroom?",
+      "exampleVi": "Khu bếp với nhà vệ sinh ở đâu vậy bạn?"
+    },
+    {
+      "id": "w-password",
+      "word": "password",
+      "ipa": "/ˈpæswɜːrd/",
+      "pos": "n",
+      "vi": "mật khẩu",
+      "emoji": "🔑",
+      "example": "What's the Wi-Fi password here?",
+      "exampleVi": "Mật khẩu Wi-Fi ở đây là gì vậy?"
+    },
+    {
+      "id": "w-feel-free",
+      "word": "feel free",
+      "ipa": "/fiːl friː/",
+      "pos": "phr",
+      "vi": "cứ tự nhiên, đừng ngại",
+      "emoji": "😊",
+      "example": "Feel free to ping me anytime.",
+      "exampleVi": "Cần gì cứ nhắn mình bất cứ lúc nào nhé."
+    },
+    {
+      "id": "w-ping",
+      "word": "ping",
+      "ipa": "/pɪŋ/",
+      "pos": "v",
+      "vi": "nhắn tin nhanh (chat công việc)",
+      "emoji": "💬",
+      "example": "Feel free to ping me anytime.",
+      "exampleVi": "Cần gì cứ nhắn mình bất cứ lúc nào nhé."
+    },
+    {
+      "id": "w-grab-lunch",
+      "word": "grab lunch",
+      "ipa": "/ɡræb lʌntʃ/",
+      "pos": "phr",
+      "vi": "đi ăn trưa",
+      "emoji": "🍱",
+      "example": "What time do people usually grab lunch?",
+      "exampleVi": "Mọi người ở đây hay đi ăn trưa mấy giờ vậy?"
+    }
+  ]
+}

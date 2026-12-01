@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { checkSpeech, type SpeakCheck } from '../../core/ai'
 import { bump } from '../../core/db'
+import { Confetti, sfx } from '../../core/fx'
+import { Mascot, mascotLine, mascotSrc } from '../../core/Mascot'
 import { startRecording, type Recording } from '../../core/speech'
 import { diff, type WordMark } from '../../core/text'
 import type { VideoLine } from '../../core/types'
@@ -19,6 +21,27 @@ interface ShadowResult {
   check: SpeakCheck
   marks: WordMark[]
   audioUrl?: string
+  lineMsg: string
+}
+
+function useCountUp(target: number, active: boolean) {
+  const reduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  const [val, setVal] = useState(0)
+  useEffect(() => {
+    if (!active || target <= 0 || reduced) return
+    let raf = 0
+    const start = performance.now()
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / 360)
+      setVal(Math.round(target * t))
+      if (t < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [target, active, reduced])
+  return !active ? 0 : reduced || target <= 0 ? target : val
 }
 
 export default function ShadowingMode({
@@ -39,9 +62,17 @@ export default function ShadowingMode({
   const [results, setResults] = useState<Record<number, ShadowResult>>({})
   const [xpAwarded, setXpAwarded] = useState<Record<number, boolean>>({})
   const [finished, setFinished] = useState(false)
+  const [animKey, setAnimKey] = useState(0)
 
   const recorderRef = useRef<{ stop: () => Promise<Recording> } | null>(null)
   const audioUrlsRef = useRef<string[]>([])
+
+  const totalXp = Object.keys(xpAwarded).length * 2
+  const displayXp = useCountUp(totalXp, finished)
+
+  useEffect(() => {
+    if (finished) sfx.done()
+  }, [finished])
 
   const line = lines[activeIndex]
   const currentResult = results[activeIndex]
@@ -67,33 +98,39 @@ export default function ShadowingMode({
     const avg = done.length
       ? Math.round((done.reduce((acc, r) => acc + r.check.score, 0) / done.length) * 100)
       : 0
+    const isPerfect = avg >= 90
 
     return (
-      <div className="card stack" style={{ textAlign: 'center', padding: '24px 16px' }}>
-        <div className="muted small">Hoàn thành luyện nói theo</div>
-        <div className="score-ring">{avg}%</div>
-        <p className="muted">
-          Bạn đã nói theo {completedCount}/{lines.length} câu (+{Object.keys(xpAwarded).length * 2} XP)
-        </p>
-        <div className="stack">
-          <button
-            type="button"
-            className="btn primary block"
-            onClick={() => {
-              setResults({})
-              setTypedByLine({})
-              setFinished(false)
-              setDismissedTick(lineEndedTick)
-              onPlayLine(0)
-            }}
-          >
-            Luyện lại từ đầu
-          </button>
-          <button type="button" className="btn block" onClick={onBackToList}>
-            Quay lại danh sách video
-          </button>
+      <>
+        <Confetti />
+        <div className="listen-finish-card">
+          <span className="listen-mode-chip shadow">🗣️ Hoàn thành luyện nói theo</span>
+          <Mascot mood={isPerfect ? 'perfect' : 'done'} size={90} />
+          <div className={`score-ring${isPerfect ? ' perfect' : ''}`}>{avg}%</div>
+          <span className="listen-xp-pill">⚡ +{displayXp} XP</span>
+          <p className="muted small" style={{ margin: 0 }}>
+            Bạn đã nói theo {completedCount}/{lines.length} câu
+          </p>
+          <div className="stack" style={{ width: '100%', marginTop: 4 }}>
+            <button
+              type="button"
+              className="btn primary block"
+              onClick={() => {
+                setResults({})
+                setTypedByLine({})
+                setFinished(false)
+                setDismissedTick(lineEndedTick)
+                onPlayLine(0)
+              }}
+            >
+              🔁 Luyện lại từ đầu
+            </button>
+            <button type="button" className="btn sun block" onClick={onBackToList}>
+              Quay lại danh sách video
+            </button>
+          </div>
         </div>
-      </div>
+      </>
     )
   }
 
@@ -103,7 +140,11 @@ export default function ShadowingMode({
     try {
       const check = await checkSpeech(line.text, said, 'repeat')
       const marks = diff(line.text, check.heard).marks
-      setResults(prev => ({ ...prev, [activeIndex]: { check, marks, audioUrl } }))
+      const lineMsg = mascotLine(check.understood ? 'correct' : 'wrong')
+      if (check.understood) sfx.correct()
+      else sfx.wrong()
+      setAnimKey(k => k + 1)
+      setResults(prev => ({ ...prev, [activeIndex]: { check, marks, audioUrl, lineMsg } }))
       setDismissedTick(lineEndedTick)
       if (!xpAwarded[activeIndex]) {
         setXpAwarded(prev => ({ ...prev, [activeIndex]: true }))
@@ -152,10 +193,16 @@ export default function ShadowingMode({
 
   return (
     <div className="stack">
-      <div className="row">
-        <span className="small muted">Câu {activeIndex + 1} / {lines.length}</span>
-        <div className="progress grow"><i style={{ width: `${pct}%` }} /></div>
+      <div className="row" style={{ justifyContent: 'space-between' }}>
+        <span className="listen-mode-chip shadow">🗣️ Nói theo</span>
         <span className="tag">{completedCount}/{lines.length} xong</span>
+      </div>
+
+      <div className="row">
+        <span className="small muted" style={{ fontWeight: 700 }}>
+          Câu {activeIndex + 1}/{lines.length}
+        </span>
+        <div className="listen-progress grow"><i style={{ width: `${pct}%` }} /></div>
       </div>
 
       <div className="card stack">
@@ -176,7 +223,7 @@ export default function ShadowingMode({
 
         <button
           type="button"
-          className="btn block"
+          className="btn sun block"
           onClick={() => {
             setDismissedTick(lineEndedTick)
             onPlayLine(activeIndex)
@@ -235,9 +282,21 @@ export default function ShadowingMode({
       </div>
 
       {currentResult && (
-        <div className="card stack">
-          <div className="row">
-            <strong>{currentResult.check.understood ? 'Nghe rõ rồi!' : 'Thử nói rõ hơn chút nhé'}</strong>
+        <div
+          key={animKey}
+          className={`card listen-result-card ${currentResult.check.understood ? 'good' : 'bad'} stack`}
+        >
+          <div className="row" style={{ justifyContent: 'space-between' }}>
+            <div className="listen-mascot-row grow">
+              <img
+                src={mascotSrc(currentResult.check.understood ? 'cat-happy' : 'cat-weary')}
+                width={44}
+                height={44}
+                alt=""
+                draggable={false}
+              />
+              <div className="listen-mascot-line">{currentResult.lineMsg}</div>
+            </div>
             <span className={`tag ${currentResult.check.score >= 0.7 ? 'ok' : 'no'}`}>
               {Math.round(currentResult.check.score * 100)}%
             </span>
@@ -254,7 +313,7 @@ export default function ShadowingMode({
           <div className="small muted">
             Nghe được: <span style={{ color: 'var(--text)' }}>{currentResult.check.heard}</span>
           </div>
-          {currentResult.check.tip && <div className="small">{currentResult.check.tip}</div>}
+          {currentResult.check.tip && <div className="small">💡 {currentResult.check.tip}</div>}
 
           {currentResult.audioUrl && (
             <audio controls src={currentResult.audioUrl} style={{ width: '100%' }} />
@@ -262,7 +321,7 @@ export default function ShadowingMode({
 
           <div className="row">
             <button type="button" className="btn" onClick={() => onPlayLine(activeIndex)}>
-              Nghe & nói lại
+              Nghe &amp; nói lại
             </button>
             <button
               type="button"

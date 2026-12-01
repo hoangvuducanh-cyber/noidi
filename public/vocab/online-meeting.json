@@ -1,0 +1,95 @@
+{
+  "situationId": "online-meeting",
+  "words": [
+    {
+      "id": "w-on-mute",
+      "word": "on mute",
+      "ipa": "/ɑːn mjuːt/",
+      "pos": "phr",
+      "vi": "đang tắt mic, tắt tiếng",
+      "emoji": "🔇",
+      "example": "Hey, I think you're on mute.",
+      "exampleVi": "Ơ bạn ơi, hình như bạn đang tắt mic đấy."
+    },
+    {
+      "id": "w-share-my-screen",
+      "word": "share my screen",
+      "ipa": "/ʃɛr maɪ skriːn/",
+      "pos": "phr",
+      "vi": "chia sẻ màn hình",
+      "emoji": "🖥️",
+      "example": "Let me share my screen real quick.",
+      "exampleVi": "Để mình chia sẻ màn hình nhanh một chút nhé."
+    },
+    {
+      "id": "w-real-quick",
+      "word": "real quick",
+      "ipa": "/rɪəl kwɪk/",
+      "pos": "phr",
+      "vi": "nhanh một chút",
+      "emoji": "⚡",
+      "example": "Let me share my screen real quick.",
+      "exampleVi": "Để mình chia sẻ màn hình nhanh một chút nhé."
+    },
+    {
+      "id": "w-breaking-up",
+      "word": "breaking up",
+      "ipa": "/ˈbreɪkɪŋ ʌp/",
+      "pos": "phr",
+      "vi": "bị giật tiếng, mất sóng",
+      "emoji": "📶",
+      "example": "Sorry, you're breaking up a little.",
+      "exampleVi": "Xin lỗi, tiếng bên bạn hơi bị giật một chút."
+    },
+    {
+      "id": "w-repeat",
+      "word": "repeat",
+      "ipa": "/rɪˈpiːt/",
+      "pos": "v",
+      "vi": "nhắc lại, nói lại",
+      "emoji": "🔁",
+      "example": "Could you repeat that last part?",
+      "exampleVi": "Bạn nhắc lại đoạn cuối vừa rồi được không?"
+    },
+    {
+      "id": "w-bandwidth",
+      "word": "bandwidth",
+      "ipa": "/ˈbændwɪdθ/",
+      "pos": "n",
+      "vi": "băng thông mạng",
+      "emoji": "🌐",
+      "example": "I'll turn off my camera to save bandwidth.",
+      "exampleVi": "Mình tắt cam một chút cho đỡ lag mạng nhé."
+    },
+    {
+      "id": "w-drop",
+      "word": "drop",
+      "ipa": "/drɑːp/",
+      "pos": "v",
+      "vi": "thả, gửi nhanh (link vào chat)",
+      "emoji": "🔗",
+      "example": "I just dropped the link in the chat.",
+      "exampleVi": "Mình vừa gửi link vào khung chat rồi đó."
+    },
+    {
+      "id": "w-jump-in",
+      "word": "jump in",
+      "ipa": "/dʒʌmp ɪn/",
+      "pos": "phr",
+      "vi": "chen ngang vào phát biểu",
+      "emoji": "✋",
+      "example": "Sorry to jump in, can I add one thing?",
+      "exampleVi": "Xin lỗi mình chen ngang tí, cho mình bổ sung một ý được không?"
+    },
+    {
+      "id": "w-hop-off",
+      "word": "hop off",
+      "ipa": "/hɑːp ɔːf/",
+      "pos": "phr",
+      "vi": "rời khỏi cuộc gọi/cuộc họp",
+      "emoji": "👋",
+      "example": "I have to hop off for another call. Talk soon!",
+      "exampleVi": "Mình phải rời cuộc họp để qua ca khác rồi. Nói chuyện sau nhé!"
+    }
+  ]
+}

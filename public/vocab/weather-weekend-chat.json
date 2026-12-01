@@ -1,0 +1,105 @@
+{
+  "situationId": "weather-weekend-chat",
+  "words": [
+    {
+      "id": "w-pouring",
+      "word": "pouring",
+      "ipa": "/ˈpɔːrɪŋ/",
+      "pos": "adj",
+      "vi": "mưa như trút nước",
+      "emoji": "🌧️",
+      "example": "It's pouring out there today!",
+      "exampleVi": "Hôm nay ngoài trời mưa như trút nước luôn!"
+    },
+    {
+      "id": "w-at-least",
+      "word": "at least",
+      "ipa": "/æt liːst/",
+      "pos": "phr",
+      "vi": "ít ra thì",
+      "emoji": "🌤️",
+      "example": "At least it cooled things down a bit.",
+      "exampleVi": "Ít ra trời cũng mát mẻ hơn được một chút."
+    },
+    {
+      "id": "w-cooled-things-down",
+      "word": "cooled things down",
+      "ipa": "/kuːld θɪŋz daʊn/",
+      "pos": "phr",
+      "vi": "làm dịu mát xuống",
+      "emoji": "🌬️",
+      "example": "At least it cooled things down a bit.",
+      "exampleVi": "Ít ra trời cũng mát mẻ hơn được một chút."
+    },
+    {
+      "id": "w-chill",
+      "word": "chill",
+      "ipa": "/tʃɪl/",
+      "pos": "adj",
+      "vi": "nhẹ nhàng, thư giãn",
+      "emoji": "😌",
+      "example": "Pretty chill — I mostly stayed in.",
+      "exampleVi": "Cũng nhẹ nhàng lắm — chủ yếu mình ở nhà nghỉ ngơi."
+    },
+    {
+      "id": "w-stayed-in",
+      "word": "stayed in",
+      "ipa": "/steɪd ɪn/",
+      "pos": "phr",
+      "vi": "ở nhà không ra ngoài",
+      "emoji": "🛋️",
+      "example": "Pretty chill — I mostly stayed in.",
+      "exampleVi": "Cũng nhẹ nhàng lắm — chủ yếu mình ở nhà nghỉ ngơi."
+    },
+    {
+      "id": "w-flew-by",
+      "word": "flew by",
+      "ipa": "/fluː baɪ/",
+      "pos": "phr",
+      "vi": "trôi vèo qua rất nhanh",
+      "emoji": "💨",
+      "example": "It flew by way too fast.",
+      "exampleVi": "Cuối tuần trôi qua nhanh quá trời luôn."
+    },
+    {
+      "id": "w-out-of-town",
+      "word": "out of town",
+      "ipa": "/aʊt ʌv taʊn/",
+      "pos": "phr",
+      "vi": "ra khỏi thành phố, đi chơi xa",
+      "emoji": "🚗",
+      "example": "I went out of town for a couple days.",
+      "exampleVi": "Mình đi chơi xa khỏi thành phố vài ngày."
+    },
+    {
+      "id": "w-awesome",
+      "word": "awesome",
+      "ipa": "/ˈɔːsəm/",
+      "pos": "adj",
+      "vi": "tuyệt vời, quá đã",
+      "emoji": "🤩",
+      "example": "Sounds awesome! How was it?",
+      "exampleVi": "Nghe thích thế! Chuyến đi sao rồi?"
+    },
+    {
+      "id": "w-set-in-stone",
+      "word": "set in stone",
+      "ipa": "/sɛt ɪn stoʊn/",
+      "pos": "phr",
+      "vi": "chốt cứng, chắc chắn rồi",
+      "emoji": "🪨",
+      "example": "Nothing set in stone yet.",
+      "exampleVi": "Vẫn chưa chốt kế hoạch gì cụ thể cả."
+    },
+    {
+      "id": "w-holds-up",
+      "word": "holds up",
+      "ipa": "/hoʊldz ʌp/",
+      "pos": "phr",
+      "vi": "giữ ổn định, tiếp tục đẹp",
+      "emoji": "☀️",
+      "example": "Hopefully the weather holds up!",
+      "exampleVi": "Mong là thời tiết sẽ tiếp tục đẹp!"
+    }
+  ]
+}

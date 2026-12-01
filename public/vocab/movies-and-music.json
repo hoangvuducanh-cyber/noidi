@@ -1,0 +1,95 @@
+{
+  "situationId": "movies-and-music",
+  "words": [
+    {
+      "id": "w-lately",
+      "word": "lately",
+      "ipa": "/ˈleɪtli/",
+      "pos": "adv",
+      "vi": "dạo gần đây",
+      "emoji": "📆",
+      "example": "Watched anything good lately?",
+      "exampleVi": "Dạo này có xem phim nào hay không?"
+    },
+    {
+      "id": "w-thriller",
+      "word": "thriller",
+      "ipa": "/ˈθrɪlər/",
+      "pos": "n",
+      "vi": "phim giật gân, hồi hộp",
+      "emoji": "🎬",
+      "example": "I just finished a great thriller on Netflix.",
+      "exampleVi": "Mình mới xem xong một bộ phim giật gân cực cuốn trên Netflix."
+    },
+    {
+      "id": "w-spoiler",
+      "word": "spoiler",
+      "ipa": "/ˈspɔɪlər/",
+      "pos": "n",
+      "vi": "lời tiết lộ trước nội dung phim",
+      "emoji": "🤐",
+      "example": "No spoilers, I haven't seen it yet!",
+      "exampleVi": "Đừng tiết lộ nội dung nha, mình chưa xem đâu đấy!"
+    },
+    {
+      "id": "w-plot-twist",
+      "word": "plot twist",
+      "ipa": "/plɑːt twɪst/",
+      "pos": "n",
+      "vi": "cú bẻ lái bất ngờ trong kịch bản",
+      "emoji": "🤯",
+      "example": "The plot twist at the end blew my mind.",
+      "exampleVi": "Cú bẻ lái cuối phim làm mình bất ngờ muốn xỉu luôn."
+    },
+    {
+      "id": "w-blew-my-mind",
+      "word": "blew my mind",
+      "ipa": "/bluː maɪ maɪnd/",
+      "pos": "phr",
+      "vi": "làm mình cực kỳ kinh ngạc",
+      "emoji": "💥",
+      "example": "The plot twist at the end blew my mind.",
+      "exampleVi": "Cú bẻ lái cuối phim làm mình bất ngờ muốn xỉu luôn."
+    },
+    {
+      "id": "w-worth-it",
+      "word": "worth it",
+      "ipa": "/wɜːrθ ɪt/",
+      "pos": "phr",
+      "vi": "xứng đáng (đáng xem/đáng tiền)",
+      "emoji": "⭐",
+      "example": "It starts a bit slow, but it's totally worth it.",
+      "exampleVi": "Đầu phim hơi chậm một chút, nhưng càng về sau càng đáng xem."
+    },
+    {
+      "id": "w-mostly",
+      "word": "mostly",
+      "ipa": "/ˈmoʊstli/",
+      "pos": "adv",
+      "vi": "chủ yếu, phần lớn",
+      "emoji": "🎧",
+      "example": "Mostly indie pop and lo-fi when I'm working.",
+      "exampleVi": "Chủ yếu là indie pop với nhạc lo-fi lúc làm việc."
+    },
+    {
+      "id": "w-on-repeat",
+      "word": "on repeat",
+      "ipa": "/ɑːn rɪˈpiːt/",
+      "pos": "phr",
+      "vi": "mở nghe lặp đi lặp lại",
+      "emoji": "🔁",
+      "example": "I've had this song on repeat all week.",
+      "exampleVi": "Tuần này mình mở đi mở lại đúng bài này suốt luôn."
+    },
+    {
+      "id": "w-live",
+      "word": "live",
+      "ipa": "/laɪv/",
+      "pos": "adv",
+      "vi": "biểu diễn trực tiếp",
+      "emoji": "🎤",
+      "example": "Have you ever seen them live?",
+      "exampleVi": "Bạn đã từng đi xem họ hát trực tiếp chưa?"
+    }
+  ]
+}

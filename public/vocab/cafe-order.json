@@ -2,22 +2,22 @@
   "situationId": "cafe-order",
   "words": [
     {
+      "id": "w-medium",
+      "word": "medium",
+      "ipa": "/ˈmiːdiəm/",
+      "pos": "adj",
+      "vi": "cỡ vừa",
+      "emoji": "🥤",
+      "example": "Can I get a medium latte, please?",
+      "exampleVi": "Cho mình một ly latte cỡ vừa nhé."
+    },
+    {
       "id": "w-latte",
       "word": "latte",
       "ipa": "/ˈlɑːteɪ/",
       "pos": "n",
       "vi": "cà phê sữa kiểu Ý (latte)",
       "emoji": "☕",
-      "example": "Can I get a medium latte, please?",
-      "exampleVi": "Cho mình một ly latte cỡ vừa nhé."
-    },
-    {
-      "id": "w-medium",
-      "word": "medium",
-      "ipa": "/ˈmiːdiəm/",
-      "pos": "adj",
-      "vi": "cỡ vừa",
-      "emoji": "📏",
       "example": "Can I get a medium latte, please?",
       "exampleVi": "Cho mình một ly latte cỡ vừa nhé."
     },
@@ -32,31 +32,41 @@
       "exampleVi": "Làm cho mình bằng sữa yến mạch được không?"
     },
     {
+      "id": "w-for-here",
+      "word": "for here",
+      "ipa": "/fɔːr hɪr/",
+      "pos": "phr",
+      "vi": "dùng tại quán",
+      "emoji": "🪑",
+      "example": "For here or to go?",
+      "exampleVi": "Uống ở đây hay mang đi?"
+    },
+    {
       "id": "w-to-go",
       "word": "to go",
       "ipa": "/tuː ɡoʊ/",
       "pos": "phr",
       "vi": "mang đi",
       "emoji": "🛍️",
-      "example": "For here or to go?",
-      "exampleVi": "Uống ở đây hay mang đi?"
+      "example": "To go, please.",
+      "exampleVi": "Mang đi nhé."
     },
     {
-      "id": "w-pay",
-      "word": "pay",
-      "ipa": "/peɪ/",
-      "pos": "v",
-      "vi": "thanh toán / trả tiền",
-      "emoji": "💰",
-      "example": "Can I pay by card?",
-      "exampleVi": "Mình trả bằng thẻ được không?"
+      "id": "w-how-much",
+      "word": "how much",
+      "ipa": "/haʊ mʌtʃ/",
+      "pos": "phr",
+      "vi": "bao nhiêu tiền",
+      "emoji": "💵",
+      "example": "How much is it?",
+      "exampleVi": "Bao nhiêu tiền vậy?"
     },
     {
-      "id": "w-card",
-      "word": "card",
-      "ipa": "/kɑːrd/",
-      "pos": "n",
-      "vi": "thẻ ngân hàng",
+      "id": "w-pay-by-card",
+      "word": "pay by card",
+      "ipa": "/peɪ baɪ kɑːrd/",
+      "pos": "phr",
+      "vi": "trả bằng thẻ",
       "emoji": "💳",
       "example": "Can I pay by card?",
       "exampleVi": "Mình trả bằng thẻ được không?"
@@ -66,8 +76,8 @@
       "word": "actually",
       "ipa": "/ˈæktʃuəli/",
       "pos": "adv",
-      "vi": "thật ra / à thôi",
-      "emoji": "💡",
+      "vi": "à thôi, thật ra (khi đổi ý)",
+      "emoji": "🔄",
       "example": "Actually, make that a large.",
       "exampleVi": "À thôi, đổi thành cỡ lớn nha."
     },
@@ -77,9 +87,19 @@
       "ipa": "/lɑːrdʒ/",
       "pos": "adj",
       "vi": "cỡ lớn",
-      "emoji": "🥤",
+      "emoji": "🧋",
       "example": "Actually, make that a large.",
       "exampleVi": "À thôi, đổi thành cỡ lớn nha."
+    },
+    {
+      "id": "w-have-a-good-one",
+      "word": "have a good one",
+      "ipa": "/hæv ə ɡʊd wʌn/",
+      "pos": "phr",
+      "vi": "chúc một ngày vui nhé",
+      "emoji": "👋",
+      "example": "Have a good one!",
+      "exampleVi": "Chúc một ngày vui nhé!"
     }
   ]
 }

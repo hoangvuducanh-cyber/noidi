@@ -1,0 +1,95 @@
+{
+  "situationId": "thanking-complimenting",
+  "words": [
+    {
+      "id": "w-appreciate",
+      "word": "appreciate",
+      "ipa": "/əˈpriːʃiˌeɪt/",
+      "pos": "v",
+      "vi": "trân trọng, cảm kích",
+      "emoji": "💛",
+      "example": "Thanks a lot, I really appreciate it.",
+      "exampleVi": "Cảm ơn nhiều lắm, mình thật sự rất trân trọng."
+    },
+    {
+      "id": "w-sweet",
+      "word": "sweet",
+      "ipa": "/swiːt/",
+      "pos": "adj",
+      "vi": "chu đáo, dễ thương",
+      "emoji": "🥰",
+      "example": "That's so sweet of you!",
+      "exampleVi": "Bạn thật là chu đáo quá!"
+    },
+    {
+      "id": "w-big-time",
+      "word": "big time",
+      "ipa": "/bɪɡ taɪm/",
+      "pos": "phr",
+      "vi": "rất lớn, cực kỳ nhiều",
+      "emoji": "🙌",
+      "example": "I owe you big time.",
+      "exampleVi": "Lần này mình nợ bạn một ân tình lớn đấy."
+    },
+    {
+      "id": "w-jacket",
+      "word": "jacket",
+      "ipa": "/ˈdʒækɪt/",
+      "pos": "n",
+      "vi": "áo khoác",
+      "emoji": "🧥",
+      "example": "I love your jacket! Where'd you get it?",
+      "exampleVi": "Áo khoác đẹp quá! Bạn mua ở đâu thế?"
+    },
+    {
+      "id": "w-amazing",
+      "word": "amazing",
+      "ipa": "/əˈmeɪzɪŋ/",
+      "pos": "adj",
+      "vi": "xuất sắc, tuyệt vời",
+      "emoji": "🌟",
+      "example": "You did an amazing job on this.",
+      "exampleVi": "Phần này bạn làm quá xuất sắc luôn."
+    },
+    {
+      "id": "w-looks-great-on",
+      "word": "looks great on",
+      "ipa": "/lʊks ɡreɪt ɑːn/",
+      "pos": "phr",
+      "vi": "mặc rất hợp với ai",
+      "emoji": "✨",
+      "example": "That color looks great on you.",
+      "exampleVi": "Bạn mặc màu đó hợp cực kỳ luôn."
+    },
+    {
+      "id": "w-made-my-day",
+      "word": "made my day",
+      "ipa": "/meɪd maɪ deɪ/",
+      "pos": "phr",
+      "vi": "làm mình vui cả ngày",
+      "emoji": "☀️",
+      "example": "Aw, thanks! You just made my day.",
+      "exampleVi": "Ôi cảm ơn nha! Nghe bạn khen mà vui cả ngày luôn."
+    },
+    {
+      "id": "w-anytime",
+      "word": "anytime",
+      "ipa": "/ˈɛniˌtaɪm/",
+      "pos": "adv",
+      "vi": "không có chi, lúc nào cũng được",
+      "emoji": "😊",
+      "example": "Anytime! Happy to help.",
+      "exampleVi": "Có gì đâu! Giúp được bạn là vui rồi."
+    },
+    {
+      "id": "w-having-me-over",
+      "word": "having me over",
+      "ipa": "/ˈhævɪŋ miː ˈoʊvər/",
+      "pos": "phr",
+      "vi": "mời mình ghé nhà chơi",
+      "emoji": "🏡",
+      "example": "Thanks again for having me over.",
+      "exampleVi": "Cảm ơn bạn lần nữa vì đã mời mình tới chơi nhé."
+    }
+  ]
+}

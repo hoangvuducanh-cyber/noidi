@@ -1,0 +1,105 @@
+{
+  "situationId": "returning-item",
+  "words": [
+    {
+      "id": "w-return",
+      "word": "return",
+      "ipa": "/rɪˈtɜːrn/",
+      "pos": "v",
+      "vi": "trả lại hàng",
+      "emoji": "📦",
+      "example": "Hi, I'd like to return this jacket.",
+      "exampleVi": "Chào bạn, mình muốn trả lại chiếc áo khoác này."
+    },
+    {
+      "id": "w-receipt",
+      "word": "receipt",
+      "ipa": "/rɪˈsiːt/",
+      "pos": "n",
+      "vi": "hóa đơn mua hàng",
+      "emoji": "🧾",
+      "example": "Do you have the receipt with you?",
+      "exampleVi": "Bạn có mang theo hóa đơn không?"
+    },
+    {
+      "id": "w-zipper",
+      "word": "zipper",
+      "ipa": "/ˈzɪpər/",
+      "pos": "n",
+      "vi": "khóa kéo",
+      "emoji": "🧥",
+      "example": "The zipper's stuck and won't budge.",
+      "exampleVi": "Khóa kéo bị kẹt cứng, kéo không lên."
+    },
+    {
+      "id": "w-stuck",
+      "word": "stuck",
+      "ipa": "/stʌk/",
+      "pos": "adj",
+      "vi": "bị kẹt cứng",
+      "emoji": "🔒",
+      "example": "The zipper's stuck and won't budge.",
+      "exampleVi": "Khóa kéo bị kẹt cứng, kéo không lên."
+    },
+    {
+      "id": "w-budge",
+      "word": "budge",
+      "ipa": "/bʌdʒ/",
+      "pos": "v",
+      "vi": "nhúc nhích, xê dịch",
+      "emoji": "🧱",
+      "example": "The zipper's stuck and won't budge.",
+      "exampleVi": "Khóa kéo bị kẹt cứng, kéo không lên."
+    },
+    {
+      "id": "w-exchange",
+      "word": "exchange",
+      "ipa": "/ɪksˈtʃeɪndʒ/",
+      "pos": "v",
+      "vi": "đổi sang món/size khác",
+      "emoji": "🔄",
+      "example": "Could I exchange it for a smaller size?",
+      "exampleVi": "Mình đổi sang size nhỏ hơn được không?"
+    },
+    {
+      "id": "w-refund",
+      "word": "refund",
+      "ipa": "/ˈriːfʌnd/",
+      "pos": "n",
+      "vi": "tiền hoàn lại",
+      "emoji": "💸",
+      "example": "I'd prefer a refund if possible.",
+      "exampleVi": "Nếu được thì mình muốn hoàn tiền hơn."
+    },
+    {
+      "id": "w-store-credit",
+      "word": "store credit",
+      "ipa": "/stɔːr ˈkrɛdɪt/",
+      "pos": "n",
+      "vi": "phiếu mua hàng tại tiệm",
+      "emoji": "🎟️",
+      "example": "We can only offer store credit.",
+      "exampleVi": "Bên mình chỉ có thể hoàn thành phiếu mua hàng thôi."
+    },
+    {
+      "id": "w-show-up",
+      "word": "show up",
+      "ipa": "/ʃoʊ ʌp/",
+      "pos": "phr",
+      "vi": "hiện lên, về tài khoản",
+      "emoji": "📲",
+      "example": "How long does the refund take to show up?",
+      "exampleVi": "Khoảng bao lâu thì tiền hoàn về tài khoản vậy?"
+    },
+    {
+      "id": "w-business-days",
+      "word": "business days",
+      "ipa": "/ˈbɪznəs deɪz/",
+      "pos": "n",
+      "vi": "ngày làm việc (thứ 2-6)",
+      "emoji": "📅",
+      "example": "Usually three to five business days.",
+      "exampleVi": "Thường khoảng 3 đến 5 ngày làm việc nhé."
+    }
+  ]
+}

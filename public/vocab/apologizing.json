@@ -1,0 +1,95 @@
+{
+  "situationId": "apologizing",
+  "words": [
+    {
+      "id": "w-late",
+      "word": "late",
+      "ipa": "/leɪt/",
+      "pos": "adj",
+      "vi": "trễ, muộn",
+      "emoji": "⏰",
+      "example": "I'm so sorry I'm late!",
+      "exampleVi": "Mình xin lỗi nha, mình tới trễ quá!"
+    },
+    {
+      "id": "w-my-bad",
+      "word": "my bad",
+      "ipa": "/maɪ bæd/",
+      "pos": "phr",
+      "vi": "lỗi của mình (thân mật)",
+      "emoji": "🙈",
+      "example": "My bad, I totally lost track of time.",
+      "exampleVi": "Lỗi mình, mình mải làm quên béng cả giờ giấc."
+    },
+    {
+      "id": "w-lost-track-of-time",
+      "word": "lost track of time",
+      "ipa": "/lɔːst træk ʌv taɪm/",
+      "pos": "phr",
+      "vi": "quên béng thời gian",
+      "emoji": "⌛",
+      "example": "My bad, I totally lost track of time.",
+      "exampleVi": "Lỗi mình, mình mải làm quên béng cả giờ giấc."
+    },
+    {
+      "id": "w-interrupt",
+      "word": "interrupt",
+      "ipa": "/ˌɪntəˈrʌpt/",
+      "pos": "v",
+      "vi": "ngắt lời, chen ngang",
+      "emoji": "🗣️",
+      "example": "Sorry, I didn't mean to interrupt.",
+      "exampleVi": "Xin lỗi, mình không cố ý cắt ngang đâu."
+    },
+    {
+      "id": "w-mess-up",
+      "word": "mess up",
+      "ipa": "/mɛs ʌp/",
+      "pos": "phr",
+      "vi": "làm hỏng việc",
+      "emoji": "💥",
+      "example": "Sorry, I didn't mean to mess up the schedule.",
+      "exampleVi": "Xin lỗi, mình không cố ý làm hỏng lịch trình đâu."
+    },
+    {
+      "id": "w-reply",
+      "word": "reply",
+      "ipa": "/rɪˈplaɪ/",
+      "pos": "n",
+      "vi": "tin nhắn trả lời, phản hồi",
+      "emoji": "💬",
+      "example": "Sorry for the late reply!",
+      "exampleVi": "Xin lỗi vì trả lời tin nhắn trễ nha!"
+    },
+    {
+      "id": "w-make-it-up-to-you",
+      "word": "make it up to you",
+      "ipa": "/meɪk ɪt ʌp tuː juː/",
+      "pos": "phr",
+      "vi": "bù đắp cho bạn",
+      "emoji": "🎁",
+      "example": "Let me make it up to you.",
+      "exampleVi": "Để mình bù đắp cho bạn nhé."
+    },
+    {
+      "id": "w-no-harm-done",
+      "word": "no harm done",
+      "ipa": "/noʊ hɑːrm dʌn/",
+      "pos": "phr",
+      "vi": "không sao đâu, chưa có gì to tát",
+      "emoji": "😌",
+      "example": "No harm done!",
+      "exampleVi": "Chẳng có chuyện gì to tát đâu!"
+    },
+    {
+      "id": "w-understanding",
+      "word": "understanding",
+      "ipa": "/ˌʌndərˈstændɪŋ/",
+      "pos": "adj",
+      "vi": "biết thông cảm",
+      "emoji": "💛",
+      "example": "Thanks for being so understanding.",
+      "exampleVi": "Cảm ơn bạn đã thông cảm cho mình nhé."
+    }
+  ]
+}

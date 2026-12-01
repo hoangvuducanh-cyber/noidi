@@ -1,0 +1,95 @@
+{
+  "situationId": "greetings-small-talk",
+  "words": [
+    {
+      "id": "w-not-bad",
+      "word": "not bad",
+      "ipa": "/nɑːt bæd/",
+      "pos": "phr",
+      "vi": "cũng ổn, không tệ",
+      "emoji": "👌",
+      "example": "Not bad, thanks. And you?",
+      "exampleVi": "Cũng ổn, cảm ơn. Còn bạn?"
+    },
+    {
+      "id": "w-long-time-no-see",
+      "word": "long time no see",
+      "ipa": "/lɔːŋ taɪm noʊ siː/",
+      "pos": "phr",
+      "vi": "lâu lắm rồi không gặp",
+      "emoji": "🤗",
+      "example": "Long time no see!",
+      "exampleVi": "Lâu lắm rồi không gặp!"
+    },
+    {
+      "id": "w-up-to",
+      "word": "up to",
+      "ipa": "/ʌp tuː/",
+      "pos": "phr",
+      "vi": "đang làm gì, bận gì",
+      "emoji": "🔍",
+      "example": "What have you been up to?",
+      "exampleVi": "Dạo này bạn làm gì đấy?"
+    },
+    {
+      "id": "w-keeping-busy",
+      "word": "keeping busy",
+      "ipa": "/ˈkiːpɪŋ ˈbɪzi/",
+      "pos": "phr",
+      "vi": "luôn tay, bận rộn",
+      "emoji": "💼",
+      "example": "Just keeping busy with work.",
+      "exampleVi": "Cũng chỉ bận rộn với công việc thôi."
+    },
+    {
+      "id": "w-so-far",
+      "word": "so far",
+      "ipa": "/soʊ fɑːr/",
+      "pos": "phr",
+      "vi": "tính đến lúc này",
+      "emoji": "📊",
+      "example": "How's your week going so far?",
+      "exampleVi": "Tuần này của bạn tới giờ sao rồi?"
+    },
+    {
+      "id": "w-hectic",
+      "word": "hectic",
+      "ipa": "/ˈhɛktɪk/",
+      "pos": "adj",
+      "vi": "lu bù, quay cuồng",
+      "emoji": "🌪️",
+      "example": "Pretty hectic, honestly.",
+      "exampleVi": "Thật ra khá là lu bù luôn."
+    },
+    {
+      "id": "w-glad",
+      "word": "glad",
+      "ipa": "/ɡlæd/",
+      "pos": "adj",
+      "vi": "vui, mừng",
+      "emoji": "😊",
+      "example": "Glad to hear it!",
+      "exampleVi": "Nghe vậy là mừng rồi!"
+    },
+    {
+      "id": "w-gotta-run",
+      "word": "gotta run",
+      "ipa": "/ˈɡɑːtə rʌn/",
+      "pos": "phr",
+      "vi": "phải chạy đi gấp rồi",
+      "emoji": "🏃",
+      "example": "Anyway, I gotta run.",
+      "exampleVi": "Thôi, mình phải chạy đi rồi."
+    },
+    {
+      "id": "w-catch-you-later",
+      "word": "catch you later",
+      "ipa": "/kætʃ juː ˈleɪtər/",
+      "pos": "phr",
+      "vi": "hẹn gặp lại sau nhé",
+      "emoji": "👋",
+      "example": "Catch you later!",
+      "exampleVi": "Gặp sau nhé!"
+    }
+  ]
+}

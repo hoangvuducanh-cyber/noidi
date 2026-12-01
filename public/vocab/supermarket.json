@@ -1,0 +1,105 @@
+{
+  "situationId": "supermarket",
+  "words": [
+    {
+      "id": "w-olive-oil",
+      "word": "olive oil",
+      "ipa": "/ˈɑːlɪv ɔɪl/",
+      "pos": "n",
+      "vi": "dầu ô liu",
+      "emoji": "🫒",
+      "example": "Excuse me, where can I find olive oil?",
+      "exampleVi": "Xin lỗi, dầu ô liu nằm ở quầy nào vậy bạn?"
+    },
+    {
+      "id": "w-aisle",
+      "word": "aisle",
+      "ipa": "/aɪl/",
+      "pos": "n",
+      "vi": "lối đi, dãy kệ siêu thị",
+      "emoji": "🛒",
+      "example": "It's in aisle six, halfway down.",
+      "exampleVi": "Nằm ở lối đi số 6, đi vào khoảng giữa dãy nha."
+    },
+    {
+      "id": "w-halfway",
+      "word": "halfway",
+      "ipa": "/ˌhæfˈweɪ/",
+      "pos": "adv",
+      "vi": "ở khoảng giữa đường",
+      "emoji": "📍",
+      "example": "It's in aisle six, halfway down.",
+      "exampleVi": "Nằm ở lối đi số 6, đi vào khoảng giữa dãy nha."
+    },
+    {
+      "id": "w-out-of",
+      "word": "out of",
+      "ipa": "/aʊt ʌv/",
+      "pos": "phr",
+      "vi": "hết hàng, không còn",
+      "emoji": "🪹",
+      "example": "Are you guys out of eggs?",
+      "exampleVi": "Bên mình hết trứng rồi hả bạn?"
+    },
+    {
+      "id": "w-price",
+      "word": "price",
+      "ipa": "/praɪs/",
+      "pos": "n",
+      "vi": "giá tiền",
+      "emoji": "🏷️",
+      "example": "Could you check the price on this?",
+      "exampleVi": "Bạn kiểm tra giá món này giùm mình được không?"
+    },
+    {
+      "id": "w-buy-one-get-one-free",
+      "word": "buy one, get one free",
+      "ipa": "/baɪ wʌn ɡɛt wʌn friː/",
+      "pos": "phr",
+      "vi": "mua một tặng một",
+      "emoji": "🎁",
+      "example": "Is this buy one, get one free?",
+      "exampleVi": "Món này đang mua một tặng một hả?"
+    },
+    {
+      "id": "w-rewards-card",
+      "word": "rewards card",
+      "ipa": "/rɪˈwɔːrdz kɑːrd/",
+      "pos": "n",
+      "vi": "thẻ thành viên tích điểm",
+      "emoji": "🪪",
+      "example": "Do you have a rewards card?",
+      "exampleVi": "Bạn có thẻ thành viên không?"
+    },
+    {
+      "id": "w-own",
+      "word": "own",
+      "ipa": "/oʊn/",
+      "pos": "adj",
+      "vi": "riêng của mình",
+      "emoji": "🛍️",
+      "example": "I brought my own bag, thanks.",
+      "exampleVi": "Mình có mang theo túi riêng rồi, cảm ơn."
+    },
+    {
+      "id": "w-cash-back",
+      "word": "cash back",
+      "ipa": "/kæʃ bæk/",
+      "pos": "n",
+      "vi": "rút thêm tiền mặt ở quầy",
+      "emoji": "💵",
+      "example": "Can I get cash back?",
+      "exampleVi": "Mình rút thêm tiền mặt qua quầy được không?"
+    },
+    {
+      "id": "w-receipt",
+      "word": "receipt",
+      "ipa": "/rɪˈsiːt/",
+      "pos": "n",
+      "vi": "hóa đơn",
+      "emoji": "🧾",
+      "example": "Would you like your receipt?",
+      "exampleVi": "Bạn có lấy hóa đơn không?"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "situationId": "talking-about-family",
+  "words": [
+    {
+      "id": "w-older-sister",
+      "word": "older sister",
+      "ipa": "/ˈoʊldər ˈsɪstər/",
+      "pos": "n",
+      "vi": "chị gái",
+      "emoji": "👩",
+      "example": "Yeah, I have one older sister and a younger brother.",
+      "exampleVi": "Có, mình có một chị gái với một em trai."
+    },
+    {
+      "id": "w-younger-brother",
+      "word": "younger brother",
+      "ipa": "/ˈjʌŋɡər ˈbrʌðər/",
+      "pos": "n",
+      "vi": "em trai",
+      "emoji": "👦",
+      "example": "Yeah, I have one older sister and a younger brother.",
+      "exampleVi": "Có, mình có một chị gái với một em trai."
+    },
+    {
+      "id": "w-only-child",
+      "word": "only child",
+      "ipa": "/ˈoʊnli tʃaɪld/",
+      "pos": "n",
+      "vi": "con một",
+      "emoji": "🧒",
+      "example": "No, I'm an only child.",
+      "exampleVi": "Không, mình là con một."
+    },
+    {
+      "id": "w-parents",
+      "word": "parents",
+      "ipa": "/ˈpɛrənts/",
+      "pos": "n",
+      "vi": "ba mẹ, bố mẹ",
+      "emoji": "👨‍👩‍👧",
+      "example": "My parents live in Da Nang.",
+      "exampleVi": "Ba mẹ mình sống ở Đà Nẵng."
+    },
+    {
+      "id": "w-close",
+      "word": "close",
+      "ipa": "/kloʊs/",
+      "pos": "adj",
+      "vi": "thân thiết, gần gũi",
+      "emoji": "💛",
+      "example": "We're super close — I call my mom every week.",
+      "exampleVi": "Nhà mình thân nhau lắm — tuần nào mình cũng gọi cho mẹ."
+    },
+    {
+      "id": "w-got-married",
+      "word": "got married",
+      "ipa": "/ɡɑːt ˈmɛrid/",
+      "pos": "phr",
+      "vi": "kết hôn, đã cưới",
+      "emoji": "💍",
+      "example": "My sister just got married last year.",
+      "exampleVi": "Chị mình mới cưới hồi năm ngoái."
+    },
+    {
+      "id": "w-retired",
+      "word": "retired",
+      "ipa": "/rɪˈtaɪərd/",
+      "pos": "adj",
+      "vi": "đã nghỉ hưu",
+      "emoji": "🌿",
+      "example": "My dad is retired now, so he gardens all day.",
+      "exampleVi": "Ba mình về hưu rồi nên suốt ngày chăm vườn thôi."
+    },
+    {
+      "id": "w-visit",
+      "word": "visit",
+      "ipa": "/ˈvɪzɪt/",
+      "pos": "v",
+      "vi": "về thăm, ghé thăm",
+      "emoji": "🏡",
+      "example": "I try to visit home for Tet every year.",
+      "exampleVi": "Năm nào Tết mình cũng cố gắng về nhà."
+    },
+    {
+      "id": "w-take-after",
+      "word": "take after",
+      "ipa": "/teɪk ˈæftər/",
+      "pos": "phr",
+      "vi": "giống (ba/mẹ)",
+      "emoji": "🪞",
+      "example": "Everyone says I take after my mom.",
+      "exampleVi": "Ai cũng bảo mình giống mẹ như đúc."
+    },
+    {
+      "id": "w-nearby",
+      "word": "nearby",
+      "ipa": "/ˌnɪrˈbaɪ/",
+      "pos": "adv",
+      "vi": "ở gần đây",
+      "emoji": "📍",
+      "example": "What about your family? Do they live nearby?",
+      "exampleVi": "Còn gia đình bạn thì sao? Mọi người có sống gần đây không?"
+    }
+  ]
+}

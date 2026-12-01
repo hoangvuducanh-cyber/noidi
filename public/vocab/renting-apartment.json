@@ -1,0 +1,105 @@
+{
+  "situationId": "renting-apartment",
+  "words": [
+    {
+      "id": "w-utilities",
+      "word": "utilities",
+      "ipa": "/juːˈtɪlətiz/",
+      "pos": "n",
+      "vi": "điện, nước, ga (chi phí sinh hoạt)",
+      "emoji": "💡",
+      "example": "Are utilities included in the rent?",
+      "exampleVi": "Tiền thuê đã bao gồm điện nước chưa ạ?"
+    },
+    {
+      "id": "w-rent",
+      "word": "rent",
+      "ipa": "/rɛnt/",
+      "pos": "n",
+      "vi": "tiền thuê nhà",
+      "emoji": "💵",
+      "example": "Are utilities included in the rent?",
+      "exampleVi": "Tiền thuê đã bao gồm điện nước chưa ạ?"
+    },
+    {
+      "id": "w-security-deposit",
+      "word": "security deposit",
+      "ipa": "/sɪˈkjʊrəti dɪˈpɑːzɪt/",
+      "pos": "n",
+      "vi": "tiền đặt cọc thuê nhà",
+      "emoji": "🔐",
+      "example": "How much is the security deposit?",
+      "exampleVi": "Tiền cọc là bao nhiêu vậy ạ?"
+    },
+    {
+      "id": "w-lease",
+      "word": "lease",
+      "ipa": "/liːs/",
+      "pos": "n",
+      "vi": "hợp đồng thuê nhà",
+      "emoji": "📄",
+      "example": "Is it a twelve-month lease, or is it flexible?",
+      "exampleVi": "Hợp đồng bắt buộc 12 tháng hay có thể linh hoạt hơn ạ?"
+    },
+    {
+      "id": "w-flexible",
+      "word": "flexible",
+      "ipa": "/ˈflɛksəbəl/",
+      "pos": "adj",
+      "vi": "linh hoạt",
+      "emoji": "🤸",
+      "example": "Is it a twelve-month lease, or is it flexible?",
+      "exampleVi": "Hợp đồng bắt buộc 12 tháng hay có thể linh hoạt hơn ạ?"
+    },
+    {
+      "id": "w-furnished",
+      "word": "furnished",
+      "ipa": "/ˈfɜːrnɪʃt/",
+      "pos": "adj",
+      "vi": "có sẵn nội thất",
+      "emoji": "🛋️",
+      "example": "Does the place come furnished or unfurnished?",
+      "exampleVi": "Căn này có sẵn nội thất chưa hay nhà trống ạ?"
+    },
+    {
+      "id": "w-laundry",
+      "word": "laundry",
+      "ipa": "/ˈlɔːndri/",
+      "pos": "n",
+      "vi": "giặt ủi, chỗ giặt đồ",
+      "emoji": "🧺",
+      "example": "Is there laundry in the unit or in the building?",
+      "exampleVi": "Máy giặt có sẵn trong phòng hay dùng chung dưới tòa nhà vậy ạ?"
+    },
+    {
+      "id": "w-neighborhood",
+      "word": "neighborhood",
+      "ipa": "/ˈneɪbərˌhʊd/",
+      "pos": "n",
+      "vi": "khu dân cư xung quanh",
+      "emoji": "🏘️",
+      "example": "How's the neighborhood at night? Pretty quiet?",
+      "exampleVi": "Khu này buổi tối thế nào ạ? Có yên tĩnh không?"
+    },
+    {
+      "id": "w-move-in",
+      "word": "move in",
+      "ipa": "/muːv ɪn/",
+      "pos": "phr",
+      "vi": "dọn vào ở",
+      "emoji": "📦",
+      "example": "When is the earliest I could move in?",
+      "exampleVi": "Sớm nhất thì khi nào mình có thể dọn vào ở được ạ?"
+    },
+    {
+      "id": "w-apply",
+      "word": "apply",
+      "ipa": "/əˈplaɪ/",
+      "pos": "v",
+      "vi": "nộp hồ sơ đăng ký thuê",
+      "emoji": "✍️",
+      "example": "I really like it — how do I apply?",
+      "exampleVi": "Mình thích căn này lắm — thủ tục đăng ký thuê thế nào ạ?"
+    }
+  ]
+}

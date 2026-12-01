@@ -1,0 +1,95 @@
+{
+  "situationId": "meeting-small-talk",
+  "words": [
+    {
+      "id": "w-weekend",
+      "word": "weekend",
+      "ipa": "/ˈwiːkˌɛnd/",
+      "pos": "n",
+      "vi": "cuối tuần",
+      "emoji": "🌤️",
+      "example": "How was your weekend? Do anything fun?",
+      "exampleVi": "Cuối tuần của bạn sao? Có đi đâu chơi không?"
+    },
+    {
+      "id": "w-chill",
+      "word": "chill",
+      "ipa": "/tʃɪl/",
+      "pos": "adj",
+      "vi": "nhẹ nhàng, thư giãn",
+      "emoji": "😌",
+      "example": "Pretty chill, just caught up on sleep.",
+      "exampleVi": "Cũng nhẹ nhàng thôi, chủ yếu là ngủ bù."
+    },
+    {
+      "id": "w-caught-up-on",
+      "word": "caught up on",
+      "ipa": "/kɔːt ʌp ɑːn/",
+      "pos": "phr",
+      "vi": "làm bù (ngủ bù, xem bù)",
+      "emoji": "😴",
+      "example": "Pretty chill, just caught up on sleep.",
+      "exampleVi": "Cũng nhẹ nhàng thôi, chủ yếu là ngủ bù."
+    },
+    {
+      "id": "w-hectic",
+      "word": "hectic",
+      "ipa": "/ˈhɛktɪk/",
+      "pos": "adj",
+      "vi": "bận rộn, quay cuồng",
+      "emoji": "🌪️",
+      "example": "It's been a pretty hectic week so far.",
+      "exampleVi": "Tuần này tới giờ chạy việc hơi căng."
+    },
+    {
+      "id": "w-weather",
+      "word": "weather",
+      "ipa": "/ˈwɛðər/",
+      "pos": "n",
+      "vi": "thời tiết",
+      "emoji": "🌦️",
+      "example": "What's the weather like over there?",
+      "exampleVi": "Thời tiết bên bạn dạo này sao rồi?"
+    },
+    {
+      "id": "w-pouring",
+      "word": "pouring",
+      "ipa": "/ˈpɔːrɪŋ/",
+      "pos": "adj",
+      "vi": "mưa như trút nước",
+      "emoji": "🌧️",
+      "example": "It's been pouring all morning here.",
+      "exampleVi": "Bên mình mưa như trút từ sáng tới giờ."
+    },
+    {
+      "id": "w-waiting-on",
+      "word": "waiting on",
+      "ipa": "/ˈweɪtɪŋ ɑːn/",
+      "pos": "phr",
+      "vi": "đang chờ ai đó",
+      "emoji": "⏳",
+      "example": "Are we still waiting on a few people?",
+      "exampleVi": "Mình vẫn đang chờ thêm vài người nữa hả?"
+    },
+    {
+      "id": "w-ran-over",
+      "word": "ran over",
+      "ipa": "/ræn ˈoʊvər/",
+      "pos": "phr",
+      "vi": "kéo dài lố giờ",
+      "emoji": "⏰",
+      "example": "Sorry I'm late, my last call ran over.",
+      "exampleVi": "Xin lỗi mình vào trễ, cuộc họp trước bị lố giờ."
+    },
+    {
+      "id": "w-dive-in",
+      "word": "dive in",
+      "ipa": "/daɪv ɪn/",
+      "pos": "phr",
+      "vi": "bắt tay vào việc chính luôn",
+      "emoji": "🏊",
+      "example": "Alright, looks like everyone's here. Shall we dive in?",
+      "exampleVi": "Rồi, có vẻ đủ người rồi đó. Mình bắt đầu luôn nhé?"
+    }
+  ]
+}

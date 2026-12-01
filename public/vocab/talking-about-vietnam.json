@@ -1,0 +1,95 @@
+{
+  "situationId": "talking-about-vietnam",
+  "words": [
+    {
+      "id": "w-south",
+      "word": "south",
+      "ipa": "/saʊθ/",
+      "pos": "n",
+      "vi": "miền Nam, phía Nam",
+      "emoji": "🧭",
+      "example": "I'm from Ho Chi Minh City, down in the south.",
+      "exampleVi": "Mình quê ở TP.HCM, ở trong miền Nam."
+    },
+    {
+      "id": "w-lively",
+      "word": "lively",
+      "ipa": "/ˈlaɪvli/",
+      "pos": "adj",
+      "vi": "sôi động, nhộn nhịp",
+      "emoji": "🎉",
+      "example": "It's super lively, and the street food is amazing.",
+      "exampleVi": "Ở đó nhộn nhịp cực kỳ, đồ ăn đường phố thì đỉnh khỏi bàn."
+    },
+    {
+      "id": "w-street-food",
+      "word": "street food",
+      "ipa": "/striːt fuːd/",
+      "pos": "n",
+      "vi": "đồ ăn đường phố",
+      "emoji": "🍜",
+      "example": "It's super lively, and the street food is amazing.",
+      "exampleVi": "Ở đó nhộn nhịp cực kỳ, đồ ăn đường phố thì đỉnh khỏi bàn."
+    },
+    {
+      "id": "w-iced-milk-coffee",
+      "word": "iced milk coffee",
+      "ipa": "/aɪst mɪlk ˈkɔːfi/",
+      "pos": "n",
+      "vi": "cà phê sữa đá",
+      "emoji": "🧋",
+      "example": "You have to try bun cha and iced milk coffee.",
+      "exampleVi": "Bạn nhất định phải thử bún chả với cà phê sữa đá nha."
+    },
+    {
+      "id": "w-fair-warning",
+      "word": "fair warning",
+      "ipa": "/fɛr ˈwɔːrnɪŋ/",
+      "pos": "phr",
+      "vi": "báo trước một chút nha",
+      "emoji": "⚠️",
+      "example": "Fair warning — Vietnamese coffee is seriously strong.",
+      "exampleVi": "Báo trước nha — cà phê Việt Nam đậm lắm đó."
+    },
+    {
+      "id": "w-strong",
+      "word": "strong",
+      "ipa": "/strɔːŋ/",
+      "pos": "adj",
+      "vi": "đậm vị, nặng (cà phê)",
+      "emoji": "☕",
+      "example": "Fair warning — Vietnamese coffee is seriously strong.",
+      "exampleVi": "Báo trước nha — cà phê Việt Nam đậm lắm đó."
+    },
+    {
+      "id": "w-scary",
+      "word": "scary",
+      "ipa": "/ˈskɛri/",
+      "pos": "adj",
+      "vi": "đáng sợ, hơi ớn",
+      "emoji": "😱",
+      "example": "Crossing the street looks scary, just walk steadily.",
+      "exampleVi": "Qua đường nhìn hơi sợ vậy thôi, cứ đi đều bước là được."
+    },
+    {
+      "id": "w-steadily",
+      "word": "steadily",
+      "ipa": "/ˈstɛdəli/",
+      "pos": "adv",
+      "vi": "đều bước, vững vàng",
+      "emoji": "🚶",
+      "example": "Crossing the street looks scary, just walk steadily.",
+      "exampleVi": "Qua đường nhìn hơi sợ vậy thôi, cứ đi đều bước là được."
+    },
+    {
+      "id": "w-humid",
+      "word": "humid",
+      "ipa": "/ˈhjuːmɪd/",
+      "pos": "adj",
+      "vi": "nóng ẩm, oi bức",
+      "emoji": "💦",
+      "example": "Spring or fall is best — summer gets really humid.",
+      "exampleVi": "Mùa xuân hoặc thu là đẹp nhất — mùa hè nóng ẩm lắm."
+    }
+  ]
+}

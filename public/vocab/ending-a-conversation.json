@@ -1,0 +1,95 @@
+{
+  "situationId": "ending-a-conversation",
+  "words": [
+    {
+      "id": "w-anyway",
+      "word": "anyway",
+      "ipa": "/ˈɛniweɪ/",
+      "pos": "adv",
+      "vi": "thôi thì (dùng để chuyển ý)",
+      "emoji": "👉",
+      "example": "Anyway, I should probably get going.",
+      "exampleVi": "Thôi chắc mình phải đi bây giờ rồi."
+    },
+    {
+      "id": "w-get-going",
+      "word": "get going",
+      "ipa": "/ɡɛt ˈɡoʊɪŋ/",
+      "pos": "phr",
+      "vi": "lên đường, đi thôi",
+      "emoji": "🚶",
+      "example": "Anyway, I should probably get going.",
+      "exampleVi": "Thôi chắc mình phải đi bây giờ rồi."
+    },
+    {
+      "id": "w-cut-this-short",
+      "word": "cut this short",
+      "ipa": "/kʌt ðɪs ʃɔːrt/",
+      "pos": "phr",
+      "vi": "kết thúc sớm (cuộc trò chuyện)",
+      "emoji": "✂️",
+      "example": "Sorry to cut this short, I have a meeting at three.",
+      "exampleVi": "Xin lỗi phải ngắt chuyện ngang nhé, 3 giờ mình có cuộc họp mất rồi."
+    },
+    {
+      "id": "w-catching-up",
+      "word": "catching up",
+      "ipa": "/ˈkætʃɪŋ ʌp/",
+      "pos": "phr",
+      "vi": "hỏi thăm, nói chuyện sau lâu ngày",
+      "emoji": "☕",
+      "example": "It was really great catching up with you.",
+      "exampleVi": "Hôm nay được trò chuyện cập nhật tình hình với bạn vui ghê."
+    },
+    {
+      "id": "w-definitely",
+      "word": "definitely",
+      "ipa": "/ˈdɛfənətli/",
+      "pos": "adv",
+      "vi": "nhất định, chắc chắn",
+      "emoji": "💯",
+      "example": "Let's definitely do this again soon.",
+      "exampleVi": "Nhất định hôm nào rảnh tụi mình lại gặp nhau nhé."
+    },
+    {
+      "id": "w-free",
+      "word": "free",
+      "ipa": "/friː/",
+      "pos": "adj",
+      "vi": "rảnh rỗi",
+      "emoji": "🗓️",
+      "example": "Totally! Text me when you're free.",
+      "exampleVi": "Chắc chắn rồi! Khi nào rảnh cứ nhắn mình nhé."
+    },
+    {
+      "id": "w-let-you-go",
+      "word": "let you go",
+      "ipa": "/lɛt juː ɡoʊ/",
+      "pos": "phr",
+      "vi": "để bạn đi (kết thúc cuộc gọi)",
+      "emoji": "📱",
+      "example": "I'll let you go — talk to you later!",
+      "exampleVi": "Thôi để bạn đi nhé — nói chuyện sau nha!"
+    },
+    {
+      "id": "w-get-home-safe",
+      "word": "get home safe",
+      "ipa": "/ɡɛt hoʊm seɪf/",
+      "pos": "phr",
+      "vi": "về nhà an toàn nhé",
+      "emoji": "🏡",
+      "example": "Get home safe, okay?",
+      "exampleVi": "Về nhà cẩn thận nhé!"
+    },
+    {
+      "id": "w-take-care",
+      "word": "take care",
+      "ipa": "/teɪk kɛr/",
+      "pos": "phr",
+      "vi": "giữ gìn sức khỏe nhé",
+      "emoji": "💛",
+      "example": "Take care — see you next time!",
+      "exampleVi": "Giữ gìn sức khỏe nha — hẹn gặp lại lần sau!"
+    }
+  ]
+}

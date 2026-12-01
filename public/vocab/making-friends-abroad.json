@@ -1,0 +1,95 @@
+{
+  "situationId": "making-friends-abroad",
+  "words": [
+    {
+      "id": "w-join",
+      "word": "join",
+      "ipa": "/dʒɔɪn/",
+      "pos": "v",
+      "vi": "ngồi cùng, nhập bọn",
+      "emoji": "🪑",
+      "example": "Hey, mind if I join you?",
+      "exampleVi": "Chào bạn, mình ngồi cùng đây được không?"
+    },
+    {
+      "id": "w-grab-a-seat",
+      "word": "grab a seat",
+      "ipa": "/ɡræb ə siːt/",
+      "pos": "phr",
+      "vi": "kéo ghế ngồi đi",
+      "emoji": "😄",
+      "example": "Not at all, grab a seat!",
+      "exampleVi": "Không phiền chút nào, ngồi đi bạn!"
+    },
+    {
+      "id": "w-not-at-all",
+      "word": "not at all",
+      "ipa": "/nɑːt æt ɔːl/",
+      "pos": "phr",
+      "vi": "không phiền chút nào",
+      "emoji": "🙌",
+      "example": "Not at all, grab a seat!",
+      "exampleVi": "Không phiền chút nào, ngồi đi bạn!"
+    },
+    {
+      "id": "w-move",
+      "word": "move",
+      "ipa": "/muːv/",
+      "pos": "v",
+      "vi": "chuyển đến sống ở đâu",
+      "emoji": "✈️",
+      "example": "I just moved here from Vietnam three months ago.",
+      "exampleVi": "Mình mới từ Việt Nam chuyển sang đây được ba tháng."
+    },
+    {
+      "id": "w-getting-used-to",
+      "word": "getting used to",
+      "ipa": "/ˈɡɛtɪŋ juːst tuː/",
+      "pos": "phr",
+      "vi": "đang làm quen dần với",
+      "emoji": "🧥",
+      "example": "Love it so far, though I'm still getting used to the cold.",
+      "exampleVi": "Tới giờ mình thích lắm, mỗi tội vẫn đang tập quen với trời lạnh."
+    },
+    {
+      "id": "w-no-way",
+      "word": "no way",
+      "ipa": "/noʊ weɪ/",
+      "pos": "phr",
+      "vi": "thật á, không thể tin được!",
+      "emoji": "😲",
+      "example": "No way, I love indie concerts too!",
+      "exampleVi": "Thật á, mình cũng mê đi xem nhạc indie lắm luôn!"
+    },
+    {
+      "id": "w-concert",
+      "word": "concert",
+      "ipa": "/ˈkɑːnsərt/",
+      "pos": "n",
+      "vi": "buổi hòa nhạc",
+      "emoji": "🎸",
+      "example": "No way, I love indie concerts too!",
+      "exampleVi": "Thật á, mình cũng mê đi xem nhạc indie lắm luôn!"
+    },
+    {
+      "id": "w-spot",
+      "word": "spot",
+      "ipa": "/spɑːt/",
+      "pos": "n",
+      "vi": "quán, địa điểm hay lui tới",
+      "emoji": "☕",
+      "example": "Got any favorite coffee spots around here?",
+      "exampleVi": "Quanh đây bạn có quán cà phê ruột nào không?"
+    },
+    {
+      "id": "w-sometime",
+      "word": "sometime",
+      "ipa": "/ˈsʌmtaɪm/",
+      "pos": "adv",
+      "vi": "hôm nào đó, lúc nào đó",
+      "emoji": "🗓️",
+      "example": "We should grab coffee sometime this week.",
+      "exampleVi": "Tuần này hôm nào rảnh tụi mình đi uống cà phê đi."
+    }
+  ]
+}

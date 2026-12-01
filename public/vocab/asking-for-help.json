@@ -1,0 +1,95 @@
+{
+  "situationId": "asking-for-help",
+  "words": [
+    {
+      "id": "w-give-me-a-hand",
+      "word": "give me a hand",
+      "ipa": "/ɡɪv miː ə hænd/",
+      "pos": "phr",
+      "vi": "phụ tôi một tay",
+      "emoji": "🤝",
+      "example": "Hey, could you give me a hand?",
+      "exampleVi": "Bạn ơi, phụ mình một tay được không?"
+    },
+    {
+      "id": "w-quick-second",
+      "word": "quick second",
+      "ipa": "/kwɪk ˈsɛkənd/",
+      "pos": "phr",
+      "vi": "một chút xíu, vài giây",
+      "emoji": "⏱️",
+      "example": "Do you have a quick second?",
+      "exampleVi": "Bạn có rảnh chút xíu không?"
+    },
+    {
+      "id": "w-photo",
+      "word": "photo",
+      "ipa": "/ˈfoʊtoʊ/",
+      "pos": "n",
+      "vi": "tấm ảnh, bức hình",
+      "emoji": "📸",
+      "example": "Would you mind taking a photo of us?",
+      "exampleVi": "Bạn chụp giùm tụi mình tấm hình được không?"
+    },
+    {
+      "id": "w-favor",
+      "word": "favor",
+      "ipa": "/ˈfeɪvər/",
+      "pos": "n",
+      "vi": "việc nhờ giúp",
+      "emoji": "🙏",
+      "example": "Can I ask you a quick favor?",
+      "exampleVi": "Mình nhờ bạn một chuyện nhỏ được không?"
+    },
+    {
+      "id": "w-need",
+      "word": "need",
+      "ipa": "/niːd/",
+      "pos": "v",
+      "vi": "cần",
+      "emoji": "📋",
+      "example": "Sure, what do you need?",
+      "exampleVi": "Được chứ, bạn cần gì nào?"
+    },
+    {
+      "id": "w-figure-out",
+      "word": "figure out",
+      "ipa": "/ˈfɪɡjər aʊt/",
+      "pos": "phr",
+      "vi": "tìm ra cách, hiểu ra",
+      "emoji": "🧩",
+      "example": "I can't figure out how this app works.",
+      "exampleVi": "Mình mãi chưa hiểu ứng dụng này dùng sao."
+    },
+    {
+      "id": "w-show",
+      "word": "show",
+      "ipa": "/ʃoʊ/",
+      "pos": "v",
+      "vi": "chỉ dẫn, cho xem",
+      "emoji": "👉",
+      "example": "Could you show me how it works?",
+      "exampleVi": "Bạn chỉ cho mình cách dùng được không?"
+    },
+    {
+      "id": "w-bother",
+      "word": "bother",
+      "ipa": "/ˈbɑːðər/",
+      "pos": "v",
+      "vi": "làm phiền",
+      "emoji": "😅",
+      "example": "Sorry to bother you.",
+      "exampleVi": "Xin lỗi đã làm phiền bạn nhé."
+    },
+    {
+      "id": "w-lifesaver",
+      "word": "lifesaver",
+      "ipa": "/ˈlaɪfˌseɪvər/",
+      "pos": "n",
+      "vi": "cứu tinh",
+      "emoji": "🦸",
+      "example": "You're a lifesaver, thanks!",
+      "exampleVi": "Bạn đúng là cứu tinh luôn, cảm ơn nhé!"
+    }
+  ]
+}

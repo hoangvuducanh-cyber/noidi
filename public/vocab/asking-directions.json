@@ -1,0 +1,105 @@
+{
+  "situationId": "asking-directions",
+  "words": [
+    {
+      "id": "w-excuse-me",
+      "word": "excuse me",
+      "ipa": "/ɪkˈskjuːz miː/",
+      "pos": "phr",
+      "vi": "xin lỗi (để mở lời hỏi)",
+      "emoji": "🙋",
+      "example": "Excuse me, could you help me?",
+      "exampleVi": "Xin lỗi, bạn giúp mình một chút được không?"
+    },
+    {
+      "id": "w-subway",
+      "word": "subway",
+      "ipa": "/ˈsʌbweɪ/",
+      "pos": "n",
+      "vi": "tàu điện ngầm",
+      "emoji": "🚇",
+      "example": "How do I get to the subway?",
+      "exampleVi": "Đi ra ga tàu điện ngầm đường nào vậy bạn?"
+    },
+    {
+      "id": "w-far",
+      "word": "far",
+      "ipa": "/fɑːr/",
+      "pos": "adj",
+      "vi": "xa",
+      "emoji": "📍",
+      "example": "Is it far from here?",
+      "exampleVi": "Từ đây tới đó có xa không?"
+    },
+    {
+      "id": "w-go-straight",
+      "word": "go straight",
+      "ipa": "/ɡoʊ streɪt/",
+      "pos": "phr",
+      "vi": "đi thẳng",
+      "emoji": "⬆️",
+      "example": "Just go straight for two blocks.",
+      "exampleVi": "Cứ đi thẳng hai dãy nhà nhé."
+    },
+    {
+      "id": "w-block",
+      "word": "block",
+      "ipa": "/blɑːk/",
+      "pos": "n",
+      "vi": "dãy nhà, khu phố",
+      "emoji": "🏘️",
+      "example": "Just go straight for two blocks.",
+      "exampleVi": "Cứ đi thẳng hai dãy nhà nhé."
+    },
+    {
+      "id": "w-turn-left",
+      "word": "turn left",
+      "ipa": "/tɜːrn lɛft/",
+      "pos": "phr",
+      "vi": "rẽ trái",
+      "emoji": "⬅️",
+      "example": "Then turn left at the lights.",
+      "exampleVi": "Xong rồi rẽ trái ở chỗ đèn đỏ."
+    },
+    {
+      "id": "w-the-lights",
+      "word": "the lights",
+      "ipa": "/ðə laɪts/",
+      "pos": "phr",
+      "vi": "đèn giao thông",
+      "emoji": "🚦",
+      "example": "Then turn left at the lights.",
+      "exampleVi": "Xong rồi rẽ trái ở chỗ đèn đỏ."
+    },
+    {
+      "id": "w-miss",
+      "word": "miss",
+      "ipa": "/mɪs/",
+      "pos": "v",
+      "vi": "bỏ lỡ, đi quá mất",
+      "emoji": "👀",
+      "example": "You can't miss it.",
+      "exampleVi": "Dễ thấy lắm, không nhầm được đâu."
+    },
+    {
+      "id": "w-on-foot",
+      "word": "on foot",
+      "ipa": "/ɑːn fʊt/",
+      "pos": "phr",
+      "vi": "đi bộ",
+      "emoji": "🚶",
+      "example": "How long does it take on foot?",
+      "exampleVi": "Đi bộ mất khoảng bao lâu vậy?"
+    },
+    {
+      "id": "w-straight-ahead",
+      "word": "straight ahead",
+      "ipa": "/streɪt əˈhɛd/",
+      "pos": "phr",
+      "vi": "thẳng phía trước",
+      "emoji": "🧭",
+      "example": "So straight ahead, then left, right?",
+      "exampleVi": "Vậy là đi thẳng rồi rẽ trái đúng không?"
+    }
+  ]
+}
