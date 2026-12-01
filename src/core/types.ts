@@ -55,13 +55,14 @@ export interface Card {
   situationId?: string
   level: number         // 0 new .. 5
   due: number           // epoch ms
+  reviewedAt?: number   // last graded review
   wrong: number
   spokenDays: string[]  // distinct days the user said it right on their own
   note?: string
   createdAt: number
   updatedAt: number
 }
-export interface DayStat { day: string; xp: number; learned: number; reviewed: number; spoken: number; minutes: number }
+export interface DayStat { day: string; xp: number; learned: number; reviewed: number; spoken: number; minutes: number; at?: number }
 export interface Settings {
   onboarded: boolean
   categories: string[]

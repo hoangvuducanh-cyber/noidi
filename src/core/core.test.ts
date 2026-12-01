@@ -1,22 +1,39 @@
 import { describe, expect, it } from 'vitest'
-import { DAY, grade, isDue, isSpeakable, markSpoken, newCard } from './srs'
+import { DAY, HOUR, dueQueue, grade, isDue, isSpeakable, levelCounts, markSpoken, newCard, nextGolden, untilText } from './srs'
 import { diff, sameSentence, toTiles, words } from './text'
 import { streak } from './streak'
 
-describe('srs', () => {
+describe('srs (thời điểm vàng)', () => {
   const c = newCard({ id: 'a', en: 'Hi', vi: 'Chào', source: 'lesson' }, 0)
-  it('right answers climb levels with growing intervals', () => {
-    const l1 = grade(c, true, 0); expect(l1.level).toBe(1); expect(l1.due).toBe(DAY)
-    const l2 = grade(l1, true, 0); expect(l2.level).toBe(2); expect(l2.due).toBe(2 * DAY)
-    let x = l2; for (let k = 0; k < 10; k++) x = grade(x, true, 0)
-    expect(x.level).toBe(5); expect(x.due).toBe(16 * DAY)
+  it('right answers climb levels with growing waits', () => {
+    const l1 = grade(c, true, 0); expect(l1.level).toBe(1); expect(l1.due).toBe(4 * HOUR)
+    const l2 = grade(l1, true, 0); expect(l2.level).toBe(2); expect(l2.due).toBe(DAY)
+    let x = l2; for (let k = 0; k < 3; k++) x = grade(x, true, 0)
+    expect(x.level).toBe(5); expect(x.due).toBe(21 * DAY)
   })
-  it('wrong answer drops to level 1 and counts', () => {
-    const w = grade({ ...c, level: 4 }, false, 0); expect(w.level).toBe(1); expect(w.wrong).toBe(1)
+  it('mastered items double the survived wait, capped at 180 days', () => {
+    const m = { ...c, level: 5, reviewedAt: 0 }
+    expect(grade(m, true, 30 * DAY).due).toBe(30 * DAY + 60 * DAY)
+    expect(grade(m, true, 400 * DAY).due).toBe(400 * DAY + 180 * DAY)
   })
-  it('new cards are not in review; learned ones become due', () => {
+  it('wrong drops two levels (min 1), comes back soon, counts the miss', () => {
+    const w = grade({ ...c, level: 4 }, false, 0); expect(w.level).toBe(2); expect(w.wrong).toBe(1); expect(w.due).toBe(DAY)
+    expect(grade({ ...c, level: 1 }, false, 0).level).toBe(1)
+  })
+  it('new cards are not due; queue is lowest level then most overdue', () => {
     expect(isDue(c, 10 * DAY)).toBe(false)
-    expect(isDue(grade(c, true, 0), DAY)).toBe(true)
+    const a = { ...c, id: 'a', level: 3, due: 1 }, b = { ...c, id: 'b', level: 1, due: 5 }, d = { ...c, id: 'd', level: 1, due: 2 }
+    expect(dueQueue([a, b, d], 10).map(x => x.id)).toEqual(['d', 'b', 'a'])
+  })
+  it('next golden time groups cards due within an hour', () => {
+    const at = (id: string, due: number) => ({ ...c, id, level: 1, due })
+    expect(nextGolden([at('x', 5 * HOUR), at('y', 5.5 * HOUR), at('z', 9 * HOUR)], 0)).toEqual({ at: 5 * HOUR, count: 2 })
+    expect(nextGolden([c], 0)).toBeNull()
+  })
+  it('level counts and wait text', () => {
+    expect(levelCounts([{ ...c, level: 1 }, { ...c, level: 5 }, { ...c, level: 5 }, c])).toEqual([1, 0, 0, 0, 2])
+    expect(untilText(2 * HOUR + 15 * 60_000, 0)).toBe('2 giờ 15 phút')
+    expect(untilText(3 * DAY, 0)).toBe('3 ngày')
   })
   it('speakable needs 3 distinct days', () => {
     let x = markSpoken(c, 'd1'); x = markSpoken(x, 'd1'); x = markSpoken(x, 'd2')

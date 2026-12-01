@@ -6,12 +6,14 @@ export const db = new Dexie('noidi') as Dexie & {
   cards: EntityTable<Card, 'id'>
   stats: EntityTable<DayStat, 'day'>
   kv: EntityTable<{ key: string; value: unknown }, 'key'>
+  tomb: EntityTable<{ id: string; at: number }, 'id'> // deleted card ids, so deletes sync too
 }
 db.version(1).stores({
   cards: 'id, level, due, source, situationId, updatedAt',
   stats: 'day',
   kv: 'key',
 })
+db.version(2).stores({ tomb: 'id' })
 
 export const DEFAULT_SETTINGS: Settings = {
   onboarded: false, categories: [], minutesPerDay: 15, remindAt: '20:00', newPerDay: 5, freezes: 0,
@@ -22,7 +24,7 @@ export async function getSettings(): Promise<Settings> {
   return { ...DEFAULT_SETTINGS, ...(row?.value as Partial<Settings> | undefined) }
 }
 export async function saveSettings(patch: Partial<Settings>) {
-  await db.kv.put({ key: 'settings', value: { ...(await getSettings()), ...patch } })
+  await db.kv.put({ key: 'settings', value: { ...(await getSettings()), ...patch, _at: Date.now() } })
 }
 
 /** Add to today's counters; every learning action should call this. */
@@ -30,9 +32,14 @@ export async function bump(delta: Partial<Omit<DayStat, 'day'>>) {
   const day = today()
   await db.transaction('rw', db.stats, async () => {
     const s = (await db.stats.get(day)) ?? { day, xp: 0, learned: 0, reviewed: 0, spoken: 0, minutes: 0 }
-    for (const k of Object.keys(delta) as (keyof typeof delta)[]) s[k] += delta[k] ?? 0
+    for (const k of Object.keys(delta) as (keyof typeof delta)[]) if (k !== 'at') s[k] += delta[k] ?? 0
+    s.at = Date.now()
     await db.stats.put(s)
   })
+}
+
+export async function deleteCard(id: string) {
+  await db.transaction('rw', db.cards, db.tomb, async () => { await db.cards.delete(id); await db.tomb.put({ id, at: Date.now() }) })
 }
 
 /** Upsert a card without wiping SRS progress if it already exists. */

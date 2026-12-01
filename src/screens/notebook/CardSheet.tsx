@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { checkSpeech, type SpeakCheck } from '../../core/ai'
-import { bump, db } from '../../core/db'
+import { bump, db, deleteCard } from '../../core/db'
 import { sfx } from '../../core/fx'
 import { mascotLine, mascotSrc } from '../../core/Mascot'
 import { speak } from '../../core/speech'
@@ -50,7 +50,7 @@ export default function CardSheet({ card, onClose }: Props) {
   }
 
   async function removeCard() {
-    await db.cards.delete(card.id)
+    await deleteCard(card.id)
     onClose()
   }
 

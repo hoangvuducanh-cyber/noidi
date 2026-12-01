@@ -1,0 +1,5 @@
+project_id = "noidi"
+
+[auth]
+site_url = "https://hoangvuducanh-cyber.github.io/noidi/"
+additional_redirect_urls = ["https://hoangvuducanh-cyber.github.io/noidi/", "http://localhost:5174/"]
