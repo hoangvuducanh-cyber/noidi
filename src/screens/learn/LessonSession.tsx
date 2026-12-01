@@ -8,6 +8,7 @@ import { speak } from '../../core/speech'
 import { grade, markKnown, markSpoken, newCard } from '../../core/srs'
 import { today } from '../../core/text'
 import type { Phrase, Situation } from '../../core/types'
+import HeroScene from '../home/HeroScene'
 import { segmentChunks } from './lessonHelpers'
 import {
   StepBuild,
@@ -21,6 +22,15 @@ import {
 type StepKey = 'listen' | 'shadow' | 'build' | 'fill' | 'translate' | 'substitute'
 
 const BASE_STEPS: StepKey[] = ['listen', 'shadow', 'build', 'fill', 'translate']
+
+const STEP_CHIP: Record<StepKey, { label: string; cls: string }> = {
+  listen: { label: '🎧 Nghe', cls: 'step-listen' },
+  shadow: { label: '🗣️ Nói theo', cls: 'step-shadow' },
+  build: { label: '🧩 Ráp câu', cls: 'step-build' },
+  fill: { label: '✍️ Điền từ', cls: 'step-fill' },
+  translate: { label: '🚀 Việt → Anh', cls: 'step-translate' },
+  substitute: { label: '✨ Thay từ', cls: 'step-substitute' },
+}
 
 function useCountUp(target: number, active: boolean) {
   const reduced =
@@ -162,23 +172,26 @@ export default function LessonSession() {
         </div>
 
         <div className="nd-session-body">
-          <div className="nd-finish-hero">
-            <Mascot
-              mood="perfect"
-              size={88}
-              line="Bạn đã học hết tình huống này rồi! Đội vương miện luôn 👑"
-            />
-            <h2 style={{ margin: '6px 0 0' }}>Hoàn thành tình huống!</h2>
-            <p className="muted small" style={{ margin: 0 }}>
-              Thử nhập vai với AI để dùng ngay các câu vừa học, hoặc luyện lại một lượt.
-            </p>
+          <div className="dusk-finish">
+            <HeroScene variant="cafe" />
+            <div className="dusk-finish-inner">
+              <Mascot
+                mood="perfect"
+                size={84}
+                line="Bạn đã học hết tình huống này rồi! Đội vương miện luôn 👑"
+              />
+              <h2 className="dusk-finish-title">Hoàn thành tình huống!</h2>
+              <p className="dusk-finish-sub">
+                Thử nhập vai với AI để dùng ngay các câu vừa học, hoặc luyện lại một lượt.
+              </p>
+            </div>
           </div>
         </div>
 
         <div className="nd-session-foot">
           <button
             type="button"
-            className="btn primary block"
+            className="btn speak block"
             onClick={() => navigate(`/talk/${situation.id}`)}
           >
             🎙️ Nhập vai với AI
@@ -209,34 +222,35 @@ export default function LessonSession() {
     return (
       <main className="nd-session">
         <Confetti />
-        <div className="nd-session-body">
-          <div className="nd-finish-hero">
-            <Mascot mood={perfect ? 'perfect' : 'done'} size={90} />
-            <h1 style={{ margin: '4px 0 0' }}>Xong bài rồi! 🎉</h1>
-            <p className="muted small" style={{ margin: 0 }}>
-              Bạn vừa chinh phục bài <strong>{situation.emoji} {situation.titleVi}</strong>
-            </p>
+        <div className="nd-session-body" style={{ justifyContent: 'flex-start' }}>
+          <div className="dusk-finish">
+            <HeroScene variant="cafe" />
+            <div className="dusk-finish-inner">
+              <Mascot mood={perfect ? 'perfect' : 'done'} size={86} />
+              <h1 className="dusk-finish-title">Xong bài rồi! 🎉</h1>
+              <p className="dusk-finish-sub">
+                Bạn vừa chinh phục bài <strong>{situation.emoji} {situation.titleVi}</strong>
+              </p>
+            </div>
           </div>
 
-          <div className="nd-summary-grid">
-            <div className="nd-summary-box tint-accent">
-              <div className="nd-summary-val">{learnedCount}</div>
-              <div className="small muted">Câu mới</div>
+          <div className="dusk-finish-stats">
+            <div className="tile tile-sky dusk-stat-chip">
+              <div className="dusk-stat-val">{learnedCount}</div>
+              <div className="dusk-stat-lbl">Câu mới</div>
             </div>
-            <div className="nd-summary-box tint-sun">
-              <div className="nd-summary-val">+{displayXp}</div>
-              <div className="small muted">XP</div>
+            <div className="tile tile-gold dusk-stat-chip">
+              <div className="dusk-stat-val">+{displayXp}</div>
+              <div className="dusk-stat-lbl">XP</div>
             </div>
-            <div className="nd-summary-box tint-good">
-              <div className="nd-summary-val">{spokenCount}</div>
-              <div className="small muted">Nói tốt</div>
+            <div className="tile tile-mint dusk-stat-chip">
+              <div className="dusk-stat-val">{spokenCount}</div>
+              <div className="dusk-stat-lbl">Nói tốt</div>
             </div>
           </div>
 
           <div className="card stack">
-            <span className="small muted" style={{ fontWeight: 700 }}>
-              ✨ Các câu vừa học
-            </span>
+            <span className="caption">✨ Các câu vừa học</span>
             {phrases.map(p => (
               <div key={p.id} className="row" style={{ justifyContent: 'space-between' }}>
                 <div className="grow">
@@ -267,7 +281,7 @@ export default function LessonSession() {
         <div className="nd-session-foot">
           <button
             type="button"
-            className="btn primary block"
+            className="btn speak block"
             onClick={() => navigate(`/talk/${situation.id}`)}
           >
             🎙️ Nhập vai với AI
@@ -356,6 +370,7 @@ export default function LessonSession() {
   }
 
   const midLesson = phraseIdx > 0 || stepIdx > 0
+  const chip = STEP_CHIP[currentStep]
 
   return (
     <main className="nd-session">
@@ -374,6 +389,7 @@ export default function LessonSession() {
         <div className="nd-session-progress grow" aria-label={`Tiến độ ${progressPct}%`}>
           <i style={{ width: `${Math.max(6, progressPct)}%` }} />
         </div>
+        <span className={`nd-step-label ${chip.cls}`}>{chip.label}</span>
         {combo >= 2 && (
           <span
             key={comboPop}
@@ -383,7 +399,13 @@ export default function LessonSession() {
             🔥 {combo}
           </span>
         )}
-        <span className="small muted" style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>
+      </div>
+
+      <div className="nd-session-meta">
+        <span className="caption">
+          {situation.emoji} {situation.titleVi}
+        </span>
+        <span className="caption" style={{ fontVariantNumeric: 'tabular-nums' }}>
           Câu {phraseIdx + 1}/{phrases.length}
         </span>
       </div>

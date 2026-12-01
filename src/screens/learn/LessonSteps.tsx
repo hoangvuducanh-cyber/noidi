@@ -53,9 +53,7 @@ export function StepListen({ phrase, onNext, onSkip }: { phrase: Phrase; onNext:
   return (
     <>
       <div className="nd-session-body">
-        <span className="nd-step-label step-listen">🎧 1. Nghe &amp; hiểu</span>
-
-        <div className="card nd-step-card tint-accent stack">
+        <div className="nd-step-card">
           <div className="nd-phrase-en">
             {segments.map((seg, idx) =>
               seg.chunk ? (
@@ -94,12 +92,12 @@ export function StepListen({ phrase, onNext, onSkip }: { phrase: Phrase; onNext:
           )}
 
           {phrase.chunks.length > 0 && !selectedChunk && (
-            <p className="small muted" style={{ margin: 0 }}>
+            <p className="caption" style={{ margin: 0 }}>
               ✨ Chạm vào cụm tô vàng để xem nghĩa nhanh
             </p>
           )}
 
-          <p className="big muted" style={{ fontSize: '1.1rem', fontWeight: 600, margin: 0 }}>
+          <p className="muted" style={{ fontSize: 16, fontWeight: 600, margin: 0 }}>
             {phrase.vi}
           </p>
 
@@ -109,37 +107,35 @@ export function StepListen({ phrase, onNext, onSkip }: { phrase: Phrase; onNext:
             </button>
             <button
               type="button"
-              className="btn sun"
+              className="btn"
               onClick={() => play(0.7)}
               aria-label="Nghe chậm"
             >
               🐢 Chậm
             </button>
           </div>
-        </div>
 
-        {phrase.alt && phrase.alt.length > 0 && (
-          <div className="card stack">
-            <span className="small muted" style={{ fontWeight: 700 }}>
-              💡 Cách nói khác
-            </span>
-            <div className="nd-alt-list">
-              {phrase.alt.map((alt, i) => (
-                <div key={i} className="nd-alt-item">
-                  <span>{alt}</span>
-                  <button
-                    type="button"
-                    className="icon-btn"
-                    aria-label={`Nghe câu ${alt}`}
-                    onClick={() => void speak(alt, 1)}
-                  >
-                    🔊
-                  </button>
-                </div>
-              ))}
+          {phrase.alt && phrase.alt.length > 0 && (
+            <div className="stack" style={{ gap: 8, paddingTop: 4, borderTop: '1px solid var(--border)' }}>
+              <span className="caption">💡 Cách nói khác</span>
+              <div className="nd-alt-list">
+                {phrase.alt.map((alt, i) => (
+                  <div key={i} className="nd-alt-item">
+                    <span>{alt}</span>
+                    <button
+                      type="button"
+                      className="icon-btn"
+                      aria-label={`Nghe câu ${alt}`}
+                      onClick={() => void speak(alt, 1)}
+                    >
+                      🔊
+                    </button>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
       <div className="nd-session-foot">
@@ -202,9 +198,7 @@ export function StepShadow({
   return (
     <>
       <div className="nd-session-body">
-        <span className="nd-step-label step-shadow">🗣️ 2. Nói theo</span>
-
-        <div className="card nd-step-card tint-purple stack">
+        <div className="nd-step-card">
           <div className="nd-phrase-en">
             <HighlightedPhrase phrase={phrase} />
           </div>
@@ -215,20 +209,22 @@ export function StepShadow({
             </button>
             <button
               type="button"
-              className="btn sun"
+              className="btn"
               onClick={() => void speak(phrase.en, 0.7)}
               aria-label="Nghe chậm"
             >
               🐢
             </button>
           </div>
+
+          {error && <div className="nd-feedback bad small">{error}</div>}
+
+          {!result && (
+            <SpeakInput key={attemptKey} busy={busy} onSubmit={handleSubmit} />
+          )}
         </div>
 
-        {error && <div className="nd-feedback bad small">{error}</div>}
-
-        {!result ? (
-          <SpeakInput key={attemptKey} busy={busy} onSubmit={handleSubmit} />
-        ) : (
+        {result && (
           <div
             key={animKey}
             className={`nd-feedback ${result.understood ? 'good nd-flash-good' : 'bad nd-shake'}`}
@@ -326,49 +322,49 @@ export function StepBuild({
   return (
     <>
       <div className="nd-session-body">
-        <span className="nd-step-label step-build">🧩 3. Ráp câu</span>
+        <div className="nd-step-card">
+          <div className="stack" style={{ gap: 4 }}>
+            <span className="caption">Ráp thành câu tiếng Anh</span>
+            <div className="big">{phrase.vi}</div>
+          </div>
 
-        <div className="card nd-step-card tint-sun stack">
-          <span className="small muted">Ráp thành câu tiếng Anh:</span>
-          <div className="big">{phrase.vi}</div>
-        </div>
+          <div
+            key={animKey}
+            className={`nd-build-zone ${
+              status === 'wrong' ? 'bad nd-shake' : status === 'right' ? 'good nd-flash-good' : ''
+            }`}
+            aria-label="Câu bạn đang ráp"
+          >
+            {placed.length === 0 ? (
+              <span className="muted small" style={{ alignSelf: 'center' }}>
+                Chạm vào các thẻ bên dưới để ghép câu…
+              </span>
+            ) : (
+              placed.map(tile => (
+                <button
+                  key={tile.id}
+                  type="button"
+                  className="nd-tile placed"
+                  onClick={() => removeTile(tile)}
+                >
+                  {tile.text}
+                </button>
+              ))
+            )}
+          </div>
 
-        <div
-          key={animKey}
-          className={`nd-build-zone ${
-            status === 'wrong' ? 'bad nd-shake' : status === 'right' ? 'good nd-flash-good' : ''
-          }`}
-          aria-label="Câu bạn đang ráp"
-        >
-          {placed.length === 0 ? (
-            <span className="muted small" style={{ alignSelf: 'center' }}>
-              Chạm vào các thẻ bên dưới để ghép câu…
-            </span>
-          ) : (
-            placed.map(tile => (
+          <div className="nd-chip-wrap" aria-label="Thẻ từ để chọn">
+            {remaining.map(tile => (
               <button
                 key={tile.id}
                 type="button"
-                className="nd-tile placed"
-                onClick={() => removeTile(tile)}
+                className="nd-tile"
+                onClick={() => addTile(tile)}
               >
                 {tile.text}
               </button>
-            ))
-          )}
-        </div>
-
-        <div className="nd-chip-wrap" aria-label="Thẻ từ để chọn">
-          {remaining.map(tile => (
-            <button
-              key={tile.id}
-              type="button"
-              className="nd-tile"
-              onClick={() => addTile(tile)}
-            >
-              {tile.text}
-            </button>
-          ))}
+            ))}
+          </div>
         </div>
 
         {status === 'right' && (
@@ -458,9 +454,7 @@ export function StepFill({
   return (
     <>
       <div className="nd-session-body">
-        <span className="nd-step-label step-fill">✍️ 4. Nghe &amp; điền</span>
-
-        <div className="card nd-step-card tint-orange stack">
+        <div className="nd-step-card">
           <div className="row">
             <button
               type="button"
@@ -471,7 +465,7 @@ export function StepFill({
             </button>
             <button
               type="button"
-              className="btn sun"
+              className="btn"
               onClick={() => void speak(phrase.en, 0.7)}
               aria-label="Nghe chậm"
             >
@@ -499,24 +493,24 @@ export function StepFill({
               </>
             ) : null}
           </p>
-        </div>
 
-        <form id="fill-form" className="stack" onSubmit={handleCheck}>
-          <input
-            className="input"
-            type="text"
-            value={answer}
-            onChange={e => {
-              setAnswer(e.target.value)
-              if (status !== 'idle') setStatus('idle')
-            }}
-            placeholder="Nhập phần còn thiếu…"
-            autoComplete="off"
-            autoCapitalize="none"
-            spellCheck={false}
-            disabled={status === 'right'}
-          />
-        </form>
+          <form id="fill-form" className="stack" onSubmit={handleCheck}>
+            <input
+              className="input"
+              type="text"
+              value={answer}
+              onChange={e => {
+                setAnswer(e.target.value)
+                if (status !== 'idle') setStatus('idle')
+              }}
+              placeholder="Nhập phần còn thiếu…"
+              autoComplete="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              disabled={status === 'right'}
+            />
+          </form>
+        </div>
 
         {status === 'right' && (
           <div className="nd-feedback good nd-flash-good">
@@ -615,18 +609,20 @@ export function StepTranslate({
   return (
     <>
       <div className="nd-session-body">
-        <span className="nd-step-label step-translate">🚀 5. Việt → Anh</span>
+        <div className="nd-step-card">
+          <div className="stack" style={{ gap: 4 }}>
+            <span className="caption">Bạn sẽ nói câu này bằng tiếng Anh thế nào?</span>
+            <div className="nd-phrase-en">{phrase.vi}</div>
+          </div>
 
-        <div className="card nd-step-card tint-good stack">
-          <span className="small muted">Bạn sẽ nói câu này bằng tiếng Anh thế nào?</span>
-          <div className="nd-phrase-en">{phrase.vi}</div>
+          {error && <div className="nd-feedback bad small">{error}</div>}
+
+          {!result && (
+            <SpeakInput key={attemptKey} busy={busy} onSubmit={handleSubmit} />
+          )}
         </div>
 
-        {error && <div className="nd-feedback bad small">{error}</div>}
-
-        {!result ? (
-          <SpeakInput key={attemptKey} busy={busy} onSubmit={handleSubmit} />
-        ) : (
+        {result && (
           <div className="stack">
             <div
               key={animKey}
@@ -639,7 +635,7 @@ export function StepTranslate({
             <div className="card stack">
               <div className="row" style={{ justifyContent: 'space-between' }}>
                 <div className="grow">
-                  <div className="small muted">Câu mục tiêu</div>
+                  <div className="caption">Câu mục tiêu</div>
                   <div className="big">
                     <HighlightedPhrase phrase={phrase} />
                   </div>
@@ -656,9 +652,7 @@ export function StepTranslate({
 
               {phrase.alt && phrase.alt.length > 0 && (
                 <div className="nd-alt-list">
-                  <span className="small muted" style={{ fontWeight: 700 }}>
-                    💡 Cách nói khác
-                  </span>
+                  <span className="caption">💡 Cách nói khác</span>
                   {phrase.alt.map((alt, i) => (
                     <div key={i} className="nd-alt-item">
                       <span>{alt}</span>
@@ -752,9 +746,7 @@ export function StepSubstitute({
   return (
     <>
       <div className="nd-session-body">
-        <span className="nd-step-label step-substitute">✨ 6. Thay từ &amp; nói thử</span>
-
-        <div className="card nd-step-card tint-sun stack">
+        <div className="nd-step-card">
           <div className="nd-phrase-en">
             {before}
             <span className="hl">{chosen ?? '___'}</span>
@@ -770,36 +762,38 @@ export function StepSubstitute({
               🔊 Nghe câu mới
             </button>
           </div>
-        </div>
 
-        <div className="stack">
-          <span className="small muted">Chọn một cụm từ để ghép vào câu:</span>
-          <div className="nd-chip-wrap">
-            {slot.options.map(opt => (
-              <button
-                key={opt}
-                type="button"
-                className={`chip ${chosen === opt ? 'on' : ''}`}
-                onClick={() => {
-                  sfx.flip()
-                  setChosen(opt)
-                  setPracticed(false)
-                  setSaidText(null)
-                }}
-              >
-                {opt}
-              </button>
-            ))}
+          <div className="stack" style={{ gap: 8 }}>
+            <span className="caption">Chọn một cụm từ để ghép vào câu:</span>
+            <div className="nd-chip-wrap">
+              {slot.options.map(opt => (
+                <button
+                  key={opt}
+                  type="button"
+                  className={`chip ${chosen === opt ? 'on' : ''}`}
+                  onClick={() => {
+                    sfx.flip()
+                    setChosen(opt)
+                    setPracticed(false)
+                    setSaidText(null)
+                  }}
+                >
+                  {opt}
+                </button>
+              ))}
+            </div>
           </div>
+
+          {!practiced && (
+            <SpeakInput
+              key={chosen ?? 'none'}
+              placeholder={fullSentence}
+              onSubmit={handleSubmit}
+            />
+          )}
         </div>
 
-        {!practiced ? (
-          <SpeakInput
-            key={chosen ?? 'none'}
-            placeholder={fullSentence}
-            onSubmit={handleSubmit}
-          />
-        ) : (
+        {practiced && (
           <div className="nd-feedback good nd-flash-good">
             <MascotFeedback ok line={reactLine} />
             {saidText && <span className="small">“{saidText}”</span>}

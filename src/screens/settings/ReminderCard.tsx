@@ -141,9 +141,9 @@ export default function ReminderCard({ session, remindAt, onSaveRemindAt }: Prop
           : 'Đang tắt'
 
   return (
-    <section className="st-card sun" aria-label="Nhắc học">
+    <section className="tile tile-gold st-card" aria-label="Nhắc học">
       <div className="st-card-head">
-        <span className="st-card-ico sun" aria-hidden>
+        <span className="st-card-ico" aria-hidden>
           🔔
         </span>
         <div className="grow">

@@ -3,9 +3,10 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useNavigate } from 'react-router-dom'
 import { loadDeckIndex } from '../../core/content'
 import { db } from '../../core/db'
-import { Mascot } from '../../core/Mascot'
+import { Mascot, mascotSrc } from '../../core/Mascot'
 import type { SituationMeta } from '../../core/types'
-import { CATEGORY_EMOJI, CATEGORY_ORDER, categoryLabel, categoryTone } from './categories'
+import HeroScene from '../home/HeroScene'
+import { CATEGORY_EMOJI, CATEGORY_ORDER, categoryLabel, categoryTile } from './categories'
 
 export default function DeckList() {
   const navigate = useNavigate()
@@ -63,29 +64,36 @@ export default function DeckList() {
 
   return (
     <main className="page stack" style={{ gap: 16 }}>
-      <section className="nd-deck-hero">
-        <div className="row" style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
-          <div>
-            <h1 style={{ margin: 0 }}>Học câu</h1>
-            <p className="muted small" style={{ margin: '2px 0 0' }}>
-              Chọn một tình huống để tập nghe và nói trọn câu ngay.
-            </p>
+      <section className="dusk-banner">
+        <HeroScene variant="cafe" />
+        <div className="dusk-banner-content">
+          <div className="dusk-banner-top">
+            <div className="grow">
+              <h1 className="dusk-banner-title">Học câu</h1>
+              <p className="dusk-banner-sub">
+                Chọn một tình huống để tập nghe và nói trọn câu ngay.
+              </p>
+            </div>
+            {situations.length > 0 && (
+              <span
+                className="dusk-glass-pill"
+                aria-label={`Đã xong ${finishedSituations} trên ${situations.length} tình huống`}
+              >
+                👑 {finishedSituations}/{situations.length}
+              </span>
+            )}
           </div>
-          {situations.length > 0 && (
-            <span className="nd-pill" aria-label={`Đã xong ${finishedSituations} trên ${situations.length} tình huống`}>
-              👑 {finishedSituations}/{situations.length}
+          <div className="dusk-tip-row">
+            <span className="dusk-muop-avatar">
+              <img src={mascotSrc(finishedSituations > 0 ? 'cat-happy' : 'cat')} alt="" draggable={false} />
             </span>
-          )}
+            <span className="dusk-glass-bubble">
+              {finishedSituations > 0
+                ? `Đỉnh quá! Đã đội vương miện ${finishedSituations} tình huống rồi 👑`
+                : 'Chọn 1 tình huống hay gặp rồi luyện nói vài câu nha!'}
+            </span>
+          </div>
         </div>
-        <Mascot
-          mood={finishedSituations > 0 ? 'streak' : 'hello'}
-          size={58}
-          line={
-            finishedSituations > 0
-              ? `Đỉnh quá! Đã đội vương miện ${finishedSituations} tình huống rồi 👑`
-              : 'Chọn 1 tình huống hay gặp rồi luyện nói vài câu nha!'
-          }
-        />
       </section>
 
       {loading && <p className="muted">Đang tải tình huống…</p>}
@@ -103,12 +111,12 @@ export default function DeckList() {
       )}
 
       {grouped.map(group => {
-        const tone = categoryTone(group.category)
+        const tile = categoryTile(group.category)
         const catDone = group.items.filter(
           item => item.count > 0 && (learnedBySituation.get(item.id) ?? 0) >= item.count,
         ).length
         return (
-          <section key={group.category} className={`nd-cat-section tone-${tone}`}>
+          <section key={group.category} className="tray nd-cat-tray">
             <div className="nd-cat-head">
               <h2 className="nd-cat-title">
                 <span aria-hidden>{CATEGORY_EMOJI[group.category] ?? '💬'}</span>
@@ -127,7 +135,7 @@ export default function DeckList() {
                 <button
                   key={item.id}
                   type="button"
-                  className={`nd-deck-item${finished ? ' finished' : ''}`}
+                  className={`tile tile-${tile} nd-deck-item${finished ? ' finished' : ''}`}
                   onClick={() => navigate(`/learn/${item.id}`)}
                 >
                   <span className="nd-deck-emoji" aria-hidden>
@@ -136,17 +144,15 @@ export default function DeckList() {
                   </span>
                   <div className="grow stack" style={{ gap: 4 }}>
                     <div className="row" style={{ justifyContent: 'space-between', gap: 8 }}>
-                      <strong className="display" style={{ fontSize: '1.06rem' }}>
-                        {item.titleVi}
-                      </strong>
+                      <strong className="nd-deck-title">{item.titleVi}</strong>
                       <span className={`nd-level-badge lvl-${item.level}`}>{item.level}</span>
                     </div>
-                    <span className="small muted">{item.title}</span>
+                    <span className="nd-deck-en">{item.title}</span>
                     <div className="row" style={{ gap: 8, marginTop: 2 }}>
-                      <div className="progress grow">
+                      <div className="nd-deck-progress grow">
                         <i style={{ width: `${pct}%` }} />
                       </div>
-                      <span className="small" style={{ whiteSpace: 'nowrap', fontWeight: 700, color: finished ? 'var(--good)' : 'var(--muted)' }}>
+                      <span className="nd-deck-meta">
                         {finished ? '👑 Xong' : `${done}/${item.count} câu`}
                       </span>
                     </div>

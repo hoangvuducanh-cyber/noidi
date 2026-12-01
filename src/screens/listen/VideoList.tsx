@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { loadVideoIndex } from '../../core/content'
-import { Mascot } from '../../core/Mascot'
+import { Mascot, mascotSrc } from '../../core/Mascot'
 import type { VideoIndex } from '../../core/types'
+import HeroScene from '../home/HeroScene'
+import { categoryTile } from '../learn/categories'
 
 const CATEGORY_LABELS: Record<string, string> = {
   food: '🍜 Ăn uống',
@@ -55,18 +57,29 @@ export default function VideoList() {
 
   return (
     <main className="page stack" style={{ gap: 16 }}>
-      <section className="listen-hero">
-        <div>
-          <h1 style={{ margin: 0 }}>Nghe &amp; Nhại 🎧</h1>
-          <p className="muted small" style={{ margin: '2px 0 0' }}>
-            Xem video thực tế, chép chính tả và nói theo từng câu.
-          </p>
+      <section className="dusk-banner">
+        <HeroScene variant="market" />
+        <div className="dusk-banner-content">
+          <div className="dusk-banner-top">
+            <div className="grow">
+              <h1 className="dusk-banner-title">Nghe &amp; Nhại</h1>
+              <p className="dusk-banner-sub">
+                Xem video thực tế, chép chính tả và nói theo từng câu.
+              </p>
+            </div>
+            {videos.length > 0 && (
+              <span className="dusk-glass-pill">🎧 {videos.length} video</span>
+            )}
+          </div>
+          <div className="dusk-tip-row">
+            <span className="dusk-muop-avatar">
+              <img src={mascotSrc('cat')} alt="" draggable={false} />
+            </span>
+            <span className="dusk-glass-bubble">
+              Bật tai nghe lên! Nghe người bản xứ nói rồi chép và nhại theo nha 🎧
+            </span>
+          </div>
         </div>
-        <Mascot
-          mood="hello"
-          size={58}
-          line="Bật tai nghe lên! Nghe người bản xứ nói rồi chép và nhại theo nha 🎧"
-        />
       </section>
 
       {categories.length > 0 && (
@@ -109,32 +122,35 @@ export default function VideoList() {
       )}
 
       <div className="stack" style={{ gap: 14 }}>
-        {filtered.map(v => (
-          <button
-            key={v.id}
-            type="button"
-            className="card video-card"
-            onClick={() => navigate(`/listen/${v.id}`)}
-          >
-            <div className="video-thumb-wrap">
-              <img
-                className="video-thumb"
-                src={`https://i.ytimg.com/vi/${v.youtubeId}/mqdefault.jpg`}
-                alt={v.title}
-                loading="lazy"
-              />
-              <span className={`video-level-badge lvl-${v.level}`}>{v.level}</span>
-              <span className="video-play-pill" aria-hidden>▶ Luyện ngay</span>
-            </div>
-            <div className="video-card-body">
-              <div className="video-card-title">{v.title}</div>
-              <div className="row" style={{ justifyContent: 'space-between' }}>
-                <span className="video-cat-tag">{categoryLabel(v.category)}</span>
-                <span className="small muted" style={{ fontWeight: 700 }}>Trình độ {v.level}</span>
+        {filtered.map(v => {
+          const tile = categoryTile(v.category)
+          return (
+            <button
+              key={v.id}
+              type="button"
+              className={`tile tile-${tile} video-card`}
+              onClick={() => navigate(`/listen/${v.id}`)}
+            >
+              <div className="video-thumb-wrap">
+                <img
+                  className="video-thumb"
+                  src={`https://i.ytimg.com/vi/${v.youtubeId}/mqdefault.jpg`}
+                  alt={v.title}
+                  loading="lazy"
+                />
+                <span className={`video-level-badge lvl-${v.level}`}>{v.level}</span>
+                <span className="video-play-pill" aria-hidden>▶ Luyện ngay</span>
               </div>
-            </div>
-          </button>
-        ))}
+              <div className="video-card-body">
+                <div className="video-card-title">{v.title}</div>
+                <div className="row" style={{ justifyContent: 'space-between' }}>
+                  <span className="video-cat-tag">{categoryLabel(v.category)}</span>
+                  <span className="caption">Trình độ {v.level}</span>
+                </div>
+              </div>
+            </button>
+          )
+        })}
       </div>
     </main>
   )

@@ -91,14 +91,14 @@ export default function SpeakInput({
         <div className="nd-mic-area">
           <button
             type="button"
-            className={`nd-mic-btn ${recording ? 'recording' : ''}`}
+            className={`btn speak speak-mic-btn ${recording ? 'recording' : ''}`}
             onClick={toggleMic}
             disabled={busy}
             aria-label={recording ? 'Dừng ghi âm' : 'Bắt đầu ghi âm'}
           >
             {recording ? '⏹' : '🎙️'}
           </button>
-          <span className="small muted">
+          <span className="caption">
             {busy
               ? 'Đang chấm câu bạn nói…'
               : recording

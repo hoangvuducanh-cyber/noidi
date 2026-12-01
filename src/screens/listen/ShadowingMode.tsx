@@ -6,6 +6,7 @@ import { Mascot, mascotLine, mascotSrc } from '../../core/Mascot'
 import { startRecording, type Recording } from '../../core/speech'
 import { diff, type WordMark } from '../../core/text'
 import type { VideoLine } from '../../core/types'
+import HeroScene from '../home/HeroScene'
 
 interface Props {
   lines: VideoLine[]
@@ -101,36 +102,56 @@ export default function ShadowingMode({
     const isPerfect = avg >= 90
 
     return (
-      <>
+      <div className="stack" style={{ gap: 14 }}>
         <Confetti />
-        <div className="listen-finish-card">
-          <span className="listen-mode-chip shadow">🗣️ Hoàn thành luyện nói theo</span>
-          <Mascot mood={isPerfect ? 'perfect' : 'done'} size={90} />
-          <div className={`score-ring${isPerfect ? ' perfect' : ''}`}>{avg}%</div>
-          <span className="listen-xp-pill">⚡ +{displayXp} XP</span>
-          <p className="muted small" style={{ margin: 0 }}>
-            Bạn đã nói theo {completedCount}/{lines.length} câu
-          </p>
-          <div className="stack" style={{ width: '100%', marginTop: 4 }}>
-            <button
-              type="button"
-              className="btn primary block"
-              onClick={() => {
-                setResults({})
-                setTypedByLine({})
-                setFinished(false)
-                setDismissedTick(lineEndedTick)
-                onPlayLine(0)
-              }}
-            >
-              🔁 Luyện lại từ đầu
-            </button>
-            <button type="button" className="btn sun block" onClick={onBackToList}>
-              Quay lại danh sách video
-            </button>
+        <div className="dusk-finish">
+          <HeroScene variant="market" />
+          <div className="dusk-finish-inner">
+            <span className="dusk-glass-pill">🗣️ Hoàn thành luyện nói theo</span>
+            <Mascot mood={isPerfect ? 'perfect' : 'done'} size={84} />
+            <h2 className="dusk-finish-title">
+              {isPerfect ? 'Phát âm chuẩn quá! 🎉' : 'Hoàn thành lượt nói theo!'}
+            </h2>
+            <p className="dusk-finish-sub">
+              Bạn đã nói theo {completedCount}/{lines.length} câu
+            </p>
           </div>
         </div>
-      </>
+
+        <div className="dusk-finish-stats">
+          <div className="tile tile-mint dusk-stat-chip">
+            <div className="dusk-stat-val">{avg}%</div>
+            <div className="dusk-stat-lbl">Độ chuẩn</div>
+          </div>
+          <div className="tile tile-sky dusk-stat-chip">
+            <div className="dusk-stat-val">{completedCount}/{lines.length}</div>
+            <div className="dusk-stat-lbl">Câu đã nói</div>
+          </div>
+          <div className="tile tile-gold dusk-stat-chip">
+            <div className="dusk-stat-val">+{displayXp}</div>
+            <div className="dusk-stat-lbl">XP</div>
+          </div>
+        </div>
+
+        <div className="stack" style={{ gap: 10 }}>
+          <button
+            type="button"
+            className="btn speak block"
+            onClick={() => {
+              setResults({})
+              setTypedByLine({})
+              setFinished(false)
+              setDismissedTick(lineEndedTick)
+              onPlayLine(0)
+            }}
+          >
+            🔁 Luyện lại từ đầu
+          </button>
+          <button type="button" className="btn sun block" onClick={onBackToList}>
+            Quay lại danh sách video
+          </button>
+        </div>
+      </div>
     )
   }
 
@@ -205,10 +226,10 @@ export default function ShadowingMode({
         <div className="listen-progress grow"><i style={{ width: `${pct}%` }} /></div>
       </div>
 
-      <div className="card stack">
+      <div className="listen-card">
         <div className="row" style={{ alignItems: 'flex-start' }}>
           <div className="grow">
-            <div className="muted small">Nghe rồi nói theo câu này</div>
+            <div className="caption">Nghe rồi nói theo câu này</div>
             <div className="big" style={{ marginTop: 4 }}>{line.text}</div>
           </div>
           <button
@@ -223,7 +244,7 @@ export default function ShadowingMode({
 
         <button
           type="button"
-          className="btn sun block"
+          className="btn primary block"
           onClick={() => {
             setDismissedTick(lineEndedTick)
             onPlayLine(activeIndex)
@@ -235,14 +256,14 @@ export default function ShadowingMode({
         <div className="stack" style={{ alignItems: 'center', paddingTop: 6 }}>
           <button
             type="button"
-            className={`mic-big${recording ? ' rec' : ''}${promptReady && !recording ? ' prompt' : ''}`}
+            className={`btn speak speak-mic-btn mic-big${recording ? ' recording' : ''}${promptReady && !recording ? ' prompt' : ''}`}
             disabled={checking}
             aria-label={recording ? 'Dừng ghi âm' : 'Bắt đầu ghi âm nói theo'}
             onClick={() => void toggleMic()}
           >
             {recording ? '⏹' : '🎙️'}
           </button>
-          <div className="small" style={{ textAlign: 'center', fontWeight: promptReady ? 700 : 400 }}>
+          <div className="small" style={{ textAlign: 'center', fontWeight: promptReady ? 700 : 500 }}>
             {checking
               ? 'Đang chấm giọng nói…'
               : recording
@@ -284,7 +305,7 @@ export default function ShadowingMode({
       {currentResult && (
         <div
           key={animKey}
-          className={`card listen-result-card ${currentResult.check.understood ? 'good' : 'bad'} stack`}
+          className={`listen-result-card ${currentResult.check.understood ? 'good' : 'bad'}`}
         >
           <div className="row" style={{ justifyContent: 'space-between' }}>
             <div className="listen-mascot-row grow">

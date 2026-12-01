@@ -8,6 +8,8 @@ import { speak } from '../../core/speech'
 import type { Card, SituationMeta, VocabSet, Word } from '../../core/types'
 import { markKnown, unmarkKnown } from '../../core/srs'
 import { sfx } from '../../core/fx'
+import HeroScene from '../home/HeroScene'
+import { categoryTile } from '../learn/categories'
 import { LevelDots } from './VocabWidgets'
 import { isWordCard, wordCard } from './vocabHelpers'
 
@@ -57,6 +59,7 @@ export default function VocabTopic() {
     [words, cardById],
   )
   const newCount = words.length - learnedCount
+  const tile = categoryTile(meta?.category ?? '')
 
   async function toggleKnown(w: Word, card?: Card) {
     const base = card ?? (await wordCard(w, situationId))
@@ -66,24 +69,30 @@ export default function VocabTopic() {
 
   return (
     <main className="page full stack" style={{ gap: 14 }}>
-      <header className="row" style={{ gap: 12 }}>
-        <button
-          type="button"
-          className="icon-btn"
-          aria-label="Quay lại danh sách từ vựng"
-          onClick={() => navigate('/vocab')}
-        >
-          ←
-        </button>
-        <div className="grow">
-          <h1 style={{ margin: 0, fontSize: '1.3rem' }}>
-            {meta ? `${meta.emoji} ${meta.titleVi}` : 'Từ vựng'}
-          </h1>
-          {status === 'ready' && (
-            <span className="small muted">
-              Đã thuộc {learnedCount}/{words.length} từ
-            </span>
-          )}
+      <header className="dusk-banner compact">
+        <HeroScene variant="bookshop" />
+        <div className="dusk-banner-content">
+          <div className="dusk-banner-top" style={{ alignItems: 'center' }}>
+            <button
+              type="button"
+              className="dusk-glass-btn"
+              aria-label="Quay lại danh sách từ vựng"
+              onClick={() => navigate('/vocab')}
+            >
+              ←
+            </button>
+            <div className="grow" style={{ minWidth: 0 }}>
+              <h1 className="dusk-banner-title" style={{ fontSize: 21 }}>
+                {meta ? `${meta.emoji} ${meta.titleVi}` : 'Từ vựng'}
+              </h1>
+              {status === 'ready' && (
+                <p className="dusk-banner-sub">
+                  Đã thuộc {learnedCount}/{words.length} từ
+                </p>
+              )}
+            </div>
+            {meta && <span className="dusk-glass-pill">{meta.level}</span>}
+          </div>
         </div>
       </header>
 
@@ -137,18 +146,18 @@ export default function VocabTopic() {
               const lv = card?.level ?? 0
               return (
                 <article key={w.id} className="mv-word-row">
-                  <span className="mv-word-emoji" aria-hidden>
+                  <span className={`mv-word-emoji tile-${tile}`} aria-hidden>
                     {w.emoji}
                   </span>
-                  <div className="grow stack" style={{ gap: 3 }}>
+                  <div className="grow stack" style={{ gap: 2 }}>
                     <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
-                      <strong className="display" style={{ fontSize: '1.12rem' }}>
+                      <strong className="display" style={{ fontSize: 17 }}>
                         {w.word}
                       </strong>
                       <span className="tag">{w.pos}</span>
                     </div>
                     <div className="mv-word-ipa">{w.ipa}</div>
-                    <div style={{ fontWeight: 600 }}>{w.vi}</div>
+                    <div style={{ fontWeight: 600, fontSize: 14.5 }}>{w.vi}</div>
                     <div className="row" style={{ marginTop: 2, gap: 8 }}>
                       <LevelDots level={lv} />
                       {card?.known && <span className="tag">✅ Đã thuộc</span>}
@@ -158,6 +167,7 @@ export default function VocabTopic() {
                     <button
                       type="button"
                       className={`chip ${card?.known ? 'on' : ''}`}
+                      style={{ minHeight: 44 }}
                       aria-pressed={!!card?.known}
                       aria-label={card?.known ? `Bỏ đánh dấu đã thuộc ${w.word}` : `Đánh dấu đã thuộc ${w.word}`}
                       onClick={() => void toggleKnown(w, card)}

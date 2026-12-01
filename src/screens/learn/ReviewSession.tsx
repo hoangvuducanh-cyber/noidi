@@ -29,6 +29,7 @@ import {
 import SpeakInput, { type SpeakSubmission } from './SpeakInput'
 import WordMarks from './WordMarks'
 import { buildChoices } from './lessonHelpers'
+import HeroScene from '../home/HeroScene'
 
 interface Outcome {
   ok: boolean
@@ -329,31 +330,32 @@ export default function ReviewSession() {
     return (
       <main className="nd-session">
         <Confetti />
-        <div className="nd-session-body" style={{ justifyContent: 'flex-start', paddingTop: 10 }}>
-          <div className="stack" style={{ alignItems: 'center', textAlign: 'center', gap: 10 }}>
-            <Mascot mood={finishMood} size={90} line={finishLine} />
-            <h1 style={{ margin: 0 }}>Ôn xong rồi! ⏰</h1>
-            <p className="muted" style={{ margin: 0 }}>
-              Ôn tập thời điểm vàng giúp não chốt đơn trí nhớ dài hạn.
-            </p>
+        <div className="nd-session-body" style={{ justifyContent: 'flex-start' }}>
+          <div className="dusk-finish">
+            <HeroScene variant="cafe" />
+            <div className="dusk-finish-inner">
+              <Mascot mood={finishMood} size={86} line={finishLine} />
+              <h1 className="dusk-finish-title">Ôn xong rồi! ⏰</h1>
+              <p className="dusk-finish-sub">
+                Ôn tập thời điểm vàng giúp não chốt đơn trí nhớ dài hạn.
+              </p>
+            </div>
           </div>
 
-          <div className="nd-summary-grid">
-            <div className="nd-summary-box" style={{ background: 'var(--accent-soft)' }}>
-              <div className="nd-summary-val">{reviewedCount}</div>
-              <div className="small muted">Thẻ đã ôn</div>
+          <div className="dusk-finish-stats">
+            <div className="tile tile-sky dusk-stat-chip">
+              <div className="dusk-stat-val">{reviewedCount}</div>
+              <div className="dusk-stat-lbl">Thẻ đã ôn</div>
             </div>
-            <div className="nd-summary-box" style={{ background: 'var(--good-soft)' }}>
-              <div className="nd-summary-val" style={{ color: 'var(--good)' }}>
-                {goodCount}
-              </div>
-              <div className="small muted">Nhớ tốt</div>
+            <div className="tile tile-mint dusk-stat-chip">
+              <div className="dusk-stat-val">{goodCount}</div>
+              <div className="dusk-stat-lbl">Nhớ tốt</div>
             </div>
-            <div className="nd-summary-box" style={{ background: 'var(--sun-soft)' }}>
-              <div className="nd-summary-val" style={{ color: 'var(--text)' }}>
+            <div className="tile tile-gold dusk-stat-chip">
+              <div className="dusk-stat-val">
                 <XpCountUp target={reviewedCount * 5} suffix="" />
               </div>
-              <div className="small muted">XP</div>
+              <div className="dusk-stat-lbl">XP</div>
             </div>
           </div>
 
@@ -390,11 +392,11 @@ export default function ReviewSession() {
 
         <div className="nd-session-foot">
           {remainingDue > 0 && (
-            <button type="button" className="btn primary block" onClick={() => void loadNextBatch()}>
+            <button type="button" className="btn sun block" onClick={() => void loadNextBatch()}>
               ⏰ Ôn tiếp {remainingDue} thẻ
             </button>
           )}
-          <button type="button" className="btn sun block" onClick={() => navigate('/')}>
+          <button type="button" className="btn primary block" onClick={() => navigate('/')}>
             Về trang chủ
           </button>
           <button type="button" className="btn block" onClick={() => navigate('/vocab')}>
@@ -407,17 +409,17 @@ export default function ReviewSession() {
 
   const pct = Math.round(((idx + (outcome ? 1 : 0)) / queue.length) * 100)
 
-  const stepLabel = cardIsWord
+  const stepMeta = cardIsWord
     ? wordMode === 'listen-pick'
-      ? 'Từ vựng · Nghe chọn nghĩa'
+      ? { label: '🎧 Nghe chọn nghĩa', cls: 'step-listen' }
       : wordMode === 'example-blank'
-        ? 'Từ vựng · Điền từ vào câu'
-        : 'Từ vựng · Nhìn nghĩa nhớ từ'
+        ? { label: '✍️ Điền từ', cls: 'step-fill' }
+        : { label: '🧠 Nhớ từ', cls: 'step-build' }
     : isListeningSentence
-      ? 'Nghe & chọn nghĩa'
+      ? { label: '🎧 Nghe chọn nghĩa', cls: 'step-listen' }
       : quiet
-        ? 'Chế độ yên lặng'
-        : 'Nói câu tiếng Anh'
+        ? { label: '🤫 Yên lặng', cls: 'step-substitute' }
+        : { label: '🎙️ Nói câu', cls: 'step-shadow' }
 
   return (
     <main className="nd-session">
@@ -433,14 +435,14 @@ export default function ReviewSession() {
         >
           ✕
         </button>
-        <div className="progress grow">
+        <div className="nd-session-progress grow">
           <i style={{ width: `${Math.max(4, pct)}%` }} />
         </div>
         <ComboBadge combo={combo} />
         <button
           type="button"
           className={`chip ${quiet ? 'on' : ''}`}
-          style={{ minHeight: 44, padding: '6px 10px', fontSize: '0.82rem' }}
+          style={{ minHeight: 44, padding: '6px 10px', fontSize: 13 }}
           aria-pressed={quiet}
           aria-label="Chế độ chỗ đông người"
           onClick={() => setQuiet(q => !q)}
@@ -449,24 +451,20 @@ export default function ReviewSession() {
         </button>
       </div>
 
+      <div className="nd-session-meta">
+        <span className={`nd-step-label ${stepMeta.cls}`}>{stepMeta.label}</span>
+        <span className="caption" style={{ fontVariantNumeric: 'tabular-nums' }}>
+          ⏰ {idx + 1}/{queue.length}
+        </span>
+      </div>
+
       <div className="nd-session-body">
-        <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
-          <strong className="small" style={{ color: 'var(--muted)' }}>
-            Ôn tập thời điểm vàng ⏰
-          </strong>
-          <span className="small muted" style={{ fontWeight: 700 }}>
-            {idx + 1}/{queue.length}
-          </span>
-        </div>
-
-        <span className="nd-step-label">{stepLabel}</span>
-
         {/* === WORD CARD FORMATS === */}
         {cardIsWord && wordMode === 'type-or-pick' && (
-          <>
-            <div className="mv-prompt-card sun">
+          <div className="nd-step-card">
+            <div className="mv-prompt-center">
               {card.emoji && (
-                <span style={{ fontSize: 52, lineHeight: 1 }} aria-hidden>
+                <span className="mv-emoji-circle tile-gold" aria-hidden>
                   {card.emoji}
                 </span>
               )}
@@ -491,9 +489,7 @@ export default function ReviewSession() {
                       disabled={!!outcome}
                       onClick={() => handleChoicePick(ch)}
                     >
-                      <span className="display" style={{ fontSize: '1.1rem' }}>
-                        {ch.text}
-                      </span>
+                      <span style={{ fontSize: 16, fontWeight: 700 }}>{ch.text}</span>
                       {outcome && ch.correct && <span>✓</span>}
                       {outcome && picked && !ch.correct && <span>✕</span>}
                     </button>
@@ -542,15 +538,13 @@ export default function ReviewSession() {
                 )}
               </form>
             )}
-          </>
+          </div>
         )}
 
         {cardIsWord && wordMode === 'listen-pick' && (
-          <>
-            <div className="mv-prompt-card sky">
-              <span className="small muted" style={{ fontWeight: 700 }}>
-                Nghe từ và chọn nghĩa đúng
-              </span>
+          <div className="nd-step-card">
+            <div className="mv-prompt-center">
+              <span className="caption">Nghe từ và chọn nghĩa đúng</span>
               <div className="row" style={{ width: '100%' }}>
                 <button
                   type="button"
@@ -593,14 +587,14 @@ export default function ReviewSession() {
                 )
               })}
             </div>
-          </>
+          </div>
         )}
 
         {cardIsWord && wordMode === 'example-blank' && wordBlank && (
-          <>
-            <div className="mv-prompt-card purple">
+          <div className="nd-step-card">
+            <div className="mv-prompt-center">
               {card.emoji && (
-                <span style={{ fontSize: 40, lineHeight: 1 }} aria-hidden>
+                <span className="mv-emoji-circle sm tile-lav" aria-hidden>
                   {card.emoji}
                 </span>
               )}
@@ -632,34 +626,32 @@ export default function ReviewSession() {
                 </button>
               </form>
             )}
-          </>
+          </div>
         )}
 
         {/* === SENTENCE CARD FORMATS (keep existing behavior) === */}
         {!cardIsWord && isListeningSentence && (
-          <>
-            <div className="card stack">
-              <span className="small muted">Nghe câu và chọn nghĩa đúng:</span>
-              <div className="row">
-                <button
-                  type="button"
-                  className="btn primary grow"
-                  onClick={() => void speak(card.en, 1)}
-                >
-                  🔊 Nghe câu
-                </button>
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => void speak(card.en, 0.7)}
-                  aria-label="Nghe chậm"
-                >
-                  🐢 Chậm
-                </button>
-              </div>
+          <div className="nd-step-card">
+            <span className="caption">Nghe câu và chọn nghĩa đúng</span>
+            <div className="row">
+              <button
+                type="button"
+                className="btn primary grow"
+                onClick={() => void speak(card.en, 1)}
+              >
+                🔊 Nghe câu
+              </button>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => void speak(card.en, 0.7)}
+                aria-label="Nghe chậm"
+              >
+                🐢 Chậm
+              </button>
             </div>
 
-            <div className="stack">
+            <div className="mv-choice-grid">
               {choices.map((ch, i) => {
                 const picked = outcome?.pickedText === ch.text
                 let cls = 'mv-choice-btn'
@@ -682,18 +674,18 @@ export default function ReviewSession() {
                 )
               })}
             </div>
-          </>
+          </div>
         )}
 
         {!cardIsWord && !isListeningSentence && quiet && (
-          <>
-            <div className="card stack">
-              <span className="small muted">Chọn hoặc gõ câu tiếng Anh tương ứng:</span>
+          <div className="nd-step-card">
+            <div className="stack" style={{ gap: 4 }}>
+              <span className="caption">Chọn hoặc gõ câu tiếng Anh tương ứng</span>
               <div className="nd-phrase-en">{card.vi}</div>
             </div>
 
             {!quietTyping ? (
-              <div className="stack">
+              <div className="mv-choice-grid">
                 {choices.map((ch, i) => {
                   const picked = outcome?.pickedText === ch.text
                   let cls = 'mv-choice-btn'
@@ -758,13 +750,13 @@ export default function ReviewSession() {
                 )}
               </form>
             )}
-          </>
+          </div>
         )}
 
         {!cardIsWord && !isListeningSentence && !quiet && (
-          <>
-            <div className="card stack">
-              <span className="small muted">Nói câu này bằng tiếng Anh:</span>
+          <div className="nd-step-card">
+            <div className="stack" style={{ gap: 4 }}>
+              <span className="caption">Nói câu này bằng tiếng Anh</span>
               <div className="nd-phrase-en">{card.vi}</div>
             </div>
 
@@ -773,7 +765,7 @@ export default function ReviewSession() {
             {!outcome && (
               <SpeakInput key={card.id} busy={busy} onSubmit={handleSpeakSubmit} />
             )}
-          </>
+          </div>
         )}
 
         {outcome && (
