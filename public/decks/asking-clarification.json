@@ -1,0 +1,123 @@
+{
+  "id": "asking-clarification",
+  "title": "Asking for clarification at work",
+  "titleVi": "Hỏi lại cho rõ ý trong công việc",
+  "emoji": "❓",
+  "level": "A2",
+  "category": "work",
+  "roleplay": {
+    "aiRole": "a busy manager giving fast instructions about a client report",
+    "userRole": "an employee making sure they understood every detail",
+    "goal": "Ask the manager to repeat or clarify one detail, confirm the deadline, and recap what you will do",
+    "opener": "Hey, can you pull the Q3 numbers, clean up the charts, and send the deck to Sarah before EOD?"
+  },
+  "phrases": [
+    {
+      "id": "asking-clarification-1",
+      "en": "Sorry, could you say that a bit slower?",
+      "vi": "Xin lỗi, bạn nói chậm lại một chút được không?",
+      "chunks": [
+        { "text": "a bit slower", "vi": "chậm hơn một chút" }
+      ],
+      "alt": ["Sorry, could you slow down a little?", "Could you repeat that slowly?"]
+    },
+    {
+      "id": "asking-clarification-2",
+      "en": "Wait, what does EOD mean here?",
+      "vi": "Khoan đã, EOD ở đây nghĩa là mấy giờ vậy?",
+      "chunks": [
+        { "text": "what does", "vi": "cái ... nghĩa là gì" },
+        { "text": "mean here", "vi": "nghĩa là gì trong trường hợp này" }
+      ],
+      "slots": [
+        { "pattern": "Wait, what does ___ mean?", "options": ["ASAP", "ETA", "scope"] }
+      ],
+      "alt": ["Sorry, I'm not sure what EOD stands for."]
+    },
+    {
+      "id": "asking-clarification-3",
+      "en": "Oh, it means end of day — around 5 PM.",
+      "vi": "À, nghĩa là cuối ngày làm việc — khoảng 5 giờ chiều đó.",
+      "chunks": [
+        { "text": "end of day", "vi": "cuối ngày làm việc" }
+      ],
+      "alt": ["Basically before you log off today."]
+    },
+    {
+      "id": "asking-clarification-4",
+      "en": "Just to make sure, you mean this Friday?",
+      "vi": "Hỏi lại cho chắc nhé, ý bạn là thứ Sáu tuần này đúng không?",
+      "chunks": [
+        { "text": "Just to make sure", "vi": "hỏi lại cho chắc chắn" }
+      ],
+      "slots": [
+        { "pattern": "Just to make sure, you mean ___?", "options": ["by 5 PM today", "the updated file", "only the first three pages"] }
+      ],
+      "alt": ["Just double-checking — is that due Friday?"]
+    },
+    {
+      "id": "asking-clarification-5",
+      "en": "Could you give me a quick example?",
+      "vi": "Bạn cho mình một ví dụ ngắn được không?",
+      "chunks": [
+        { "text": "quick example", "vi": "một ví dụ nhanh" }
+      ],
+      "alt": ["Do you have a sample I can look at?"]
+    },
+    {
+      "id": "asking-clarification-6",
+      "en": "Sorry, I didn't quite catch the second part.",
+      "vi": "Xin lỗi, đoạn thứ hai mình nghe chưa rõ lắm.",
+      "chunks": [
+        { "text": "didn't quite catch", "vi": "nghe chưa rõ / chưa kịp nắm" }
+      ],
+      "slots": [
+        { "pattern": "Sorry, I didn't quite catch ___.", "options": ["that name", "the last step", "the file name"] }
+      ],
+      "alt": ["I missed the second part — could you run that by me again?"]
+    },
+    {
+      "id": "asking-clarification-7",
+      "en": "So if I understand right, I should email Sarah first.",
+      "vi": "Vậy nếu mình hiểu đúng thì mình nên gửi email cho Sarah trước.",
+      "chunks": [
+        { "text": "if I understand right", "vi": "nếu mình hiểu đúng" }
+      ],
+      "slots": [
+        { "pattern": "So if I understand right, I should ___.", "options": ["update the slides first", "wait for your feedback", "send it to the whole team"] }
+      ],
+      "alt": ["Just to recap, I'll start by emailing Sarah, right?"]
+    },
+    {
+      "id": "asking-clarification-8",
+      "en": "Yep, that's exactly right.",
+      "vi": "Đúng rồi, chính xác là vậy đó.",
+      "chunks": [
+        { "text": "exactly right", "vi": "chính xác rồi" }
+      ],
+      "alt": ["Spot on.", "Yes, you got it."]
+    },
+    {
+      "id": "asking-clarification-9",
+      "en": "Could you send that over in a quick message?",
+      "vi": "Bạn nhắn nhanh lại nội dung đó cho mình để khỏi quên được không?",
+      "chunks": [
+        { "text": "send that over", "vi": "gửi cái đó qua cho mình" }
+      ],
+      "slots": [
+        { "pattern": "Could you send that over ___?", "options": ["on Slack", "by email", "with the link"] }
+      ],
+      "alt": ["Mind dropping those details in Slack?"]
+    },
+    {
+      "id": "asking-clarification-10",
+      "en": "Got it, crystal clear now. Thanks!",
+      "vi": "Hiểu rồi, giờ rõ ràng lắm luôn. Cảm ơn bạn!",
+      "chunks": [
+        { "text": "Got it", "vi": "hiểu rồi / đã nắm" },
+        { "text": "crystal clear", "vi": "rõ như ban ngày" }
+      ],
+      "alt": ["Makes total sense now, thank you!"]
+    }
+  ]
+}

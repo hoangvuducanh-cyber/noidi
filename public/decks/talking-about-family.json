@@ -1,0 +1,122 @@
+{
+  "id": "talking-about-family",
+  "title": "Talking about family",
+  "titleVi": "Nói chuyện về gia đình",
+  "emoji": "👨‍👩‍👧‍👦",
+  "level": "A2",
+  "category": "social",
+  "roleplay": {
+    "aiRole": "a warm international colleague getting to know you over lunch",
+    "userRole": "someone sharing a bit about your family back home",
+    "goal": "Mention who is in your family, share one detail about a family member, and ask about their family",
+    "opener": "Do you have a big family? Are they mostly in Vietnam?"
+  },
+  "phrases": [
+    {
+      "id": "talking-about-family-1",
+      "en": "Do you have any brothers or sisters?",
+      "vi": "Bạn có anh chị em nào không?",
+      "chunks": [
+        { "text": "brothers or sisters", "vi": "anh chị em ruột" }
+      ],
+      "alt": ["Do you have any siblings?", "Are you an only child?"]
+    },
+    {
+      "id": "talking-about-family-2",
+      "en": "Yeah, I have one older sister and a younger brother.",
+      "vi": "Có, mình có một chị gái với một em trai.",
+      "chunks": [
+        { "text": "older sister", "vi": "chị gái" },
+        { "text": "younger brother", "vi": "em trai" }
+      ],
+      "slots": [
+        { "pattern": "Yeah, I have ___.", "options": ["two older brothers", "one younger sister", "a pretty big family"] }
+      ],
+      "alt": ["I'm the middle child — one sister and one brother."]
+    },
+    {
+      "id": "talking-about-family-3",
+      "en": "No, I'm an only child.",
+      "vi": "Không, mình là con một.",
+      "chunks": [
+        { "text": "an only child", "vi": "con một" }
+      ],
+      "alt": ["Nope, just me — no siblings."]
+    },
+    {
+      "id": "talking-about-family-4",
+      "en": "My parents live in Da Nang.",
+      "vi": "Ba mẹ mình sống ở Đà Nẵng.",
+      "chunks": [
+        { "text": "live in", "vi": "sống ở..." }
+      ],
+      "slots": [
+        { "pattern": "My parents live in ___.", "options": ["Hanoi", "the countryside", "the same city as me"] }
+      ],
+      "alt": ["My mom and dad are based in Da Nang."]
+    },
+    {
+      "id": "talking-about-family-5",
+      "en": "We're super close — I call my mom every week.",
+      "vi": "Nhà mình thân nhau lắm — tuần nào mình cũng gọi cho mẹ.",
+      "chunks": [
+        { "text": "super close", "vi": "rất thân thiết" }
+      ],
+      "slots": [
+        { "pattern": "We're super close — I ___ every week.", "options": ["video call my parents", "have dinner with them", "visit my grandma"] }
+      ],
+      "alt": ["I'm really close with my family; we talk all the time."]
+    },
+    {
+      "id": "talking-about-family-6",
+      "en": "My sister just got married last year.",
+      "vi": "Chị mình mới cưới hồi năm ngoái.",
+      "chunks": [
+        { "text": "just got married", "vi": "mới kết hôn" }
+      ],
+      "slots": [
+        { "pattern": "My sister just ___ last year.", "options": ["had a baby", "moved abroad", "graduated from college"] }
+      ],
+      "alt": ["My older sister had her wedding last year."]
+    },
+    {
+      "id": "talking-about-family-7",
+      "en": "My dad is retired now, so he gardens all day.",
+      "vi": "Ba mình về hưu rồi nên suốt ngày chăm vườn thôi.",
+      "chunks": [
+        { "text": "is retired", "vi": "đã nghỉ hưu" }
+      ],
+      "alt": ["My dad retired a few years ago and loves gardening."]
+    },
+    {
+      "id": "talking-about-family-8",
+      "en": "I try to visit home for Tet every year.",
+      "vi": "Năm nào Tết mình cũng cố gắng về nhà.",
+      "chunks": [
+        { "text": "visit home", "vi": "về thăm nhà" }
+      ],
+      "slots": [
+        { "pattern": "I try to visit home ___.", "options": ["every couple of months", "on long weekends", "every summer"] }
+      ],
+      "alt": ["I always make it back home for Lunar New Year."]
+    },
+    {
+      "id": "talking-about-family-9",
+      "en": "Everyone says I take after my mom.",
+      "vi": "Ai cũng bảo mình giống mẹ như đúc.",
+      "chunks": [
+        { "text": "take after", "vi": "giống (tính cách hoặc ngoại hình) ai đó" }
+      ],
+      "alt": ["People say I look just like my mom."]
+    },
+    {
+      "id": "talking-about-family-10",
+      "en": "What about your family? Do they live nearby?",
+      "vi": "Còn gia đình bạn thì sao? Mọi người có sống gần đây không?",
+      "chunks": [
+        { "text": "live nearby", "vi": "sống ở gần đây" }
+      ],
+      "alt": ["How about you — do you live close to your family?"]
+    }
+  ]
+}

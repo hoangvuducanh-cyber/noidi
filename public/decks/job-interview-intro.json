@@ -1,0 +1,123 @@
+{
+  "id": "job-interview-intro",
+  "title": "Job interview: Tell me about yourself",
+  "titleVi": "Phỏng vấn xin việc: Giới thiệu bản thân",
+  "emoji": "🎯",
+  "level": "B1",
+  "category": "interview",
+  "roleplay": {
+    "aiRole": "a friendly hiring manager starting a 30-minute job interview",
+    "userRole": "a job candidate applying for a role in your field",
+    "goal": "Give a clear 3-part intro covering your background, one recent achievement, and why you want this role",
+    "opener": "Thanks for making the time today! To kick things off, could you tell me a bit about yourself?"
+  },
+  "phrases": [
+    {
+      "id": "job-interview-intro-1",
+      "en": "Thanks for having me today. I'm really excited to chat.",
+      "vi": "Cảm ơn anh/chị đã dành thời gian hôm nay. Em rất hào hứng với buổi trò chuyện này.",
+      "chunks": [
+        { "text": "Thanks for having me", "vi": "cảm ơn đã mời / đón tiếp mình" }
+      ],
+      "alt": ["Thank you for taking the time to meet with me today."]
+    },
+    {
+      "id": "job-interview-intro-2",
+      "en": "So, tell me a little bit about yourself.",
+      "vi": "Vậy em giới thiệu đôi chút về bản thân mình đi.",
+      "chunks": [
+        { "text": "tell me a little bit about", "vi": "kể một chút về..." }
+      ],
+      "alt": ["Walk me through your background."]
+    },
+    {
+      "id": "job-interview-intro-3",
+      "en": "I've been working as a developer for three years.",
+      "vi": "Em đã làm lập trình viên được ba năm rồi.",
+      "chunks": [
+        { "text": "I've been working as", "vi": "mình đã và đang làm công việc..." }
+      ],
+      "slots": [
+        { "pattern": "I've been working as a ___ for three years.", "options": ["product designer", "marketing specialist", "data analyst"] }
+      ],
+      "alt": ["I have about three years of experience in software development."]
+    },
+    {
+      "id": "job-interview-intro-4",
+      "en": "Right now, I'm at a mid-sized fintech company.",
+      "vi": "Hiện tại em đang làm ở một công ty fintech quy mô vừa.",
+      "chunks": [
+        { "text": "Right now", "vi": "hiện tại" },
+        { "text": "mid-sized", "vi": "quy mô vừa" }
+      ],
+      "slots": [
+        { "pattern": "Right now, I'm at a ___.", "options": ["fast-growing startup", "creative agency", "global tech company"] }
+      ],
+      "alt": ["Currently, I work for a fintech company in Ho Chi Minh City."]
+    },
+    {
+      "id": "job-interview-intro-5",
+      "en": "My main focus is building user-friendly web apps.",
+      "vi": "Mảng chính của em là xây dựng các ứng dụng web thân thiện với người dùng.",
+      "chunks": [
+        { "text": "My main focus is", "vi": "trọng tâm công việc của mình là" }
+      ],
+      "slots": [
+        { "pattern": "My main focus is ___.", "options": ["running paid ad campaigns", "managing client accounts", "improving checkout conversion"] }
+      ],
+      "alt": ["Day to day, I mostly focus on building web apps."]
+    },
+    {
+      "id": "job-interview-intro-6",
+      "en": "Recently, I led a project that cut load time in half.",
+      "vi": "Gần đây em phụ trách một dự án giúp giảm một nửa thời gian tải trang.",
+      "chunks": [
+        { "text": "led a project", "vi": "dẫn dắt / phụ trách một dự án" },
+        { "text": "cut load time in half", "vi": "giảm một nửa thời gian tải" }
+      ],
+      "slots": [
+        { "pattern": "Recently, I led a project that ___.", "options": ["boosted sales by 20%", "saved the team five hours a week", "launched in three new markets"] }
+      ],
+      "alt": ["One highlight was leading a project that doubled our speed."]
+    },
+    {
+      "id": "job-interview-intro-7",
+      "en": "What drew me to this role is your product.",
+      "vi": "Điều thu hút em đến với vị trí này là sản phẩm của công ty.",
+      "chunks": [
+        { "text": "What drew me to", "vi": "điều thu hút mình đến với..." }
+      ],
+      "slots": [
+        { "pattern": "What drew me to this role is ___.", "options": ["the team culture", "the chance to work internationally", "the focus on AI"] }
+      ],
+      "alt": ["I was really drawn to this position because of your product."]
+    },
+    {
+      "id": "job-interview-intro-8",
+      "en": "I'm looking for a place where I can grow.",
+      "vi": "Em đang tìm một môi trường mà mình có thể phát triển lâu dài.",
+      "chunks": [
+        { "text": "looking for a place", "vi": "đang tìm một nơi" }
+      ],
+      "alt": ["I'm ready to take on a bigger challenge and keep learning."]
+    },
+    {
+      "id": "job-interview-intro-9",
+      "en": "What made you decide to leave your current job?",
+      "vi": "Lý do gì khiến em muốn rời công việc hiện tại vậy?",
+      "chunks": [
+        { "text": "What made you decide", "vi": "điều gì khiến bạn quyết định" }
+      ],
+      "alt": ["Why are you looking for a change right now?"]
+    },
+    {
+      "id": "job-interview-intro-10",
+      "en": "I've learned a lot there, and I'm ready for what's next.",
+      "vi": "Em đã học được rất nhiều ở đó, và giờ em sẵn sàng cho bước tiếp theo.",
+      "chunks": [
+        { "text": "ready for what's next", "vi": "sẵn sàng cho chặng tiếp theo" }
+      ],
+      "alt": ["I've loved my time there, but I'm ready to step up."]
+    }
+  ]
+}

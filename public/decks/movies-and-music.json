@@ -1,0 +1,122 @@
+{
+  "id": "movies-and-music",
+  "title": "Talking about movies and music",
+  "titleVi": "Nói chuyện về phim ảnh và âm nhạc",
+  "emoji": "🎬",
+  "level": "A2",
+  "category": "social",
+  "roleplay": {
+    "aiRole": "a friend looking for something new to watch or listen to this weekend",
+    "userRole": "someone recommending a movie, show, or artist you love",
+    "goal": "Recommend one movie, show, or artist, say why you liked it without spoiling it, and ask what they are into",
+    "opener": "I have nothing to watch tonight! Seen any good movies or shows lately?"
+  },
+  "phrases": [
+    {
+      "id": "movies-and-music-1",
+      "en": "Watched anything good lately?",
+      "vi": "Dạo này có xem phim nào hay không?",
+      "chunks": [
+        { "text": "anything good", "vi": "cái gì hay không" },
+        { "text": "lately", "vi": "dạo gần đây" }
+      ],
+      "alt": ["Seen any good shows recently?"]
+    },
+    {
+      "id": "movies-and-music-2",
+      "en": "I just finished a great thriller on Netflix.",
+      "vi": "Mình mới xem xong một bộ phim giật gân cực cuốn trên Netflix.",
+      "chunks": [
+        { "text": "just finished", "vi": "vừa mới xem xong" },
+        { "text": "thriller", "vi": "phim giật gân, hồi hộp" }
+      ],
+      "slots": [
+        { "pattern": "I just finished a great ___ on Netflix.", "options": ["comedy series", "Korean drama", "documentary"] }
+      ],
+      "alt": ["I binge-watched an awesome thriller over the weekend."]
+    },
+    {
+      "id": "movies-and-music-3",
+      "en": "No spoilers, I haven't seen it yet!",
+      "vi": "Đừng tiết lộ nội dung nha, mình chưa xem đâu đấy!",
+      "chunks": [
+        { "text": "No spoilers", "vi": "đừng kể trước tình tiết phim nhé" }
+      ],
+      "alt": ["Wait, don't spoil the ending for me!"]
+    },
+    {
+      "id": "movies-and-music-4",
+      "en": "The plot twist at the end blew my mind.",
+      "vi": "Cú bẻ lái cuối phim làm mình bất ngờ muốn xỉu luôn.",
+      "chunks": [
+        { "text": "plot twist", "vi": "cú ngoặt bất ngờ trong kịch bản" },
+        { "text": "blew my mind", "vi": "khiến mình cực kỳ kinh ngạc" }
+      ],
+      "alt": ["I did not see that ending coming at all."]
+    },
+    {
+      "id": "movies-and-music-5",
+      "en": "It starts a bit slow, but it's totally worth it.",
+      "vi": "Đầu phim hơi chậm một chút, nhưng càng về sau càng đáng xem.",
+      "chunks": [
+        { "text": "starts a bit slow", "vi": "mở đầu hơi chậm" },
+        { "text": "totally worth it", "vi": "hoàn toàn xứng đáng" }
+      ],
+      "alt": ["Stick with it past episode two — it gets really good."]
+    },
+    {
+      "id": "movies-and-music-6",
+      "en": "What kind of music do you usually listen to?",
+      "vi": "Bạn hay nghe thể loại nhạc nào vậy?",
+      "chunks": [
+        { "text": "What kind of music", "vi": "thể loại nhạc nào" }
+      ],
+      "alt": ["What's on your playlist right now?"]
+    },
+    {
+      "id": "movies-and-music-7",
+      "en": "Mostly indie pop and lo-fi when I'm working.",
+      "vi": "Chủ yếu là indie pop với nhạc lo-fi lúc làm việc.",
+      "chunks": [
+        { "text": "Mostly", "vi": "phần lớn / chủ yếu là" }
+      ],
+      "slots": [
+        { "pattern": "Mostly ___ when I'm working.", "options": ["acoustic covers", "jazz and R&B", "movie soundtracks"] }
+      ],
+      "alt": ["A bit of everything, mostly indie and chill beats."]
+    },
+    {
+      "id": "movies-and-music-8",
+      "en": "I've had this song on repeat all week.",
+      "vi": "Tuần này mình mở đi mở lại đúng bài này suốt luôn.",
+      "chunks": [
+        { "text": "on repeat", "vi": "nghe lặp đi lặp lại" }
+      ],
+      "slots": [
+        { "pattern": "I've had ___ on repeat all week.", "options": ["her new album", "that soundtrack", "this playlist"] }
+      ],
+      "alt": ["I literally can't stop listening to this track."]
+    },
+    {
+      "id": "movies-and-music-9",
+      "en": "Have you ever seen them live?",
+      "vi": "Bạn đã từng đi xem họ hát trực tiếp chưa?",
+      "chunks": [
+        { "text": "seen them live", "vi": "xem họ biểu diễn trực tiếp" }
+      ],
+      "alt": ["Ever been to one of their concerts?"]
+    },
+    {
+      "id": "movies-and-music-10",
+      "en": "Send me the name — I'll add it to my list!",
+      "vi": "Nhắn mình tên phim nhé — để mình lưu vào danh sách xem sau!",
+      "chunks": [
+        { "text": "add it to my list", "vi": "thêm vào danh sách xem/nghe sau" }
+      ],
+      "slots": [
+        { "pattern": "Send me the ___ — I'll check it out tonight!", "options": ["Spotify link", "trailer", "song title"] }
+      ],
+      "alt": ["Text me the title so I don't forget!"]
+    }
+  ]
+}

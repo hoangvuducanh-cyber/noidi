@@ -1,0 +1,126 @@
+{
+  "id": "talking-about-vietnam",
+  "title": "Talking about Vietnam",
+  "titleVi": "Giới thiệu về Việt Nam với bạn bè quốc tế",
+  "emoji": "🇻🇳",
+  "level": "B1",
+  "category": "social",
+  "roleplay": {
+    "aiRole": "a curious foreign friend planning their first two-week trip to Vietnam",
+    "userRole": "a Vietnamese local sharing authentic tips about home",
+    "goal": "Recommend one dish to try, one place to visit, and one local tip about getting around or culture",
+    "opener": "I'm finally booking a trip to Vietnam this fall! What do I absolutely have to eat and see?"
+  },
+  "phrases": [
+    {
+      "id": "talking-about-vietnam-1",
+      "en": "Have you ever been to Vietnam?",
+      "vi": "Bạn đã từng đến Việt Nam bao giờ chưa?",
+      "chunks": [
+        { "text": "Have you ever been to", "vi": "bạn đã từng đến... bao giờ chưa" }
+      ],
+      "alt": ["Ever visited Vietnam before?"]
+    },
+    {
+      "id": "talking-about-vietnam-2",
+      "en": "I'm from Ho Chi Minh City, down in the south.",
+      "vi": "Mình quê ở TP.HCM, ở trong miền Nam.",
+      "chunks": [
+        { "text": "down in the south", "vi": "ở phía Nam" }
+      ],
+      "slots": [
+        { "pattern": "I'm from ___.", "options": ["Hanoi, up in the north", "Da Nang, on the central coast", "Hue, in central Vietnam"] }
+      ],
+      "alt": ["I grew up in Saigon, in southern Vietnam."]
+    },
+    {
+      "id": "talking-about-vietnam-3",
+      "en": "It's super lively, and the street food is amazing.",
+      "vi": "Ở đó nhộn nhịp cực kỳ, đồ ăn đường phố thì đỉnh khỏi bàn.",
+      "chunks": [
+        { "text": "super lively", "vi": "rất sôi động, nhộn nhịp" },
+        { "text": "street food", "vi": "đồ ăn đường phố" }
+      ],
+      "slots": [
+        { "pattern": "It's super lively, and the ___ is amazing.", "options": ["coffee culture", "night market", "seafood"] }
+      ],
+      "alt": ["The energy there is awesome, especially the street food."]
+    },
+    {
+      "id": "talking-about-vietnam-4",
+      "en": "You have to try bun cha and iced milk coffee.",
+      "vi": "Bạn nhất định phải thử bún chả với cà phê sữa đá nha.",
+      "chunks": [
+        { "text": "You have to try", "vi": "bạn nhất định phải thử" },
+        { "text": "iced milk coffee", "vi": "cà phê sữa đá" }
+      ],
+      "slots": [
+        { "pattern": "You have to try ___.", "options": ["banh mi from a street cart", "egg coffee in Hanoi", "fresh spring rolls"] }
+      ],
+      "alt": ["Don't leave without trying bun cha and Vietnamese iced coffee."]
+    },
+    {
+      "id": "talking-about-vietnam-5",
+      "en": "Fair warning — Vietnamese coffee is seriously strong.",
+      "vi": "Báo trước nha — cà phê Việt Nam đậm lắm đó.",
+      "chunks": [
+        { "text": "Fair warning", "vi": "cảnh báo trước một chút nha" },
+        { "text": "seriously strong", "vi": "cực kỳ đậm / mạnh" }
+      ],
+      "alt": ["Just a heads-up, our coffee packs a serious punch."]
+    },
+    {
+      "id": "talking-about-vietnam-6",
+      "en": "If you go, definitely spend a few days in Hoi An.",
+      "vi": "Nếu có đi thì nhớ dành vài ngày ghé Hội An nhé.",
+      "chunks": [
+        { "text": "spend a few days in", "vi": "dành vài ngày ở..." }
+      ],
+      "slots": [
+        { "pattern": "If you go, definitely spend a few days in ___.", "options": ["Ha Long Bay", "Da Lat", "Ninh Binh"] }
+      ],
+      "alt": ["Hoi An is totally worth a couple of days."]
+    },
+    {
+      "id": "talking-about-vietnam-7",
+      "en": "Crossing the street looks scary, just walk steadily.",
+      "vi": "Qua đường nhìn hơi sợ vậy thôi, cứ đi đều bước là được.",
+      "chunks": [
+        { "text": "Crossing the street", "vi": "băng qua đường" },
+        { "text": "walk steadily", "vi": "đi đều bước, đừng dừng đột ngột" }
+      ],
+      "alt": ["Don't stop suddenly in traffic — the motorbikes will go around you."]
+    },
+    {
+      "id": "talking-about-vietnam-8",
+      "en": "When's the best time of year to visit?",
+      "vi": "Đi Việt Nam mùa nào trong năm là đẹp nhất vậy?",
+      "chunks": [
+        { "text": "best time of year", "vi": "thời điểm đẹp nhất trong năm" }
+      ],
+      "alt": ["What season is best for visiting Vietnam?"]
+    },
+    {
+      "id": "talking-about-vietnam-9",
+      "en": "Spring or fall is best — summer gets really humid.",
+      "vi": "Mùa xuân hoặc thu là đẹp nhất — mùa hè nóng ẩm lắm.",
+      "chunks": [
+        { "text": "really humid", "vi": "rất nóng ẩm / oi bức" }
+      ],
+      "slots": [
+        { "pattern": "___ is best — summer gets really humid.", "options": ["November to March", "Autumn", "Early spring"] }
+      ],
+      "alt": ["I'd aim for spring or autumn to avoid the summer heat."]
+    },
+    {
+      "id": "talking-about-vietnam-10",
+      "en": "Let me know when you go — I'll send you my food list!",
+      "vi": "Khi nào đi nhớ nhắn mình — mình gửi cho danh sách quán ruột!",
+      "chunks": [
+        { "text": "Let me know when", "vi": "nhớ báo mình khi..." },
+        { "text": "my food list", "vi": "danh sách quán ăn tủ của mình" }
+      ],
+      "alt": ["Ping me before your trip and I'll share my favorite local spots!"]
+    }
+  ]
+}

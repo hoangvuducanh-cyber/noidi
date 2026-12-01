@@ -1,0 +1,121 @@
+{
+  "id": "asking-a-favor-at-work",
+  "title": "Asking a coworker for a favor",
+  "titleVi": "Nhờ đồng nghiệp giúp đỡ khéo léo",
+  "emoji": "🙏",
+  "level": "B1",
+  "category": "work",
+  "roleplay": {
+    "aiRole": "a helpful coworker who is moderately busy today",
+    "userRole": "a teammate needing a quick favor before a client meeting",
+    "goal": "Check if they have time, ask for a specific favor without being pushy, and thank them warmly",
+    "opener": "Hey! What's up? I've got about ten minutes before my next meeting."
+  },
+  "phrases": [
+    {
+      "id": "asking-a-favor-at-work-1",
+      "en": "Hey, do you have a quick second?",
+      "vi": "Ê bạn ơi, có rảnh một xíu không?",
+      "chunks": [
+        { "text": "a quick second", "vi": "một chút thời gian ngắn" }
+      ],
+      "alt": ["Got a minute?", "Hey, is now a bad time?"]
+    },
+    {
+      "id": "asking-a-favor-at-work-2",
+      "en": "Sure, what's going on?",
+      "vi": "Rảnh nha, có chuyện gì thế?",
+      "chunks": [
+        { "text": "what's going on", "vi": "có chuyện gì vậy" }
+      ],
+      "alt": ["Yeah, what do you need?"]
+    },
+    {
+      "id": "asking-a-favor-at-work-3",
+      "en": "Could I ask you a huge favor?",
+      "vi": "Mình nhờ bạn một chuyện lớn được không?",
+      "chunks": [
+        { "text": "ask you a huge favor", "vi": "nhờ bạn một việc lớn" }
+      ],
+      "alt": ["Can I ask a quick favor?"]
+    },
+    {
+      "id": "asking-a-favor-at-work-4",
+      "en": "Would you mind taking a look at these slides?",
+      "vi": "Bạn có phiền ngó qua mấy cái slide này giúp mình không?",
+      "chunks": [
+        { "text": "Would you mind", "vi": "bạn có phiền không nếu..." },
+        { "text": "taking a look at", "vi": "xem qua" }
+      ],
+      "slots": [
+        { "pattern": "Would you mind ___?", "options": ["proofreading this email", "covering my call at 3", "checking these numbers"] }
+      ],
+      "alt": ["Could you give these slides a quick once-over?"]
+    },
+    {
+      "id": "asking-a-favor-at-work-5",
+      "en": "No rush at all — anytime before tomorrow works.",
+      "vi": "Không gấp đâu nha — trước ngày mai lúc nào cũng được.",
+      "chunks": [
+        { "text": "No rush at all", "vi": "không gấp chút nào đâu" }
+      ],
+      "slots": [
+        { "pattern": "No rush at all — anytime ___ works.", "options": ["this afternoon", "by Friday", "when you're free"] }
+      ],
+      "alt": ["Whenever you get a chance is totally fine."]
+    },
+    {
+      "id": "asking-a-favor-at-work-6",
+      "en": "Totally fine if your plate is full right now.",
+      "vi": "Nếu bạn đang ngập việc thì không sao hết nha.",
+      "chunks": [
+        { "text": "your plate is full", "vi": "đang bận tối mắt / đầy việc" }
+      ],
+      "alt": ["No worries at all if you're swamped today."]
+    },
+    {
+      "id": "asking-a-favor-at-work-7",
+      "en": "I'm a bit swamped now, how about after lunch?",
+      "vi": "Giờ mình hơi ngập việc, để sau giờ trưa được không?",
+      "chunks": [
+        { "text": "a bit swamped", "vi": "hơi bị ngập việc" }
+      ],
+      "slots": [
+        { "pattern": "I'm a bit swamped now, how about ___?", "options": ["at 3 PM", "first thing tomorrow", "in an hour"] }
+      ],
+      "alt": ["I'm tied up right now — can I get to it after lunch?"]
+    },
+    {
+      "id": "asking-a-favor-at-work-8",
+      "en": "That works great, thank you so much!",
+      "vi": "Vậy quá ổn luôn, cảm ơn bạn nhiều lắm!",
+      "chunks": [
+        { "text": "That works great", "vi": "vậy thì tuyệt quá / ổn lắm" }
+      ],
+      "alt": ["After lunch is perfect, thanks!"]
+    },
+    {
+      "id": "asking-a-favor-at-work-9",
+      "en": "You're a lifesaver — I owe you a coffee.",
+      "vi": "Đúng là cứu tinh luôn — mình nợ bạn một ly cà phê nha.",
+      "chunks": [
+        { "text": "a lifesaver", "vi": "vị cứu tinh" },
+        { "text": "owe you a coffee", "vi": "nợ bạn một ly cà phê" }
+      ],
+      "slots": [
+        { "pattern": "You're a lifesaver — I owe you ___.", "options": ["lunch", "a drink", "one"] }
+      ],
+      "alt": ["Seriously, you just saved my day!"]
+    },
+    {
+      "id": "asking-a-favor-at-work-10",
+      "en": "Anytime! Happy to help.",
+      "vi": "Có gì đâu! Giúp được là vui rồi.",
+      "chunks": [
+        { "text": "Anytime", "vi": "lúc nào cũng sẵn lòng / không có gì" },
+        { "text": "Happy to help", "vi": "rất sẵn lòng giúp đỡ" }
+      ],
+      "alt": ["No problem at all!", "Don't mention it."]
+    }
+  ]
+}

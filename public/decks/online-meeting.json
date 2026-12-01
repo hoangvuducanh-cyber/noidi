@@ -1,0 +1,126 @@
+{
+  "id": "online-meeting",
+  "title": "Running an online meeting",
+  "titleVi": "Họp trực tuyến trên Zoom / Meet",
+  "emoji": "💻",
+  "level": "B1",
+  "category": "online",
+  "roleplay": {
+    "aiRole": "a teammate on a Zoom call whose audio briefly glitches while reviewing a slide deck",
+    "userRole": "a team member participating in the online meeting",
+    "goal": "Check audio or screen sharing, handle one connection hiccup politely, and wrap up with a clear next step",
+    "opener": "Hey, can you hear me okay? I'm about to share my screen."
+  },
+  "phrases": [
+    {
+      "id": "online-meeting-1",
+      "en": "Can everyone hear me okay?",
+      "vi": "Mọi người nghe mình nói rõ không?",
+      "chunks": [
+        { "text": "hear me okay", "vi": "nghe mình rõ không" }
+      ],
+      "alt": ["Is my audio coming through fine?", "Can you guys hear me?"]
+    },
+    {
+      "id": "online-meeting-2",
+      "en": "Hey, I think you're on mute.",
+      "vi": "Ơ bạn ơi, hình như bạn đang tắt mic đấy.",
+      "chunks": [
+        { "text": "on mute", "vi": "đang tắt tiếng / tắt mic" }
+      ],
+      "alt": ["You're muted — we can't hear you."]
+    },
+    {
+      "id": "online-meeting-3",
+      "en": "Let me share my screen real quick.",
+      "vi": "Để mình chia sẻ màn hình nhanh một chút nhé.",
+      "chunks": [
+        { "text": "share my screen", "vi": "chia sẻ màn hình" },
+        { "text": "real quick", "vi": "nhanh một chút" }
+      ],
+      "slots": [
+        { "pattern": "Let me ___ real quick.", "options": ["pull up the slides", "drop the link in the chat", "check my notes"] }
+      ],
+      "alt": ["I'll share my screen now."]
+    },
+    {
+      "id": "online-meeting-4",
+      "en": "Can you see my screen okay?",
+      "vi": "Mọi người thấy màn hình của mình chưa?",
+      "chunks": [
+        { "text": "see my screen", "vi": "thấy màn hình của mình" }
+      ],
+      "alt": ["Is my screen showing up for everyone?"]
+    },
+    {
+      "id": "online-meeting-5",
+      "en": "Sorry, you're breaking up a little.",
+      "vi": "Xin lỗi, tiếng bên bạn hơi bị giật một chút.",
+      "chunks": [
+        { "text": "breaking up", "vi": "bị giật tiếng, đứt quãng" }
+      ],
+      "slots": [
+        { "pattern": "Sorry, ___ a little.", "options": ["your audio is lagging", "your screen is frozen", "there's an echo"] }
+      ],
+      "alt": ["You cut out there for a second."]
+    },
+    {
+      "id": "online-meeting-6",
+      "en": "Could you repeat that last part?",
+      "vi": "Bạn nhắc lại đoạn cuối vừa rồi được không?",
+      "chunks": [
+        { "text": "that last part", "vi": "đoạn cuối vừa rồi" }
+      ],
+      "alt": ["Sorry, I missed that last sentence."]
+    },
+    {
+      "id": "online-meeting-7",
+      "en": "I'll turn off my camera to save bandwidth.",
+      "vi": "Mình tắt cam một chút cho đỡ lag mạng nhé.",
+      "chunks": [
+        { "text": "turn off my camera", "vi": "tắt camera" },
+        { "text": "save bandwidth", "vi": "tiết kiệm băng thông / đỡ lag" }
+      ],
+      "slots": [
+        { "pattern": "I'll ___ to fix the connection.", "options": ["rejoin the call", "switch to my hotspot", "turn off my video"] }
+      ],
+      "alt": ["My internet's acting up, so I'm going off-camera."]
+    },
+    {
+      "id": "online-meeting-8",
+      "en": "I just dropped the link in the chat.",
+      "vi": "Mình vừa gửi link vào khung chat rồi đó.",
+      "chunks": [
+        { "text": "dropped the link", "vi": "gửi / thả đường link" },
+        { "text": "in the chat", "vi": "trong khung chat" }
+      ],
+      "slots": [
+        { "pattern": "I just dropped the ___ in the chat.", "options": ["meeting notes", "Figma file", "agenda"] }
+      ],
+      "alt": ["I put the link in the chat for everyone."]
+    },
+    {
+      "id": "online-meeting-9",
+      "en": "Sorry to jump in, can I add one thing?",
+      "vi": "Xin lỗi mình chen ngang tí, cho mình bổ sung một ý được không?",
+      "chunks": [
+        { "text": "jump in", "vi": "chen vào phát biểu" },
+        { "text": "add one thing", "vi": "bổ sung thêm một ý" }
+      ],
+      "alt": ["Quick question before we move on."]
+    },
+    {
+      "id": "online-meeting-10",
+      "en": "I have to hop off for another call. Talk soon!",
+      "vi": "Mình phải rời cuộc họp để qua ca khác rồi. Nói chuyện sau nhé!",
+      "chunks": [
+        { "text": "hop off", "vi": "rời cuộc gọi/cuộc họp" },
+        { "text": "Talk soon", "vi": "nói chuyện sau nhé" }
+      ],
+      "slots": [
+        { "pattern": "I have to hop off for ___. Talk soon!", "options": ["a client meeting", "a quick stand-up", "my next call"] }
+      ],
+      "alt": ["Gotta jump to another meeting. Catch you later!"]
+    }
+  ]
+}

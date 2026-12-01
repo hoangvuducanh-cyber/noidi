@@ -1,0 +1,119 @@
+{
+  "id": "renting-apartment",
+  "title": "Renting an apartment",
+  "titleVi": "Đi xem và thuê căn hộ",
+  "emoji": "🏠",
+  "level": "B1",
+  "category": "daily",
+  "roleplay": {
+    "aiRole": "a landlord showing a sunny one-bedroom apartment to a prospective tenant",
+    "userRole": "a renter touring the apartment and asking practical questions",
+    "goal": "Ask what is included in the rent, check the deposit or lease length, and ask about one practical detail like pets or laundry",
+    "opener": "Come on in! This is the living room — feel free to look around and ask me anything."
+  },
+  "phrases": [
+    {
+      "id": "renting-apartment-1",
+      "en": "Thanks for showing me the place — it gets great light!",
+      "vi": "Cảm ơn anh/chị đã dẫn xem phòng — chỗ này sáng sủa ghê!",
+      "chunks": [
+        { "text": "showing me the place", "vi": "dẫn mình đi xem nhà" },
+        { "text": "gets great light", "vi": "đón ánh sáng tự nhiên rất tốt" }
+      ],
+      "alt": ["Love how bright this place is! Thanks for having me over."]
+    },
+    {
+      "id": "renting-apartment-2",
+      "en": "Are utilities included in the rent?",
+      "vi": "Tiền thuê đã bao gồm điện nước chưa ạ?",
+      "chunks": [
+        { "text": "utilities included", "vi": "đã bao gồm điện, nước, ga..." }
+      ],
+      "slots": [
+        { "pattern": "Is ___ included in the rent?", "options": ["Wi-Fi", "parking", "building maintenance"] }
+      ],
+      "alt": ["Does the rent cover water and electricity?"]
+    },
+    {
+      "id": "renting-apartment-3",
+      "en": "Water's included, but you pay electricity and Wi-Fi.",
+      "vi": "Tiền nước có sẵn rồi, còn điện với Wi-Fi thì bạn tự đóng.",
+      "chunks": [
+        { "text": "you pay", "vi": "bạn tự trả phần..." }
+      ],
+      "alt": ["Rent covers water; electricity and internet are separate."]
+    },
+    {
+      "id": "renting-apartment-4",
+      "en": "How much is the security deposit?",
+      "vi": "Tiền cọc là bao nhiêu vậy ạ?",
+      "chunks": [
+        { "text": "security deposit", "vi": "tiền đặt cọc thuê nhà" }
+      ],
+      "alt": ["How many months' deposit do you require?"]
+    },
+    {
+      "id": "renting-apartment-5",
+      "en": "Is it a twelve-month lease, or is it flexible?",
+      "vi": "Hợp đồng bắt buộc 12 tháng hay có thể linh hoạt hơn ạ?",
+      "chunks": [
+        { "text": "twelve-month lease", "vi": "hợp đồng thuê nhà 12 tháng" }
+      ],
+      "slots": [
+        { "pattern": "Is it a ___ lease, or is it flexible?", "options": ["six-month", "one-year", "month-to-month"] }
+      ],
+      "alt": ["What's the minimum lease term here?"]
+    },
+    {
+      "id": "renting-apartment-6",
+      "en": "Does the place come furnished or unfurnished?",
+      "vi": "Căn này có sẵn nội thất chưa hay nhà trống ạ?",
+      "chunks": [
+        { "text": "come furnished", "vi": "có sẵn đồ nội thất" }
+      ],
+      "alt": ["Does all this furniture stay with the apartment?"]
+    },
+    {
+      "id": "renting-apartment-7",
+      "en": "Is there laundry in the unit or in the building?",
+      "vi": "Máy giặt có sẵn trong phòng hay dùng chung dưới tòa nhà vậy ạ?",
+      "chunks": [
+        { "text": "in the unit", "vi": "ngay trong căn hộ" }
+      ],
+      "slots": [
+        { "pattern": "Is there ___ in the building?", "options": ["bike storage", "a small gym", "an elevator"] }
+      ],
+      "alt": ["Where's the washer and dryer?"]
+    },
+    {
+      "id": "renting-apartment-8",
+      "en": "How's the neighborhood at night? Pretty quiet?",
+      "vi": "Khu này buổi tối thế nào ạ? Có yên tĩnh không?",
+      "chunks": [
+        { "text": "How's the neighborhood", "vi": "khu vực xung quanh thế nào" }
+      ],
+      "alt": ["Does it get noisy around here at night?"]
+    },
+    {
+      "id": "renting-apartment-9",
+      "en": "When is the earliest I could move in?",
+      "vi": "Sớm nhất thì khi nào mình có thể dọn vào ở được ạ?",
+      "chunks": [
+        { "text": "move in", "vi": "dọn vào ở" }
+      ],
+      "slots": [
+        { "pattern": "Could I move in ___?", "options": ["on the first of next month", "this weekend", "in two weeks"] }
+      ],
+      "alt": ["When's the apartment available from?"]
+    },
+    {
+      "id": "renting-apartment-10",
+      "en": "I really like it — how do I apply?",
+      "vi": "Mình thích căn này lắm — thủ tục đăng ký thuê thế nào ạ?",
+      "chunks": [
+        { "text": "how do I apply", "vi": "mình đăng ký / làm hồ sơ thuê thế nào" }
+      ],
+      "alt": ["I'd love to take it. What are the next steps?"]
+    }
+  ]
+}

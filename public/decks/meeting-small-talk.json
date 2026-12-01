@@ -1,0 +1,126 @@
+{
+  "id": "meeting-small-talk",
+  "title": "Small talk before a meeting",
+  "titleVi": "Nói chuyện phiếm trước cuộc họp",
+  "emoji": "💬",
+  "level": "B1",
+  "category": "online",
+  "roleplay": {
+    "aiRole": "a friendly coworker waiting with you on a video call for others to join",
+    "userRole": "a remote colleague who joined the call early",
+    "goal": "Chat briefly about your week or weekend, ask how they are doing, and transition when others arrive",
+    "opener": "Hey! Looks like we're the early birds today. How's your week going so far?"
+  },
+  "phrases": [
+    {
+      "id": "meeting-small-talk-1",
+      "en": "Hey everyone, how's it going?",
+      "vi": "Chào mọi người, dạo này sao rồi?",
+      "chunks": [
+        { "text": "how's it going", "vi": "dạo này thế nào rồi" }
+      ],
+      "alt": ["Hi folks, how's everyone doing?", "Morning everyone!"]
+    },
+    {
+      "id": "meeting-small-talk-2",
+      "en": "How was your weekend? Do anything fun?",
+      "vi": "Cuối tuần của bạn sao? Có đi đâu chơi không?",
+      "chunks": [
+        { "text": "Do anything fun", "vi": "có làm gì vui không" }
+      ],
+      "slots": [
+        { "pattern": "How was your ___? Do anything fun?", "options": ["trip", "holiday", "day off"] }
+      ],
+      "alt": ["Did you get up to anything nice over the weekend?"]
+    },
+    {
+      "id": "meeting-small-talk-3",
+      "en": "Pretty chill, just caught up on sleep.",
+      "vi": "Cũng nhẹ nhàng thôi, chủ yếu là ngủ bù.",
+      "chunks": [
+        { "text": "Pretty chill", "vi": "khá thư giãn, nhẹ nhàng" },
+        { "text": "caught up on", "vi": "làm bù (ngủ bù, xem bù)" }
+      ],
+      "slots": [
+        { "pattern": "Pretty chill, just ___.", "options": ["hung out with friends", "stayed home and cooked", "went for a long walk"] }
+      ],
+      "alt": ["Nothing crazy, just relaxed at home."]
+    },
+    {
+      "id": "meeting-small-talk-4",
+      "en": "It's been a pretty hectic week so far.",
+      "vi": "Tuần này tới giờ chạy việc hơi căng.",
+      "chunks": [
+        { "text": "hectic week", "vi": "tuần bận rộn, quay cuồng" },
+        { "text": "so far", "vi": "cho đến lúc này" }
+      ],
+      "slots": [
+        { "pattern": "It's been a pretty ___ week so far.", "options": ["quiet", "productive", "crazy"] }
+      ],
+      "alt": ["Things have been super busy on my end."]
+    },
+    {
+      "id": "meeting-small-talk-5",
+      "en": "What's the weather like over there?",
+      "vi": "Thời tiết bên bạn dạo này sao rồi?",
+      "chunks": [
+        { "text": "What's the weather like", "vi": "thời tiết thế nào" },
+        { "text": "over there", "vi": "ở bên chỗ bạn" }
+      ],
+      "alt": ["How's the weather treating you today?"]
+    },
+    {
+      "id": "meeting-small-talk-6",
+      "en": "It's been pouring all morning here.",
+      "vi": "Bên mình mưa như trút từ sáng tới giờ.",
+      "chunks": [
+        { "text": "pouring", "vi": "mưa như trút nước" },
+        { "text": "all morning", "vi": "suốt cả buổi sáng" }
+      ],
+      "slots": [
+        { "pattern": "It's been ___ all morning here.", "options": ["boiling hot", "freezing cold", "super sunny"] }
+      ],
+      "alt": ["It hasn't stopped raining since I woke up."]
+    },
+    {
+      "id": "meeting-small-talk-7",
+      "en": "Are we still waiting on a few people?",
+      "vi": "Mình vẫn đang chờ thêm vài người nữa hả?",
+      "chunks": [
+        { "text": "waiting on", "vi": "đang chờ ai đó" }
+      ],
+      "alt": ["Is anyone else joining us today?"]
+    },
+    {
+      "id": "meeting-small-talk-8",
+      "en": "Let's give it another minute or two.",
+      "vi": "Chờ thêm một hai phút nữa rồi bắt đầu nhé.",
+      "chunks": [
+        { "text": "give it another minute", "vi": "chờ thêm một phút nữa" }
+      ],
+      "alt": ["Let's wait a couple more minutes for the rest."]
+    },
+    {
+      "id": "meeting-small-talk-9",
+      "en": "Sorry I'm late, my last call ran over.",
+      "vi": "Xin lỗi mình vào trễ, cuộc họp trước bị lố giờ.",
+      "chunks": [
+        { "text": "ran over", "vi": "kéo dài quá giờ dự kiến" }
+      ],
+      "slots": [
+        { "pattern": "Sorry I'm late, ___.", "options": ["my Wi-Fi dropped", "Zoom needed an update", "I had back-to-back calls"] }
+      ],
+      "alt": ["Apologies for the delay — just hopped off another call."]
+    },
+    {
+      "id": "meeting-small-talk-10",
+      "en": "Alright, looks like everyone's here. Shall we dive in?",
+      "vi": "Rồi, có vẻ đủ người rồi đó. Mình bắt đầu luôn nhé?",
+      "chunks": [
+        { "text": "looks like", "vi": "có vẻ như" },
+        { "text": "dive in", "vi": "bắt tay vào việc chính" }
+      ],
+      "alt": ["Okay, I think we have everyone. Let's get started."]
+    }
+  ]
+}
