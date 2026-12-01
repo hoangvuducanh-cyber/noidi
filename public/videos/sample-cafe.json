@@ -1,0 +1,17 @@
+{
+  "id": "sample-cafe",
+  "youtubeId": "KLf25wR7bNQ",
+  "title": "Real Easy English: Making a Cup of Tea (BBC Learning English)",
+  "level": "A2",
+  "category": "food",
+  "lines": [
+    { "start": 2, "end": 6.5, "text": "Hello and welcome to Real Easy English from BBC Learning English." },
+    { "start": 6.5, "end": 11, "text": "Today we are talking about making a really good cup of tea." },
+    { "start": 11, "end": 15.5, "text": "Do you take milk or sugar in your tea?" },
+    { "start": 15.5, "end": 20, "text": "I usually just have a splash of milk and no sugar, thanks." },
+    { "start": 20, "end": 25, "text": "How long do you normally leave the teabag in the cup?" },
+    { "start": 25, "end": 30, "text": "About two or three minutes so it tastes nice and strong." },
+    { "start": 30, "end": 35, "text": "Would you like a biscuit to go with your tea?" },
+    { "start": 35, "end": 39.5, "text": "Yes, please! That sounds lovely right now." }
+  ]
+}

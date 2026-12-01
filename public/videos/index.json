@@ -1,1 +1,11 @@
-{"videos":[]}
+{
+  "videos": [
+    {
+      "id": "sample-cafe",
+      "youtubeId": "KLf25wR7bNQ",
+      "title": "Real Easy English: Making a Cup of Tea (BBC Learning English)",
+      "level": "A2",
+      "category": "food"
+    }
+  ]
+}
