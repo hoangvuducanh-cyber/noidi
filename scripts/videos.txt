@@ -1,0 +1,17 @@
+# Format: youtubeId | title | level(A2/B1/B2) | category
+# Marked # unverified until `node scripts/videos.mjs` confirms manual English subtitles.
+
+KLf25wR7bNQ | Real Easy English: Making a Cup of Tea (BBC Learning English) | A2 | food # unverified
+3sMHCQf2YKc | Can You Make a Bad Cup of Tea? (BBC Learning English) | A2 | food # unverified
+q4PkX8_xUYk | Everyday Grammar: Ramen, A Popular Food in Japan (VOA Learning English) | A2 | food # unverified
+l9oTCE9oBL8 | Say "A Cup of Tea" Like a Fluent Speaker (Pronunciation with Emma) | A2 | food # unverified
+60DxmhYEyHI | Real Easy English: Do You Get Embarrassed Easily? (BBC Learning English) | A2 | social # unverified
+MDxSsczwOgw | "Nice to Meet You": Natural Spoken English (Pronunciation with Emma) | A2 | social # unverified
+3VfxSLlFBvM | 5 Polite British Phrases That Really Mean No (English with Lucy) | B1 | social # unverified
+3D4gjCgVAmM | Real English at Airports and Hotels (BBC Learning English) | B1 | travel # unverified
+tlW1jPagIjc | Everyday Money Expressions: Splash Out & Fork Out (BBC Learning English) | B1 | shopping # unverified
+qF47EKWgspk | 6 Everyday Ways to Use "Get" (BBC Learning English) | A2 | daily # unverified
+m5hP4f_Kpzg | Memorise These Long English Phrases to Speak Fluently (mmmEnglish) | B1 | daily # unverified
+uuYpEPqCYYs | How to Pronounce: Studying Pauses and Connections (VOA Learning English) | B1 | daily # unverified
+Q0Cgk4kKDfQ | 6 Minute English: Is Gen Z Getting Less Intelligent? (BBC Learning English) | B2 | social # unverified
+oHxs1dCUXlI | 6 Minute English: Health and Microplastics (BBC Learning English) | B2 | health # unverified
