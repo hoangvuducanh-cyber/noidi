@@ -35,7 +35,7 @@ export default function GoldenCard({
 
   return (
     <section
-      className={`gn-card ${state.status}`}
+      className={`tile tile-gold gn-card ${state.status}`}
       aria-label="Thời điểm vàng ôn tập"
       aria-live="polite"
     >
@@ -45,8 +45,8 @@ export default function GoldenCard({
           <img
             src={mascotSrc('star')}
             className="gn-clock-star"
-            width={26}
-            height={26}
+            width={24}
+            height={24}
             alt=""
             draggable={false}
           />
@@ -60,7 +60,7 @@ export default function GoldenCard({
           {state.status === 'due' && (
             <>
               <h2 className="gn-card-title">
-                ⏰ Đến thời điểm vàng rồi! {state.count} thẻ đang chờ
+                <span className="gn-card-num">{state.count}</span> thẻ đang ở độ nhớ vàng
               </h2>
               <p className="gn-card-sub">
                 Ôn đúng lúc sắp quên giúp chốt trí nhớ dài hạn nhanh nhất.
@@ -81,7 +81,7 @@ export default function GoldenCard({
 
           {state.status === 'empty' && (
             <>
-              <h2 className="gn-card-title">Học vài từ để bắt đầu lịch ôn</h2>
+              <h2 className="gn-card-title">Học vài từ để mở lịch ôn vàng</h2>
               <p className="gn-card-sub">
                 Học xong thẻ đầu tiên, hệ thống sẽ tự hẹn đúng thời điểm vàng cho bạn.
               </p>
@@ -93,10 +93,10 @@ export default function GoldenCard({
       {state.status === 'due' && !hideAction && (
         <button
           type="button"
-          className="btn block gn-review-btn"
+          className="btn sun block gn-review-btn"
           onClick={handleReview}
         >
-          Ôn ngay →
+          Ôn ngay ({state.count} thẻ) →
         </button>
       )}
     </section>

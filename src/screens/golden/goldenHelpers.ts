@@ -71,12 +71,15 @@ export function sliceReviewQueue(
   }
 }
 
+export type LevelTile = 'pink' | 'peach' | 'gold' | 'sky' | 'mint'
+
 export interface LevelMeta {
   level: number
   waitMs: number
   waitLabel: string
   title: string
   description: string
+  tile: LevelTile
   colorVar: string
   softVar: string
 }
@@ -84,38 +87,44 @@ export interface LevelMeta {
 const LEVEL_COPY: ReadonlyArray<{
   title: string
   description: string
+  tile: LevelTile
   colorVar: string
   softVar: string
 }> = [
   {
     title: 'Mới làm quen',
     description: 'Não vừa tiếp xúc lần đầu — nhắc lại sớm để giữ ấn tượng.',
-    colorVar: 'var(--bad)',
-    softVar: 'var(--bad-soft)',
+    tile: 'pink',
+    colorVar: 'var(--t-pink-edge)',
+    softVar: 'var(--t-pink)',
   },
   {
     title: 'Bắt đầu nhớ',
     description: 'Ôn lại sau một giấc ngủ để củng cố đường dẫn trí nhớ.',
-    colorVar: 'var(--orange)',
-    softVar: 'var(--orange-soft)',
+    tile: 'peach',
+    colorVar: 'var(--t-peach-edge)',
+    softVar: 'var(--t-peach)',
   },
   {
     title: 'Khá chắc rồi',
     description: 'Nhớ tương đối vững — bắt đầu giãn nhịp để luyện tự nhớ lại.',
-    colorVar: 'var(--sun)',
-    softVar: 'var(--sun-soft)',
+    tile: 'gold',
+    colorVar: 'var(--t-gold-edge)',
+    softVar: 'var(--t-gold)',
   },
   {
     title: 'Nhớ rất tốt',
     description: 'Phản xạ nhanh và tự nhiên, sắp chuyển vào trí nhớ dài hạn.',
-    colorVar: 'var(--accent)',
-    softVar: 'var(--accent-soft)',
+    tile: 'sky',
+    colorVar: 'var(--t-sky-edge)',
+    softVar: 'var(--t-sky)',
   },
   {
     title: 'Thuộc nằm lòng',
     description: 'Đã vào trí nhớ dài hạn! Mỗi lần ôn đúng tiếp theo thời gian chờ sẽ tự nhân đôi (tối đa 180 ngày).',
-    colorVar: 'var(--good)',
-    softVar: 'var(--good-soft)',
+    tile: 'mint',
+    colorVar: 'var(--t-mint-edge)',
+    softVar: 'var(--t-mint)',
   },
 ]
 
@@ -130,6 +139,7 @@ export function getLevelMetas(): LevelMeta[] {
       waitLabel,
       title: copy.title,
       description: copy.description,
+      tile: copy.tile,
       colorVar: copy.colorVar,
       softVar: copy.softVar,
     }

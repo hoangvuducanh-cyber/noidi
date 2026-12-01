@@ -15,6 +15,9 @@ const FILTER_OPTIONS: ReadonlyArray<{ id: CardKindFilter; label: string }> = [
   { id: 'sentence', label: 'Câu' },
 ]
 
+// Rising staircase ceiling & floor so the 5 bars visibly ascend left -> right
+const STAIR_FLOOR = [18, 28, 38, 48, 58] as const
+
 export interface LevelChartProps {
   cards: Card[]
   previousCards?: Card[]
@@ -56,11 +59,11 @@ export default function LevelChart({
 
   return (
     <>
-      <section className="gn-chart-card" aria-label={title}>
+      <section className="card gn-chart-card" aria-label={title}>
         <div className="gn-chart-head">
           <div className="stack" style={{ gap: 2 }}>
             <h3 className="gn-chart-title">{title}</h3>
-            <span className="small muted">
+            <span className="caption">
               {previousCards ? `${totalLearned} thẻ vừa ôn` : `${totalLearned} thẻ đang theo dõi`}
             </span>
           </div>
@@ -82,7 +85,7 @@ export default function LevelChart({
                 <button
                   key={opt.id}
                   type="button"
-                  className={`gn-filter-chip ${active ? 'on' : ''}`}
+                  className={`chip gn-filter-chip ${active ? 'on' : ''}`}
                   aria-pressed={active}
                   onClick={() => setFilter(opt.id)}
                 >
@@ -116,6 +119,11 @@ export default function LevelChart({
               const delta = deltas ? deltas[i] : 0
               const prevHeight = previousPct ? previousPct[i] : null
               const prevCount = previousCounts ? previousCounts[i] : null
+              const floor = STAIR_FLOOR[i]
+              const displayPct =
+                count === 0
+                  ? floor
+                  : Math.min(100, Math.round(floor + ((100 - floor) * currentPct[i]) / 100))
 
               return (
                 <div key={lv} className="gn-bar-col">
@@ -125,7 +133,9 @@ export default function LevelChart({
                         {delta > 0 ? `+${delta}` : delta}
                       </span>
                     )}
-                    <span className="gn-bar-count">{count}</span>
+                    <span className={`gn-bar-count display${count === 0 ? ' empty' : ''}`}>
+                      {count}
+                    </span>
                   </div>
 
                   <div className="gn-bar-track">
@@ -133,18 +143,17 @@ export default function LevelChart({
                       <div
                         className="gn-bar-prev"
                         style={{
-                          height: `${prevHeight}%`,
+                          height: `${prevCount === 0 ? Math.round(floor * 0.72) : Math.min(100, Math.round(floor + ((100 - floor) * prevHeight) / 100))}%`,
                           opacity: prevCount === 0 ? 0.35 : 0.85,
                         }}
                       />
                     )}
                     <div
-                      className={`gn-bar-fill lv-${lv} ${prevHeight !== null ? 'paired' : ''}`}
-                      style={{
-                        height: `${currentPct[i]}%`,
-                        opacity: count === 0 ? 0.24 : 1,
-                      }}
-                    />
+                      className={`gn-bar-fill lv-${lv} ${prevHeight !== null ? 'paired' : ''} ${count === 0 ? 'zero' : ''}`}
+                      style={{ height: `${displayPct}%` }}
+                    >
+                      <span className="gn-bar-step-dot" aria-hidden />
+                    </div>
                   </div>
 
                   <span className="gn-bar-label">Cấp {lv}</span>
@@ -155,7 +164,7 @@ export default function LevelChart({
 
           <div className="gn-chart-foot">
             <span className="gn-chart-caption">{caption}</span>
-            <span className="small muted">Chạm biểu đồ để xem lịch ôn</span>
+            <span className="caption">Chạm để xem lịch →</span>
           </div>
         </button>
       </section>
