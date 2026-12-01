@@ -1,4 +1,7 @@
-import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { HashRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
+import { db } from './core/db'
+import { dueQueue } from './core/srs'
 import Today from './screens/Today'
 import Learn from './screens/Learn'
 import Listen from './screens/Listen'
@@ -6,26 +9,36 @@ import Talk from './screens/Talk'
 import Notebook from './screens/Notebook'
 import Vocab from './screens/Vocab'
 import Settings from './screens/Settings'
+import Review from './screens/Review'
+import Library from './screens/Library'
 
-const TABS = [
-  { to: '/', ico: '☀️', label: 'Hôm nay' },
-  { to: '/vocab', ico: '🧠', label: 'Từ vựng' },
-  { to: '/learn', ico: '💬', label: 'Câu' },
-  { to: '/listen', ico: '🎧', label: 'Nghe' },
-  { to: '/talk', ico: '🎙️', label: 'Nói' },
+// `match` = first path segments that light the item up.
+const DOCK = [
+  { to: '/', ico: '🏠', label: 'Hôm nay', match: [''] },
+  { to: '/review', ico: '⏰', label: 'Ôn vàng', match: ['review'] },
+  { to: '/talk', ico: '🎙️', label: 'Nói', match: ['talk'], mic: true },
+  { to: '/library', ico: '📚', label: 'Thư viện', match: ['library', 'vocab', 'learn', 'listen'] },
+  { to: '/notebook', ico: '📒', label: 'Sổ tay', match: ['notebook'] },
 ]
 
-function TabBar() {
-  // Hide the tab bar inside focused sessions (lesson, review, video, chat).
+function Dock() {
   const { pathname } = useLocation()
-  if (pathname.split('/').filter(Boolean).length > 1) return null
+  const parts = pathname.split('/').filter(Boolean)
+  const due = useLiveQuery(async () => dueQueue(await db.cards.toArray()).length, [], 0)
+  // Hidden inside focused sessions (lesson, review session, video, chat, settings).
+  if (parts.length > 1 || parts[0] === 'settings') return null
   return (
-    <nav className="tabbar">
-      {TABS.map(t => (
-        <NavLink key={t.to} to={t.to} end={t.to === '/'}>
-          <span className="ico" aria-hidden>{t.ico}</span>{t.label}
-        </NavLink>
-      ))}
+    <nav className="dock" aria-label="Điều hướng chính">
+      {DOCK.map(t => {
+        const active = t.match.includes(parts[0] ?? '')
+        return (
+          <Link key={t.to} to={t.to} className={`${active ? 'active' : ''} ${t.mic ? 'mic' : ''}`} aria-current={active ? 'page' : undefined} aria-label={t.label}>
+            <span className="ico" aria-hidden>{t.ico}</span>
+            {!t.mic && t.label}
+            {t.to === '/review' && due > 0 && <span className="badge">{due > 99 ? '99+' : due}</span>}
+          </Link>
+        )
+      })}
     </nav>
   )
 }
@@ -35,6 +48,8 @@ export default function App() {
     <HashRouter>
       <Routes>
         <Route path="/" element={<Today />} />
+        <Route path="/review/*" element={<Review />} />
+        <Route path="/library" element={<Library />} />
         <Route path="/vocab/*" element={<Vocab />} />
         <Route path="/learn/*" element={<Learn />} />
         <Route path="/listen/*" element={<Listen />} />
@@ -42,7 +57,7 @@ export default function App() {
         <Route path="/notebook/*" element={<Notebook />} />
         <Route path="/settings/*" element={<Settings />} />
       </Routes>
-      <TabBar />
+      <Dock />
     </HashRouter>
   )
 }
