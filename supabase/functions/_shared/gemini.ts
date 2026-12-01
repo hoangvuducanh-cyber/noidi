@@ -2,7 +2,8 @@
 import { createClient } from 'jsr:@supabase/supabase-js@2'
 
 const KEY = Deno.env.get('GEMINI_API_KEY')!
-const MODEL = Deno.env.get('GEMINI_MODEL') ?? 'gemini-flash-latest'
+// Tried in order; overloaded (503/429) or slow models fall through to the next.
+const MODELS = (Deno.env.get('GEMINI_MODELS') ?? 'gemini-flash-latest,gemini-flash-lite-latest,gemini-flash-latest').split(',')
 const DAILY_LIMIT = Number(Deno.env.get('AI_DAILY_LIMIT') ?? 300)
 
 export const cors = {
@@ -26,16 +27,25 @@ type Part = { text: string } | { inline_data: { mime_type: string; data: string 
 
 /** Call Gemini and get JSON matching `schema` back. */
 export async function gemini<T>(system: string, parts: Part[], schema: unknown): Promise<T> {
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY },
-    body: JSON.stringify({
-      system_instruction: { parts: [{ text: system }] },
-      contents: [{ role: 'user', parts }],
-      generationConfig: { temperature: 0.6, responseMimeType: 'application/json', responseSchema: schema },
-    }),
+  const body = JSON.stringify({
+    system_instruction: { parts: [{ text: system }] },
+    contents: [{ role: 'user', parts }],
+    generationConfig: { temperature: 0.6, responseMimeType: 'application/json', responseSchema: schema },
   })
-  if (!r.ok) throw new Error(`Gemini ${r.status}: ${await r.text()}`)
+  let r: Response | undefined, last = ''
+  for (const model of MODELS) {
+    try {
+      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model.trim()}:generateContent`, {
+        method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY }, body,
+        signal: AbortSignal.timeout(20_000),
+      })
+    } catch (e) { last = `${model}: ${e}`; r = undefined; continue }
+    if (r.ok) break
+    last = `${model} ${r.status}: ${(await r.text()).slice(0, 300)}`
+    if (![429, 500, 503, 504].includes(r.status)) break
+    r = undefined
+  }
+  if (!r?.ok) throw new Error(`AI đang bận, thử lại sau nhé (${last})`)
   const out = await r.json()
   const text = out?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? '').join('')
   if (!text) throw new Error('Gemini returned no content')
