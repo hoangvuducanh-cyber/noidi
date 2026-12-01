@@ -1,0 +1,85 @@
+{
+  "situationId": "cafe-order",
+  "words": [
+    {
+      "id": "w-latte",
+      "word": "latte",
+      "ipa": "/ˈlɑːteɪ/",
+      "pos": "n",
+      "vi": "cà phê sữa kiểu Ý (latte)",
+      "emoji": "☕",
+      "example": "Can I get a medium latte, please?",
+      "exampleVi": "Cho mình một ly latte cỡ vừa nhé."
+    },
+    {
+      "id": "w-medium",
+      "word": "medium",
+      "ipa": "/ˈmiːdiəm/",
+      "pos": "adj",
+      "vi": "cỡ vừa",
+      "emoji": "📏",
+      "example": "Can I get a medium latte, please?",
+      "exampleVi": "Cho mình một ly latte cỡ vừa nhé."
+    },
+    {
+      "id": "w-oat-milk",
+      "word": "oat milk",
+      "ipa": "/oʊt mɪlk/",
+      "pos": "n",
+      "vi": "sữa yến mạch",
+      "emoji": "🥛",
+      "example": "Could I get that with oat milk?",
+      "exampleVi": "Làm cho mình bằng sữa yến mạch được không?"
+    },
+    {
+      "id": "w-to-go",
+      "word": "to go",
+      "ipa": "/tuː ɡoʊ/",
+      "pos": "phr",
+      "vi": "mang đi",
+      "emoji": "🛍️",
+      "example": "For here or to go?",
+      "exampleVi": "Uống ở đây hay mang đi?"
+    },
+    {
+      "id": "w-pay",
+      "word": "pay",
+      "ipa": "/peɪ/",
+      "pos": "v",
+      "vi": "thanh toán / trả tiền",
+      "emoji": "💰",
+      "example": "Can I pay by card?",
+      "exampleVi": "Mình trả bằng thẻ được không?"
+    },
+    {
+      "id": "w-card",
+      "word": "card",
+      "ipa": "/kɑːrd/",
+      "pos": "n",
+      "vi": "thẻ ngân hàng",
+      "emoji": "💳",
+      "example": "Can I pay by card?",
+      "exampleVi": "Mình trả bằng thẻ được không?"
+    },
+    {
+      "id": "w-actually",
+      "word": "actually",
+      "ipa": "/ˈæktʃuəli/",
+      "pos": "adv",
+      "vi": "thật ra / à thôi",
+      "emoji": "💡",
+      "example": "Actually, make that a large.",
+      "exampleVi": "À thôi, đổi thành cỡ lớn nha."
+    },
+    {
+      "id": "w-large",
+      "word": "large",
+      "ipa": "/lɑːrdʒ/",
+      "pos": "adj",
+      "vi": "cỡ lớn",
+      "emoji": "🥤",
+      "example": "Actually, make that a large.",
+      "exampleVi": "À thôi, đổi thành cỡ lớn nha."
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "situationId": "restaurant-problem",
+  "words": [
+    {
+      "id": "w-mix-up",
+      "word": "mix-up",
+      "ipa": "/ˈmɪks ʌp/",
+      "pos": "n",
+      "vi": "sự nhầm lẫn",
+      "emoji": "🔀",
+      "example": "Excuse me, I think there's been a mix-up.",
+      "exampleVi": "Xin lỗi, hình như có chút nhầm lẫn rồi."
+    },
+    {
+      "id": "w-order",
+      "word": "order",
+      "ipa": "/ˈɔːrdər/",
+      "pos": "v",
+      "vi": "gọi món",
+      "emoji": "📋",
+      "example": "I didn't order this dish.",
+      "exampleVi": "Mình không có gọi món này."
+    },
+    {
+      "id": "w-lukewarm",
+      "word": "lukewarm",
+      "ipa": "/ˌluːkˈwɔːrm/",
+      "pos": "adj",
+      "vi": "nguội / âm ấm",
+      "emoji": "🥣",
+      "example": "Sorry, my soup came out lukewarm.",
+      "exampleVi": "Xin lỗi, súp của mình bị nguội rồi."
+    },
+    {
+      "id": "w-cilantro",
+      "word": "cilantro",
+      "ipa": "/sɪˈlæntroʊ/",
+      "pos": "n",
+      "vi": "rau mùi / ngò rí",
+      "emoji": "🌿",
+      "example": "I asked for no cilantro.",
+      "exampleVi": "Lúc nãy mình có dặn không bỏ ngò."
+    },
+    {
+      "id": "w-swap",
+      "word": "swap",
+      "ipa": "/swɑːp/",
+      "pos": "v",
+      "vi": "đổi (lấy món khác)",
+      "emoji": "🔄",
+      "example": "Could we swap this for something else?",
+      "exampleVi": "Mình đổi món này sang món khác được không?"
+    },
+    {
+      "id": "w-fix",
+      "word": "fix",
+      "ipa": "/fɪks/",
+      "pos": "v",
+      "vi": "sửa / xử lý lại",
+      "emoji": "🛠️",
+      "example": "I'm so sorry about that. Let me fix it.",
+      "exampleVi": "Em xin lỗi nhiều ạ. Để em đổi lại ngay."
+    },
+    {
+      "id": "w-on-the-house",
+      "word": "on the house",
+      "ipa": "/ɒn ðə haʊs/",
+      "pos": "phr",
+      "vi": "quán mời / miễn phí",
+      "emoji": "🎁",
+      "example": "It's on the house tonight.",
+      "exampleVi": "Món này tối nay quán mời nhé."
+    },
+    {
+      "id": "w-no-worries",
+      "word": "no worries",
+      "ipa": "/noʊ ˈwɜːriz/",
+      "pos": "phr",
+      "vi": "không sao đâu",
+      "emoji": "😌",
+      "example": "No worries, thanks for sorting it out.",
+      "exampleVi": "Không sao đâu, cảm ơn bạn đã xử lý giúp nhé."
+    }
+  ]
+}
