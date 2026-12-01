@@ -27,8 +27,12 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,json}'], // decks + videos JSON cached for offline
+        globPatterns: ['**/*.{js,css,html,svg,png,json,woff2}'], // decks + videos JSON cached for offline
         navigateFallback: 'index.html',
+        clientsClaim: true,
+        skipWaiting: true,
+        cleanupOutdatedCaches: true,
+        importScripts: ['push-sw.js'], // Web Push handlers (public/push-sw.js)
       },
     }),
   ],
