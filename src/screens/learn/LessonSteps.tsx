@@ -40,7 +40,7 @@ function MascotFeedback({ ok, line }: { ok: boolean; line: string }) {
 }
 
 /* Step A: Nghe & hiểu */
-export function StepListen({ phrase, onNext }: { phrase: Phrase; onNext: () => void }) {
+export function StepListen({ phrase, onNext, onSkip }: { phrase: Phrase; onNext: () => void; onSkip?: () => void }) {
   const [selectedChunk, setSelectedChunk] = useState<Chunk | null>(null)
   const [played, setPlayed] = useState(false)
   const segments = useMemo(() => segmentChunks(phrase.en, phrase.chunks), [phrase])
@@ -146,6 +146,11 @@ export function StepListen({ phrase, onNext }: { phrase: Phrase; onNext: () => v
         <button type="button" className="btn primary block" onClick={onNext}>
           Tiếp: Nói theo →
         </button>
+        {onSkip && (
+          <button type="button" className="btn ghost block" onClick={onSkip}>
+            ✅ Câu này nói được rồi, bỏ qua
+          </button>
+        )}
       </div>
     </>
   )

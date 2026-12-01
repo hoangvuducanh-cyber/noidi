@@ -56,6 +56,7 @@ export interface Card {
   level: number         // 0 new .. 5
   due: number           // epoch ms
   reviewedAt?: number   // last graded review
+  known?: boolean       // user said "đã thuộc" and skipped learning it
   wrong: number
   spokenDays: string[]  // distinct days the user said it right on their own
   note?: string

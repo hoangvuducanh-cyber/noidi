@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DAY, HOUR, dueQueue, grade, isDue, isSpeakable, levelCounts, markSpoken, newCard, nextGolden, untilText } from './srs'
+import { DAY, HOUR, KNOWN_WAIT, markKnown, unmarkKnown, dueQueue, grade, isDue, isSpeakable, levelCounts, markSpoken, newCard, nextGolden, untilText } from './srs'
 import { diff, sameSentence, toTiles, words } from './text'
 import { streak } from './streak'
 
@@ -34,6 +34,15 @@ describe('srs (thời điểm vàng)', () => {
     expect(levelCounts([{ ...c, level: 1 }, { ...c, level: 5 }, { ...c, level: 5 }, c])).toEqual([1, 0, 0, 0, 2])
     expect(untilText(2 * HOUR + 15 * 60_000, 0)).toBe('2 giờ 15 phút')
     expect(untilText(3 * DAY, 0)).toBe('3 ngày')
+  })
+  it('đã thuộc: top level, out of reviews for 60 days; a miss later clears the flag; undo resets', () => {
+    const k = markKnown(c, 0)
+    expect(k).toMatchObject({ level: 5, known: true, due: KNOWN_WAIT })
+    expect(isDue(k, KNOWN_WAIT - 1)).toBe(false)
+    const miss = grade(k, false, KNOWN_WAIT)
+    expect(miss.level).toBe(3); expect(miss.known).toBeUndefined()
+    expect(grade(k, true, KNOWN_WAIT).known).toBe(true)
+    expect(unmarkKnown(k, 9)).toMatchObject({ level: 0, known: undefined, due: 9 })
   })
   it('speakable needs 3 distinct days', () => {
     let x = markSpoken(c, 'd1'); x = markSpoken(x, 'd1'); x = markSpoken(x, 'd2')

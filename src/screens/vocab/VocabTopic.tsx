@@ -5,9 +5,11 @@ import { Mascot } from '../../core/Mascot'
 import { loadDeckIndex, loadVocab } from '../../core/content'
 import { db } from '../../core/db'
 import { speak } from '../../core/speech'
-import type { Card, SituationMeta, VocabSet } from '../../core/types'
+import type { Card, SituationMeta, VocabSet, Word } from '../../core/types'
+import { markKnown, unmarkKnown } from '../../core/srs'
+import { sfx } from '../../core/fx'
 import { LevelDots } from './VocabWidgets'
-import { isWordCard } from './vocabHelpers'
+import { isWordCard, wordCard } from './vocabHelpers'
 
 export default function VocabTopic() {
   const { situationId = '' } = useParams()
@@ -55,6 +57,12 @@ export default function VocabTopic() {
     [words, cardById],
   )
   const newCount = words.length - learnedCount
+
+  async function toggleKnown(w: Word, card?: Card) {
+    const base = card ?? (await wordCard(w, situationId))
+    await db.cards.put(card?.known ? unmarkKnown(base) : markKnown(base))
+    sfx.flip()
+  }
 
   return (
     <main className="page full stack" style={{ gap: 14 }}>
@@ -141,10 +149,22 @@ export default function VocabTopic() {
                     </div>
                     <div className="mv-word-ipa">{w.ipa}</div>
                     <div style={{ fontWeight: 600 }}>{w.vi}</div>
-                    <div style={{ marginTop: 2 }}>
+                    <div className="row" style={{ marginTop: 2, gap: 8 }}>
                       <LevelDots level={lv} />
+                      {card?.known && <span className="tag">✅ Đã thuộc</span>}
                     </div>
                   </div>
+                  {(lv === 0 || card?.known) && (
+                    <button
+                      type="button"
+                      className={`chip ${card?.known ? 'on' : ''}`}
+                      aria-pressed={!!card?.known}
+                      aria-label={card?.known ? `Bỏ đánh dấu đã thuộc ${w.word}` : `Đánh dấu đã thuộc ${w.word}`}
+                      onClick={() => void toggleKnown(w, card)}
+                    >
+                      {card?.known ? '↩︎' : '✓ Thuộc'}
+                    </button>
+                  )}
                   <button
                     type="button"
                     className="icon-btn"

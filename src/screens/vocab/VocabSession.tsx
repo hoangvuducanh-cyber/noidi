@@ -3,10 +3,10 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { Mascot, mascotLine, type Mood } from '../../core/Mascot'
 import { checkSpeech, type SpeakCheck } from '../../core/ai'
 import { loadDeckIndex, loadVocab } from '../../core/content'
-import { bump, db, getSettings, saveCard } from '../../core/db'
+import { bump, db, getSettings } from '../../core/db'
 import { Confetti, sfx } from '../../core/fx'
 import { speak } from '../../core/speech'
-import { grade, newCard } from '../../core/srs'
+import { grade, markKnown } from '../../core/srs'
 import type { Card, SituationMeta, VocabSet, Word } from '../../core/types'
 import SpeakInput, { type SpeakSubmission } from '../learn/SpeakInput'
 import WordMarks from '../learn/WordMarks'
@@ -17,6 +17,7 @@ import {
   checkWordBlank,
   isWordCard,
   makeWordBlank,
+  wordCard,
 } from './vocabHelpers'
 
 type StepIndex = 0 | 1 | 2 | 3 | 4
@@ -59,6 +60,7 @@ export default function VocabSession() {
   const [combo, setCombo] = useState(0)
   const [mistakes, setMistakes] = useState(0)
   const [learnedWords, setLearnedWords] = useState<Word[]>([])
+  const [skippedWords, setSkippedWords] = useState<Word[]>([])
   const [savingWord, setSavingWord] = useState(false)
   const [confirmClose, setConfirmClose] = useState(false)
   const [done, setDone] = useState(false)
@@ -211,53 +213,45 @@ export default function VocabSession() {
     if (!word || savingWord) return
     setSavingWord(true)
     try {
-      const fresh = newCard({
-        id: word.id,
-        kind: 'word',
-        en: word.word,
-        vi: word.vi,
-        ipa: word.ipa,
-        pos: word.pos,
-        emoji: word.emoji,
-        example: word.example,
-        exampleVi: word.exampleVi,
-        source: 'vocab',
-        situationId,
-      })
-      await saveCard(fresh)
-      const stored = (await db.cards.get(word.id)) ?? fresh
-      const merged: Card = {
-        ...stored,
-        kind: 'word',
-        en: word.word,
-        vi: word.vi,
-        ipa: word.ipa,
-        pos: word.pos,
-        emoji: word.emoji,
-        example: word.example,
-        exampleVi: word.exampleVi,
-        situationId: stored.situationId ?? situationId,
-      }
+      const merged = await wordCard(word, situationId)
       const graded = grade(merged, stepDOk)
       await db.cards.put(graded)
       await bump({ learned: 1, xp: 5 })
 
       setLearnedWords(prev => [...prev, word])
-
-      if (wordIdx + 1 < queue.length) {
-        setWordIdx(i => i + 1)
-        setStep(0)
-        setFlipped(false)
-        setTyped('')
-        setStepDOk(true)
-        setOutcome(null)
-        setSpeakError(null)
-      } else {
-        setFinishLine(mascotLine(mistakes === 0 ? 'perfect' : 'done'))
-        setDone(true)
-      }
+      nextWord()
     } finally {
       setSavingWord(false)
+    }
+  }
+
+  /** "Đã thuộc, bỏ qua" like MochiVocab: no drills, straight to the top level. */
+  async function skipKnownWord() {
+    if (!word || savingWord) return
+    setSavingWord(true)
+    try {
+      await db.cards.put(markKnown(await wordCard(word, situationId)))
+      await bump({ xp: 1 })
+      sfx.flip()
+      setSkippedWords(prev => [...prev, word])
+      nextWord()
+    } finally {
+      setSavingWord(false)
+    }
+  }
+
+  function nextWord() {
+    if (wordIdx + 1 < queue.length) {
+      setWordIdx(i => i + 1)
+      setStep(0)
+      setFlipped(false)
+      setTyped('')
+      setStepDOk(true)
+      setOutcome(null)
+      setSpeakError(null)
+    } else {
+      setFinishLine(mascotLine(mistakes === 0 ? 'perfect' : 'done'))
+      setDone(true)
     }
   }
 
@@ -371,11 +365,16 @@ export default function VocabSession() {
               <span className="mv-level-pill" style={{ background: 'var(--good-soft)', borderColor: 'var(--good)' }}>
                 🧠 {learnedWords.length} từ mới
               </span>
+              {skippedWords.length > 0 && (
+                <span className="mv-level-pill" style={{ background: 'var(--accent-soft)', borderColor: 'var(--accent)' }}>
+                  ✅ {skippedWords.length} từ đã thuộc
+                </span>
+              )}
             </div>
           </div>
 
           <div className="stack" style={{ gap: 8 }}>
-            <h3 style={{ margin: '4px 0' }}>Từ vừa học</h3>
+            {learnedWords.length > 0 && <h3 style={{ margin: '4px 0' }}>Từ vừa học</h3>}
             {learnedWords.map(w => (
               <div key={w.id} className="mv-word-row">
                 <span className="mv-word-emoji" aria-hidden>
@@ -741,13 +740,23 @@ export default function VocabSession() {
       {step === 0 && (
         <div className="nd-session-foot">
           {!flipped ? (
-            <button type="button" className="btn sun block" onClick={handleFlip}>
-              🔄 Lật thẻ xem nghĩa
-            </button>
+            <div className="stack" style={{ gap: 8 }}>
+              <button type="button" className="btn sun block" onClick={handleFlip}>
+                🔄 Lật thẻ xem nghĩa
+              </button>
+              <button type="button" className="btn ghost block" disabled={savingWord} onClick={() => void skipKnownWord()}>
+                ✅ Đã thuộc, bỏ qua
+              </button>
+            </div>
           ) : (
-            <button type="button" className="btn good block" onClick={advanceStep}>
-              Nhớ rồi, luyện thôi! →
-            </button>
+            <div className="stack" style={{ gap: 8 }}>
+              <button type="button" className="btn good block" onClick={advanceStep}>
+                Luyện từ này →
+              </button>
+              <button type="button" className="btn ghost block" disabled={savingWord} onClick={() => void skipKnownWord()}>
+                ✅ Đã thuộc, bỏ qua
+              </button>
+            </div>
           )}
         </div>
       )}

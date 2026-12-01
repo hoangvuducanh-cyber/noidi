@@ -10,13 +10,24 @@ export const DAY = 24 * HOUR
 export const LEVEL_WAIT = [4 * HOUR, 1 * DAY, 3 * DAY, 7 * DAY, 21 * DAY] // wait after reaching level 1..5
 export const MAX_LEVEL = LEVEL_WAIT.length
 const MAX_WAIT = 180 * DAY
+export const KNOWN_WAIT = 60 * DAY // "đã thuộc" items get one light check after 2 months
 
 export function grade(card: Card, ok: boolean, now = Date.now()): Card {
   const level = ok ? Math.min(card.level + 1, MAX_LEVEL) : Math.max(1, card.level - 2)
   let wait = LEVEL_WAIT[level - 1]
   // Mastered and right again: double the wait actually survived since the last review.
   if (ok && card.level === MAX_LEVEL && card.reviewedAt != null) wait = Math.min(MAX_WAIT, Math.max(wait, (now - card.reviewedAt) * 2))
-  return { ...card, level, due: now + wait, reviewedAt: now, wrong: card.wrong + (ok ? 0 : 1), updatedAt: now }
+  return { ...card, level, due: now + wait, reviewedAt: now, wrong: card.wrong + (ok ? 0 : 1), known: ok ? card.known : undefined, updatedAt: now }
+}
+
+/** "Đã thuộc, bỏ qua" (MochiVocab): jump to the top level and stay out of reviews for a long time. */
+export function markKnown(card: Card, now = Date.now()): Card {
+  return { ...card, level: MAX_LEVEL, known: true, due: now + KNOWN_WAIT, reviewedAt: now, updatedAt: now }
+}
+
+/** Undo "đã thuộc": back to a fresh, unlearned item. */
+export function unmarkKnown(card: Card, now = Date.now()): Card {
+  return { ...card, level: 0, known: undefined, due: now, reviewedAt: undefined, updatedAt: now }
 }
 
 export const isDue = (c: Card, now = Date.now()) => c.level > 0 && c.due <= now

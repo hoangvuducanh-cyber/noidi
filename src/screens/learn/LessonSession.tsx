@@ -5,7 +5,7 @@ import { bump, db, getSettings, saveCard } from '../../core/db'
 import { Confetti, sfx } from '../../core/fx'
 import { Mascot } from '../../core/Mascot'
 import { speak } from '../../core/speech'
-import { grade, markSpoken, newCard } from '../../core/srs'
+import { grade, markKnown, markSpoken, newCard } from '../../core/srs'
 import { today } from '../../core/text'
 import type { Phrase, Situation } from '../../core/types'
 import { segmentChunks } from './lessonHelpers'
@@ -322,6 +322,22 @@ export default function LessonSession() {
     }
   }
 
+  /** "Đã thuộc, bỏ qua" (MochiVocab): mark it known without the drills. */
+  async function skipKnownPhrase() {
+    const base = newCard({ id: currentPhrase.id, en: currentPhrase.en, vi: currentPhrase.vi, source: 'lesson', situationId: situation!.id })
+    await saveCard(base)
+    await db.cards.put(markKnown((await db.cards.get(currentPhrase.id)) ?? base))
+    await bump({ xp: 1 })
+    if (phraseIdx + 1 < phrases.length) {
+      setPhraseIdx(i => i + 1)
+      setStepIdx(0)
+      setPendingOkE(false)
+      void speak(phrases[phraseIdx + 1].en, 1)
+    } else {
+      setDone(true)
+    }
+  }
+
   function advanceFromStep(nextStepIndex: number) {
     const nextStep = steps[nextStepIndex]
     setStepIdx(nextStepIndex)
@@ -377,6 +393,7 @@ export default function LessonSession() {
           key={`${currentPhrase.id}-listen`}
           phrase={currentPhrase}
           onNext={() => advanceFromStep(1)}
+          onSkip={() => void skipKnownPhrase()}
         />
       )}
       {currentStep === 'shadow' && (

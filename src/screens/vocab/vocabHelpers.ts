@@ -330,3 +330,14 @@ export const POS_LABEL: Record<string, string> = {
   interj: 'thán từ',
   det: 'hạn định từ',
 }
+
+/** The stored card for a word: existing progress kept, word fields refreshed from content. */
+export async function wordCard(word: Word, situationId: string): Promise<Card> {
+  const { db } = await import('../../core/db')
+  const { newCard } = await import('../../core/srs')
+  const stored = await db.cards.get(word.id)
+  const fields = { kind: 'word' as const, en: word.word, vi: word.vi, ipa: word.ipa, pos: word.pos, emoji: word.emoji, example: word.example, exampleVi: word.exampleVi }
+  return stored
+    ? { ...stored, ...fields, situationId: stored.situationId ?? situationId }
+    : newCard({ id: word.id, ...fields, source: 'vocab', situationId })
+}
