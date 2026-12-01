@@ -1,20 +1,27 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Mascot, mascotLine, type Mood } from '../../core/Mascot'
 import { checkSpeech, type SpeakCheck } from '../../core/ai'
 import { bump, db } from '../../core/db'
 import { Confetti, sfx } from '../../core/fx'
 import { speak } from '../../core/speech'
-import { grade, isDue, isSpeakable, markSpoken } from '../../core/srs'
+import { MAX_LEVEL, dueQueue, grade, isSpeakable, markSpoken, nextGolden } from '../../core/srs'
 import { sameSentence, today } from '../../core/text'
 import type { Card } from '../../core/types'
+import '../golden/golden.css'
+import GoldenCard from '../golden/GoldenCard'
+import LevelChart from '../golden/LevelChart'
+import {
+  formatLevelChange,
+  formatNextGoldenLine,
+  sliceReviewQueue,
+} from '../golden/goldenHelpers'
 import '../vocab/vocab.css'
 import { ComboBadge, HighlightedSentence, XpCountUp } from '../vocab/VocabWidgets'
 import {
   POS_LABEL,
   buildReviewWordChoices,
   checkWordBlank,
-  computeLevelBuckets,
   isWordCard,
   makeWordBlank,
   pickWordReviewMode,
@@ -28,7 +35,10 @@ interface Outcome {
   speakResult?: SpeakCheck
   pickedText?: string
   becameSpeakable?: boolean
+  prevLevel: number
   newLevel: number
+  nextDue: number
+  gradedAt: number
   mood: Mood
   line: string
 }
@@ -53,20 +63,48 @@ export default function ReviewSession() {
   const [reviewedCount, setReviewedCount] = useState(0)
   const [goodCount, setGoodCount] = useState(0)
   const [newSpeakable, setNewSpeakable] = useState(0)
-  const [reviewedLevels, setReviewedLevels] = useState<number[]>([])
+  const [beforeCards, setBeforeCards] = useState<Card[]>([])
+  const [afterCards, setAfterCards] = useState<Card[]>([])
   const [done, setDone] = useState(false)
   const [finishLine, setFinishLine] = useState('')
+  const [endNow, setEndNow] = useState(() => Date.now())
   const doneSoundPlayed = useRef(false)
+
+  const applyBatch = useCallback((cards: Card[]) => {
+    setAllCards(cards)
+    const { batch } = sliceReviewQueue(cards)
+    setQueue(batch)
+    setIdx(0)
+    setOutcome(null)
+    setError(null)
+    setTypedAnswer('')
+    setQuietTyping(false)
+    setCombo(0)
+    setReviewedCount(0)
+    setGoodCount(0)
+    setNewSpeakable(0)
+    setBeforeCards([])
+    setAfterCards([])
+    setDone(false)
+    doneSoundPlayed.current = false
+  }, [])
+
+  const loadNextBatch = useCallback(async () => {
+    setLoading(true)
+    try {
+      const cards = await db.cards.toArray()
+      applyBatch(cards)
+    } finally {
+      setLoading(false)
+    }
+  }, [applyBatch])
 
   useEffect(() => {
     let active = true
     db.cards
       .toArray()
       .then(cards => {
-        if (!active) return
-        setAllCards(cards)
-        const due = cards.filter(c => isDue(c)).sort((a, b) => a.due - b.due)
-        setQueue(due)
+        if (active) applyBatch(cards)
       })
       .finally(() => {
         if (active) setLoading(false)
@@ -74,7 +112,13 @@ export default function ReviewSession() {
     return () => {
       active = false
     }
-  }, [])
+  }, [applyBatch])
+
+  useEffect(() => {
+    if (!done) return
+    const id = window.setInterval(() => setEndNow(Date.now()), 30_000)
+    return () => window.clearInterval(id)
+  }, [done])
 
   const card = queue[idx]
   const cardIsWord = card ? isWordCard(card) : false
@@ -130,8 +174,10 @@ export default function ReviewSession() {
     extra?: { speakResult?: SpeakCheck; pickedText?: string },
   ) {
     if (!card || outcome) return
+    const now = Date.now()
+    const prevLevel = card.level
     const wasSpeakable = isSpeakable(card)
-    let updated = grade(card, ok)
+    let updated = grade(card, ok, now)
     const spokeRight = ok && viaVoice && !isWordCard(card)
     if (spokeRight) {
       updated = markSpoken(updated, today())
@@ -142,7 +188,8 @@ export default function ReviewSession() {
 
     let mood: Mood
     if (ok) {
-      sfx.correct()
+      if (updated.level === MAX_LEVEL && prevLevel < MAX_LEVEL) sfx.levelUp()
+      else sfx.correct()
       const nextCombo = combo + 1
       setCombo(nextCombo)
       mood = nextCombo >= 3 ? 'streak' : 'correct'
@@ -152,14 +199,19 @@ export default function ReviewSession() {
       mood = 'wrong'
     }
 
+    setAllCards(prev => prev.map(c => (c.id === updated.id ? updated : c)))
     setReviewedCount(n => n + 1)
     if (ok) setGoodCount(n => n + 1)
     if (becameSpeakable) setNewSpeakable(n => n + 1)
-    setReviewedLevels(prev => [...prev, updated.level])
+    setBeforeCards(prev => [...prev, card])
+    setAfterCards(prev => [...prev, updated])
     setOutcome({
       ok,
       becameSpeakable,
+      prevLevel,
       newLevel: updated.level,
+      nextDue: updated.due,
+      gradedAt: now,
       mood,
       line: mascotLine(mood),
       ...extra,
@@ -210,6 +262,7 @@ export default function ReviewSession() {
       setQuietTyping(false)
     } else {
       setFinishLine(mascotLine(reviewedCount > 0 && goodCount === reviewedCount ? 'perfect' : 'done'))
+      setEndNow(Date.now())
       setDone(true)
     }
   }
@@ -227,6 +280,7 @@ export default function ReviewSession() {
   }
 
   if (queue.length === 0) {
+    const hasUpcoming = nextGolden(allCards) !== null
     return (
       <main className="nd-session">
         <div className="nd-session-top">
@@ -237,18 +291,24 @@ export default function ReviewSession() {
         </div>
 
         <div className="nd-session-body">
-          <div className="card stack" style={{ textAlign: 'center', gap: 14 }}>
-            <Mascot mood="empty" size={82} line="Chưa có thẻ nào đến giờ ôn! Đi học thêm từ mới đi nha 👀" />
-            <h2 style={{ margin: 0 }}>Chưa có thẻ nào đến lúc ôn!</h2>
-            <p className="muted" style={{ margin: 0 }}>
-              Học thêm vài từ hoặc câu mới rồi quay lại đúng thời điểm vàng để nhớ siêu lâu nhé.
-            </p>
+          <div className="card stack" style={{ gap: 14 }}>
+            <Mascot
+              mood={hasUpcoming ? 'done' : 'empty'}
+              size={82}
+              line={
+                hasUpcoming
+                  ? 'Giỏi lắm! Chưa có thẻ nào cần ôn lúc này, nghỉ ngơi chờ giờ vàng tiếp theo nha 🎉'
+                  : 'Chưa có thẻ nào đến giờ ôn! Đi học thêm từ mới đi nha 👀'
+              }
+            />
           </div>
+
+          <GoldenCard cards={allCards} hideAction />
         </div>
 
         <div className="nd-session-foot">
           <button type="button" className="btn sun block" onClick={() => navigate('/vocab')}>
-            🧠 Học từ vựng mới
+            🧠 Học từ mới
           </button>
           <button type="button" className="btn primary block" onClick={() => navigate('/learn')}>
             💬 Học câu mới
@@ -262,9 +322,9 @@ export default function ReviewSession() {
   }
 
   if (done) {
-    const levelBuckets = computeLevelBuckets(reviewedLevels)
-    const maxBucket = Math.max(1, ...levelBuckets)
     const finishMood: Mood = reviewedCount > 0 && goodCount === reviewedCount ? 'perfect' : 'done'
+    const remainingDue = dueQueue(allCards, endNow).length
+    const upcoming = nextGolden(allCards, endNow)
 
     return (
       <main className="nd-session">
@@ -297,30 +357,29 @@ export default function ReviewSession() {
             </div>
           </div>
 
-          <section className="mv-level-chart" aria-label="Cấp độ ghi nhớ sau buổi ôn">
-            <div className="row" style={{ justifyContent: 'space-between' }}>
-              <h3 style={{ margin: 0 }}>Cấp độ ghi nhớ (1–5)</h3>
-              <span className="small muted">Sau buổi ôn này</span>
+          <LevelChart
+            cards={afterCards}
+            previousCards={beforeCards}
+            title="Cấp độ ghi nhớ (Trước → Sau)"
+          />
+
+          <div className="gn-next-banner" role="status">
+            <span style={{ fontSize: 28, lineHeight: 1 }} aria-hidden>
+              ⏰
+            </span>
+            <div className="grow stack" style={{ gap: 2 }}>
+              <strong className="display" style={{ fontSize: '0.98rem' }}>
+                {upcoming
+                  ? formatNextGoldenLine(upcoming.at, upcoming.count, endNow)
+                  : 'Thời điểm vàng tiếp theo: học thêm thẻ để lên lịch nhé!'}
+              </strong>
+              {remainingDue > 0 && (
+                <span className="small muted">
+                  Vẫn còn {remainingDue} thẻ đang chờ ôn ngay lúc này.
+                </span>
+              )}
             </div>
-            <div className="mv-bars">
-              {levelBuckets.map((count, i) => {
-                const lv = i + 1
-                const pctHeight = count === 0 ? 6 : Math.max(18, Math.round((count / maxBucket) * 100))
-                return (
-                  <div key={lv} className="mv-bar-col">
-                    <span className="mv-bar-count">{count}</span>
-                    <div className="mv-bar-track">
-                      <div
-                        className={`mv-bar-fill lv-${lv}`}
-                        style={{ height: `${pctHeight}%`, opacity: count === 0 ? 0.25 : 1 }}
-                      />
-                    </div>
-                    <span className="mv-bar-label">Cấp {lv}</span>
-                  </div>
-                )
-              })}
-            </div>
-          </section>
+          </div>
 
           {newSpeakable > 0 && (
             <div className="nd-feedback good" style={{ textAlign: 'center' }}>
@@ -330,6 +389,11 @@ export default function ReviewSession() {
         </div>
 
         <div className="nd-session-foot">
+          {remainingDue > 0 && (
+            <button type="button" className="btn primary block" onClick={() => void loadNextBatch()}>
+              ⏰ Ôn tiếp {remainingDue} thẻ
+            </button>
+          )}
           <button type="button" className="btn sun block" onClick={() => navigate('/')}>
             Về trang chủ
           </button>
@@ -717,6 +781,15 @@ export default function ReviewSession() {
             className={`nd-feedback ${outcome.ok ? 'good mv-flash-good' : 'bad mv-shake'}`}
             role="status"
           >
+            <span className={`gn-level-pill ${outcome.ok ? 'up' : 'down'}`}>
+              <span aria-hidden>{outcome.ok ? '⬆' : '⬇'}</span>
+              {formatLevelChange(
+                outcome.prevLevel,
+                outcome.newLevel,
+                outcome.nextDue,
+                outcome.gradedAt,
+              )}
+            </span>
             <Mascot mood={outcome.mood} size={52} line={outcome.line} />
             {outcome.becameSpeakable && (
               <span className="small" style={{ fontWeight: 700 }}>

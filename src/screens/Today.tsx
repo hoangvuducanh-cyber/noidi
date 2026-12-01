@@ -12,6 +12,8 @@ import './learn/learn.css'
 import './vocab/vocab.css'
 import { CATEGORY_EMOJI, CATEGORY_ORDER, categoryLabel, greetingByHour } from './learn/categories'
 import { pickNextSituation } from './learn/lessonHelpers'
+import GoldenCard from './golden/GoldenCard'
+import LevelChart from './golden/LevelChart'
 import { ProgressRing } from './vocab/VocabWidgets'
 import {
   getLast7Days,
@@ -266,13 +268,34 @@ export default function Today() {
       {/* Hero with greeting, Mascot, and primary CTA */}
       <section className="mv-today-hero">
         <div className="row" style={{ justifyContent: 'space-between' }}>
-          <h1 style={{ margin: 0, fontSize: '1.35rem', color: '#fff' }}>{greeting}</h1>
-          <span
-            className="mv-level-pill"
-            style={{ background: 'rgb(255 255 255 / 0.2)', borderColor: 'transparent', color: '#fff' }}
-          >
-            ⚡ {todayXp} XP
-          </span>
+          <h1 style={{ margin: 0, fontSize: '1.35rem', color: '#fff', minWidth: 0 }}>{greeting}</h1>
+          <div className="row" style={{ gap: 8, flexShrink: 0 }}>
+            <span
+              className="mv-level-pill"
+              style={{
+                background: 'rgb(255 255 255 / 0.2)',
+                borderColor: 'transparent',
+                color: '#fff',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              ⚡ {todayXp} XP
+            </span>
+            <button
+              type="button"
+              className="icon-btn"
+              aria-label="Cài đặt"
+              onClick={() => navigate('/settings')}
+              style={{
+                flexShrink: 0,
+                background: 'rgb(255 255 255 / 0.2)',
+                borderColor: 'rgb(255 255 255 / 0.38)',
+                color: '#fff',
+              }}
+            >
+              ⚙️
+            </button>
+          </div>
         </div>
 
         <Mascot mood={heroMood} size={78} line={heroLine} />
@@ -290,6 +313,9 @@ export default function Today() {
           </button>
         </div>
       </section>
+
+      {/* Golden time review card */}
+      <GoldenCard cards={allCards} />
 
       {/* Streak card with fire mascot & 7 day dots */}
       <section className="mv-streak-card" aria-label="Chuỗi ngày học liên tiếp">
@@ -406,6 +432,9 @@ export default function Today() {
           </span>
         </button>
       </section>
+
+      {/* 5-level memory chart with All / Words / Sentences filter */}
+      <LevelChart cards={allCards} showFilter title="Cấp độ ghi nhớ" />
 
       {/* Link card to Sổ tay (/notebook) */}
       <button
