@@ -108,11 +108,15 @@ p { margin: 0 0 .6em; }
 }
 .dock a { flex: 1; height: 100%; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
   border-radius: 999px; color: #aab3c2; text-decoration: none; font-size: 10.5px; font-weight: 600; transition: background .2s, color .2s; }
-.dock a .ico { font-size: 19px; line-height: 1; }
+.dock a .ico { font-size: 19px; line-height: 1; display: grid; place-items: center; }
+.dock .ico img { width: 24px; height: 24px; object-fit: contain; display: block; transition: transform .18s ease-out, filter .18s ease-out; }
 .dock a.active { background: var(--t-gold); color: var(--t-gold-ink); }
+.dock a.active .ico img { transform: scale(1.1); filter: drop-shadow(0 0 6px rgb(245 183 49 / .65)); }
 .dock a.mic { flex: 0 0 auto; width: 52px; height: 52px; margin: 0 2px; background: var(--accent); color: #fff; }
 .dock a.mic .ico { font-size: 22px; }
+.dock a.mic .ico img { width: 28px; height: 28px; }
 .dock a.mic.active { background: #a78bfa; color: #1e1236; }
+@media (prefers-reduced-motion: reduce) { .dock .ico img { transition: none; } }
 .dock .badge { position: absolute; transform: translate(12px, -12px); min-width: 17px; height: 17px; padding: 0 4px; border-radius: 99px;
   background: var(--bad); color: #fff; font-size: 10px; font-weight: 700; display: grid; place-items: center; }
 .dock a { position: relative; }

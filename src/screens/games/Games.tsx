@@ -140,7 +140,7 @@ function GamePicker() {
       <section className="gm-hero">
         <div>
           <h2 style={{ color: '#fff', margin: '0 0 4px', fontSize: 19 }}>Đêm phố lên đèn</h2>
-          <p>Chọn quán cà phê giờ cao điểm hay ra bến cảng câu đèn cùng Mướp &amp; Cún.</p>
+          <p>Chọn quán cà phê giờ cao điểm hay ra bến cảng câu đèn cùng Tiểu Vân &amp; Sư phụ Hạc.</p>
         </div>
         <div className="gm-hero-mascots" aria-hidden>
           <img src={mascotSrc('cat')} width={48} height={48} alt="" draggable={false} />

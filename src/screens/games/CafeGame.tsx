@@ -571,7 +571,7 @@ export default function CafeGame() {
           <h1 style={{ margin: 0, fontSize: 20 }}>Quán cà phê giờ cao điểm</h1>
         </div>
         <div className="card gm-empty">
-          <Mascot mood="thinking" size={64} line="Mướp đang pha cà phê, chờ xíu nha…" />
+          <Mascot mood="thinking" size={64} line="Tiểu Vân đang pha cà phê, chờ xíu nha…" />
         </div>
       </main>
     )
@@ -588,7 +588,7 @@ export default function CafeGame() {
         <div className="card gm-empty">
           <Mascot mood="empty" size={76} line="Quán cần ít nhất 4 từ để mở ca!" />
           <h2>Học thêm vài từ trước nhé</h2>
-          <p className="small">Bộ từ hiện tại mới có {pool.length} từ. Học thêm vài từ rồi quay lại phá đảo cùng Mướp nha.</p>
+          <p className="small">Bộ từ hiện tại mới có {pool.length} từ. Học thêm vài từ rồi quay lại phá đảo cùng Tiểu Vân nha.</p>
           <Link to="/vocab" className="btn primary">Đi học từ vựng</Link>
         </div>
       </main>
@@ -767,7 +767,7 @@ export default function CafeGame() {
               src={mascotSrc(baristaArt)}
               width={44}
               height={44}
-              alt="Mướp pha chế"
+              alt="Tiểu Vân pha chế"
               draggable={false}
             />
             <span className="gm-counter-hint">

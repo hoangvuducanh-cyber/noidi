@@ -14,11 +14,11 @@ import Library from './screens/Library'
 
 // `match` = first path segments that light the item up.
 const DOCK = [
-  { to: '/', ico: '🏠', label: 'Hôm nay', match: [''] },
-  { to: '/review', ico: '⏰', label: 'Ôn vàng', match: ['review'] },
-  { to: '/talk', ico: '🎙️', label: 'Nói', match: ['talk'], mic: true },
-  { to: '/library', ico: '📚', label: 'Thư viện', match: ['library', 'vocab', 'learn', 'listen'] },
-  { to: '/notebook', ico: '📒', label: 'Sổ tay', match: ['notebook'] },
+  { to: '/', ico: 'home', label: 'Hôm nay', match: [''] },
+  { to: '/review', ico: 'review', label: 'Ôn vàng', match: ['review'] },
+  { to: '/talk', ico: 'mic', label: 'Nói', match: ['talk'], mic: true },
+  { to: '/library', ico: 'library', label: 'Thư viện', match: ['library', 'vocab', 'learn', 'listen'] },
+  { to: '/notebook', ico: 'notebook', label: 'Sổ tay', match: ['notebook'] },
 ]
 
 function Dock() {
@@ -31,9 +31,12 @@ function Dock() {
     <nav className="dock" aria-label="Điều hướng chính">
       {DOCK.map(t => {
         const active = t.match.includes(parts[0] ?? '')
+        const size = t.mic ? 28 : 24
         return (
           <Link key={t.to} to={t.to} className={`${active ? 'active' : ''} ${t.mic ? 'mic' : ''}`} aria-current={active ? 'page' : undefined} aria-label={t.label}>
-            <span className="ico" aria-hidden>{t.ico}</span>
+            <span className="ico" aria-hidden>
+              <img src={`${import.meta.env.BASE_URL}icons/${t.ico}.png`} alt="" width={size} height={size} draggable={false} />
+            </span>
             {!t.mic && t.label}
             {t.to === '/review' && due > 0 && <span className="badge">{due > 99 ? '99+' : due}</span>}
           </Link>
