@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useNavigate } from 'react-router-dom'
-import { Mascot, mascotLine } from '../../core/Mascot'
+import { mascotLine, mascotSrc } from '../../core/Mascot'
 import { loadDeckIndex, loadVocab } from '../../core/content'
 import { db } from '../../core/db'
 import type { Card, SituationMeta, VocabSet } from '../../core/types'
 import GoldenCard from '../golden/GoldenCard'
 import LevelChart from '../golden/LevelChart'
+import HeroScene from '../home/HeroScene'
+import { categoryTile } from '../learn/categories'
 import { ProgressRing } from './VocabWidgets'
 import { getLevelInfo, isWordCard } from './vocabHelpers'
 
@@ -59,33 +61,49 @@ export default function VocabHome() {
 
   return (
     <main className="page stack" style={{ gap: 16 }}>
-      <section className="mv-vocab-hero">
-        <Mascot mood="hello" size={72} line={heroLine} />
-        <div className="mv-vocab-hero-bar">
-          <div className="stack" style={{ gap: 4 }}>
-            <span className="small" style={{ opacity: 0.9, fontWeight: 700 }}>
-              Kho từ vựng của bạn
-            </span>
-            <div className="mv-vocab-count">Đã thuộc {learnedWordsTotal} từ</div>
-            <span className="small" style={{ opacity: 0.95, fontWeight: 700 }}>
-              Cấp {levelInfo.level} · {levelInfo.title}
-            </span>
+      <section className="dusk-banner">
+        <HeroScene variant="bookshop" />
+        <div className="dusk-banner-content">
+          <div className="dusk-banner-top">
+            <div className="grow">
+              <h1 className="dusk-banner-title">Từ vựng</h1>
+              <p className="dusk-banner-sub">
+                Cấp {levelInfo.level} · {levelInfo.title}
+              </p>
+            </div>
+            <span className="dusk-glass-pill">🧠 {learnedWordsTotal} từ</span>
           </div>
-          <ProgressRing
-            value={levelInfo.progressPct}
-            max={100}
-            size={74}
-            stroke={8}
-            color="var(--sun)"
-            trackColor="rgb(255 255 255 / 0.28)"
-          >
-            <strong className="display" style={{ fontSize: '1rem', color: '#fff' }}>
-              Lv.{levelInfo.level}
-            </strong>
-            <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#fff', opacity: 0.9 }}>
-              {levelInfo.progressPct}%
+
+          <div className="dusk-tip-row">
+            <span className="dusk-muop-avatar">
+              <img src={mascotSrc('cat')} alt="" draggable={false} />
             </span>
-          </ProgressRing>
+            <span className="dusk-glass-bubble">{heroLine}</span>
+          </div>
+
+          <div className="dusk-glass-bar">
+            <div className="stack" style={{ gap: 2 }}>
+              <span className="dusk-banner-sub" style={{ margin: 0 }}>
+                Kho từ vựng của bạn
+              </span>
+              <div className="mv-vocab-count">Đã thuộc {learnedWordsTotal} từ</div>
+            </div>
+            <ProgressRing
+              value={levelInfo.progressPct}
+              max={100}
+              size={64}
+              stroke={7}
+              color="var(--sun)"
+              trackColor="rgb(255 255 255 / 0.24)"
+            >
+              <strong className="display" style={{ fontSize: 13, color: 'var(--accent-ink)' }}>
+                Lv.{levelInfo.level}
+              </strong>
+              <span style={{ fontSize: 10.5, fontWeight: 700, color: 'var(--accent-ink)', opacity: 0.9 }}>
+                {levelInfo.progressPct}%
+              </span>
+            </ProgressRing>
+          </div>
         </div>
       </section>
 
@@ -95,11 +113,11 @@ export default function VocabHome() {
 
       <div className="row" style={{ justifyContent: 'space-between' }}>
         <h2 style={{ margin: 0 }}>Chủ đề từ vựng</h2>
-        <span className="small muted">{situations.length} chủ đề</span>
+        <span className="caption">{situations.length} chủ đề</span>
       </div>
 
       <section className="mv-topic-grid" aria-label="Danh sách chủ đề từ vựng">
-        {situations.map((s, i) => {
+        {situations.map(s => {
           const set = vocabMap[s.id]
           const total = set?.words.length ?? 0
           const learned = set
@@ -110,12 +128,13 @@ export default function VocabHome() {
             : 0
           const hasCrown = total > 0 && mastered === total
           const pct = total > 0 ? Math.round((learned / total) * 100) : 0
+          const tile = categoryTile(s.category)
 
           return (
             <button
               key={s.id}
               type="button"
-              className={`mv-topic-tile tone-${i % 5}`}
+              className={`tile tile-${tile} mv-topic-tile${hasCrown ? ' done' : ''}`}
               onClick={() => navigate(`/vocab/${s.id}`)}
             >
               {hasCrown && (
@@ -133,12 +152,12 @@ export default function VocabHome() {
                     <div className="mv-topic-bar">
                       <i style={{ width: `${pct}%` }} />
                     </div>
-                    <span className="small muted" style={{ fontWeight: 700 }}>
+                    <span className="mv-topic-count">
                       {learned}/{total} từ
                     </span>
                   </>
                 ) : (
-                  <span className="small muted">
+                  <span className="mv-topic-count">
                     {set === null ? 'Đang cập nhật' : '…'}
                   </span>
                 )}

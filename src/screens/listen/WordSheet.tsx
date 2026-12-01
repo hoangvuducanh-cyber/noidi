@@ -90,8 +90,8 @@ export default function WordSheet({ word, context, onClose, onSaved }: Props) {
 
         {!loading && !error && data && (
           <div className="stack">
-            <div className="sheet-meaning-card">
-              <div className="muted small">Nghĩa tiếng Việt</div>
+            <div className="tile tile-gold">
+              <div className="caption">Nghĩa tiếng Việt</div>
               <div style={{ fontWeight: 700, marginTop: 4 }}>{data.vi}</div>
             </div>
 

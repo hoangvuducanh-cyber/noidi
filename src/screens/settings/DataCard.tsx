@@ -81,9 +81,9 @@ export default function DataCard({ onRestored }: Props) {
   }
 
   return (
-    <section className="st-card good" aria-label="Quản lý dữ liệu">
+    <section className="tile tile-mint st-card" aria-label="Quản lý dữ liệu">
       <div className="st-card-head">
-        <span className="st-card-ico good" aria-hidden>
+        <span className="st-card-ico" aria-hidden>
           💾
         </span>
         <div className="grow">

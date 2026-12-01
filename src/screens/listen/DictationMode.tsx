@@ -4,6 +4,7 @@ import { Confetti, sfx } from '../../core/fx'
 import { Mascot, mascotLine, mascotSrc } from '../../core/Mascot'
 import { diff, type WordMark } from '../../core/text'
 import type { VideoLine } from '../../core/types'
+import HeroScene from '../home/HeroScene'
 
 interface Props {
   lines: VideoLine[]
@@ -93,36 +94,56 @@ export default function DictationMode({
     const isPerfect = avg >= 90
 
     return (
-      <>
+      <div className="stack" style={{ gap: 14 }}>
         <Confetti />
-        <div className="listen-finish-card">
-          <span className="listen-mode-chip dictation">✍️ Hoàn thành chép chính tả</span>
-          <Mascot mood={isPerfect ? 'perfect' : 'done'} size={90} />
-          <div className={`score-ring${isPerfect ? ' perfect' : ''}`}>{avg}%</div>
-          <span className="listen-xp-pill">⚡ +{displayXp} XP</span>
-          <p className="muted small" style={{ margin: 0 }}>
-            Điểm trung bình qua {completedCount}/{lines.length} câu
-          </p>
-          <div className="stack" style={{ width: '100%', marginTop: 4 }}>
-            <button
-              type="button"
-              className="btn primary block"
-              onClick={() => {
-                setResults({})
-                setDrafts({})
-                setFinished(false)
-                setHintFor(null)
-                onPlayLine(0)
-              }}
-            >
-              🔁 Chép lại từ đầu
-            </button>
-            <button type="button" className="btn sun block" onClick={onBackToList}>
-              Quay lại danh sách video
-            </button>
+        <div className="dusk-finish">
+          <HeroScene variant="market" />
+          <div className="dusk-finish-inner">
+            <span className="dusk-glass-pill">✍️ Hoàn thành chép chính tả</span>
+            <Mascot mood={isPerfect ? 'perfect' : 'done'} size={84} />
+            <h2 className="dusk-finish-title">
+              {isPerfect ? 'Tai nghe cực bén! 🎉' : 'Xong lượt chép chính tả!'}
+            </h2>
+            <p className="dusk-finish-sub">
+              Điểm trung bình qua {completedCount}/{lines.length} câu
+            </p>
           </div>
         </div>
-      </>
+
+        <div className="dusk-finish-stats">
+          <div className="tile tile-mint dusk-stat-chip">
+            <div className="dusk-stat-val">{avg}%</div>
+            <div className="dusk-stat-lbl">Chính xác</div>
+          </div>
+          <div className="tile tile-sky dusk-stat-chip">
+            <div className="dusk-stat-val">{completedCount}/{lines.length}</div>
+            <div className="dusk-stat-lbl">Số câu</div>
+          </div>
+          <div className="tile tile-gold dusk-stat-chip">
+            <div className="dusk-stat-val">+{displayXp}</div>
+            <div className="dusk-stat-lbl">XP</div>
+          </div>
+        </div>
+
+        <div className="stack" style={{ gap: 10 }}>
+          <button
+            type="button"
+            className="btn primary block"
+            onClick={() => {
+              setResults({})
+              setDrafts({})
+              setFinished(false)
+              setHintFor(null)
+              onPlayLine(0)
+            }}
+          >
+            🔁 Chép lại từ đầu
+          </button>
+          <button type="button" className="btn sun block" onClick={onBackToList}>
+            Quay lại danh sách video
+          </button>
+        </div>
+      </div>
     )
   }
 
@@ -167,7 +188,7 @@ export default function DictationMode({
         <div className="listen-progress grow"><i style={{ width: `${pct}%` }} /></div>
       </div>
 
-      <div className="card stack">
+      <div className="listen-card">
         <div className="row">
           <button
             type="button"
@@ -226,7 +247,7 @@ export default function DictationMode({
       {currentResult && (
         <div
           key={animKey}
-          className={`card listen-result-card ${currentResult.score >= 0.8 ? 'good' : 'bad'} stack`}
+          className={`listen-result-card ${currentResult.score >= 0.8 ? 'good' : 'bad'}`}
         >
           <div className="row" style={{ justifyContent: 'space-between' }}>
             <div className="listen-mascot-row grow">

@@ -36,6 +36,24 @@ export const CATEGORY_EMOJI: Record<string, string> = {
 
 export type CategoryTone = 'accent' | 'sun' | 'orange' | 'purple' | 'good'
 
+export type PastelTile = 'gold' | 'pink' | 'sky' | 'mint' | 'lav' | 'peach'
+
+export const CATEGORY_TILE: Record<string, PastelTile> = {
+  food: 'peach',
+  travel: 'sky',
+  work: 'lav',
+  social: 'pink',
+  interview: 'gold',
+  online: 'sky',
+  daily: 'mint',
+  shopping: 'peach',
+  health: 'mint',
+}
+
+export function categoryTile(category: string): PastelTile {
+  return CATEGORY_TILE[category] ?? 'sky'
+}
+
 export const CATEGORY_TONE: Record<string, CategoryTone> = {
   food: 'orange',
   daily: 'sun',

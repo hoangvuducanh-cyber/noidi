@@ -102,7 +102,7 @@ export default function CardSheet({ card, onClose }: Props) {
           <>
             <div className="stack" style={{ gap: 8 }}>
               {isWord ? (
-                <div className="nb-word-banner">
+                <div className="tile tile-peach nb-word-banner">
                   <span style={{ fontSize: 40, lineHeight: 1 }} aria-hidden>
                     {card.emoji || '✨'}
                   </span>
@@ -147,7 +147,7 @@ export default function CardSheet({ card, onClose }: Props) {
               <p style={{ margin: 0, fontWeight: 600 }}>{card.vi}</p>
 
               {isWord && card.example && (
-                <div className="nb-example-box stack" style={{ gap: 4 }}>
+                <div className="tile tile-sky nb-example-box stack" style={{ gap: 4 }}>
                   <div className="row" style={{ justifyContent: 'space-between' }}>
                     <strong className="grow small">{card.example}</strong>
                     <button
@@ -180,7 +180,7 @@ export default function CardSheet({ card, onClose }: Props) {
 
             <button
               type="button"
-              className="btn primary block"
+              className="btn speak block"
               onClick={() => {
                 setPracticing(true)
                 setResult(null)

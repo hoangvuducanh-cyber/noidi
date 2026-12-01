@@ -10,6 +10,8 @@ import { grade, markKnown } from '../../core/srs'
 import type { Card, SituationMeta, VocabSet, Word } from '../../core/types'
 import SpeakInput, { type SpeakSubmission } from '../learn/SpeakInput'
 import WordMarks from '../learn/WordMarks'
+import HeroScene from '../home/HeroScene'
+import { categoryTile } from '../learn/categories'
 import { ComboBadge, HighlightedSentence, XpCountUp } from './VocabWidgets'
 import {
   POS_LABEL,
@@ -30,12 +32,12 @@ interface StepOutcome {
   mood: Mood
 }
 
-const STEP_LABELS: Record<StepIndex, string> = {
-  0: '1/5 · Flashcard lật thẻ',
-  1: '2/5 · Nghe chọn nghĩa',
-  2: '3/5 · Nhìn nghĩa chọn từ',
-  3: '4/5 · Điền từ vào câu',
-  4: '5/5 · Nói từ (tuỳ chọn)',
+const STEP_CHIPS: Record<StepIndex, { label: string; cls: string }> = {
+  0: { label: '🃏 Lật thẻ', cls: 'step-build' },
+  1: { label: '🎧 Nghe chọn', cls: 'step-listen' },
+  2: { label: '🧠 Nhìn nghĩa', cls: 'step-substitute' },
+  3: { label: '✍️ Điền từ', cls: 'step-fill' },
+  4: { label: '🎙️ Nói từ', cls: 'step-shadow' },
 }
 
 export default function VocabSession() {
@@ -320,12 +322,15 @@ export default function VocabSession() {
           <strong className="grow">{meta?.titleVi ?? 'Từ vựng'}</strong>
         </div>
         <div className="nd-session-body">
-          <div className="card stack" style={{ gap: 14, textAlign: 'center' }}>
-            <Mascot mood="perfect" size={86} line="Bạn đã học hết từ mới chủ đề này rồi! Gắt quá! 🏆" />
-            <h2 style={{ margin: 0 }}>Đã học hết từ mới!</h2>
-            <p className="muted" style={{ margin: 0 }}>
-              Giờ ghép các từ này vào câu giao tiếp thực tế hoặc luyện lại cho nhớ sâu hơn nhé.
-            </p>
+          <div className="dusk-finish">
+            <HeroScene variant="bookshop" />
+            <div className="dusk-finish-inner">
+              <Mascot mood="perfect" size={84} line="Bạn đã học hết từ mới chủ đề này rồi! Gắt quá! 🏆" />
+              <h2 className="dusk-finish-title">Đã học hết từ mới!</h2>
+              <p className="dusk-finish-sub">
+                Giờ ghép các từ này vào câu giao tiếp thực tế hoặc luyện lại cho nhớ sâu hơn nhé.
+              </p>
+            </div>
           </div>
         </div>
         <div className="nd-session-foot">
@@ -339,7 +344,7 @@ export default function VocabSession() {
           <button type="button" className="btn primary block" onClick={startPracticeAnyway}>
             🔁 Luyện lại các từ yếu nhất
           </button>
-          <button type="button" className="btn block" onClick={() => navigate('/vocab')}>
+          <button type="button" className="btn ghost block" onClick={() => navigate('/vocab')}>
             Về Từ vựng
           </button>
         </div>
@@ -350,26 +355,43 @@ export default function VocabSession() {
   if (done) {
     const xpEarned = learnedWords.length * 5
     const finishMood: Mood = mistakes === 0 ? 'perfect' : 'done'
+    const tile = categoryTile(meta?.category ?? '')
 
     return (
       <main className="nd-session">
         <Confetti />
-        <div className="nd-session-body" style={{ justifyContent: 'flex-start', paddingTop: 12 }}>
-          <div className="stack" style={{ alignItems: 'center', textAlign: 'center', gap: 12 }}>
-            <Mascot mood={finishMood} size={92} line={finishLine} />
-            <h1 style={{ margin: 0 }}>Hoàn thành bộ từ! 🎉</h1>
-            <div className="row" style={{ gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
-              <span className="mv-level-pill" style={{ background: 'var(--sun-soft)', borderColor: 'var(--sun)' }}>
-                ⚡ <XpCountUp target={xpEarned} />
-              </span>
-              <span className="mv-level-pill" style={{ background: 'var(--good-soft)', borderColor: 'var(--good)' }}>
-                🧠 {learnedWords.length} từ mới
-              </span>
-              {skippedWords.length > 0 && (
-                <span className="mv-level-pill" style={{ background: 'var(--accent-soft)', borderColor: 'var(--accent)' }}>
-                  ✅ {skippedWords.length} từ đã thuộc
-                </span>
+        <div className="nd-session-body" style={{ justifyContent: 'flex-start' }}>
+          <div className="dusk-finish">
+            <HeroScene variant="bookshop" />
+            <div className="dusk-finish-inner">
+              <Mascot mood={finishMood} size={86} line={finishLine} />
+              <h1 className="dusk-finish-title">Hoàn thành bộ từ! 🎉</h1>
+              {meta && (
+                <p className="dusk-finish-sub">
+                  {meta.emoji} {meta.titleVi}
+                </p>
               )}
+            </div>
+          </div>
+
+          <div className="dusk-finish-stats">
+            <div className="tile tile-gold dusk-stat-chip">
+              <div className="dusk-stat-val">
+                <XpCountUp target={xpEarned} suffix="" />
+              </div>
+              <div className="dusk-stat-lbl">XP</div>
+            </div>
+            <div className="tile tile-mint dusk-stat-chip">
+              <div className="dusk-stat-val">{learnedWords.length}</div>
+              <div className="dusk-stat-lbl">Từ mới</div>
+            </div>
+            <div className="tile tile-sky dusk-stat-chip">
+              <div className="dusk-stat-val">
+                {skippedWords.length > 0 ? skippedWords.length : mistakes === 0 ? '100%' : `${mistakes}`}
+              </div>
+              <div className="dusk-stat-lbl">
+                {skippedWords.length > 0 ? 'Đã thuộc' : mistakes === 0 ? 'Chuẩn xác' : 'Lần nhầm'}
+              </div>
             </div>
           </div>
 
@@ -377,7 +399,7 @@ export default function VocabSession() {
             {learnedWords.length > 0 && <h3 style={{ margin: '4px 0' }}>Từ vừa học</h3>}
             {learnedWords.map(w => (
               <div key={w.id} className="mv-word-row">
-                <span className="mv-word-emoji" aria-hidden>
+                <span className={`mv-word-emoji tile-${tile}`} aria-hidden>
                   {w.emoji}
                 </span>
                 <div className="grow">
@@ -408,7 +430,7 @@ export default function VocabSession() {
           >
             💬 Học câu với các từ này
           </button>
-          <button type="button" className="btn block" onClick={() => navigate('/')}>
+          <button type="button" className="btn primary block" onClick={() => navigate('/')}>
             Về trang chủ
           </button>
         </div>
@@ -421,6 +443,8 @@ export default function VocabSession() {
   const totalSteps = queue.length * 5
   const completedSteps = wordIdx * 5 + step + (outcome ? 1 : 0)
   const pct = Math.max(4, Math.round((completedSteps / totalSteps) * 100))
+  const stepChip = STEP_CHIPS[step]
+  const topicTile = categoryTile(meta?.category ?? '')
 
   return (
     <main className="nd-session">
@@ -436,96 +460,100 @@ export default function VocabSession() {
         >
           ✕
         </button>
-        <div className="progress grow">
+        <div className="nd-session-progress grow">
           <i style={{ width: `${pct}%` }} />
         </div>
+        <span className={`nd-step-label ${stepChip.cls}`}>{stepChip.label}</span>
         <ComboBadge combo={combo} />
       </div>
 
-      <div className="nd-session-body">
-        <div className="row" style={{ justifyContent: 'space-between' }}>
-          <span className="nd-step-label">{STEP_LABELS[step]}</span>
-          <span className="small muted" style={{ fontWeight: 700 }}>
-            Từ {wordIdx + 1}/{queue.length}
-          </span>
-        </div>
+      <div className="nd-session-meta">
+        <span className="caption">
+          {meta ? `${meta.emoji} ${meta.titleVi}` : 'Từ vựng'}
+        </span>
+        <span className="caption" style={{ fontVariantNumeric: 'tabular-nums' }}>
+          Từ {wordIdx + 1}/{queue.length}
+        </span>
+      </div>
 
+      <div className="nd-session-body">
         {/* Step a: Flashcard */}
         {step === 0 && (
-          <div className="stack" style={{ gap: 14 }}>
-            <div className="mv-flip-scene">
-              <div
-                className={`mv-flip-card ${flipped ? 'flipped' : ''}`}
-                role="button"
-                tabIndex={0}
-                aria-pressed={flipped}
-                aria-label={flipped ? 'Chạm để lật lại mặt trước' : 'Chạm để lật thẻ xem nghĩa'}
-                onClick={handleFlip}
-                onKeyDown={e => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    handleFlip()
-                  }
-                }}
-              >
-                <div className="mv-flip-face mv-flip-front">
-                  <span className="mv-flash-emoji" aria-hidden>
+          <div className="mv-flip-scene">
+            <div
+              className={`mv-flip-card ${flipped ? 'flipped' : ''}`}
+              role="button"
+              tabIndex={0}
+              aria-pressed={flipped}
+              aria-label={flipped ? 'Chạm để lật lại mặt trước' : 'Chạm để lật thẻ xem nghĩa'}
+              onClick={handleFlip}
+              onKeyDown={e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  handleFlip()
+                }
+              }}
+            >
+              <div className="mv-flip-face mv-flip-front">
+                <span className={`mv-emoji-circle tile-${topicTile}`} aria-hidden>
+                  {word.emoji}
+                </span>
+                <div className="mv-flash-word">{word.word}</div>
+                <div className="row" style={{ gap: 8, justifyContent: 'center' }}>
+                  <span className="muted">{word.ipa}</span>
+                  <span className="tag">{POS_LABEL[word.pos] ?? word.pos}</span>
+                </div>
+                <button
+                  type="button"
+                  className="btn primary"
+                  style={{ marginTop: 6 }}
+                  onClick={e => {
+                    e.stopPropagation()
+                    void speak(word.word, 1)
+                  }}
+                >
+                  🔊 Nghe phát âm
+                </button>
+                <span className="caption" style={{ marginTop: 4 }}>
+                  👆 Chạm thẻ để lật xem nghĩa
+                </span>
+              </div>
+
+              <div className="mv-flip-face mv-flip-back">
+                <div className="row" style={{ gap: 8 }}>
+                  <span className={`mv-emoji-circle sm tile-${topicTile}`} aria-hidden>
                     {word.emoji}
                   </span>
-                  <div className="mv-flash-word">{word.word}</div>
-                  <div className="row" style={{ gap: 8, justifyContent: 'center' }}>
-                    <span className="muted">{word.ipa}</span>
-                    <span className="tag">{POS_LABEL[word.pos] ?? word.pos}</span>
+                  <div className="stack" style={{ gap: 1, textAlign: 'left' }}>
+                    <strong className="display" style={{ fontSize: 22 }}>
+                      {word.word}
+                    </strong>
+                    <span className="caption">{word.ipa}</span>
+                  </div>
+                </div>
+                <div className="big" style={{ color: 'var(--text)' }}>
+                  {word.vi}
+                </div>
+                <div className="mv-example-box">
+                  <div className="grow stack" style={{ gap: 4 }}>
+                    <div style={{ fontWeight: 600, lineHeight: 1.44 }}>
+                      <HighlightedSentence sentence={word.example} word={word.word} />
+                    </div>
+                    <div className="small muted">{word.exampleVi}</div>
                   </div>
                   <button
                     type="button"
-                    className="btn primary"
-                    style={{ marginTop: 6 }}
+                    className="icon-btn"
+                    aria-label="Nghe câu ví dụ"
                     onClick={e => {
                       e.stopPropagation()
-                      void speak(word.word, 1)
+                      void speak(word.example, 1)
                     }}
                   >
-                    🔊 Nghe phát âm
+                    🔊
                   </button>
-                  <span className="small muted" style={{ marginTop: 4 }}>
-                    👆 Chạm thẻ để lật xem nghĩa
-                  </span>
                 </div>
-
-                <div className="mv-flip-face mv-flip-back">
-                  <div className="row" style={{ gap: 8 }}>
-                    <span style={{ fontSize: 30 }} aria-hidden>
-                      {word.emoji}
-                    </span>
-                    <strong className="display" style={{ fontSize: '1.3rem' }}>
-                      {word.word}
-                    </strong>
-                  </div>
-                  <div className="big" style={{ color: 'var(--text)' }}>
-                    {word.vi}
-                  </div>
-                  <div className="mv-example-box">
-                    <div className="grow stack" style={{ gap: 4 }}>
-                      <div style={{ fontWeight: 650, lineHeight: 1.4 }}>
-                        <HighlightedSentence sentence={word.example} word={word.word} />
-                      </div>
-                      <div className="small muted">{word.exampleVi}</div>
-                    </div>
-                    <button
-                      type="button"
-                      className="icon-btn"
-                      aria-label="Nghe câu ví dụ"
-                      onClick={e => {
-                        e.stopPropagation()
-                        void speak(word.example, 1)
-                      }}
-                    >
-                      🔊
-                    </button>
-                  </div>
-                  <span className="small muted">👆 Chạm thẻ để lật lại</span>
-                </div>
+                <span className="caption">👆 Chạm thẻ để lật lại</span>
               </div>
             </div>
           </div>
@@ -533,11 +561,9 @@ export default function VocabSession() {
 
         {/* Step b: Nghe chọn nghĩa */}
         {step === 1 && (
-          <div className="stack" style={{ gap: 14 }}>
-            <div className="mv-prompt-card sky">
-              <span className="small muted" style={{ fontWeight: 700 }}>
-                Nghe từ và chọn nghĩa đúng
-              </span>
+          <div className="nd-step-card">
+            <div className="mv-prompt-center">
+              <span className="caption">Nghe từ và chọn nghĩa đúng</span>
               <div className="row" style={{ justifyContent: 'center', width: '100%' }}>
                 <button
                   type="button"
@@ -585,9 +611,9 @@ export default function VocabSession() {
 
         {/* Step c: Nhìn nghĩa chọn từ */}
         {step === 2 && (
-          <div className="stack" style={{ gap: 14 }}>
-            <div className="mv-prompt-card sun">
-              <span style={{ fontSize: 54, lineHeight: 1 }} aria-hidden>
+          <div className="nd-step-card">
+            <div className="mv-prompt-center">
+              <span className={`mv-emoji-circle tile-${topicTile}`} aria-hidden>
                 {word.emoji}
               </span>
               <div className="big">{word.vi}</div>
@@ -610,9 +636,7 @@ export default function VocabSession() {
                     disabled={!!outcome}
                     onClick={() => handleMeaningPick(ch)}
                   >
-                    <span className="display" style={{ fontSize: '1.1rem' }}>
-                      {ch.text}
-                    </span>
+                    <span style={{ fontSize: 16, fontWeight: 700 }}>{ch.text}</span>
                     {outcome && ch.correct && <span>✓</span>}
                     {outcome && picked && !ch.correct && <span>✕</span>}
                   </button>
@@ -624,9 +648,9 @@ export default function VocabSession() {
 
         {/* Step d: Điền từ */}
         {step === 3 && blankEx && (
-          <div className="stack" style={{ gap: 14 }}>
-            <div className="mv-prompt-card purple">
-              <span style={{ fontSize: 40, lineHeight: 1 }} aria-hidden>
+          <div className="nd-step-card">
+            <div className="mv-prompt-center">
+              <span className={`mv-emoji-circle sm tile-${topicTile}`} aria-hidden>
                 {word.emoji}
               </span>
               <div className="nd-blank-sentence">
@@ -664,12 +688,12 @@ export default function VocabSession() {
 
         {/* Step e: Nói từ (optional) */}
         {step === 4 && (
-          <div className="stack" style={{ gap: 14 }}>
-            <div className="mv-prompt-card orange">
-              <span style={{ fontSize: 46, lineHeight: 1 }} aria-hidden>
+          <div className="nd-step-card">
+            <div className="mv-prompt-center">
+              <span className={`mv-emoji-circle sm tile-${topicTile}`} aria-hidden>
                 {word.emoji}
               </span>
-              <div className="display" style={{ fontSize: '1.8rem' }}>
+              <div className="display" style={{ fontSize: 30 }}>
                 {word.word}
               </div>
               <div className="muted">{word.ipa}</div>

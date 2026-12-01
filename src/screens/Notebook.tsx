@@ -9,6 +9,7 @@ import type { Card } from '../core/types'
 import './learn/learn.css'
 import './notebook/notebook.css'
 import { cardsToCsv } from './learn/lessonHelpers'
+import HeroScene from './home/HeroScene'
 import AddCardSheet from './notebook/AddCardSheet'
 import CardSheet from './notebook/CardSheet'
 
@@ -115,30 +116,35 @@ export default function Notebook() {
 
   return (
     <main className="page stack" style={{ gap: 14 }}>
-      <header className="nb-hero">
-        <div>
-          <h1 style={{ margin: 0 }}>Sổ tay 📒</h1>
-          <span className="small muted" style={{ fontWeight: 600 }}>
-            {list.length} thẻ đã lưu · {counts.speakable} nói được
-          </span>
-        </div>
-        <div className="row" style={{ gap: 8 }}>
-          <button
-            type="button"
-            className="icon-btn"
-            aria-label="Thêm câu mới"
-            onClick={() => setShowAdd(true)}
-          >
-            ＋
-          </button>
-          <button
-            type="button"
-            className="icon-btn"
-            aria-label="Mở menu xuất và sao lưu"
-            onClick={() => setShowMenu(true)}
-          >
-            ⋯
-          </button>
+      <header className="dusk-banner compact">
+        <HeroScene variant="bookshop" />
+        <div className="dusk-banner-content">
+          <div className="dusk-banner-top" style={{ alignItems: 'center' }}>
+            <div className="grow">
+              <h1 className="dusk-banner-title">Sổ tay</h1>
+              <p className="dusk-banner-sub">
+                {list.length} thẻ đã lưu · {counts.speakable} nói được
+              </p>
+            </div>
+            <div className="row" style={{ gap: 8 }}>
+              <button
+                type="button"
+                className="dusk-glass-btn"
+                aria-label="Thêm câu mới"
+                onClick={() => setShowAdd(true)}
+              >
+                ＋
+              </button>
+              <button
+                type="button"
+                className="dusk-glass-btn"
+                aria-label="Mở menu xuất và sao lưu"
+                onClick={() => setShowMenu(true)}
+              >
+                ⋯
+              </button>
+            </div>
+          </div>
         </div>
       </header>
 
@@ -228,15 +234,15 @@ export default function Notebook() {
                 >
                   <div className="row" style={{ flexWrap: 'wrap', gap: 6 }}>
                     <strong
-                      className={isWord ? 'display hl' : 'display'}
-                      style={{ fontSize: '1.05rem' }}
+                      className={isWord ? 'hl' : ''}
+                      style={{ fontSize: 16, fontWeight: 700 }}
                     >
                       {card.en}
                     </strong>
                     {isWord && card.ipa && <span className="nb-ipa">{card.ipa}</span>}
                     {isWord && card.pos && <span className="nb-pos">{card.pos}</span>}
                   </div>
-                  <span className="small muted">{card.vi}</span>
+                  <span className="nb-row-vi">{card.vi}</span>
                   <span className="nb-dots" aria-label={`Cấp độ ${card.level} trên ${MAX_LEVEL}`}>
                     {Array.from({ length: MAX_LEVEL }, (_, i) => (
                       <span

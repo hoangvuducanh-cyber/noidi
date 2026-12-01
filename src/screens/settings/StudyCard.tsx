@@ -30,9 +30,9 @@ export default function StudyCard({ newPerDay, minutesPerDay, onSave }: Props) {
   }
 
   return (
-    <section className="st-card purple" aria-label="Cài đặt học tập">
+    <section className="tile tile-lav st-card" aria-label="Cài đặt học tập">
       <div className="st-card-head">
-        <span className="st-card-ico purple" aria-hidden>
+        <span className="st-card-ico" aria-hidden>
           🎯
         </span>
         <div className="grow">

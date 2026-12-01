@@ -94,7 +94,7 @@ export default function AccountCard({ session, sessionReady }: Props) {
   }
 
   return (
-    <section className="st-card sky" aria-label="Tài khoản và đồng bộ">
+    <section className="card st-card" aria-label="Tài khoản và đồng bộ">
       <div className="st-card-head">
         <span className="st-card-ico sky" aria-hidden>
           ☁️

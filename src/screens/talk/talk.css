@@ -1,54 +1,110 @@
-/* Talk tab & roleplay styles — uses only tokens from src/index.css */
+/* Cosmopolitan Dusk styles for TalkHome & RoleplaySession — uses ONLY src/index.css tokens. */
+@import '../learn/dusk.css';
 
 .situation-card {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   width: 100%;
   text-align: left;
-  color: var(--text);
-  border-width: 2px;
-  box-shadow: 0 3px 0 var(--border), var(--shadow);
-  transition: transform .14s ease-out;
+  padding: 14px;
+  transition: transform 0.12s ease-out;
 }
-.situation-card:active { transform: translateY(2px); }
+
+.situation-card:active {
+  transform: translateY(1.5px);
+}
 
 .situation-emoji {
-  width: 54px;
-  height: 54px;
-  border-radius: 16px;
-  background: var(--accent-soft);
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--edge, var(--border));
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 30px;
+  font-size: 28px;
   flex: 0 0 auto;
 }
-.situation-card:nth-child(3n + 2) .situation-emoji { background: var(--sun-soft); }
-.situation-card:nth-child(3n + 3) .situation-emoji { background: var(--purple-soft); }
+
+.situation-title {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--tink, var(--text));
+}
+
+.situation-sub {
+  font-size: 13px;
+  color: color-mix(in srgb, var(--tink, var(--text)) 78%, var(--muted));
+}
 
 .talk-lvl {
   display: inline-flex;
   align-items: center;
   padding: 2px 9px;
   border-radius: 999px;
-  font-family: var(--font-display);
-  font-size: .76rem;
-  font-weight: 800;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1px solid transparent;
 }
-.talk-lvl.lvl-A2 { background: var(--good-soft); color: var(--good); }
-.talk-lvl.lvl-B1 { background: var(--accent-soft); color: var(--accent); }
-.talk-lvl.lvl-B2 { background: var(--purple-soft); color: var(--purple); }
+
+.talk-lvl.lvl-A2 {
+  background: var(--t-mint);
+  border-color: var(--t-mint-edge);
+  color: var(--t-mint-ink);
+}
+
+.talk-lvl.lvl-B1 {
+  background: var(--t-sky);
+  border-color: var(--t-sky-edge);
+  color: var(--t-sky-ink);
+}
+
+.talk-lvl.lvl-B2 {
+  background: var(--t-lav);
+  border-color: var(--t-lav-edge);
+  color: var(--t-lav-ink);
+}
+
+.talk-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--edge, var(--border));
+  color: var(--tink, var(--text));
+  font-size: 12px;
+  font-weight: 700;
+}
 
 .free-topic-card {
-  border: 2px solid var(--sun);
-  background: linear-gradient(155deg, var(--sun-soft), var(--accent-soft));
-  box-shadow: 0 4px 0 var(--sun-shade), var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-/* Roleplay screen layout */
+.free-topic-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--t-lav-ink);
+}
+
+.free-topic-goal {
+  margin: 0;
+  font-size: 13.5px;
+  color: color-mix(in srgb, var(--t-lav-ink) 82%, var(--muted));
+}
+
+/* === Roleplay screen layout (clean alabaster canvas) === */
 .chat-page {
   height: 100dvh;
+  background: var(--bg);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -57,19 +113,36 @@
 .chat-header {
   flex: 0 0 auto;
   z-index: 10;
-  background: color-mix(in srgb, var(--bg) 95%, transparent);
-  backdrop-filter: blur(12px);
-  border-bottom: 2px solid var(--border);
-  padding: calc(10px + var(--safe-t)) 12px 10px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: calc(10px + var(--safe-t)) 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-progress {
+  height: 7px;
+  border-radius: 99px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.chat-progress > i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  border-radius: 99px;
+  transition: width 0.28s ease-out;
 }
 
 .chat-goal-bar {
-  margin-top: 8px;
   padding: 8px 12px;
   border-radius: var(--radius-sm);
-  background: var(--sun-soft);
-  border: 1.5px solid var(--sun);
-  font-size: .88rem;
+  background: var(--t-gold);
+  border: 1.5px solid var(--t-gold-edge);
+  color: var(--t-gold-ink);
+  font-size: 13px;
   line-height: 1.4;
 }
 
@@ -77,7 +150,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 14px 14px 20px;
+  padding: 16px 14px 20px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -86,11 +159,17 @@
 .bubble-row {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  animation: chat-in .22s ease-out;
+  gap: 8px;
+  animation: chat-in 0.22s ease-out;
 }
-.bubble-row.ai { align-items: flex-start; }
-.bubble-row.user { align-items: flex-end; }
+
+.bubble-row.ai {
+  align-items: flex-start;
+}
+
+.bubble-row.user {
+  align-items: flex-end;
+}
 
 .chat-ai-wrap {
   display: flex;
@@ -100,35 +179,47 @@
 }
 
 .chat-avatar {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  background: var(--surface);
-  border: 2px solid var(--accent);
+  background: var(--t-lav);
+  border: 1.5px solid var(--t-lav-edge);
   padding: 3px;
   flex: 0 0 auto;
   object-fit: contain;
-  box-shadow: 0 2px 0 color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .bubble {
   max-width: 82%;
   padding: 12px 15px;
-  border-radius: 20px;
-  border: 2px solid var(--border);
   line-height: 1.48;
   word-break: break-word;
-  font-weight: 550;
+  font-weight: 500;
 }
+
+/* AI bubble = lavender tile */
 .bubble.ai {
-  background: var(--accent-soft);
-  border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
-  border-bottom-left-radius: 6px;
+  background: var(--t-lav);
+  border: 1.5px solid var(--t-lav-edge);
+  box-shadow: 0 2px 0 var(--t-lav-edge);
+  color: var(--t-lav-ink);
+  border-radius: 20px 20px 20px 6px;
 }
+
+/* User bubble = ink pill bubble (white text) */
 .bubble.user {
-  background: var(--sun-soft);
-  border-color: color-mix(in srgb, var(--sun) 70%, var(--border));
-  border-bottom-right-radius: 6px;
+  background: var(--ink);
+  color: var(--ink-text);
+  border: 1.5px solid var(--ink);
+  border-radius: 22px 22px 6px 22px;
+  font-weight: 600;
+}
+
+.bubble-user-warn {
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--sun);
 }
 
 .bubble-speak {
@@ -136,41 +227,43 @@
   min-width: 44px;
   min-height: 44px;
   border-radius: 50%;
-  border: 2px solid var(--border);
+  border: 1.5px solid var(--border);
   background: var(--surface);
   color: var(--text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
-  box-shadow: 0 2px 0 var(--border);
+  font-size: 17px;
 }
 
+/* "Người bản xứ hay nói" card = gold tile */
 .feedback-card {
   max-width: 92%;
-  background: var(--surface);
-  border: 2px solid var(--good);
-  border-left: 5px solid var(--good);
-  border-radius: 16px;
-  padding: 12px 14px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: .92rem;
-  box-shadow: var(--shadow);
+  font-size: 14.5px;
+  animation: feedback-slide-up 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 .feedback-label {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 2px 9px;
+  padding: 2px 10px;
   border-radius: 999px;
-  background: var(--good-soft);
-  color: var(--good);
-  font-family: var(--font-display);
-  font-size: .78rem;
-  font-weight: 800;
+  background: var(--surface);
+  border: 1px solid var(--t-gold-edge);
+  color: var(--t-gold-ink);
+  font-size: 12px;
+  font-weight: 700;
   margin-bottom: 4px;
+}
+
+.feedback-tip {
+  font-size: 13px;
+  color: color-mix(in srgb, var(--t-gold-ink) 84%, var(--muted));
 }
 
 /* Hints strip above input dock */
@@ -180,8 +273,9 @@
   gap: 8px;
   padding: 10px 12px;
   background: var(--surface);
-  border-top: 2px solid var(--border);
+  border-top: 1px solid var(--border);
 }
+
 .hints-bar .chip {
   min-height: 44px;
   text-align: left;
@@ -196,7 +290,8 @@
   z-index: 12;
   background: color-mix(in srgb, var(--surface) 96%, transparent);
   backdrop-filter: blur(12px);
-  border-top: 2px solid var(--border);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
   padding-bottom: var(--safe-b);
 }
 
@@ -211,30 +306,11 @@
 .talk-mic-btn {
   width: 72px;
   height: 72px;
-  border-radius: 50%;
-  border: 0;
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-size: 30px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 5px 0 var(--accent-shade), var(--shadow);
+  min-height: 72px;
+  font-size: 28px;
   touch-action: none;
-  transition: transform .12s ease-out;
 }
-.talk-mic-btn:active { transform: translateY(3px) scale(.96); }
-.talk-mic-btn.rec {
-  background: var(--bad);
-  box-shadow: 0 5px 0 var(--bad-shade);
-  animation: talk-pulse 1.1s ease-in-out infinite;
-}
-.talk-mic-btn:disabled { opacity: .45; }
 
-@keyframes talk-pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.06); }
-}
 @keyframes chat-in {
   0% { opacity: 0; transform: translateY(8px); }
   100% { opacity: 1; transform: translateY(0); }
@@ -248,9 +324,9 @@
 
 .chat-status {
   text-align: center;
-  font-size: .82rem;
+  font-size: 12.5px;
   color: var(--muted);
-  padding: 0 12px 6px;
+  padding: 0 12px 8px;
 }
 
 .talk-toast {
@@ -259,72 +335,24 @@
   bottom: calc(108px + var(--safe-b));
   transform: translateX(-50%);
   z-index: 40;
-  background: var(--text);
-  color: var(--bg);
+  background: var(--ink);
+  color: var(--ink-text);
   padding: 10px 16px;
   border-radius: 999px;
-  font-family: var(--font-display);
-  font-size: .9rem;
+  font-size: 13.5px;
   font-weight: 700;
   box-shadow: var(--shadow);
   pointer-events: none;
   white-space: nowrap;
 }
 
-.talk-finish-hero {
-  background: linear-gradient(155deg, var(--sun-soft), var(--accent-soft));
-  border: 2px solid var(--sun);
-  border-radius: var(--radius);
-  padding: 20px 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 10px;
-}
-
-.talk-xp-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: var(--sun);
-  color: #4a2a16;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.summary-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-.summary-stat {
-  background: var(--accent-soft);
-  border: 2px solid color-mix(in srgb, var(--accent) 40%, transparent);
-  border-radius: var(--radius-sm);
-  padding: 14px 12px;
-  text-align: center;
-}
-.summary-stat.good {
-  background: var(--good-soft);
-  border-color: color-mix(in srgb, var(--good) 40%, transparent);
-}
-.summary-num {
-  font-family: var(--font-display);
-  font-size: 1.85rem;
-  font-weight: 800;
-  color: var(--accent);
-  line-height: 1.15;
-  font-variant-numeric: tabular-nums;
-}
-.summary-stat.good .summary-num { color: var(--good); }
-
 @media (prefers-reduced-motion: reduce) {
-  .talk-mic-btn.rec,
-  .bubble-row { animation: none; }
-  .situation-card, .talk-mic-btn { transition: none; }
+  .bubble-row,
+  .feedback-card {
+    animation: none;
+  }
+  .situation-card,
+  .chat-progress > i {
+    transition: none;
+  }
 }

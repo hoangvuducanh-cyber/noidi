@@ -2,10 +2,11 @@ import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useNavigate } from 'react-router-dom'
 import type { Session } from '@supabase/supabase-js'
-import { Mascot } from '../core/Mascot'
+import { mascotSrc } from '../core/Mascot'
 import { getSession, onAuth } from '../core/cloud'
 import { DEFAULT_SETTINGS, getSettings, saveSettings } from '../core/db'
 import type { Settings as AppSettings } from '../core/types'
+import HeroScene from './home/HeroScene'
 import AccountCard from './settings/AccountCard'
 import DataCard from './settings/DataCard'
 import ReminderCard from './settings/ReminderCard'
@@ -13,15 +14,35 @@ import StudyCard from './settings/StudyCard'
 import { BUILD_DATE } from './settings/helpers'
 import './settings/settings.css'
 
-const SettingsHero = memo(function SettingsHero() {
+const SettingsHero = memo(function SettingsHero({ onBack }: { onBack: () => void }) {
   return (
-    <section className="st-hero" aria-label="Lời chào của Mướp">
-      <Mascot
-        mood="hello"
-        size={72}
-        line="Chỉnh đồng bộ, nhắc học với nhịp học ở đây để học cho mượt nha 😼"
-      />
-    </section>
+    <header className="dusk-banner" aria-label="Cài đặt">
+      <HeroScene variant="airport" />
+      <div className="dusk-banner-content">
+        <div className="dusk-banner-top" style={{ alignItems: 'center' }}>
+          <button
+            type="button"
+            className="dusk-glass-btn"
+            aria-label="Quay lại Hôm nay"
+            onClick={onBack}
+          >
+            ←
+          </button>
+          <div className="grow">
+            <h1 className="dusk-banner-title">Cài đặt</h1>
+            <p className="dusk-banner-sub">Đồng bộ, nhắc giờ vàng &amp; nhịp học mỗi ngày</p>
+          </div>
+        </div>
+        <div className="dusk-tip-row">
+          <span className="dusk-muop-avatar">
+            <img src={mascotSrc('cat')} alt="" draggable={false} />
+          </span>
+          <span className="dusk-glass-bubble">
+            Chỉnh đồng bộ, nhắc học với nhịp học ở đây để học cho mượt nha 😼
+          </span>
+        </div>
+      </div>
+    </header>
   )
 })
 
@@ -85,21 +106,11 @@ export default function Settings() {
     setDraft({ base: liveSettings, patch: fresh })
   }, [liveSettings])
 
+  const goHome = useCallback(() => navigate('/'), [navigate])
+
   return (
     <main className="page st-page">
-      <header className="st-topbar">
-        <button
-          type="button"
-          className="icon-btn st-back-btn"
-          aria-label="Quay lại Hôm nay"
-          onClick={() => navigate('/')}
-        >
-          ←
-        </button>
-        <h1>Cài đặt</h1>
-      </header>
-
-      <SettingsHero />
+      <SettingsHero onBack={goHome} />
 
       <AccountCard session={session} sessionReady={sessionReady} />
 
