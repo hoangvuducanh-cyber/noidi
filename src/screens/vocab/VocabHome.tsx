@@ -5,6 +5,8 @@ import { Mascot, mascotLine } from '../../core/Mascot'
 import { loadDeckIndex, loadVocab } from '../../core/content'
 import { db } from '../../core/db'
 import type { Card, SituationMeta, VocabSet } from '../../core/types'
+import GoldenCard from '../golden/GoldenCard'
+import LevelChart from '../golden/LevelChart'
 import { ProgressRing } from './VocabWidgets'
 import { getLevelInfo, isWordCard } from './vocabHelpers'
 
@@ -86,6 +88,10 @@ export default function VocabHome() {
           </ProgressRing>
         </div>
       </section>
+
+      <GoldenCard cards={wordCards} scopeLabel="Từ vựng" />
+
+      <LevelChart cards={wordCards} title="Cấp độ nhớ từ vựng" />
 
       <div className="row" style={{ justifyContent: 'space-between' }}>
         <h2 style={{ margin: 0 }}>Chủ đề từ vựng</h2>
