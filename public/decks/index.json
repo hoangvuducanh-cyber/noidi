@@ -1,12 +1,192 @@
 {
  "situations": [
   {
+   "id": "airport-checkin",
+   "title": "Airport check-in",
+   "titleVi": "Làm thủ tục ở sân bay",
+   "emoji": "✈️",
+   "level": "A2",
+   "category": "travel",
+   "count": 10
+  },
+  {
+   "id": "apologizing",
+   "title": "Apologizing & making it right",
+   "titleVi": "Xin lỗi & gỡ rối khéo léo",
+   "emoji": "🙏",
+   "level": "A2",
+   "category": "social",
+   "count": 10
+  },
+  {
+   "id": "asking-directions",
+   "title": "Asking for directions",
+   "titleVi": "Hỏi đường đi",
+   "emoji": "🗺️",
+   "level": "A2",
+   "category": "travel",
+   "count": 10
+  },
+  {
+   "id": "asking-for-help",
+   "title": "Asking for help",
+   "titleVi": "Nhờ giúp đỡ hàng ngày",
+   "emoji": "🙋",
+   "level": "A2",
+   "category": "daily",
+   "count": 10
+  },
+  {
+   "id": "at-the-doctor",
+   "title": "Visiting the doctor",
+   "titleVi": "Đi khám bác sĩ",
+   "emoji": "🩺",
+   "level": "B1",
+   "category": "health",
+   "count": 10
+  },
+  {
    "id": "cafe-order",
    "title": "Ordering at a café",
    "titleVi": "Gọi đồ ở quán cà phê",
    "emoji": "☕",
    "level": "A2",
    "category": "food",
+   "count": 10
+  },
+  {
+   "id": "greetings-small-talk",
+   "title": "Greetings & small talk",
+   "titleVi": "Chào hỏi & bắt chuyện",
+   "emoji": "👋",
+   "level": "A2",
+   "category": "social",
+   "count": 10
+  },
+  {
+   "id": "hotel-checkin",
+   "title": "Checking into a hotel",
+   "titleVi": "Nhận phòng khách sạn",
+   "emoji": "🏨",
+   "level": "A2",
+   "category": "travel",
+   "count": 10
+  },
+  {
+   "id": "introduce-yourself",
+   "title": "Introducing yourself",
+   "titleVi": "Giới thiệu bản thân",
+   "emoji": "🤝",
+   "level": "A2",
+   "category": "social",
+   "count": 10
+  },
+  {
+   "id": "making-plans",
+   "title": "Making plans with friends",
+   "titleVi": "Hẹn hò & lên kèo với bạn",
+   "emoji": "📅",
+   "level": "A2",
+   "category": "social",
+   "count": 10
+  },
+  {
+   "id": "pharmacy",
+   "title": "At the pharmacy",
+   "titleVi": "Mua thuốc ở tiệm thuốc",
+   "emoji": "💊",
+   "level": "A2",
+   "category": "health",
+   "count": 10
+  },
+  {
+   "id": "phone-call-basics",
+   "title": "Making everyday phone calls",
+   "titleVi": "Gọi điện thoại cơ bản",
+   "emoji": "📞",
+   "level": "B1",
+   "category": "daily",
+   "count": 10
+  },
+  {
+   "id": "restaurant-order",
+   "title": "Ordering at a restaurant",
+   "titleVi": "Gọi món ở nhà hàng",
+   "emoji": "🍽️",
+   "level": "A2",
+   "category": "food",
+   "count": 10
+  },
+  {
+   "id": "restaurant-problem",
+   "title": "Handling a restaurant mix-up",
+   "titleVi": "Xử lý sự cố ở nhà hàng",
+   "emoji": "😅",
+   "level": "B1",
+   "category": "food",
+   "count": 10
+  },
+  {
+   "id": "returning-item",
+   "title": "Returning or exchanging an item",
+   "titleVi": "Đổi trả hàng ở cửa hàng",
+   "emoji": "🧾",
+   "level": "B1",
+   "category": "shopping",
+   "count": 10
+  },
+  {
+   "id": "shopping-clothes",
+   "title": "Shopping for clothes",
+   "titleVi": "Mua sắm quần áo",
+   "emoji": "👕",
+   "level": "A2",
+   "category": "shopping",
+   "count": 10
+  },
+  {
+   "id": "street-food",
+   "title": "Buying street food",
+   "titleVi": "Mua đồ ăn đường phố",
+   "emoji": "🍜",
+   "level": "A2",
+   "category": "food",
+   "count": 10
+  },
+  {
+   "id": "supermarket",
+   "title": "At the supermarket",
+   "titleVi": "Đi siêu thị mua đồ",
+   "emoji": "🛒",
+   "level": "A2",
+   "category": "shopping",
+   "count": 10
+  },
+  {
+   "id": "taxi-grab",
+   "title": "Taking a taxi or rideshare",
+   "titleVi": "Đi taxi & đặt xe công nghệ",
+   "emoji": "🚕",
+   "level": "A2",
+   "category": "travel",
+   "count": 10
+  },
+  {
+   "id": "thanking-complimenting",
+   "title": "Thanking & giving compliments",
+   "titleVi": "Cảm ơn & khen ngợi tự nhiên",
+   "emoji": "✨",
+   "level": "A2",
+   "category": "social",
+   "count": 10
+  },
+  {
+   "id": "weather-weekend-chat",
+   "title": "Weather & weekend small talk",
+   "titleVi": "Nói chuyện thời tiết & cuối tuần",
+   "emoji": "🌤️",
+   "level": "A2",
+   "category": "social",
    "count": 10
   }
  ]
