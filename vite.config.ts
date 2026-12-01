@@ -33,6 +33,12 @@ export default defineConfig({
         skipWaiting: true,
         cleanupOutdatedCaches: true,
         importScripts: ['push-sw.js'], // Web Push handlers (public/push-sw.js)
+        // Natural-voice clips never change (content-hashed): keep them for offline use.
+        runtimeCaching: [{
+          urlPattern: /\/storage\/v1\/object\/public\/tts\//,
+          handler: 'CacheFirst',
+          options: { cacheName: 'tts', expiration: { maxEntries: 3000 }, cacheableResponse: { statuses: [0, 200] } },
+        }],
       },
     }),
   ],

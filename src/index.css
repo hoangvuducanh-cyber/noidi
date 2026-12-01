@@ -102,8 +102,9 @@ p { margin: 0 0 .6em; }
 .chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .tag { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--surface-2); font-size: .75rem; font-weight: 700; color: var(--muted); }
 .ok { color: var(--good); } .no { color: var(--bad); }
-/* Highlighted key word: yellow marker stroke */
-.hl { background: linear-gradient(transparent 55%, var(--sun) 55%, var(--sun) 92%, transparent 92%); padding: 0 2px; border-radius: 3px; font-weight: 700; }
+/* Key word: solid rounded pill that fully covers the text (wraps cleanly across lines) */
+.hl { background: var(--sun); color: #3d2410; padding: .02em .32em; margin: 0 .04em; border-radius: .38em; font-weight: 700;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .hl-blue { color: var(--accent); font-weight: 700; }
 .progress { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
 .progress > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .3s; }

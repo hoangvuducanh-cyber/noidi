@@ -704,3 +704,5 @@
     transition: none;
   }
 }
+
+.nd-chunk-btn.hl { color: #3d2410; padding: .02em .32em; margin: 0 .04em; }
