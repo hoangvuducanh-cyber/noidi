@@ -1,0 +1,105 @@
+{
+  "situationId": "taxi-grab",
+  "words": [
+    {
+      "id": "w-address",
+      "word": "address",
+      "ipa": "/ˈædrɛs/",
+      "pos": "n",
+      "vi": "địa chỉ",
+      "emoji": "📍",
+      "example": "Could you take me to this address?",
+      "exampleVi": "Anh chở em tới địa chỉ này nhé."
+    },
+    {
+      "id": "w-trunk",
+      "word": "trunk",
+      "ipa": "/trʌŋk/",
+      "pos": "n",
+      "vi": "cốp xe ô tô",
+      "emoji": "🚗",
+      "example": "Can I put my bag in the trunk?",
+      "exampleVi": "Em để hành lý vô cốp sau được không?"
+    },
+    {
+      "id": "w-traffic",
+      "word": "traffic",
+      "ipa": "/ˈtræfɪk/",
+      "pos": "n",
+      "vi": "giao thông, lượng xe cộ",
+      "emoji": "🚦",
+      "example": "Traffic's pretty heavy right now.",
+      "exampleVi": "Giờ này đường hơi bị kẹt xe đó."
+    },
+    {
+      "id": "w-heavy",
+      "word": "heavy",
+      "ipa": "/ˈhɛvi/",
+      "pos": "adj",
+      "vi": "đông đúc, kẹt cứng (xe cộ)",
+      "emoji": "🚙",
+      "example": "Traffic's pretty heavy right now.",
+      "exampleVi": "Giờ này đường hơi bị kẹt xe đó."
+    },
+    {
+      "id": "w-turn-up",
+      "word": "turn up",
+      "ipa": "/tɜːrn ʌp/",
+      "pos": "phr",
+      "vi": "tăng lên (máy lạnh, âm lượng)",
+      "emoji": "❄️",
+      "example": "Could you turn up the AC a bit?",
+      "exampleVi": "Anh tăng máy lạnh lên chút giùm em được không?"
+    },
+    {
+      "id": "w-ac",
+      "word": "AC",
+      "ipa": "/ˌeɪˈsiː/",
+      "pos": "n",
+      "vi": "máy lạnh, điều hòa",
+      "emoji": "🌬️",
+      "example": "Could you turn up the AC a bit?",
+      "exampleVi": "Anh tăng máy lạnh lên chút giùm em được không?"
+    },
+    {
+      "id": "w-hurry",
+      "word": "hurry",
+      "ipa": "/ˈhɜːri/",
+      "pos": "n",
+      "vi": "sự vội vàng, đang gấp",
+      "emoji": "🏃",
+      "example": "I'm in a bit of a hurry.",
+      "exampleVi": "Em đang hơi vội một chút."
+    },
+    {
+      "id": "w-drop-me-off",
+      "word": "drop me off",
+      "ipa": "/drɑːp miː ɔːf/",
+      "pos": "phr",
+      "vi": "thả tôi xuống xe",
+      "emoji": "🛑",
+      "example": "You can drop me off right here.",
+      "exampleVi": "Anh thả em xuống ngay chỗ này được rồi."
+    },
+    {
+      "id": "w-change",
+      "word": "change",
+      "ipa": "/tʃeɪndʒ/",
+      "pos": "n",
+      "vi": "tiền thối, tiền thừa",
+      "emoji": "💵",
+      "example": "Do you have change for a twenty?",
+      "exampleVi": "Anh có tiền thối cho tờ 20 không?"
+    },
+    {
+      "id": "w-keep-the-change",
+      "word": "keep the change",
+      "ipa": "/kiːp ðə tʃeɪndʒ/",
+      "pos": "phr",
+      "vi": "giữ luôn tiền thừa đi nhé",
+      "emoji": "🙏",
+      "example": "Keep the change. Thanks!",
+      "exampleVi": "Anh giữ tiền thừa đi nhé. Cảm ơn anh!"
+    }
+  ]
+}

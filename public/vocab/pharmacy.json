@@ -1,0 +1,105 @@
+{
+  "situationId": "pharmacy",
+  "words": [
+    {
+      "id": "w-sore-throat",
+      "word": "sore throat",
+      "ipa": "/sɔːr θroʊt/",
+      "pos": "n",
+      "vi": "đau họng",
+      "emoji": "🧣",
+      "example": "Do you have something for a sore throat?",
+      "exampleVi": "Ở đây có thuốc gì trị đau họng không bạn?"
+    },
+    {
+      "id": "w-pick-up",
+      "word": "pick up",
+      "ipa": "/pɪk ʌp/",
+      "pos": "phr",
+      "vi": "tới lấy (thuốc/đồ đã đặt)",
+      "emoji": "🛍️",
+      "example": "I'm here to pick up a prescription.",
+      "exampleVi": "Mình tới lấy thuốc theo đơn."
+    },
+    {
+      "id": "w-prescription",
+      "word": "prescription",
+      "ipa": "/prɪˈskrɪpʃən/",
+      "pos": "n",
+      "vi": "đơn thuốc bác sĩ",
+      "emoji": "📄",
+      "example": "Do I need a prescription for this?",
+      "exampleVi": "Thuốc này có cần đơn bác sĩ không?"
+    },
+    {
+      "id": "w-drowsy",
+      "word": "drowsy",
+      "ipa": "/ˈdraʊzi/",
+      "pos": "adj",
+      "vi": "buồn ngủ, lờ đờ",
+      "emoji": "😴",
+      "example": "Will this make me drowsy?",
+      "exampleVi": "Uống thuốc này có bị buồn ngủ không?"
+    },
+    {
+      "id": "w-generic",
+      "word": "generic",
+      "ipa": "/dʒəˈnɛrɪk/",
+      "pos": "adj",
+      "vi": "thuốc gốc cùng thành phần (rẻ hơn)",
+      "emoji": "💊",
+      "example": "Is there a cheaper generic brand?",
+      "exampleVi": "Có loại thuốc thay thế cùng thành phần mà rẻ hơn không?"
+    },
+    {
+      "id": "w-tablet",
+      "word": "tablet",
+      "ipa": "/ˈtæblət/",
+      "pos": "n",
+      "vi": "viên thuốc",
+      "emoji": "💊",
+      "example": "Take two tablets every six hours.",
+      "exampleVi": "Uống hai viên mỗi 6 tiếng nhé."
+    },
+    {
+      "id": "w-side-effect",
+      "word": "side effect",
+      "ipa": "/saɪd ɪˈfɛkt/",
+      "pos": "n",
+      "vi": "tác dụng phụ",
+      "emoji": "⚠️",
+      "example": "Are there any side effects?",
+      "exampleVi": "Thuốc này có tác dụng phụ nào không?"
+    },
+    {
+      "id": "w-band-aid",
+      "word": "Band-Aid",
+      "ipa": "/ˈbænd eɪd/",
+      "pos": "n",
+      "vi": "băng cá nhân",
+      "emoji": "🩹",
+      "example": "I also need some Band-Aids and painkillers.",
+      "exampleVi": "Mình cũng cần thêm băng cá nhân với thuốc giảm đau."
+    },
+    {
+      "id": "w-painkiller",
+      "word": "painkiller",
+      "ipa": "/ˈpeɪnˌkɪlər/",
+      "pos": "n",
+      "vi": "thuốc giảm đau",
+      "emoji": "💆",
+      "example": "I also need some Band-Aids and painkillers.",
+      "exampleVi": "Mình cũng cần thêm băng cá nhân với thuốc giảm đau."
+    },
+    {
+      "id": "w-feel-better-soon",
+      "word": "feel better soon",
+      "ipa": "/fiːl ˈbɛtər suːn/",
+      "pos": "phr",
+      "vi": "chúc mau khỏe nhé",
+      "emoji": "💛",
+      "example": "Thanks! Feel better soon.",
+      "exampleVi": "Cảm ơn! Chúc bạn mau khỏe nhé."
+    }
+  ]
+}

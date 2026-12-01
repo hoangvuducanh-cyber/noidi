@@ -1,0 +1,105 @@
+{
+  "situationId": "giving-opinion",
+  "words": [
+    {
+      "id": "w-take",
+      "word": "take",
+      "ipa": "/teɪk/",
+      "pos": "n",
+      "vi": "quan điểm, góc nhìn",
+      "emoji": "💭",
+      "example": "What's your take on this?",
+      "exampleVi": "Quan điểm của bạn về vụ này sao?"
+    },
+    {
+      "id": "w-honestly",
+      "word": "honestly",
+      "ipa": "/ˈɑːnɪstli/",
+      "pos": "adv",
+      "vi": "thật lòng mà nói",
+      "emoji": "🙌",
+      "example": "Honestly, I think we should keep it simple.",
+      "exampleVi": "Thật lòng thì mình nghĩ nên làm đơn giản thôi."
+    },
+    {
+      "id": "w-perspective",
+      "word": "perspective",
+      "ipa": "/pərˈspɛktɪv/",
+      "pos": "n",
+      "vi": "góc nhìn",
+      "emoji": "🔭",
+      "example": "From my perspective, the timeline feels too tight.",
+      "exampleVi": "Theo góc nhìn của mình thì tiến độ này hơi gấp quá."
+    },
+    {
+      "id": "w-tight",
+      "word": "tight",
+      "ipa": "/taɪt/",
+      "pos": "adj",
+      "vi": "gấp gáp, sát nút (thời gian)",
+      "emoji": "⏳",
+      "example": "From my perspective, the timeline feels too tight.",
+      "exampleVi": "Theo góc nhìn của mình thì tiến độ này hơi gấp quá."
+    },
+    {
+      "id": "w-leaning-toward",
+      "word": "leaning toward",
+      "ipa": "/ˈliːnɪŋ tɔːrd/",
+      "pos": "phr",
+      "vi": "đang nghiêng về (lựa chọn nào đó)",
+      "emoji": "⚖️",
+      "example": "I'm leaning toward Option B.",
+      "exampleVi": "Mình đang nghiêng về phương án B hơn."
+    },
+    {
+      "id": "w-a-ton-of",
+      "word": "a ton of",
+      "ipa": "/ə tʌn ʌv/",
+      "pos": "phr",
+      "vi": "rất nhiều (thân mật)",
+      "emoji": "📦",
+      "example": "The main reason is it saves us a ton of time.",
+      "exampleVi": "Lý do chính là cách này tiết kiệm được rất nhiều thời gian."
+    },
+    {
+      "id": "w-flip-side",
+      "word": "flip side",
+      "ipa": "/flɪp saɪd/",
+      "pos": "n",
+      "vi": "mặt ngược lại",
+      "emoji": "🪙",
+      "example": "On the flip side, it might confuse new users.",
+      "exampleVi": "Ngược lại thì nó có thể làm người dùng mới bị rối."
+    },
+    {
+      "id": "w-confuse",
+      "word": "confuse",
+      "ipa": "/kənˈfjuːz/",
+      "pos": "v",
+      "vi": "làm rối, gây khó hiểu",
+      "emoji": "😵",
+      "example": "On the flip side, it might confuse new users.",
+      "exampleVi": "Ngược lại thì nó có thể làm người dùng mới bị rối."
+    },
+    {
+      "id": "w-either-way",
+      "word": "either way",
+      "ipa": "/ˈiːðər weɪ/",
+      "pos": "phr",
+      "vi": "đằng nào cũng được",
+      "emoji": "🤷",
+      "example": "I don't feel strongly either way.",
+      "exampleVi": "Mình thấy hướng nào cũng ổn, không nghiêng hẳn bên nào."
+    },
+    {
+      "id": "w-make-sense",
+      "word": "make sense",
+      "ipa": "/meɪk sɛns/",
+      "pos": "phr",
+      "vi": "hợp lý, dễ hiểu",
+      "emoji": "💡",
+      "example": "Does that make sense to everyone?",
+      "exampleVi": "Mọi người thấy hướng đó hợp lý không?"
+    }
+  ]
+}

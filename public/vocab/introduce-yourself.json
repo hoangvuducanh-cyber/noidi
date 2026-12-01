@@ -1,0 +1,95 @@
+{
+  "situationId": "introduce-yourself",
+  "words": [
+    {
+      "id": "w-nice-to-meet-you",
+      "word": "nice to meet you",
+      "ipa": "/naɪs tuː miːt juː/",
+      "pos": "phr",
+      "vi": "rất vui được gặp bạn",
+      "emoji": "🤝",
+      "example": "Hi, I'm Minh. Nice to meet you.",
+      "exampleVi": "Chào bạn, mình là Minh. Rất vui được gặp bạn."
+    },
+    {
+      "id": "w-originally",
+      "word": "originally",
+      "ipa": "/əˈrɪdʒənəli/",
+      "pos": "adv",
+      "vi": "quê gốc, vốn dĩ",
+      "emoji": "🗺️",
+      "example": "I'm originally from Vietnam.",
+      "exampleVi": "Quê gốc mình ở Việt Nam."
+    },
+    {
+      "id": "w-live",
+      "word": "live",
+      "ipa": "/lɪv/",
+      "pos": "v",
+      "vi": "sinh sống",
+      "emoji": "🏡",
+      "example": "I live in Saigon now.",
+      "exampleVi": "Giờ mình đang sống ở Sài Gòn."
+    },
+    {
+      "id": "w-for-a-living",
+      "word": "for a living",
+      "ipa": "/fɔːr ə ˈlɪvɪŋ/",
+      "pos": "phr",
+      "vi": "để kiếm sống (làm nghề gì)",
+      "emoji": "💼",
+      "example": "What do you do for a living?",
+      "exampleVi": "Bạn đang làm nghề gì vậy?"
+    },
+    {
+      "id": "w-marketing",
+      "word": "marketing",
+      "ipa": "/ˈmɑːrkətɪŋ/",
+      "pos": "n",
+      "vi": "ngành tiếp thị",
+      "emoji": "📣",
+      "example": "I work in marketing.",
+      "exampleVi": "Mình làm bên marketing."
+    },
+    {
+      "id": "w-how-long",
+      "word": "how long",
+      "ipa": "/haʊ lɔːŋ/",
+      "pos": "phr",
+      "vi": "bao lâu rồi",
+      "emoji": "⏳",
+      "example": "How long have you been here?",
+      "exampleVi": "Bạn ở đây được bao lâu rồi?"
+    },
+    {
+      "id": "w-about",
+      "word": "about",
+      "ipa": "/əˈbaʊt/",
+      "pos": "adv",
+      "vi": "khoảng chừng",
+      "emoji": "🔢",
+      "example": "About two years now.",
+      "exampleVi": "Tới giờ khoảng hai năm rồi."
+    },
+    {
+      "id": "w-feel-free",
+      "word": "feel free",
+      "ipa": "/fiːl friː/",
+      "pos": "phr",
+      "vi": "cứ thoải mái, đừng ngại",
+      "emoji": "😊",
+      "example": "Feel free to add me on LinkedIn.",
+      "exampleVi": "Cứ thoải mái kết nối LinkedIn với mình nhé."
+    },
+    {
+      "id": "w-add",
+      "word": "add",
+      "ipa": "/æd/",
+      "pos": "v",
+      "vi": "kết bạn (trên mạng xã hội)",
+      "emoji": "➕",
+      "example": "Feel free to add me on LinkedIn.",
+      "exampleVi": "Cứ thoải mái kết nối LinkedIn với mình nhé."
+    }
+  ]
+}

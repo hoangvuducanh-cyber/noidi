@@ -1,0 +1,95 @@
+{
+  "situationId": "gym-and-sports",
+  "words": [
+    {
+      "id": "w-machine",
+      "word": "machine",
+      "ipa": "/məˈʃiːn/",
+      "pos": "n",
+      "vi": "máy tập (trong phòng gym)",
+      "emoji": "🏋️",
+      "example": "Hey, are you using this machine?",
+      "exampleVi": "Chào bạn, bạn có đang tập máy này không?"
+    },
+    {
+      "id": "w-set",
+      "word": "set",
+      "ipa": "/sɛt/",
+      "pos": "n",
+      "vi": "hiệp tập",
+      "emoji": "🔢",
+      "example": "How many sets do you have left?",
+      "exampleVi": "Bạn còn mấy hiệp nữa vậy?"
+    },
+    {
+      "id": "w-work-in",
+      "word": "work in",
+      "ipa": "/wɜːrk ɪn/",
+      "pos": "phr",
+      "vi": "tập luân phiên chung một máy",
+      "emoji": "🔄",
+      "example": "Mind if I work in between your sets?",
+      "exampleVi": "Mình tập xen kẽ lúc bạn nghỉ giữa hiệp được không?"
+    },
+    {
+      "id": "w-go-right-ahead",
+      "word": "go right ahead",
+      "ipa": "/ɡoʊ raɪt əˈhɛd/",
+      "pos": "phr",
+      "vi": "cứ tự nhiên làm đi",
+      "emoji": "👍",
+      "example": "Not at all, go right ahead!",
+      "exampleVi": "Thoải mái luôn, cứ tập đi bạn!"
+    },
+    {
+      "id": "w-spot",
+      "word": "spot",
+      "ipa": "/spɑːt/",
+      "pos": "v",
+      "vi": "đứng đỡ tạ hỗ trợ",
+      "emoji": "💪",
+      "example": "Could you spot me on this last set?",
+      "exampleVi": "Bạn đứng đỡ tạ giúp mình hiệp cuối này được không?"
+    },
+    {
+      "id": "w-train",
+      "word": "train",
+      "ipa": "/treɪn/",
+      "pos": "v",
+      "vi": "tập luyện",
+      "emoji": "🏃",
+      "example": "What are you training today?",
+      "exampleVi": "Hôm nay bạn tập nhóm cơ nào thế?"
+    },
+    {
+      "id": "w-cardio",
+      "word": "cardio",
+      "ipa": "/ˈkɑːrdioʊ/",
+      "pos": "n",
+      "vi": "bài tập tim mạch (chạy, đạp xe)",
+      "emoji": "❤️",
+      "example": "Just doing legs and a bit of cardio.",
+      "exampleVi": "Mình chỉ tập chân với chạy bộ nhẹ chút thôi."
+    },
+    {
+      "id": "w-in-shape",
+      "word": "in shape",
+      "ipa": "/ɪn ʃeɪp/",
+      "pos": "phr",
+      "vi": "có vóc dáng khỏe đẹp, săn chắc",
+      "emoji": "✨",
+      "example": "I'm trying to get back in shape this year.",
+      "exampleVi": "Năm nay mình đang cố lấy lại vóc dáng."
+    },
+    {
+      "id": "w-workout",
+      "word": "workout",
+      "ipa": "/ˈwɜːrkaʊt/",
+      "pos": "n",
+      "vi": "buổi tập thể dục",
+      "emoji": "🔥",
+      "example": "Have a great workout! See you around.",
+      "exampleVi": "Tập vui vẻ nhé! Hẹn gặp lại quanh đây."
+    }
+  ]
+}

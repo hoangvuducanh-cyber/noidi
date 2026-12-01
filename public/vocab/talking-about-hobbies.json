@@ -1,0 +1,105 @@
+{
+  "situationId": "talking-about-hobbies",
+  "words": [
+    {
+      "id": "w-free-time",
+      "word": "free time",
+      "ipa": "/friː taɪm/",
+      "pos": "n",
+      "vi": "thời gian rảnh",
+      "emoji": "🕰️",
+      "example": "What do you like to do in your free time?",
+      "exampleVi": "Lúc rảnh rỗi bạn thích làm gì?"
+    },
+    {
+      "id": "w-into",
+      "word": "into",
+      "ipa": "/ˈɪntuː/",
+      "pos": "prep",
+      "vi": "mê, rất thích",
+      "emoji": "📸",
+      "example": "I'm really into photography lately.",
+      "exampleVi": "Dạo gần đây mình mê chụp ảnh lắm."
+    },
+    {
+      "id": "w-twice-a-week",
+      "word": "twice a week",
+      "ipa": "/twaɪs ə wiːk/",
+      "pos": "phr",
+      "vi": "hai lần một tuần",
+      "emoji": "🏸",
+      "example": "I try to play badminton twice a week.",
+      "exampleVi": "Mình cố gắng đánh cầu lông tuần hai buổi."
+    },
+    {
+      "id": "w-unwind",
+      "word": "unwind",
+      "ipa": "/ʌnˈwaɪnd/",
+      "pos": "v",
+      "vi": "thư giãn, xả stress",
+      "emoji": "🧘",
+      "example": "It helps me unwind after a long day.",
+      "exampleVi": "Nó giúp mình xả stress sau một ngày dài."
+    },
+    {
+      "id": "w-get-into",
+      "word": "get into",
+      "ipa": "/ɡɛt ˈɪntuː/",
+      "pos": "phr",
+      "vi": "bắt đầu mê, bén duyên với",
+      "emoji": "✨",
+      "example": "How did you get into that?",
+      "exampleVi": "Sao bạn lại bén duyên với môn đó vậy?"
+    },
+    {
+      "id": "w-hooked",
+      "word": "hooked",
+      "ipa": "/hʊkt/",
+      "pos": "adj",
+      "vi": "ghiền luôn, bị cuốn",
+      "emoji": "🪝",
+      "example": "A friend dragged me along and I got hooked.",
+      "exampleVi": "Bạn mình rủ đi cùng xong mình ghiền luôn."
+    },
+    {
+      "id": "w-beginner",
+      "word": "beginner",
+      "ipa": "/bɪˈɡɪnər/",
+      "pos": "n",
+      "vi": "người mới tập, gà mờ",
+      "emoji": "🌱",
+      "example": "I'm still a total beginner, though.",
+      "exampleVi": "Nhưng mà mình vẫn còn gà mờ lắm."
+    },
+    {
+      "id": "w-pottery",
+      "word": "pottery",
+      "ipa": "/ˈpɑːtəri/",
+      "pos": "n",
+      "vi": "làm gốm",
+      "emoji": "🏺",
+      "example": "I've been meaning to try pottery too.",
+      "exampleVi": "Mình cũng đang định đi học làm gốm thử xem sao."
+    },
+    {
+      "id": "w-binge-watch",
+      "word": "binge-watch",
+      "ipa": "/ˈbɪndʒ wɑːtʃ/",
+      "pos": "v",
+      "vi": "cày phim liên tục",
+      "emoji": "🍿",
+      "example": "On lazy Sundays, I just binge-watch shows.",
+      "exampleVi": "Mấy ngày Chủ nhật lười thì mình chỉ cày phim thôi."
+    },
+    {
+      "id": "w-obsessed",
+      "word": "obsessed",
+      "ipa": "/əbˈsɛst/",
+      "pos": "adj",
+      "vi": "mê mẩn, ghiền cực độ",
+      "emoji": "🤩",
+      "example": "What about you? Anything you're obsessed with right now?",
+      "exampleVi": "Còn bạn thì sao? Dạo này có đang mê mẩn thứ gì không?"
+    }
+  ]
+}

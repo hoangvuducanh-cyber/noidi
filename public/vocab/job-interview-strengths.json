@@ -1,0 +1,105 @@
+{
+  "situationId": "job-interview-strengths",
+  "words": [
+    {
+      "id": "w-strength",
+      "word": "strength",
+      "ipa": "/strɛŋθ/",
+      "pos": "n",
+      "vi": "điểm mạnh",
+      "emoji": "💪",
+      "example": "My biggest strength is breaking down messy problems.",
+      "exampleVi": "Điểm mạnh lớn nhất của em là tách nhỏ những vấn đề rối rắm ra để xử lý."
+    },
+    {
+      "id": "w-breaking-down",
+      "word": "breaking down",
+      "ipa": "/ˈbreɪkɪŋ daʊn/",
+      "pos": "phr",
+      "vi": "chia nhỏ vấn đề ra xử lý",
+      "emoji": "🧩",
+      "example": "My biggest strength is breaking down messy problems.",
+      "exampleVi": "Điểm mạnh lớn nhất của em là tách nhỏ những vấn đề rối rắm ra để xử lý."
+    },
+    {
+      "id": "w-messy",
+      "word": "messy",
+      "ipa": "/ˈmɛsi/",
+      "pos": "adj",
+      "vi": "rối rắm, phức tạp",
+      "emoji": "🌀",
+      "example": "My biggest strength is breaking down messy problems.",
+      "exampleVi": "Điểm mạnh lớn nhất của em là tách nhỏ những vấn đề rối rắm ra để xử lý."
+    },
+    {
+      "id": "w-stepped-in",
+      "word": "stepped in",
+      "ipa": "/stɛpt ɪn/",
+      "pos": "phr",
+      "vi": "chủ động nhảy vào hỗ trợ",
+      "emoji": "🦸",
+      "example": "For example, when our launch slipped, I stepped in.",
+      "exampleVi": "Ví dụ như đợt ra mắt bị trễ tiến độ, em đã chủ động đứng ra xử lý."
+    },
+    {
+      "id": "w-stuck",
+      "word": "stuck",
+      "ipa": "/stʌk/",
+      "pos": "adj",
+      "vi": "bị tắc, kẹt (trong công việc)",
+      "emoji": "🧱",
+      "example": "Teammates usually come to me when things get stuck.",
+      "exampleVi": "Đồng nghiệp hay tìm đến em mỗi khi công việc bị tắc."
+    },
+    {
+      "id": "w-delegating",
+      "word": "delegating",
+      "ipa": "/ˈdɛləˌɡeɪtɪŋ/",
+      "pos": "n",
+      "vi": "việc giao việc, phân công",
+      "emoji": "📋",
+      "example": "One area I'm actively working on is delegating.",
+      "exampleVi": "Một điểm em đang chủ động cải thiện là kỹ năng giao việc."
+    },
+    {
+      "id": "w-take-on",
+      "word": "take on",
+      "ipa": "/teɪk ɑːn/",
+      "pos": "phr",
+      "vi": "nhận làm, ôm đồm",
+      "emoji": "📦",
+      "example": "I used to take on too much myself.",
+      "exampleVi": "Trước đây em hay ôm đồm quá nhiều việc một mình."
+    },
+    {
+      "id": "w-share-the-load",
+      "word": "share the load",
+      "ipa": "/ʃɛr ðə loʊd/",
+      "pos": "phr",
+      "vi": "san sẻ khối lượng công việc",
+      "emoji": "🤝",
+      "example": "Now I check in early and share the load.",
+      "exampleVi": "Giờ thì em trao đổi sớm và san sẻ công việc cùng cả nhóm."
+    },
+    {
+      "id": "w-pressure",
+      "word": "pressure",
+      "ipa": "/ˈprɛʃər/",
+      "pos": "n",
+      "vi": "áp lực",
+      "emoji": "🔥",
+      "example": "How do you handle tight deadlines or pressure?",
+      "exampleVi": "Em thường xử lý thế nào khi gặp deadline gấp hoặc áp lực cao?"
+    },
+    {
+      "id": "w-prioritize",
+      "word": "prioritize",
+      "ipa": "/praɪˈɔːrəˌtaɪz/",
+      "pos": "v",
+      "vi": "xếp thứ tự ưu tiên",
+      "emoji": "⭐",
+      "example": "I prioritize what matters most and cut the noise.",
+      "exampleVi": "Em ưu tiên việc quan trọng nhất trước rồi gạt bớt những thứ râu ria."
+    }
+  ]
+}

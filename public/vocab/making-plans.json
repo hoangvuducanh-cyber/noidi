@@ -1,0 +1,105 @@
+{
+  "situationId": "making-plans",
+  "words": [
+    {
+      "id": "w-free",
+      "word": "free",
+      "ipa": "/friː/",
+      "pos": "adj",
+      "vi": "rảnh rỗi",
+      "emoji": "🗓️",
+      "example": "Are you free this Saturday?",
+      "exampleVi": "Thứ Bảy này bạn có rảnh không?"
+    },
+    {
+      "id": "w-wanna",
+      "word": "wanna",
+      "ipa": "/ˈwɑːnə/",
+      "pos": "v",
+      "vi": "muốn (nói gọn của want to)",
+      "emoji": "🍜",
+      "example": "Wanna grab dinner sometime?",
+      "exampleVi": "Bữa nào đi ăn tối không?"
+    },
+    {
+      "id": "w-sounds-great",
+      "word": "sounds great",
+      "ipa": "/saʊndz ɡreɪt/",
+      "pos": "phr",
+      "vi": "nghe tuyệt đấy",
+      "emoji": "🎉",
+      "example": "Sounds great! What time works for you?",
+      "exampleVi": "Nghe hay đấy! Mấy giờ thì tiện cho bạn?"
+    },
+    {
+      "id": "w-works-for-you",
+      "word": "works for you",
+      "ipa": "/wɜːrks fɔːr juː/",
+      "pos": "phr",
+      "vi": "tiện, phù hợp với bạn",
+      "emoji": "⏰",
+      "example": "Sounds great! What time works for you?",
+      "exampleVi": "Nghe hay đấy! Mấy giờ thì tiện cho bạn?"
+    },
+    {
+      "id": "w-around",
+      "word": "around",
+      "ipa": "/əˈraʊnd/",
+      "pos": "prep",
+      "vi": "khoảng chừng (giờ)",
+      "emoji": "🕖",
+      "example": "How about around seven?",
+      "exampleVi": "Khoảng 7 giờ thì sao?"
+    },
+    {
+      "id": "w-tight",
+      "word": "tight",
+      "ipa": "/taɪt/",
+      "pos": "adj",
+      "vi": "kẹt lịch, sát giờ",
+      "emoji": "😬",
+      "example": "Saturday's a bit tight for me.",
+      "exampleVi": "Thứ Bảy lịch mình hơi kẹt một chút."
+    },
+    {
+      "id": "w-push-it-back",
+      "word": "push it back",
+      "ipa": "/pʊʃ ɪt bæk/",
+      "pos": "phr",
+      "vi": "dời lịch lùi lại sau",
+      "emoji": "⏩",
+      "example": "Can we push it back an hour?",
+      "exampleVi": "Mình dời trễ lại một tiếng được không?"
+    },
+    {
+      "id": "w-meet-up",
+      "word": "meet up",
+      "ipa": "/miːt ʌp/",
+      "pos": "phr",
+      "vi": "hẹn gặp mặt",
+      "emoji": "📍",
+      "example": "Where should we meet up?",
+      "exampleVi": "Mình hẹn gặp ở đâu đây?"
+    },
+    {
+      "id": "w-location",
+      "word": "location",
+      "ipa": "/loʊˈkeɪʃən/",
+      "pos": "n",
+      "vi": "địa điểm, vị trí",
+      "emoji": "🗺️",
+      "example": "I'll text you the location.",
+      "exampleVi": "Để mình nhắn địa chỉ cho bạn."
+    },
+    {
+      "id": "w-count-me-in",
+      "word": "count me in",
+      "ipa": "/kaʊnt miː ɪn/",
+      "pos": "phr",
+      "vi": "cho tôi tham gia với!",
+      "emoji": "🙋",
+      "example": "Count me in!",
+      "exampleVi": "Cho mình một suất nhé!"
+    }
+  ]
+}

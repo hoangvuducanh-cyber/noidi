@@ -1,0 +1,105 @@
+{
+  "situationId": "bank-and-money",
+  "words": [
+    {
+      "id": "w-checking-account",
+      "word": "checking account",
+      "ipa": "/ˈtʃɛkɪŋ əˈkaʊnt/",
+      "pos": "n",
+      "vi": "tài khoản thanh toán",
+      "emoji": "🏦",
+      "example": "Hi, I'd like to open a checking account.",
+      "exampleVi": "Chào bạn, mình muốn mở một tài khoản thanh toán."
+    },
+    {
+      "id": "w-proof-of-address",
+      "word": "proof of address",
+      "ipa": "/pruːf ʌv əˈdrɛs/",
+      "pos": "phr",
+      "vi": "giấy xác nhận địa chỉ",
+      "emoji": "🏠",
+      "example": "Sure, do you have your passport and proof of address?",
+      "exampleVi": "Được ạ, bạn có mang hộ chiếu với giấy tờ xác nhận địa chỉ không?"
+    },
+    {
+      "id": "w-monthly-fee",
+      "word": "monthly fee",
+      "ipa": "/ˈmʌnθli fiː/",
+      "pos": "n",
+      "vi": "phí duy trì hàng tháng",
+      "emoji": "💸",
+      "example": "Are there any monthly fees for this account?",
+      "exampleVi": "Tài khoản này có tốn phí duy trì hàng tháng không?"
+    },
+    {
+      "id": "w-balance",
+      "word": "balance",
+      "ipa": "/ˈbæləns/",
+      "pos": "n",
+      "vi": "số dư tài khoản",
+      "emoji": "💰",
+      "example": "It's free as long as you keep a small balance.",
+      "exampleVi": "Miễn phí miễn là bạn giữ một số dư nhỏ trong tài khoản."
+    },
+    {
+      "id": "w-declined",
+      "word": "declined",
+      "ipa": "/dɪˈklaɪnd/",
+      "pos": "adj",
+      "vi": "bị từ chối (thẻ/giao dịch)",
+      "emoji": "❌",
+      "example": "My card got declined at the store earlier.",
+      "exampleVi": "Hồi nãy thẻ của mình bị từ chối thanh toán ở cửa hàng."
+    },
+    {
+      "id": "w-abroad",
+      "word": "abroad",
+      "ipa": "/əˈbrɔːd/",
+      "pos": "adv",
+      "vi": "ở nước ngoài",
+      "emoji": "🌍",
+      "example": "I'm traveling abroad next week — should I notify you?",
+      "exampleVi": "Tuần sau mình đi nước ngoài — có cần báo trước cho ngân hàng không?"
+    },
+    {
+      "id": "w-notify",
+      "word": "notify",
+      "ipa": "/ˈnoʊtəfaɪ/",
+      "pos": "v",
+      "vi": "thông báo trước",
+      "emoji": "🔔",
+      "example": "I'm traveling abroad next week — should I notify you?",
+      "exampleVi": "Tuần sau mình đi nước ngoài — có cần báo trước cho ngân hàng không?"
+    },
+    {
+      "id": "w-exchange-rate",
+      "word": "exchange rate",
+      "ipa": "/ɪksˈtʃeɪndʒ reɪt/",
+      "pos": "n",
+      "vi": "tỷ giá ngoại tệ",
+      "emoji": "💱",
+      "example": "What's the exchange rate for US dollars today?",
+      "exampleVi": "Tỷ giá đô la Mỹ hôm nay bao nhiêu vậy bạn?"
+    },
+    {
+      "id": "w-transfer-limit",
+      "word": "transfer limit",
+      "ipa": "/ˈtrænsfɜːr ˈlɪmɪt/",
+      "pos": "n",
+      "vi": "hạn mức chuyển khoản",
+      "emoji": "📊",
+      "example": "Could I raise my daily transfer limit?",
+      "exampleVi": "Mình muốn nâng hạn mức chuyển khoản trong ngày lên được không?"
+    },
+    {
+      "id": "w-debit-card",
+      "word": "debit card",
+      "ipa": "/ˈdɛbɪt kɑːrd/",
+      "pos": "n",
+      "vi": "thẻ ghi nợ",
+      "emoji": "💳",
+      "example": "When will my new debit card arrive in the mail?",
+      "exampleVi": "Khoảng bao lâu thì thẻ ghi nợ mới sẽ gửi về nhà mình?"
+    }
+  ]
+}

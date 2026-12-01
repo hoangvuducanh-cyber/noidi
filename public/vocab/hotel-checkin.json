@@ -1,0 +1,95 @@
+{
+  "situationId": "hotel-checkin",
+  "words": [
+    {
+      "id": "w-reservation",
+      "word": "reservation",
+      "ipa": "/ˌrɛzərˈveɪʃən/",
+      "pos": "n",
+      "vi": "lượt đặt phòng trước",
+      "emoji": "🛎️",
+      "example": "Hi, I have a reservation under Nguyen.",
+      "exampleVi": "Chào bạn, mình có đặt phòng tên Nguyễn."
+    },
+    {
+      "id": "w-id",
+      "word": "ID",
+      "ipa": "/ˌaɪˈdiː/",
+      "pos": "n",
+      "vi": "giấy tờ tùy thân (CCCD/hộ chiếu)",
+      "emoji": "🪪",
+      "example": "Could I see your ID and a card?",
+      "exampleVi": "Cho mình xem giấy tờ tùy thân với thẻ nhé."
+    },
+    {
+      "id": "w-included",
+      "word": "included",
+      "ipa": "/ɪnˈkluːdɪd/",
+      "pos": "adj",
+      "vi": "đã bao gồm, tính kèm",
+      "emoji": "🍳",
+      "example": "Is breakfast included?",
+      "exampleVi": "Phòng này có kèm bữa sáng không?"
+    },
+    {
+      "id": "w-served",
+      "word": "served",
+      "ipa": "/sɜːrvd/",
+      "pos": "adj",
+      "vi": "được phục vụ (đồ ăn)",
+      "emoji": "🍽️",
+      "example": "What time is breakfast served?",
+      "exampleVi": "Bữa sáng phục vụ lúc mấy giờ vậy?"
+    },
+    {
+      "id": "w-quiet",
+      "word": "quiet",
+      "ipa": "/ˈkwaɪət/",
+      "pos": "adj",
+      "vi": "yên tĩnh",
+      "emoji": "🤫",
+      "example": "Could I get a quiet room?",
+      "exampleVi": "Cho mình xin phòng yên tĩnh được không?"
+    },
+    {
+      "id": "w-floor",
+      "word": "floor",
+      "ipa": "/flɔːr/",
+      "pos": "n",
+      "vi": "tầng (lầu)",
+      "emoji": "🏢",
+      "example": "You're in room 504 on the fifth floor.",
+      "exampleVi": "Phòng của bạn là 504 ở tầng 5 nhé."
+    },
+    {
+      "id": "w-elevator",
+      "word": "elevator",
+      "ipa": "/ˈɛləˌveɪtər/",
+      "pos": "n",
+      "vi": "thang máy",
+      "emoji": "🛗",
+      "example": "Where are the elevators?",
+      "exampleVi": "Thang máy ở hướng nào vậy?"
+    },
+    {
+      "id": "w-checkout",
+      "word": "checkout",
+      "ipa": "/ˈtʃɛkaʊt/",
+      "pos": "n",
+      "vi": "giờ trả phòng",
+      "emoji": "🧳",
+      "example": "What time is checkout?",
+      "exampleVi": "Mấy giờ phải trả phòng vậy bạn?"
+    },
+    {
+      "id": "w-for-a-bit",
+      "word": "for a bit",
+      "ipa": "/fɔːr ə bɪt/",
+      "pos": "phr",
+      "vi": "một lát, một chút",
+      "emoji": "⏳",
+      "example": "Can you hold my bags for a bit?",
+      "exampleVi": "Mình gửi hành lý ở đây một lát được không?"
+    }
+  ]
+}

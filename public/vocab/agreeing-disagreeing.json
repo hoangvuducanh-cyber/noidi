@@ -1,0 +1,105 @@
+{
+  "situationId": "agreeing-disagreeing",
+  "words": [
+    {
+      "id": "w-point",
+      "word": "point",
+      "ipa": "/pɔɪnt/",
+      "pos": "n",
+      "vi": "ý kiến, luận điểm",
+      "emoji": "💡",
+      "example": "That's a really good point.",
+      "exampleVi": "Ý đó hay lắm đó."
+    },
+    {
+      "id": "w-push-back",
+      "word": "push back",
+      "ipa": "/pʊʃ bæk/",
+      "pos": "phr",
+      "vi": "phản biện, nêu ý trái chiều",
+      "emoji": "✋",
+      "example": "I'd push back a little on the timeline.",
+      "exampleVi": "Về tiến độ thì mình xin phản biện một chút nhé."
+    },
+    {
+      "id": "w-timeline",
+      "word": "timeline",
+      "ipa": "/ˈtaɪmlaɪn/",
+      "pos": "n",
+      "vi": "tiến độ, lịch trình",
+      "emoji": "📅",
+      "example": "I'd push back a little on the timeline.",
+      "exampleVi": "Về tiến độ thì mình xin phản biện một chút nhé."
+    },
+    {
+      "id": "w-to-be-fair",
+      "word": "to be fair",
+      "ipa": "/tuː biː fɛr/",
+      "pos": "phr",
+      "vi": "công bằng mà nói",
+      "emoji": "⚖️",
+      "example": "To be fair, we haven't tested that yet.",
+      "exampleVi": "Công bằng mà nói thì mình cũng chưa thử cách đó bao giờ."
+    },
+    {
+      "id": "w-concern",
+      "word": "concern",
+      "ipa": "/kənˈsɜːrn/",
+      "pos": "n",
+      "vi": "mối lo ngại",
+      "emoji": "😟",
+      "example": "My only concern is we might miss the deadline.",
+      "exampleVi": "Điều duy nhất mình lo là tụi mình sẽ bị trễ hạn."
+    },
+    {
+      "id": "w-deadline",
+      "word": "deadline",
+      "ipa": "/ˈdɛdlaɪn/",
+      "pos": "n",
+      "vi": "hạn chót",
+      "emoji": "⏰",
+      "example": "My only concern is we might miss the deadline.",
+      "exampleVi": "Điều duy nhất mình lo là tụi mình sẽ bị trễ hạn."
+    },
+    {
+      "id": "w-approach",
+      "word": "approach",
+      "ipa": "/əˈproʊtʃ/",
+      "pos": "n",
+      "vi": "cách tiếp cận, cách làm",
+      "emoji": "🧭",
+      "example": "I agree with the goal, just not the approach.",
+      "exampleVi": "Mình đồng ý với mục tiêu, chỉ chưa ổn lắm với cách làm thôi."
+    },
+    {
+      "id": "w-in-the-middle",
+      "word": "in the middle",
+      "ipa": "/ɪn ðə ˈmɪdəl/",
+      "pos": "phr",
+      "vi": "ở giữa, dung hòa",
+      "emoji": "🤝",
+      "example": "Can we meet somewhere in the middle?",
+      "exampleVi": "Mình tìm một phương án dung hòa ở giữa được không?"
+    },
+    {
+      "id": "w-issue",
+      "word": "issue",
+      "ipa": "/ˈɪʃuː/",
+      "pos": "n",
+      "vi": "vấn đề, lỗi",
+      "emoji": "🔧",
+      "example": "Let's fix the biggest issues now and redesign later.",
+      "exampleVi": "Giờ mình sửa mấy lỗi lớn nhất trước, rồi thiết kế lại sau nhé."
+    },
+    {
+      "id": "w-sounds-like-a-plan",
+      "word": "sounds like a plan",
+      "ipa": "/saʊndz laɪk ə plæn/",
+      "pos": "phr",
+      "vi": "nghe hợp lý đấy, chốt vậy đi",
+      "emoji": "👍",
+      "example": "Sounds like a plan. Glad we talked it through.",
+      "exampleVi": "Chốt vậy đi. Mừng là tụi mình đã bàn rõ với nhau."
+    }
+  ]
+}

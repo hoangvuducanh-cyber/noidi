@@ -1,0 +1,95 @@
+{
+  "situationId": "street-food",
+  "words": [
+    {
+      "id": "w-called",
+      "word": "called",
+      "ipa": "/kɔːld/",
+      "pos": "adj",
+      "vi": "được gọi là, tên là",
+      "emoji": "❓",
+      "example": "What is this one called?",
+      "exampleVi": "Món này gọi là gì vậy bạn?"
+    },
+    {
+      "id": "w-smell",
+      "word": "smell",
+      "ipa": "/smɛl/",
+      "pos": "v",
+      "vi": "có mùi (thơm)",
+      "emoji": "😋",
+      "example": "Ooh, that smells amazing!",
+      "exampleVi": "Ồ, thơm quá trời luôn!"
+    },
+    {
+      "id": "w-spicy",
+      "word": "spicy",
+      "ipa": "/ˈspaɪsi/",
+      "pos": "adj",
+      "vi": "cay",
+      "emoji": "🌶️",
+      "example": "Is it very spicy?",
+      "exampleVi": "Món này có cay lắm không?"
+    },
+    {
+      "id": "w-a-little",
+      "word": "a little",
+      "ipa": "/ə ˈlɪtəl/",
+      "pos": "phr",
+      "vi": "một chút ít",
+      "emoji": "🤏",
+      "example": "Just a little spicy, please.",
+      "exampleVi": "Cho cay ít thôi nha."
+    },
+    {
+      "id": "w-try",
+      "word": "try",
+      "ipa": "/traɪ/",
+      "pos": "v",
+      "vi": "thử (món ăn)",
+      "emoji": "🥢",
+      "example": "Let me try one of those.",
+      "exampleVi": "Cho mình thử một phần món đó nhé."
+    },
+    {
+      "id": "w-meat-free",
+      "word": "meat-free",
+      "ipa": "/miːt friː/",
+      "pos": "adj",
+      "vi": "không thịt, món chay",
+      "emoji": "🥗",
+      "example": "Do you have any meat-free options?",
+      "exampleVi": "Ở đây có món nào không thịt không?"
+    },
+    {
+      "id": "w-packing-it-up",
+      "word": "packing it up",
+      "ipa": "/ˈpækɪŋ ɪt ʌp/",
+      "pos": "phr",
+      "vi": "gói mang về",
+      "emoji": "🥡",
+      "example": "Eating now or packing it up?",
+      "exampleVi": "Ăn liền hay gói mang về?"
+    },
+    {
+      "id": "w-cash-only",
+      "word": "cash only",
+      "ipa": "/kæʃ ˈoʊnli/",
+      "pos": "phr",
+      "vi": "chỉ nhận tiền mặt",
+      "emoji": "💵",
+      "example": "Cash only, sorry!",
+      "exampleVi": "Chỉ nhận tiền mặt thôi nha, xin lỗi!"
+    },
+    {
+      "id": "w-hits-the-spot",
+      "word": "hits the spot",
+      "ipa": "/hɪts ðə spɑːt/",
+      "pos": "phr",
+      "vi": "ăn đã cái nư, đúng gu lắm",
+      "emoji": "🤤",
+      "example": "That hits the spot!",
+      "exampleVi": "Ăn đã cái nư ghê!"
+    }
+  ]
+}

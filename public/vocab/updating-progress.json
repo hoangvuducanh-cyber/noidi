@@ -1,0 +1,105 @@
+{
+  "situationId": "updating-progress",
+  "words": [
+    {
+      "id": "w-coming-along",
+      "word": "coming along",
+      "ipa": "/ˈkʌmɪŋ əˈlɔːŋ/",
+      "pos": "phr",
+      "vi": "đang tiến triển",
+      "emoji": "📈",
+      "example": "How's the landing page coming along?",
+      "exampleVi": "Cái trang landing page tiến triển tới đâu rồi bạn?"
+    },
+    {
+      "id": "w-wrapped-up",
+      "word": "wrapped up",
+      "ipa": "/ræpt ʌp/",
+      "pos": "phr",
+      "vi": "vừa hoàn tất xong",
+      "emoji": "🎁",
+      "example": "Good news — I just wrapped up the first draft.",
+      "exampleVi": "Tin vui là mình vừa hoàn thành xong bản nháp đầu tiên rồi."
+    },
+    {
+      "id": "w-first-draft",
+      "word": "first draft",
+      "ipa": "/fɜːrst dræft/",
+      "pos": "n",
+      "vi": "bản nháp đầu tiên",
+      "emoji": "📝",
+      "example": "Good news — I just wrapped up the first draft.",
+      "exampleVi": "Tin vui là mình vừa hoàn thành xong bản nháp đầu tiên rồi."
+    },
+    {
+      "id": "w-on-track",
+      "word": "on track",
+      "ipa": "/ɑːn træk/",
+      "pos": "phr",
+      "vi": "đúng tiến độ",
+      "emoji": "🚆",
+      "example": "We're still on track for Thursday.",
+      "exampleVi": "Mình vẫn đang đúng tiến độ cho thứ Năm nhé."
+    },
+    {
+      "id": "w-heads-up",
+      "word": "heads-up",
+      "ipa": "/ˈhɛdz ʌp/",
+      "pos": "n",
+      "vi": "lời báo trước",
+      "emoji": "📣",
+      "example": "Quick heads-up, I ran into a small blocker.",
+      "exampleVi": "Báo trước một chút là mình gặp một vướng mắc nhỏ."
+    },
+    {
+      "id": "w-blocker",
+      "word": "blocker",
+      "ipa": "/ˈblɑːkər/",
+      "pos": "n",
+      "vi": "điểm nghẽn, vướng mắc",
+      "emoji": "🚧",
+      "example": "Quick heads-up, I ran into a small blocker.",
+      "exampleVi": "Báo trước một chút là mình gặp một vướng mắc nhỏ."
+    },
+    {
+      "id": "w-approval",
+      "word": "approval",
+      "ipa": "/əˈpruːvəl/",
+      "pos": "n",
+      "vi": "sự phê duyệt",
+      "emoji": "✅",
+      "example": "I'm waiting on approval from the legal team.",
+      "exampleVi": "Mình đang chờ bên pháp chế duyệt."
+    },
+    {
+      "id": "w-extra",
+      "word": "extra",
+      "ipa": "/ˈɛkstrə/",
+      "pos": "adj",
+      "vi": "thêm, bổ sung",
+      "emoji": "➕",
+      "example": "We might need an extra day to test everything.",
+      "exampleVi": "Có khi mình cần thêm một ngày để kiểm thử kỹ mọi thứ."
+    },
+    {
+      "id": "w-review",
+      "word": "review",
+      "ipa": "/rɪˈvjuː/",
+      "pos": "n",
+      "vi": "sự duyệt bài, xem xét lại",
+      "emoji": "🔍",
+      "example": "Next up, I'll send it over for review.",
+      "exampleVi": "Bước tiếp theo mình sẽ gửi qua để mọi người duyệt."
+    },
+    {
+      "id": "w-keep-you-posted",
+      "word": "keep you posted",
+      "ipa": "/kiːp juː ˈpoʊstɪd/",
+      "pos": "phr",
+      "vi": "cập nhật tình hình liên tục",
+      "emoji": "📲",
+      "example": "I'll keep you posted if anything changes.",
+      "exampleVi": "Có gì thay đổi mình sẽ báo bạn liền nhé."
+    }
+  ]
+}

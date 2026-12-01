@@ -1,0 +1,105 @@
+{
+  "situationId": "complaining-politely",
+  "words": [
+    {
+      "id": "w-issue",
+      "word": "issue",
+      "ipa": "/ˈɪʃuː/",
+      "pos": "n",
+      "vi": "vấn đề, trục trặc",
+      "emoji": "⚠️",
+      "example": "Excuse me, I hate to bother you, but there's a small issue.",
+      "exampleVi": "Xin lỗi, mình ngại làm phiền nhưng đang có một vấn đề nhỏ."
+    },
+    {
+      "id": "w-arrive",
+      "word": "arrive",
+      "ipa": "/əˈraɪv/",
+      "pos": "v",
+      "vi": "giao tới, đến nơi",
+      "emoji": "📦",
+      "example": "I ordered this a week ago, and it still hasn't arrived.",
+      "exampleVi": "Mình đặt món này từ tuần trước rồi mà giờ vẫn chưa tới."
+    },
+    {
+      "id": "w-mix-up",
+      "word": "mix-up",
+      "ipa": "/ˈmɪks ʌp/",
+      "pos": "n",
+      "vi": "sự nhầm lẫn",
+      "emoji": "🔀",
+      "example": "I think there might have been a mix-up on my bill.",
+      "exampleVi": "Mình nghĩ hóa đơn của mình có chút nhầm lẫn rồi."
+    },
+    {
+      "id": "w-bill",
+      "word": "bill",
+      "ipa": "/bɪl/",
+      "pos": "n",
+      "vi": "hóa đơn",
+      "emoji": "🧾",
+      "example": "I think there might have been a mix-up on my bill.",
+      "exampleVi": "Mình nghĩ hóa đơn của mình có chút nhầm lẫn rồi."
+    },
+    {
+      "id": "w-fault",
+      "word": "fault",
+      "ipa": "/fɔːlt/",
+      "pos": "n",
+      "vi": "lỗi (của ai đó)",
+      "emoji": "🤷",
+      "example": "I know it's not your fault, I'm just pretty frustrated.",
+      "exampleVi": "Mình biết không phải lỗi của bạn, chỉ là mình hơi bực một chút thôi."
+    },
+    {
+      "id": "w-frustrated",
+      "word": "frustrated",
+      "ipa": "/ˈfrʌstreɪtɪd/",
+      "pos": "adj",
+      "vi": "bực bội, nản lòng",
+      "emoji": "😤",
+      "example": "I know it's not your fault, I'm just pretty frustrated.",
+      "exampleVi": "Mình biết không phải lỗi của bạn, chỉ là mình hơi bực một chút thôi."
+    },
+    {
+      "id": "w-refund",
+      "word": "refund",
+      "ipa": "/ˈriːfʌnd/",
+      "pos": "n",
+      "vi": "tiền hoàn lại",
+      "emoji": "💸",
+      "example": "Would it be possible to get a refund or replacement?",
+      "exampleVi": "Bên mình có hỗ trợ hoàn tiền hoặc đổi sản phẩm mới được không?"
+    },
+    {
+      "id": "w-replacement",
+      "word": "replacement",
+      "ipa": "/rɪˈpleɪsmənt/",
+      "pos": "n",
+      "vi": "sản phẩm đổi mới",
+      "emoji": "🔄",
+      "example": "Would it be possible to get a refund or replacement?",
+      "exampleVi": "Bên mình có hỗ trợ hoàn tiền hoặc đổi sản phẩm mới được không?"
+    },
+    {
+      "id": "w-go-through",
+      "word": "go through",
+      "ipa": "/ɡoʊ θruː/",
+      "pos": "phr",
+      "vi": "được xử lý xong (giao dịch)",
+      "emoji": "✅",
+      "example": "How long will that take to go through?",
+      "exampleVi": "Thủ tục đó mất bao lâu thì hoàn tất vậy bạn?"
+    },
+    {
+      "id": "w-confirmation",
+      "word": "confirmation",
+      "ipa": "/ˌkɑːnfərˈmeɪʃən/",
+      "pos": "n",
+      "vi": "sự xác nhận",
+      "emoji": "📧",
+      "example": "Could you email me a confirmation number?",
+      "exampleVi": "Bạn gửi giúp mình mã xác nhận qua email được không?"
+    }
+  ]
+}

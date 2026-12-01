@@ -1,0 +1,105 @@
+{
+  "situationId": "airport-checkin",
+  "words": [
+    {
+      "id": "w-check-in",
+      "word": "check in",
+      "ipa": "/tʃɛk ɪn/",
+      "pos": "phr",
+      "vi": "làm thủ tục (sân bay/khách sạn)",
+      "emoji": "🛫",
+      "example": "I'd like to check in for my Singapore flight.",
+      "exampleVi": "Mình muốn làm thủ tục cho chuyến bay đi Singapore."
+    },
+    {
+      "id": "w-passport",
+      "word": "passport",
+      "ipa": "/ˈpæspɔːrt/",
+      "pos": "n",
+      "vi": "hộ chiếu",
+      "emoji": "🛂",
+      "example": "Can I see your passport, please?",
+      "exampleVi": "Cho tôi xem hộ chiếu của bạn nhé."
+    },
+    {
+      "id": "w-here-you-go",
+      "word": "here you go",
+      "ipa": "/hɪr juː ɡoʊ/",
+      "pos": "phr",
+      "vi": "của bạn đây (khi đưa đồ)",
+      "emoji": "🤲",
+      "example": "Here you go.",
+      "exampleVi": "Của bạn đây."
+    },
+    {
+      "id": "w-suitcase",
+      "word": "suitcase",
+      "ipa": "/ˈsuːtkeɪs/",
+      "pos": "n",
+      "vi": "vali",
+      "emoji": "🧳",
+      "example": "Just this suitcase and my backpack.",
+      "exampleVi": "Chỉ có vali này với ba lô xách tay thôi."
+    },
+    {
+      "id": "w-backpack",
+      "word": "backpack",
+      "ipa": "/ˈbækpæk/",
+      "pos": "n",
+      "vi": "ba lô",
+      "emoji": "🎒",
+      "example": "Just this suitcase and my backpack.",
+      "exampleVi": "Chỉ có vali này với ba lô xách tay thôi."
+    },
+    {
+      "id": "w-window-seat",
+      "word": "window seat",
+      "ipa": "/ˈwɪndoʊ siːt/",
+      "pos": "n",
+      "vi": "ghế gần cửa sổ",
+      "emoji": "🪟",
+      "example": "Could I get a window seat?",
+      "exampleVi": "Cho mình ghế gần cửa sổ được không?"
+    },
+    {
+      "id": "w-over-the-limit",
+      "word": "over the limit",
+      "ipa": "/ˈoʊvər ðə ˈlɪmɪt/",
+      "pos": "phr",
+      "vi": "quá cân, vượt mức quy định",
+      "emoji": "⚖️",
+      "example": "Is my bag over the limit?",
+      "exampleVi": "Hành lý của mình có bị quá cân không?"
+    },
+    {
+      "id": "w-gate",
+      "word": "gate",
+      "ipa": "/ɡeɪt/",
+      "pos": "n",
+      "vi": "cửa lên máy bay",
+      "emoji": "🚪",
+      "example": "Which gate does it board from?",
+      "exampleVi": "Chuyến này lên máy bay ở cửa nào vậy?"
+    },
+    {
+      "id": "w-boarding",
+      "word": "boarding",
+      "ipa": "/ˈbɔːrdɪŋ/",
+      "pos": "n",
+      "vi": "lúc lên máy bay",
+      "emoji": "✈️",
+      "example": "Boarding starts at two thirty.",
+      "exampleVi": "Giờ lên máy bay bắt đầu lúc 2 giờ rưỡi."
+    },
+    {
+      "id": "w-on-time",
+      "word": "on time",
+      "ipa": "/ɑːn taɪm/",
+      "pos": "phr",
+      "vi": "đúng giờ",
+      "emoji": "⏱️",
+      "example": "Is the flight on time?",
+      "exampleVi": "Chuyến bay có đúng giờ không bạn?"
+    }
+  ]
+}

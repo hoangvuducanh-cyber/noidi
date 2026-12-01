@@ -1,0 +1,105 @@
+{
+  "situationId": "restaurant-order",
+  "words": [
+    {
+      "id": "w-table-for",
+      "word": "table for",
+      "ipa": "/ˈteɪbəl fɔːr/",
+      "pos": "phr",
+      "vi": "bàn cho (mấy người)",
+      "emoji": "🍽️",
+      "example": "Table for two, please.",
+      "exampleVi": "Cho mình bàn hai người nhé."
+    },
+    {
+      "id": "w-outside",
+      "word": "outside",
+      "ipa": "/ˌaʊtˈsaɪd/",
+      "pos": "adv",
+      "vi": "ngoài trời, bên ngoài",
+      "emoji": "🌿",
+      "example": "Can we sit outside?",
+      "exampleVi": "Mình ngồi bàn ngoài trời được không?"
+    },
+    {
+      "id": "w-order",
+      "word": "order",
+      "ipa": "/ˈɔːrdər/",
+      "pos": "v",
+      "vi": "gọi món",
+      "emoji": "📋",
+      "example": "Are you ready to order?",
+      "exampleVi": "Anh chị sẵn sàng gọi món chưa ạ?"
+    },
+    {
+      "id": "w-a-couple",
+      "word": "a couple",
+      "ipa": "/ə ˈkʌpəl/",
+      "pos": "phr",
+      "vi": "một vài (hai ba)",
+      "emoji": "✌️",
+      "example": "Give us a couple more minutes.",
+      "exampleVi": "Cho tụi mình thêm vài phút nhé."
+    },
+    {
+      "id": "w-recommend",
+      "word": "recommend",
+      "ipa": "/ˌrɛkəˈmɛnd/",
+      "pos": "v",
+      "vi": "gợi ý, đề xuất",
+      "emoji": "⭐",
+      "example": "What do you recommend here?",
+      "exampleVi": "Ở đây có món nào ngon bạn gợi ý giúp mình?"
+    },
+    {
+      "id": "w-grilled",
+      "word": "grilled",
+      "ipa": "/ɡrɪld/",
+      "pos": "adj",
+      "vi": "nướng vỉ",
+      "emoji": "🔥",
+      "example": "I'll have the grilled salmon.",
+      "exampleVi": "Cho mình phần cá hồi nướng nhé."
+    },
+    {
+      "id": "w-on-the-side",
+      "word": "on the side",
+      "ipa": "/ɑːn ðə saɪd/",
+      "pos": "phr",
+      "vi": "để riêng ra bên ngoài",
+      "emoji": "🥣",
+      "example": "Could I get the sauce on the side?",
+      "exampleVi": "Để nước sốt riêng giúp mình được không?"
+    },
+    {
+      "id": "w-allergic",
+      "word": "allergic",
+      "ipa": "/əˈlɜːrdʒɪk/",
+      "pos": "adj",
+      "vi": "bị dị ứng",
+      "emoji": "🥜",
+      "example": "I'm allergic to peanuts.",
+      "exampleVi": "Mình bị dị ứng đậu phộng."
+    },
+    {
+      "id": "w-check",
+      "word": "check",
+      "ipa": "/tʃɛk/",
+      "pos": "n",
+      "vi": "hóa đơn tính tiền (US)",
+      "emoji": "🧾",
+      "example": "Could we get the check, please?",
+      "exampleVi": "Tính tiền giùm mình nhé."
+    },
+    {
+      "id": "w-split-the-bill",
+      "word": "split the bill",
+      "ipa": "/splɪt ðə bɪl/",
+      "pos": "phr",
+      "vi": "chia hóa đơn ra trả",
+      "emoji": "💳",
+      "example": "Can we split the bill?",
+      "exampleVi": "Tụi mình chia hóa đơn trả riêng được không?"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "situationId": "asking-clarification",
+  "words": [
+    {
+      "id": "w-slower",
+      "word": "slower",
+      "ipa": "/ˈsloʊər/",
+      "pos": "adv",
+      "vi": "chậm hơn",
+      "emoji": "🐢",
+      "example": "Sorry, could you say that a bit slower?",
+      "exampleVi": "Xin lỗi, bạn nói chậm lại một chút được không?"
+    },
+    {
+      "id": "w-mean",
+      "word": "mean",
+      "ipa": "/miːn/",
+      "pos": "v",
+      "vi": "có nghĩa là",
+      "emoji": "❓",
+      "example": "Wait, what does EOD mean here?",
+      "exampleVi": "Khoan đã, EOD ở đây nghĩa là mấy giờ vậy?"
+    },
+    {
+      "id": "w-end-of-day",
+      "word": "end of day",
+      "ipa": "/ɛnd ʌv deɪ/",
+      "pos": "phr",
+      "vi": "cuối ngày làm việc",
+      "emoji": "🌇",
+      "example": "Oh, it means end of day — around 5 PM.",
+      "exampleVi": "À, nghĩa là cuối ngày làm việc — khoảng 5 giờ chiều đó."
+    },
+    {
+      "id": "w-make-sure",
+      "word": "make sure",
+      "ipa": "/meɪk ʃʊr/",
+      "pos": "phr",
+      "vi": "chắc chắn, kiểm tra lại cho chắc",
+      "emoji": "✅",
+      "example": "Just to make sure, you mean this Friday?",
+      "exampleVi": "Hỏi lại cho chắc nhé, ý bạn là thứ Sáu tuần này đúng không?"
+    },
+    {
+      "id": "w-example",
+      "word": "example",
+      "ipa": "/ɪɡˈzæmpəl/",
+      "pos": "n",
+      "vi": "ví dụ",
+      "emoji": "📝",
+      "example": "Could you give me a quick example?",
+      "exampleVi": "Bạn cho mình một ví dụ ngắn được không?"
+    },
+    {
+      "id": "w-catch",
+      "word": "catch",
+      "ipa": "/kætʃ/",
+      "pos": "v",
+      "vi": "nghe kịp, nắm được ý",
+      "emoji": "👂",
+      "example": "Sorry, I didn't quite catch the second part.",
+      "exampleVi": "Xin lỗi, đoạn thứ hai mình nghe chưa rõ lắm."
+    },
+    {
+      "id": "w-exactly",
+      "word": "exactly",
+      "ipa": "/ɪɡˈzæktli/",
+      "pos": "adv",
+      "vi": "chính xác",
+      "emoji": "🎯",
+      "example": "Yep, that's exactly right.",
+      "exampleVi": "Đúng rồi, chính xác là vậy đó."
+    },
+    {
+      "id": "w-send-over",
+      "word": "send over",
+      "ipa": "/sɛnd ˈoʊvər/",
+      "pos": "phr",
+      "vi": "gửi qua (tin nhắn/tài liệu)",
+      "emoji": "📩",
+      "example": "Could you send over the notes in a quick message?",
+      "exampleVi": "Bạn gửi nhanh ghi chú qua tin nhắn cho mình được không?"
+    },
+    {
+      "id": "w-got-it",
+      "word": "got it",
+      "ipa": "/ɡɑːt ɪt/",
+      "pos": "phr",
+      "vi": "hiểu rồi, đã nắm rõ",
+      "emoji": "👌",
+      "example": "Got it, crystal clear now. Thanks!",
+      "exampleVi": "Hiểu rồi, giờ rõ ràng lắm luôn. Cảm ơn bạn!"
+    },
+    {
+      "id": "w-crystal-clear",
+      "word": "crystal clear",
+      "ipa": "/ˈkrɪstəl klɪr/",
+      "pos": "adj",
+      "vi": "rõ như ban ngày",
+      "emoji": "💎",
+      "example": "Got it, crystal clear now. Thanks!",
+      "exampleVi": "Hiểu rồi, giờ rõ ràng lắm luôn. Cảm ơn bạn!"
+    }
+  ]
+}

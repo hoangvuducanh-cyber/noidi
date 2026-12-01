@@ -1,0 +1,105 @@
+{
+  "situationId": "job-interview-intro",
+  "words": [
+    {
+      "id": "w-excited",
+      "word": "excited",
+      "ipa": "/ɪkˈsaɪtɪd/",
+      "pos": "adj",
+      "vi": "hào hứng, phấn khởi",
+      "emoji": "🤩",
+      "example": "Thanks for having me today. I'm really excited to chat.",
+      "exampleVi": "Cảm ơn anh/chị đã dành thời gian hôm nay. Em rất hào hứng với buổi trò chuyện này."
+    },
+    {
+      "id": "w-developer",
+      "word": "developer",
+      "ipa": "/dɪˈvɛləpər/",
+      "pos": "n",
+      "vi": "lập trình viên",
+      "emoji": "💻",
+      "example": "I've been working as a developer for three years.",
+      "exampleVi": "Em đã làm lập trình viên được ba năm rồi."
+    },
+    {
+      "id": "w-mid-sized",
+      "word": "mid-sized",
+      "ipa": "/ˈmɪd saɪzd/",
+      "pos": "adj",
+      "vi": "quy mô vừa",
+      "emoji": "🏢",
+      "example": "Right now, I'm at a mid-sized fintech company.",
+      "exampleVi": "Hiện tại em đang làm ở một công ty fintech quy mô vừa."
+    },
+    {
+      "id": "w-main-focus",
+      "word": "main focus",
+      "ipa": "/meɪn ˈfoʊkəs/",
+      "pos": "n",
+      "vi": "trọng tâm chính",
+      "emoji": "🎯",
+      "example": "My main focus is building user-friendly web apps.",
+      "exampleVi": "Mảng chính của em là xây dựng các ứng dụng web thân thiện với người dùng."
+    },
+    {
+      "id": "w-user-friendly",
+      "word": "user-friendly",
+      "ipa": "/ˌjuːzər ˈfrɛndli/",
+      "pos": "adj",
+      "vi": "thân thiện với người dùng",
+      "emoji": "✨",
+      "example": "My main focus is building user-friendly web apps.",
+      "exampleVi": "Mảng chính của em là xây dựng các ứng dụng web thân thiện với người dùng."
+    },
+    {
+      "id": "w-in-half",
+      "word": "in half",
+      "ipa": "/ɪn hæf/",
+      "pos": "phr",
+      "vi": "một nửa (giảm một nửa)",
+      "emoji": "✂️",
+      "example": "Recently, I led a project that cut load time in half.",
+      "exampleVi": "Gần đây em phụ trách một dự án giúp giảm một nửa thời gian tải trang."
+    },
+    {
+      "id": "w-role",
+      "word": "role",
+      "ipa": "/roʊl/",
+      "pos": "n",
+      "vi": "vị trí công việc, vai trò",
+      "emoji": "🪪",
+      "example": "What drew me to this role is your product.",
+      "exampleVi": "Điều thu hút em đến với vị trí này là sản phẩm của công ty."
+    },
+    {
+      "id": "w-grow",
+      "word": "grow",
+      "ipa": "/ɡroʊ/",
+      "pos": "v",
+      "vi": "phát triển bản thân",
+      "emoji": "🌱",
+      "example": "I'm looking for a place where I can grow.",
+      "exampleVi": "Em đang tìm một môi trường mà mình có thể phát triển lâu dài."
+    },
+    {
+      "id": "w-current",
+      "word": "current",
+      "ipa": "/ˈkɜːrənt/",
+      "pos": "adj",
+      "vi": "hiện tại",
+      "emoji": "📌",
+      "example": "What made you decide to leave your current job?",
+      "exampleVi": "Lý do gì khiến em muốn rời công việc hiện tại vậy?"
+    },
+    {
+      "id": "w-ready",
+      "word": "ready",
+      "ipa": "/ˈrɛdi/",
+      "pos": "adj",
+      "vi": "sẵn sàng",
+      "emoji": "🚀",
+      "example": "I've learned a lot there, and I'm ready for what's next.",
+      "exampleVi": "Em đã học được rất nhiều ở đó, và giờ em sẵn sàng cho bước tiếp theo."
+    }
+  ]
+}

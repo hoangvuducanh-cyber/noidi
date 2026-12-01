@@ -1,0 +1,95 @@
+{
+  "situationId": "shopping-clothes",
+  "words": [
+    {
+      "id": "w-browsing",
+      "word": "browsing",
+      "ipa": "/ˈbraʊzɪŋ/",
+      "pos": "v",
+      "vi": "xem qua (chưa mua ngay)",
+      "emoji": "👀",
+      "example": "I'm just browsing, thanks.",
+      "exampleVi": "Mình chỉ đang xem qua thôi, cảm ơn."
+    },
+    {
+      "id": "w-medium",
+      "word": "medium",
+      "ipa": "/ˈmiːdiəm/",
+      "pos": "n",
+      "vi": "cỡ M, cỡ vừa",
+      "emoji": "👕",
+      "example": "Do you have this in a medium?",
+      "exampleVi": "Mẫu này có size M không bạn?"
+    },
+    {
+      "id": "w-fitting-room",
+      "word": "fitting room",
+      "ipa": "/ˈfɪtɪŋ ruːm/",
+      "pos": "n",
+      "vi": "phòng thử đồ",
+      "emoji": "🚪",
+      "example": "Where are the fitting rooms?",
+      "exampleVi": "Phòng thử đồ ở đâu vậy bạn?"
+    },
+    {
+      "id": "w-tight",
+      "word": "tight",
+      "ipa": "/taɪt/",
+      "pos": "adj",
+      "vi": "chật, bó sát",
+      "emoji": "😬",
+      "example": "It's a bit tight around the shoulders.",
+      "exampleVi": "Cái này hơi chật ở phần vai."
+    },
+    {
+      "id": "w-shoulder",
+      "word": "shoulder",
+      "ipa": "/ˈʃoʊldər/",
+      "pos": "n",
+      "vi": "vai",
+      "emoji": "🧥",
+      "example": "It's a bit tight around the shoulders.",
+      "exampleVi": "Cái này hơi chật ở phần vai."
+    },
+    {
+      "id": "w-one-size-up",
+      "word": "one size up",
+      "ipa": "/wʌn saɪz ʌp/",
+      "pos": "phr",
+      "vi": "lớn hơn một cỡ",
+      "emoji": "⬆️",
+      "example": "Could I try one size up?",
+      "exampleVi": "Mình thử lớn hơn một size được không?"
+    },
+    {
+      "id": "w-on-sale",
+      "word": "on sale",
+      "ipa": "/ɑːn seɪl/",
+      "pos": "phr",
+      "vi": "đang giảm giá",
+      "emoji": "🏷️",
+      "example": "Is this on sale?",
+      "exampleVi": "Cái này có đang giảm giá không?"
+    },
+    {
+      "id": "w-fit",
+      "word": "fit",
+      "ipa": "/fɪt/",
+      "pos": "v",
+      "vi": "mặc vừa vặn",
+      "emoji": "✨",
+      "example": "This fits really well. I'll take it.",
+      "exampleVi": "Cái này mặc vừa in luôn. Mình lấy cái này."
+    },
+    {
+      "id": "w-return-policy",
+      "word": "return policy",
+      "ipa": "/rɪˈtɜːrn ˈpɑːləsi/",
+      "pos": "n",
+      "vi": "chính sách đổi trả",
+      "emoji": "📋",
+      "example": "What's your return policy?",
+      "exampleVi": "Chính sách đổi trả ở đây thế nào vậy?"
+    }
+  ]
+}

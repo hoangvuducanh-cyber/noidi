@@ -1,0 +1,105 @@
+{
+  "situationId": "asking-a-favor-at-work",
+  "words": [
+    {
+      "id": "w-quick-second",
+      "word": "quick second",
+      "ipa": "/kwɪk ˈsɛkənd/",
+      "pos": "phr",
+      "vi": "một chút thời gian ngắn",
+      "emoji": "⏱️",
+      "example": "Hey, do you have a quick second?",
+      "exampleVi": "Ê bạn ơi, có rảnh một xíu không?"
+    },
+    {
+      "id": "w-favor",
+      "word": "favor",
+      "ipa": "/ˈfeɪvər/",
+      "pos": "n",
+      "vi": "việc nhờ vả, sự giúp đỡ",
+      "emoji": "🙏",
+      "example": "Could I ask you a huge favor?",
+      "exampleVi": "Mình nhờ bạn một chuyện lớn được không?"
+    },
+    {
+      "id": "w-mind",
+      "word": "mind",
+      "ipa": "/maɪnd/",
+      "pos": "v",
+      "vi": "phiền, ngại",
+      "emoji": "🤔",
+      "example": "Would you mind taking a look at these slides?",
+      "exampleVi": "Bạn có phiền ngó qua mấy cái slide này giúp mình không?"
+    },
+    {
+      "id": "w-take-a-look",
+      "word": "take a look",
+      "ipa": "/teɪk ə lʊk/",
+      "pos": "phr",
+      "vi": "xem qua, ngó qua",
+      "emoji": "👀",
+      "example": "Can you take a look at these slides?",
+      "exampleVi": "Bạn ngó qua mấy cái slide này giúp mình được không?"
+    },
+    {
+      "id": "w-no-rush",
+      "word": "no rush",
+      "ipa": "/noʊ rʌʃ/",
+      "pos": "phr",
+      "vi": "không gấp đâu",
+      "emoji": "🐢",
+      "example": "No rush at all — anytime before tomorrow works.",
+      "exampleVi": "Không gấp đâu nha — trước ngày mai lúc nào cũng được."
+    },
+    {
+      "id": "w-plate-is-full",
+      "word": "plate is full",
+      "ipa": "/pleɪt ɪz fʊl/",
+      "pos": "phr",
+      "vi": "đang ngập việc, bận tối mắt",
+      "emoji": "🍽️",
+      "example": "Totally fine if your plate is full right now.",
+      "exampleVi": "Nếu bạn đang ngập việc thì không sao hết nha."
+    },
+    {
+      "id": "w-swamped",
+      "word": "swamped",
+      "ipa": "/swɑːmpt/",
+      "pos": "adj",
+      "vi": "ngập đầu trong công việc",
+      "emoji": "🌊",
+      "example": "I'm a bit swamped now, how about after lunch?",
+      "exampleVi": "Giờ mình hơi ngập việc, để sau giờ trưa được không?"
+    },
+    {
+      "id": "w-lifesaver",
+      "word": "lifesaver",
+      "ipa": "/ˈlaɪfˌseɪvər/",
+      "pos": "n",
+      "vi": "vị cứu tinh",
+      "emoji": "🦸",
+      "example": "You're a lifesaver — I owe you a coffee.",
+      "exampleVi": "Đúng là cứu tinh luôn — mình nợ bạn một ly cà phê nha."
+    },
+    {
+      "id": "w-owe",
+      "word": "owe",
+      "ipa": "/oʊ/",
+      "pos": "v",
+      "vi": "nợ (tiền, ân tình)",
+      "emoji": "☕",
+      "example": "You're a lifesaver — I owe you a coffee.",
+      "exampleVi": "Đúng là cứu tinh luôn — mình nợ bạn một ly cà phê nha."
+    },
+    {
+      "id": "w-anytime",
+      "word": "anytime",
+      "ipa": "/ˈɛniˌtaɪm/",
+      "pos": "adv",
+      "vi": "lúc nào cũng được, không có gì",
+      "emoji": "😊",
+      "example": "Anytime! Happy to help.",
+      "exampleVi": "Có gì đâu! Giúp được là vui rồi."
+    }
+  ]
+}

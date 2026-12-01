@@ -1,0 +1,105 @@
+{
+  "situationId": "at-the-doctor",
+  "words": [
+    {
+      "id": "w-lately",
+      "word": "lately",
+      "ipa": "/ˈleɪtli/",
+      "pos": "adv",
+      "vi": "gần đây, dạo này",
+      "emoji": "📆",
+      "example": "I haven't been feeling well lately.",
+      "exampleVi": "Mấy hôm nay người mình thấy không khỏe lắm."
+    },
+    {
+      "id": "w-cough",
+      "word": "cough",
+      "ipa": "/kɔːf/",
+      "pos": "n",
+      "vi": "cơn ho",
+      "emoji": "😷",
+      "example": "I've had a bad cough and a fever.",
+      "exampleVi": "Mình bị ho nặng kèm sốt."
+    },
+    {
+      "id": "w-fever",
+      "word": "fever",
+      "ipa": "/ˈfiːvər/",
+      "pos": "n",
+      "vi": "cơn sốt",
+      "emoji": "🤒",
+      "example": "I've had a bad cough and a fever.",
+      "exampleVi": "Mình bị ho nặng kèm sốt."
+    },
+    {
+      "id": "w-hurt",
+      "word": "hurt",
+      "ipa": "/hɜːrt/",
+      "pos": "v",
+      "vi": "đau, nhức",
+      "emoji": "😣",
+      "example": "It hurts right here when I breathe in.",
+      "exampleVi": "Lúc hít vào thì chỗ này bị đau."
+    },
+    {
+      "id": "w-breathe-in",
+      "word": "breathe in",
+      "ipa": "/briːð ɪn/",
+      "pos": "phr",
+      "vi": "hít vào",
+      "emoji": "🫁",
+      "example": "It hurts right here when I breathe in.",
+      "exampleVi": "Lúc hít vào thì chỗ này bị đau."
+    },
+    {
+      "id": "w-allergic",
+      "word": "allergic",
+      "ipa": "/əˈlɜːrdʒɪk/",
+      "pos": "adj",
+      "vi": "bị dị ứng",
+      "emoji": "🤧",
+      "example": "Are you allergic to any medications?",
+      "exampleVi": "Bạn có bị dị ứng loại thuốc nào không?"
+    },
+    {
+      "id": "w-medication",
+      "word": "medication",
+      "ipa": "/ˌmɛdɪˈkeɪʃən/",
+      "pos": "n",
+      "vi": "thuốc men",
+      "emoji": "💊",
+      "example": "Are you allergic to any medications?",
+      "exampleVi": "Bạn có bị dị ứng loại thuốc nào không?"
+    },
+    {
+      "id": "w-meds",
+      "word": "meds",
+      "ipa": "/mɛdz/",
+      "pos": "n",
+      "vi": "thuốc (cách nói gọn)",
+      "emoji": "🩺",
+      "example": "No allergies, and I'm not on any meds.",
+      "exampleVi": "Không dị ứng gì, mình cũng không đang uống thuốc gì cả."
+    },
+    {
+      "id": "w-prescription",
+      "word": "prescription",
+      "ipa": "/prɪˈskrɪpʃən/",
+      "pos": "n",
+      "vi": "đơn thuốc",
+      "emoji": "📄",
+      "example": "I'll write you a prescription for this.",
+      "exampleVi": "Bác sĩ sẽ kê đơn thuốc này cho bạn."
+    },
+    {
+      "id": "w-doctor-s-note",
+      "word": "doctor's note",
+      "ipa": "/ˈdɑːktərz noʊt/",
+      "pos": "n",
+      "vi": "giấy khám bệnh của bác sĩ",
+      "emoji": "📝",
+      "example": "Could I get a doctor's note for work?",
+      "exampleVi": "Bác sĩ cho mình xin giấy khám bệnh để nộp công ty được không?"
+    }
+  ]
+}
