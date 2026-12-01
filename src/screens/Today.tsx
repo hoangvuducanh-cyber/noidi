@@ -1,29 +1,32 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useNavigate } from 'react-router-dom'
-import { Mascot, mascotLine, mascotSrc } from '../core/Mascot'
+import { mascotLine, mascotSrc } from '../core/Mascot'
 import { loadDeckIndex, loadVocab } from '../core/content'
 import { db, getSettings, saveSettings } from '../core/db'
-import { isDue, isSpeakable } from '../core/srs'
+import { Confetti, sfx } from '../core/fx'
+import { isDue, levelCounts, nextGolden, untilText } from '../core/srs'
 import { streak } from '../core/streak'
 import { today } from '../core/text'
 import type { Settings, SituationMeta, VocabSet } from '../core/types'
-import './learn/learn.css'
-import './vocab/vocab.css'
-import { CATEGORY_EMOJI, CATEGORY_ORDER, categoryLabel, greetingByHour } from './learn/categories'
+import { CATEGORY_EMOJI, CATEGORY_ORDER, categoryLabel } from './learn/categories'
 import { pickNextSituation } from './learn/lessonHelpers'
-import GoldenCard from './golden/GoldenCard'
-import LevelChart from './golden/LevelChart'
-import { ProgressRing } from './vocab/VocabWidgets'
+import { getLevelInfo, isWordCard, pickTodayHeroMood } from './vocab/vocabHelpers'
+import HeroScene from './home/HeroScene'
 import {
-  getLast7Days,
-  getLevelInfo,
-  isWordCard,
-  pickTodayHeroMood,
-} from './vocab/vocabHelpers'
+  buildLearningPath,
+  claimDailySealConfetti,
+  countLearnedSentencesBySituation,
+  formatSealDate,
+  getDailyChecklist,
+  pickContinueAction,
+  pickHeroVariant,
+} from './home/homeHelpers'
+import './home/home.css'
 
 const MINUTE_OPTIONS = [5, 10, 15, 20] as const
 const NEW_PER_DAY_OPTIONS = [3, 5, 8] as const
+const MINI_STAIR_FLOOR = [22, 34, 46, 58, 70] as const
 
 function Onboarding({ initial }: { initial: Settings }) {
   const [categories, setCategories] = useState<string[]>(
@@ -52,89 +55,121 @@ function Onboarding({ initial }: { initial: Settings }) {
   }
 
   return (
-    <main className="page stack" style={{ gap: 18 }}>
-      <section className="mv-today-hero">
-        <Mascot
-          mood="hello"
-          size={78}
-          line="Chào bạn mới! Chọn vài chủ đề rồi tụi mình bắt đầu nói tiếng Anh nha 😼"
-        />
-        <div>
-          <h1 style={{ margin: 0, color: '#fff' }}>Chào mừng đến với Nói Đi 👋</h1>
-          <p className="small" style={{ margin: '4px 0 0', opacity: 0.92 }}>
-            Mỗi ngày vài phút học từ vựng và nói trọn câu tiếng Anh giao tiếp thực tế.
-          </p>
+    <main className="page home-page stack" style={{ gap: 16 }}>
+      <section className="home-ob-hero">
+        <HeroScene variant="cafe" />
+        <div className="home-tip-row">
+          <span className="home-muop-avatar">
+            <img src={mascotSrc('cat')} alt="" draggable={false} />
+          </span>
+          <span className="home-glass-bubble">
+            Chọn vài chủ đề rồi tụi mình tập nói tiếng Anh nha 😼
+          </span>
         </div>
+        <h1 style={{ margin: 0, color: '#fff' }}>Chào mừng đến với Nói Đi</h1>
+        <p className="small" style={{ margin: 0, color: 'rgb(248 250 252 / 0.88)' }}>
+          Mỗi ngày vài phút học từ vựng và nói trọn câu tiếng Anh giao tiếp thực tế.
+        </p>
       </section>
 
-      <section className="card stack">
-        <h3>1. Bạn hay gặp tình huống nào?</h3>
-        <div className="nd-chip-wrap">
-          {CATEGORY_ORDER.map(cat => {
-            const on = categories.includes(cat)
-            return (
+      <div className="home-body">
+        <section className="card stack">
+          <h3>1. Bạn hay gặp tình huống nào?</h3>
+          <div className="home-chip-wrap">
+            {CATEGORY_ORDER.map(cat => {
+              const on = categories.includes(cat)
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  className={`chip ${on ? 'on' : ''}`}
+                  aria-pressed={on}
+                  onClick={() => toggleCategory(cat)}
+                >
+                  {CATEGORY_EMOJI[cat]} {categoryLabel(cat)}
+                </button>
+              )
+            })}
+          </div>
+        </section>
+
+        <section className="card stack">
+          <h3>2. Mỗi ngày bạn học được mấy phút?</h3>
+          <div className="home-chip-wrap">
+            {MINUTE_OPTIONS.map(m => (
               <button
-                key={cat}
+                key={m}
                 type="button"
-                className={`chip ${on ? 'on' : ''}`}
-                aria-pressed={on}
-                onClick={() => toggleCategory(cat)}
+                className={`chip ${minutesPerDay === m ? 'on' : ''}`}
+                aria-pressed={minutesPerDay === m}
+                onClick={() => setMinutesPerDay(m)}
               >
-                {CATEGORY_EMOJI[cat]} {categoryLabel(cat)}
+                {m} phút
               </button>
-            )
-          })}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
 
-      <section className="card stack">
-        <h3>2. Mỗi ngày bạn học được mấy phút?</h3>
-        <div className="nd-chip-wrap">
-          {MINUTE_OPTIONS.map(m => (
-            <button
-              key={m}
-              type="button"
-              className={`chip ${minutesPerDay === m ? 'on' : ''}`}
-              aria-pressed={minutesPerDay === m}
-              onClick={() => setMinutesPerDay(m)}
-            >
-              {m} phút
-            </button>
-          ))}
-        </div>
-      </section>
+        <section className="card stack">
+          <h3>3. Số câu mới mỗi ngày</h3>
+          <div className="home-chip-wrap">
+            {NEW_PER_DAY_OPTIONS.map(n => (
+              <button
+                key={n}
+                type="button"
+                className={`chip ${newPerDay === n ? 'on' : ''}`}
+                aria-pressed={newPerDay === n}
+                onClick={() => setNewPerDay(n)}
+              >
+                {n} câu
+              </button>
+            ))}
+          </div>
+        </section>
 
-      <section className="card stack">
-        <h3>3. Số câu mới mỗi ngày</h3>
-        <div className="nd-chip-wrap">
-          {NEW_PER_DAY_OPTIONS.map(n => (
-            <button
-              key={n}
-              type="button"
-              className={`chip ${newPerDay === n ? 'on' : ''}`}
-              aria-pressed={newPerDay === n}
-              onClick={() => setNewPerDay(n)}
-            >
-              {n} câu
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <div
-        className="sticky-bottom"
-        style={{ bottom: 'calc(var(--nav-h) + var(--safe-b) + 12px)' }}
-      >
-        <button
-          type="button"
-          className="btn sun block mv-today-cta"
-          disabled={saving}
-          onClick={() => void submit()}
+        <div
+          className="sticky-bottom"
+          style={{ bottom: 'calc(var(--nav-h) + var(--dock-gap) + var(--safe-b) + 12px)' }}
         >
-          {saving ? 'Đang lưu…' : 'Bắt đầu học ngay →'}
-        </button>
+          <button
+            type="button"
+            className="btn sun block"
+            disabled={saving}
+            onClick={() => void submit()}
+          >
+            {saving ? 'Đang lưu…' : 'Bắt đầu học ngay →'}
+          </button>
+        </div>
       </div>
     </main>
+  )
+}
+
+function SmallXpRing({ level, progressPct }: { level: number; progressPct: number }) {
+  const size = 28
+  const stroke = 3
+  const r = (size - stroke) / 2
+  const circ = 2 * Math.PI * r
+  const offset = circ * (1 - Math.max(0, Math.min(100, progressPct)) / 100)
+  return (
+    <span className="home-xp-ring" aria-hidden="true">
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgb(255 255 255 / 0.25)" strokeWidth={stroke} />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          stroke="var(--sun)"
+          strokeWidth={stroke}
+          strokeLinecap="round"
+          strokeDasharray={circ}
+          strokeDashoffset={offset}
+          transform={`rotate(-90 ${size / 2} ${size / 2})`}
+        />
+      </svg>
+      <span className="home-xp-ring-num">{level}</span>
+    </span>
   )
 }
 
@@ -145,6 +180,13 @@ export default function Today() {
   const stats = useLiveQuery(() => db.stats.toArray(), [])
   const [situations, setSituations] = useState<SituationMeta[]>([])
   const [topicVocab, setTopicVocab] = useState<VocabSet | null>(null)
+  const [now, setNow] = useState(() => Date.now())
+  const [showDailyConfetti, setShowDailyConfetti] = useState(false)
+
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(Date.now()), 30_000)
+    return () => window.clearInterval(id)
+  }, [])
 
   useEffect(() => {
     let active = true
@@ -160,19 +202,19 @@ export default function Today() {
 
   const todayStr = today()
   const [hour] = useState(() => new Date().getHours())
-  const greeting = useMemo(() => greetingByHour(hour), [hour])
 
   const allCards = useMemo(() => cards ?? [], [cards])
   const allStats = useMemo(() => stats ?? [], [stats])
 
-  const dueCount = useMemo(() => allCards.filter(c => isDue(c)).length, [allCards])
-  const learnedWordsCount = useMemo(
-    () => allCards.filter(c => isWordCard(c) && c.level > 0).length,
-    [allCards],
-  )
+  const dueCount = useMemo(() => allCards.filter(c => isDue(c, now)).length, [allCards, now])
+  const lvCounts = useMemo(() => levelCounts(allCards), [allCards])
+  const totalLearnedCards = useMemo(() => lvCounts.reduce((s, n) => s + n, 0), [lvCounts])
+  const masteredLevel5 = lvCounts[4] ?? 0
+  const upcomingGolden = useMemo(() => nextGolden(allCards, now), [allCards, now])
+
   const sentenceCards = useMemo(() => allCards.filter(c => !isWordCard(c)), [allCards])
-  const speakableCount = useMemo(
-    () => sentenceCards.filter(isSpeakable).length,
+  const learnedSentenceBySit = useMemo(
+    () => countLearnedSentencesBySituation(sentenceCards),
     [sentenceCards],
   )
 
@@ -191,7 +233,6 @@ export default function Today() {
     return streak(activeDays, todayStr)
   }, [allStats, todayStr])
 
-  const last7Days = useMemo(() => getLast7Days(todayStr, allStats), [todayStr, allStats])
   const levelInfo = useMemo(() => getLevelInfo(totalXp), [totalXp])
 
   const heroMood = useMemo(
@@ -234,6 +275,32 @@ export default function Today() {
     return topicVocab.words.filter(w => !learnedWordIds.has(w.id)).length
   }, [topicVocab, nextSituation, learnedWordIds])
 
+  const checklist = useMemo(
+    () => getDailyChecklist(dueCount, todayStat),
+    [dueCount, todayStat],
+  )
+
+  const pathData = useMemo(
+    () => buildLearningPath(situations, sentenceCards, settings?.categories ?? [], 8),
+    [situations, sentenceCards, settings?.categories],
+  )
+
+  // Fire celebratory confetti once per day when all 3 checklist items are completed
+  const dataReady = Boolean(settings?.onboarded && cards !== undefined && stats !== undefined)
+  useEffect(() => {
+    if (!dataReady || !checklist.allDone) return
+    if (!claimDailySealConfetti(todayStr)) return
+    const startTimer = window.setTimeout(() => {
+      setShowDailyConfetti(true)
+      sfx.done()
+    }, 0)
+    const endTimer = window.setTimeout(() => setShowDailyConfetti(false), 3200)
+    return () => {
+      window.clearTimeout(startTimer)
+      window.clearTimeout(endTimer)
+    }
+  }, [dataReady, checklist.allDone, todayStr])
+
   if (!settings) {
     return (
       <main className="page">
@@ -246,217 +313,377 @@ export default function Today() {
     return <Onboarding initial={settings} />
   }
 
-  const goalXp = Math.max(10, (settings.minutesPerDay || 15) * 2)
-  const goalReached = todayXp >= goalXp
-
-  // Main CTA target: due reviews -> new words of current topic -> new sentences
-  let ctaPath = '/learn'
-  let ctaSubtitle = 'Khám phá tình huống giao tiếp mới'
-  if (dueCount > 0) {
-    ctaPath = '/learn/review'
-    ctaSubtitle = `⏰ ${dueCount} thẻ đến giờ ôn tập thời điểm vàng`
-  } else if (nextSituation && unlearnedTopicWords > 0) {
-    ctaPath = `/vocab/${nextSituation.id}/learn`
-    ctaSubtitle = `🧠 ${unlearnedTopicWords} từ mới · ${nextSituation.emoji} ${nextSituation.titleVi}`
-  } else if (nextSituation) {
-    ctaPath = `/learn/${nextSituation.id}`
-    ctaSubtitle = `💬 Học câu mới · ${nextSituation.emoji} ${nextSituation.titleVi}`
-  }
+  const heroVariant = pickHeroVariant(nextSituation?.category)
+  const startedInNext = nextSituation ? learnedSentenceBySit.get(nextSituation.id) ?? 0 : 0
+  const continueAction = pickContinueAction(nextSituation, unlearnedTopicWords, startedInNext)
+  const maxStair = Math.max(1, ...lvCounts)
+  const slimGolden = dueCount === 0 && totalLearnedCards === 0
 
   return (
-    <main className="page stack" style={{ gap: 14 }}>
-      {/* Hero with greeting, Mascot, and primary CTA */}
-      <section className="mv-today-hero">
-        <div className="row" style={{ justifyContent: 'space-between' }}>
-          <h1 style={{ margin: 0, fontSize: '1.35rem', color: '#fff', minWidth: 0 }}>{greeting}</h1>
-          <div className="row" style={{ gap: 8, flexShrink: 0 }}>
-            <span
-              className="mv-level-pill"
-              style={{
-                background: 'rgb(255 255 255 / 0.2)',
-                borderColor: 'transparent',
-                color: '#fff',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              ⚡ {todayXp} XP
+    <main className="page home-page">
+      {showDailyConfetti && <Confetti />}
+
+      {/* 1. Illustrated Twilight Hero */}
+      <section className="home-hero" aria-label="Tiến độ hiện tại">
+        <HeroScene variant={heroVariant} />
+
+        <div className="home-hero-top">
+          <div className="home-level-pill" aria-label={`Cấp ${levelInfo.level}, ${levelInfo.progressPct}%`}>
+            <SmallXpRing level={levelInfo.level} progressPct={levelInfo.progressPct} />
+            <span>Cấp {levelInfo.level}</span>
+          </div>
+
+          <div className="home-hero-actions">
+            <span className="home-streak-pill" aria-label={`${currentStreak} ngày liên tiếp`}>
+              🔥 {currentStreak}
             </span>
             <button
               type="button"
-              className="icon-btn"
+              className="home-gear-btn"
               aria-label="Cài đặt"
               onClick={() => navigate('/settings')}
-              style={{
-                flexShrink: 0,
-                background: 'rgb(255 255 255 / 0.2)',
-                borderColor: 'rgb(255 255 255 / 0.38)',
-                color: '#fff',
-              }}
             >
               ⚙️
             </button>
           </div>
         </div>
 
-        <Mascot mood={heroMood} size={78} line={heroLine} />
+        <div className="home-hero-main">
+          <div className="home-tip-row">
+            <span className="home-muop-avatar">
+              <img src={mascotSrc('cat')} alt="" draggable={false} />
+            </span>
+            <span className="home-glass-bubble">{heroLine}</span>
+          </div>
 
-        <div className="stack" style={{ gap: 8 }}>
-          <span className="small" style={{ fontWeight: 700, opacity: 0.95 }}>
-            {ctaSubtitle}
-          </span>
+          <h1 className="home-hero-title">{continueAction.title}</h1>
+
           <button
             type="button"
-            className="btn sun block mv-today-cta"
-            onClick={() => navigate(ctaPath)}
+            className="btn sun home-hero-cta"
+            onClick={() => navigate(continueAction.to)}
           >
-            🚀 Học hôm nay
+            {continueAction.buttonLabel}
           </button>
         </div>
       </section>
 
-      {/* Golden time review card */}
-      <GoldenCard cards={allCards} />
-
-      {/* Streak card with fire mascot & 7 day dots */}
-      <section className="mv-streak-card" aria-label="Chuỗi ngày học liên tiếp">
-        <div className="row" style={{ gap: 12 }}>
-          <img src={mascotSrc('fire')} width={44} height={44} alt="" draggable={false} />
-          <div className="grow">
-            <div className="big" style={{ lineHeight: 1.15 }}>
-              {currentStreak} ngày liên tiếp
-            </div>
-            <span className="small muted">
-              {currentStreak > 0
-                ? 'Giữ lửa mỗi ngày để não không quên!'
-                : 'Học 1 bài hôm nay để bật chuỗi lửa nha 🔥'}
-            </span>
-          </div>
-        </div>
-
-        <div className="mv-week-dots">
-          {last7Days.map(d => (
-            <div
-              key={d.day}
-              className={`mv-day-dot ${d.studied ? 'on' : ''} ${d.isToday ? 'today' : ''}`}
-              aria-label={`${d.label}: ${d.studied ? 'đã học' : 'chưa học'}`}
-            >
-              <span className="dot">{d.studied ? '✓' : ''}</span>
-              <span>{d.label}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Daily goal ring */}
-      <section className="mv-goal-card" aria-label="Mục tiêu XP hôm nay">
-        <ProgressRing
-          value={todayXp}
-          max={goalXp}
-          size={82}
-          stroke={9}
-          color="var(--sun)"
-          trackColor="var(--surface)"
+      {/* 2. Overlapping 4-stat card */}
+      <section className="home-stats-card" aria-label="Thống kê nhanh">
+        <button
+          type="button"
+          className="home-stat-cell"
+          onClick={() => navigate(dueCount > 0 ? '/learn/review' : '/review')}
         >
-          <strong className="display" style={{ fontSize: '0.95rem' }}>
-            {todayXp}/{goalXp}
-          </strong>
-          <span style={{ fontSize: '0.7rem', fontWeight: 700 }} className="muted">
-            XP
-          </span>
-        </ProgressRing>
-
-        <div className="grow stack" style={{ gap: 4 }}>
-          <h3 style={{ margin: 0 }}>
-            {goalReached ? 'Xong mục tiêu hôm nay! 🎉' : 'Mục tiêu hôm nay'}
-          </h3>
-          <p className="small muted" style={{ margin: 0 }}>
-            {goalReached
-              ? `Đỉnh quá! Bạn đã đạt ${todayXp}/${goalXp} XP (~${settings.minutesPerDay || 15} phút).`
-              : `Còn ${goalXp - todayXp} XP nữa là chạm mốc ${settings.minutesPerDay || 15} phút mỗi ngày.`}
-          </p>
-        </div>
-      </section>
-
-      {/* Level badge from total XP */}
-      <section className="mv-level-card" aria-label="Cấp độ của bạn">
-        <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
-          <span className="mv-level-pill">
-            🏅 Cấp {levelInfo.level} · {levelInfo.title}
-          </span>
-          <span className="small muted" style={{ fontWeight: 700 }}>
-            Tổng {totalXp} XP
-          </span>
-        </div>
-
-        <div className="progress" style={{ height: 10 }}>
-          <i style={{ width: `${Math.max(4, levelInfo.progressPct)}%`, background: 'var(--purple)' }} />
-        </div>
-
-        <span className="small muted">
-          {levelInfo.isMax
-            ? 'Bạn đã chạm mốc cao nhất! Quá dữ 🏆'
-            : `Còn ${levelInfo.xpToNext} XP để lên cấp "${levelInfo.nextTitle}"`}
-        </span>
-      </section>
-
-      {/* 3 colorful mini stat cards */}
-      <section className="mv-stats-3" aria-label="Thống kê học tập">
-        <button type="button" className="mv-stat-mini sky" onClick={() => navigate('/vocab')}>
-          <span className="mv-stat-mini-val" style={{ color: 'var(--accent)' }}>
-            {learnedWordsCount}
-          </span>
-          <span className="small" style={{ fontWeight: 700 }}>
-            Từ đã thuộc
-          </span>
-        </button>
-
-        <button type="button" className="mv-stat-mini good" onClick={() => navigate('/learn')}>
-          <span className="mv-stat-mini-val" style={{ color: 'var(--good)' }}>
-            {speakableCount}
-          </span>
-          <span className="small" style={{ fontWeight: 700 }}>
-            Câu nói được
-          </span>
+          <span className="home-stat-val gold">{dueCount}</span>
+          <span className="home-stat-label">Cần ôn</span>
         </button>
 
         <button
           type="button"
-          className="mv-stat-mini purple"
-          onClick={() => navigate('/learn/review')}
+          className="home-stat-cell"
+          onClick={() => navigate('/review')}
         >
-          <span className="mv-stat-mini-val" style={{ color: 'var(--purple)' }}>
-            {dueCount}
-          </span>
-          <span className="small" style={{ fontWeight: 700 }}>
-            Cần ôn
-          </span>
+          <span className="home-stat-val coral">{currentStreak}</span>
+          <span className="home-stat-label">Ngày liên tiếp</span>
+        </button>
+
+        <button
+          type="button"
+          className="home-stat-cell"
+          onClick={() => navigate('/review')}
+        >
+          <span className="home-stat-val mint">{masteredLevel5}</span>
+          <span className="home-stat-label">Từ cấp 5</span>
+        </button>
+
+        <button
+          type="button"
+          className="home-stat-cell"
+          onClick={() => navigate('/library')}
+        >
+          <span className="home-stat-val cobalt">{pathData.completedTotal}</span>
+          <span className="home-stat-label">Bài đã xong</span>
         </button>
       </section>
 
-      {/* 5-level memory chart with All / Words / Sentences filter */}
-      <LevelChart cards={allCards} showFilter title="Cấp độ ghi nhớ" />
+      <div className="home-body" style={{ marginTop: 16 }}>
+        {/* 3. Thời điểm vàng tile (or slim mint banner when nothing due & nothing learned) */}
+        {slimGolden ? (
+          <section className="tile tile-mint home-golden-slim" aria-label="Thời điểm vàng">
+            <span className="home-golden-slim-ico" aria-hidden>🌱</span>
+            <div className="home-golden-slim-copy">
+              <span className="home-golden-slim-title">Chưa có thẻ cần ôn</span>
+              <span className="home-golden-slim-sub">Học bài đầu tiên để mở lịch Thời điểm vàng</span>
+            </div>
+            <button
+              type="button"
+              className="chip home-game-chip"
+              onClick={() => navigate('/review/game')}
+            >
+              🎮 Chơi game
+            </button>
+          </section>
+        ) : (
+          <section className="tile tile-gold home-golden" aria-label="Ôn thời điểm vàng">
+            <div className="home-golden-top">
+              <div className="home-golden-copy">
+                <span className="home-golden-kicker">⏰ Thời điểm vàng</span>
+                {dueCount > 0 ? (
+                  <>
+                    <h2 className="home-golden-title">{dueCount} thẻ đang ở độ nhớ vàng</h2>
+                    <span className="home-golden-sub">Ôn đúng lúc sắp quên để nhớ lâu gấp đôi</span>
+                  </>
+                ) : upcomingGolden ? (
+                  <>
+                    <h2 className="home-golden-title">
+                      Đợt ôn tiếp sau {untilText(upcomingGolden.at, now)}
+                    </h2>
+                    <span className="home-golden-sub">
+                      {upcomingGolden.count} thẻ sắp đến giờ vàng · {totalLearnedCards} thẻ đang theo dõi
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <h2 className="home-golden-title">Mọi thẻ đều đang chắc nhịp</h2>
+                    <span className="home-golden-sub">{totalLearnedCards} thẻ đang được giữ nhớ</span>
+                  </>
+                )}
+              </div>
 
-      {/* Link card to Sổ tay (/notebook) */}
-      <button
-        type="button"
-        className="mv-notebook-link"
-        onClick={() => navigate('/notebook')}
-      >
-        <img src={mascotSrc('book')} width={38} height={38} alt="" draggable={false} />
-        <div className="grow">
-          <strong className="display" style={{ fontSize: '1.05rem', display: 'block' }}>
-            Sổ tay cá nhân
-          </strong>
-          <span className="small muted">
-            {allCards.length > 0
-              ? `${allCards.length} thẻ đã lưu · xem lại, thêm câu & sao lưu`
-              : 'Lưu từ và câu hay dùng, sao lưu dữ liệu'}
+              <div className="home-mini-stairs" aria-hidden="true">
+                {lvCounts.map((count, i) => {
+                  const floor = MINI_STAIR_FLOOR[i]
+                  const pct =
+                    count === 0
+                      ? floor
+                      : Math.min(100, Math.round(floor + ((100 - floor) * count) / maxStair))
+                  return (
+                    <span
+                      key={i}
+                      className={`home-mini-bar lv-${i + 1}${count === 0 ? ' zero' : ''}`}
+                      style={{ height: `${pct}%` }}
+                    />
+                  )
+                })}
+              </div>
+            </div>
+
+            <div className="home-golden-actions">
+              <button
+                type="button"
+                className="btn sun home-golden-cta"
+                onClick={() => navigate(dueCount > 0 ? '/learn/review' : '/review')}
+              >
+                {dueCount > 0 ? 'Ôn ngay' : 'Xem lịch ôn'}
+              </button>
+              <button
+                type="button"
+                className="chip home-game-chip"
+                onClick={() => navigate('/review/game')}
+              >
+                🎮 Chơi game
+              </button>
+            </div>
+          </section>
+        )}
+
+        {/* 4. "Hôm nay" Checklist Tray */}
+        <section className="tray home-tray" aria-label="Nhiệm vụ hôm nay">
+          <div className="home-tray-head">
+            <h2 className="home-tray-title">Hôm nay</h2>
+            {checklist.allDone ? (
+              <span className="home-postcard-seal" aria-label={`Hoàn thành ngày ${formatSealDate(todayStr)}`}>
+                ✦ {formatSealDate(todayStr)} ✓
+              </span>
+            ) : (
+              <span className="home-tray-progress">{checklist.doneCount}/3 bước</span>
+            )}
+          </div>
+
+          <button
+            type="button"
+            className={`tile ${checklist.review ? 'tile-mint done' : 'tile-gold'} home-check-row`}
+            onClick={() => navigate(dueCount > 0 ? '/learn/review' : '/review')}
+          >
+            <span className="home-check-circle" aria-hidden>✓</span>
+            <span className="home-check-text">
+              <span className="home-check-title">Ôn thời điểm vàng</span>
+              <span className="home-check-sub">
+                {checklist.review
+                  ? 'Đã hoàn thành nhịp ôn hôm nay'
+                  : `${dueCount} thẻ đang chờ bạn ôn`}
+              </span>
+            </span>
+            <span className="home-check-arrow" aria-hidden>→</span>
+          </button>
+
+          <button
+            type="button"
+            className={`tile ${checklist.lesson ? 'tile-mint done' : 'tile-pink'} home-check-row`}
+            onClick={() => navigate(nextSituation ? `/learn/${nextSituation.id}` : '/library')}
+          >
+            <span className="home-check-circle" aria-hidden>✓</span>
+            <span className="home-check-text">
+              <span className="home-check-title">Học 1 bài câu</span>
+              <span className="home-check-sub">
+                {checklist.lesson
+                  ? `Đã học ${todayStat?.learned ?? 1} thẻ mới hôm nay`
+                  : nextSituation
+                    ? `${nextSituation.emoji} ${nextSituation.titleVi}`
+                    : 'Chọn một tình huống để luyện'}
+              </span>
+            </span>
+            <span className="home-check-arrow" aria-hidden>→</span>
+          </button>
+
+          <button
+            type="button"
+            className={`tile ${checklist.speak ? 'tile-mint done' : 'tile-lav'} home-check-row`}
+            onClick={() => navigate('/talk')}
+          >
+            <span className="home-check-circle" aria-hidden>✓</span>
+            <span className="home-check-text">
+              <span className="home-check-title">Nói với AI hoặc nói theo video</span>
+              <span className="home-check-sub">
+                {checklist.speak
+                  ? `Đã luyện nói ${todayStat?.spoken ?? 1} lượt hôm nay`
+                  : 'Mở mic luyện phản xạ giao tiếp tự nhiên'}
+              </span>
+            </span>
+            <span className="home-check-arrow" aria-hidden>→</span>
+          </button>
+        </section>
+
+        {/* 5. "Lộ trình của tôi" Learning Path */}
+        <section className="stack" style={{ gap: 12 }} aria-label="Lộ trình học của tôi">
+          <div className="home-section-head">
+            <h2>Lộ trình của tôi</h2>
+            <span className="caption">
+              {pathData.completedTotal}/{pathData.totalSituations} bài
+            </span>
+          </div>
+
+          <div className="home-path-list">
+            {pathData.nodes.map(node => {
+              const { situation: s, status, learned, total } = node
+              const isLocked = status === 'locked'
+              const isCurrent = status === 'current'
+              const isCompleted = status === 'completed'
+
+              return (
+                <div key={s.id} className={`home-path-item ${status}`}>
+                  <div className="home-path-rail" aria-hidden="true">
+                    <span className="home-path-dot">
+                      {isCompleted ? '✓' : isCurrent ? '▶' : isLocked ? '🔒' : '•'}
+                    </span>
+                    <span className="home-path-line" />
+                  </div>
+
+                  {isCurrent ? (
+                    <button
+                      type="button"
+                      className="tile tile-pink home-path-card current"
+                      onClick={() => navigate(`/learn/${s.id}`)}
+                    >
+                      <div className="home-path-current-top">
+                        <span className="home-play-circle" aria-hidden>▶</span>
+                        <div className="grow" style={{ minWidth: 0 }}>
+                          <span className="home-path-title">
+                            {s.emoji} {s.titleVi}
+                          </span>
+                          <span className="home-path-sub">
+                            {s.title} · {learned}/{total} câu
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="home-path-skills">
+                        <span className="home-skill-icons" aria-label="Kỹ năng nghe, nói, ghép câu, viết">
+                          🎧 🗣️ 🧩 ✍️
+                        </span>
+                        <span className="home-start-pill">
+                          {learned > 0 ? 'Học tiếp →' : 'Bắt đầu học'}
+                        </span>
+                      </div>
+                    </button>
+                  ) : isCompleted ? (
+                    <button
+                      type="button"
+                      className="tile tile-mint home-path-card completed"
+                      onClick={() => navigate(`/learn/${s.id}`)}
+                    >
+                      <span className="home-path-emoji" aria-hidden>{s.emoji}</span>
+                      <div className="grow" style={{ minWidth: 0 }}>
+                        <span className="home-path-title">{s.titleVi}</span>
+                        <span className="home-path-sub">{s.title}</span>
+                      </div>
+                      <span className="tag" style={{ background: 'var(--surface)', color: 'var(--t-mint-ink)' }}>
+                        ✓ Xong
+                      </span>
+                    </button>
+                  ) : isLocked ? (
+                    <button
+                      type="button"
+                      className="home-path-card locked"
+                      disabled
+                      aria-disabled="true"
+                    >
+                      <span className="home-path-emoji" aria-hidden>{s.emoji}</span>
+                      <div className="grow" style={{ minWidth: 0 }}>
+                        <span className="home-path-title">{s.titleVi}</span>
+                        <span className="home-path-sub">{s.title}</span>
+                      </div>
+                      <span className="tag" aria-label="Chưa mở khóa">🔒</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      className="card home-path-card upcoming"
+                      onClick={() => navigate(`/learn/${s.id}`)}
+                    >
+                      <span className="home-path-emoji" aria-hidden>{s.emoji}</span>
+                      <div className="grow" style={{ minWidth: 0 }}>
+                        <span className="home-path-title">{s.titleVi}</span>
+                        <span className="home-path-sub">{s.title}</span>
+                      </div>
+                      <span className="tag">Sắp tới</span>
+                    </button>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+
+          <button
+            type="button"
+            className="btn block home-path-more"
+            onClick={() => navigate('/library')}
+          >
+            Xem tất cả →
+          </button>
+        </section>
+
+        {/* 6. Level / XP progress card */}
+        <section className="card home-xp-card" aria-label="Cấp độ kinh nghiệm">
+          <div className="home-xp-head">
+            <span className="home-xp-badge">
+              🏅 Cấp {levelInfo.level} · {levelInfo.title}
+            </span>
+            <span className="home-xp-total">{totalXp} XP</span>
+          </div>
+
+          <div className="home-xp-bar" role="progressbar" aria-valuenow={levelInfo.progressPct} aria-valuemin={0} aria-valuemax={100}>
+            <i style={{ width: `${Math.max(4, levelInfo.progressPct)}%` }} />
+          </div>
+
+          <span className="caption">
+            {levelInfo.isMax
+              ? 'Bạn đã chạm mốc cao nhất! Quá dữ 🏆'
+              : `Còn ${levelInfo.xpToNext} XP để lên cấp "${levelInfo.nextTitle}"`}
           </span>
-        </div>
-        <span className="muted" aria-hidden style={{ fontWeight: 800, fontSize: '1.2rem' }}>
-          →
-        </span>
-      </button>
+        </section>
+      </div>
     </main>
   )
 }

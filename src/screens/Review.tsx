@@ -1,6 +1,12 @@
-import { Navigate } from 'react-router-dom'
+import { Route, Routes } from 'react-router-dom'
+import Games from './games/Games'
+import ReviewHub from './review/ReviewHub'
 
-// Placeholder until the Ôn vàng hub lands: go straight to the review session.
 export default function Review() {
-  return <Navigate to="/learn/review" replace />
+  return (
+    <Routes>
+      <Route index element={<ReviewHub />} />
+      <Route path="game/*" element={<Games />} />
+    </Routes>
+  )
 }
