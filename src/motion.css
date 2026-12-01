@@ -1,1 +1,1056 @@
-/* App-wide motion layer (entrances, presses, dock). Loaded after index.css. Honour prefers-reduced-motion. */
+/* App-wide motion layer (entrances, presses, dock, feedback, celebrations).
+   Loaded after index.css. GPU-only (transform, opacity, filter).
+   All motion lives inside prefers-reduced-motion: no-preference. */
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --m-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --m-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --m-spring-soft: cubic-bezier(0.34, 1.32, 0.64, 1);
+  }
+
+  /* ==========================================================================
+     1. Screen entrances & staggered children (capped at 8 items, <= 320ms delay)
+     ========================================================================== */
+  @keyframes m-page-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes m-rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes m-card-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .page,
+  .nd-session,
+  .gm-page,
+  .player-page,
+  .chat-page {
+    animation: m-page-in 320ms var(--m-ease-out) backwards;
+  }
+
+  .lib-panel > .page {
+    animation: m-page-in 240ms var(--m-ease-out) backwards;
+  }
+
+  /* Stagger top-level sections on screens (skip overlays, fixed layers, grids with own tile stagger) */
+  .page:not(.home-page) > :not(.confetti):not(.nb-sheet-backdrop):not(.gn-sheet-backdrop):not(.sheet-backdrop):not(.nd-overlay):not(.sticky-bottom):not(.lib-panel):not(.mv-topic-grid),
+  .home-body > :not(.sticky-bottom),
+  .gm-page > :not(.gm-cards) {
+    animation: m-rise-in 320ms var(--m-ease-out) backwards;
+  }
+
+  /* Stagger list rows, cards, and grid tiles */
+  .mv-topic-tile,
+  .mv-word-row,
+  .nd-deck-item,
+  .situation-card,
+  .video-card,
+  .nb-row,
+  .rev-game-card,
+  .rev-upcoming-row,
+  .gm-card,
+  .gm-stamp,
+  .home-check-row,
+  .nd-choice,
+  .mv-choice-btn,
+  .line-item {
+    animation: m-rise-in 300ms var(--m-ease-out) backwards;
+  }
+
+  /* Stagger steps (40ms increments, capped at item 8 so long lists never wait) */
+  .page:not(.home-page) > :nth-child(1),
+  .home-body > :nth-child(1),
+  .gm-page > :nth-child(1),
+  .mv-topic-tile:nth-child(1),
+  .mv-word-row:nth-child(1),
+  .nd-deck-item:nth-child(1),
+  .situation-card:nth-child(1),
+  .video-card:nth-child(1),
+  .nb-row:nth-child(1),
+  .rev-game-card:nth-child(1),
+  .rev-upcoming-row:nth-child(1),
+  .gm-card:nth-child(1),
+  .gm-stamp:nth-child(1),
+  .home-check-row:nth-child(1),
+  .nd-choice:nth-child(1),
+  .mv-choice-btn:nth-child(1),
+  .line-item:nth-child(1) { animation-delay: 20ms; }
+
+  .page:not(.home-page) > :nth-child(2),
+  .home-body > :nth-child(2),
+  .gm-page > :nth-child(2),
+  .mv-topic-tile:nth-child(2),
+  .mv-word-row:nth-child(2),
+  .nd-deck-item:nth-child(2),
+  .situation-card:nth-child(2),
+  .video-card:nth-child(2),
+  .nb-row:nth-child(2),
+  .rev-game-card:nth-child(2),
+  .rev-upcoming-row:nth-child(2),
+  .gm-card:nth-child(2),
+  .gm-stamp:nth-child(2),
+  .home-check-row:nth-child(2),
+  .nd-choice:nth-child(2),
+  .mv-choice-btn:nth-child(2),
+  .line-item:nth-child(2) { animation-delay: 60ms; }
+
+  .page:not(.home-page) > :nth-child(3),
+  .home-body > :nth-child(3),
+  .gm-page > :nth-child(3),
+  .mv-topic-tile:nth-child(3),
+  .mv-word-row:nth-child(3),
+  .nd-deck-item:nth-child(3),
+  .situation-card:nth-child(3),
+  .video-card:nth-child(3),
+  .nb-row:nth-child(3),
+  .rev-game-card:nth-child(3),
+  .rev-upcoming-row:nth-child(3),
+  .gm-card:nth-child(3),
+  .gm-stamp:nth-child(3),
+  .home-check-row:nth-child(3),
+  .nd-choice:nth-child(3),
+  .mv-choice-btn:nth-child(3),
+  .line-item:nth-child(3) { animation-delay: 100ms; }
+
+  .page:not(.home-page) > :nth-child(4),
+  .home-body > :nth-child(4),
+  .gm-page > :nth-child(4),
+  .mv-topic-tile:nth-child(4),
+  .mv-word-row:nth-child(4),
+  .nd-deck-item:nth-child(4),
+  .situation-card:nth-child(4),
+  .video-card:nth-child(4),
+  .nb-row:nth-child(4),
+  .rev-game-card:nth-child(4),
+  .rev-upcoming-row:nth-child(4),
+  .gm-card:nth-child(4),
+  .gm-stamp:nth-child(4),
+  .home-check-row:nth-child(4),
+  .nd-choice:nth-child(4),
+  .mv-choice-btn:nth-child(4),
+  .line-item:nth-child(4) { animation-delay: 140ms; }
+
+  .page:not(.home-page) > :nth-child(5),
+  .home-body > :nth-child(5),
+  .gm-page > :nth-child(5),
+  .mv-topic-tile:nth-child(5),
+  .mv-word-row:nth-child(5),
+  .nd-deck-item:nth-child(5),
+  .situation-card:nth-child(5),
+  .video-card:nth-child(5),
+  .nb-row:nth-child(5),
+  .rev-game-card:nth-child(5),
+  .rev-upcoming-row:nth-child(5),
+  .gm-card:nth-child(5),
+  .gm-stamp:nth-child(5),
+  .nd-choice:nth-child(5),
+  .mv-choice-btn:nth-child(5),
+  .line-item:nth-child(5) { animation-delay: 180ms; }
+
+  .page:not(.home-page) > :nth-child(6),
+  .home-body > :nth-child(6),
+  .gm-page > :nth-child(6),
+  .mv-topic-tile:nth-child(6),
+  .mv-word-row:nth-child(6),
+  .nd-deck-item:nth-child(6),
+  .situation-card:nth-child(6),
+  .video-card:nth-child(6),
+  .nb-row:nth-child(6),
+  .rev-upcoming-row:nth-child(6),
+  .gm-stamp:nth-child(6),
+  .line-item:nth-child(6) { animation-delay: 220ms; }
+
+  .page:not(.home-page) > :nth-child(7),
+  .home-body > :nth-child(7),
+  .gm-page > :nth-child(7),
+  .mv-topic-tile:nth-child(7),
+  .mv-word-row:nth-child(7),
+  .nd-deck-item:nth-child(7),
+  .situation-card:nth-child(7),
+  .video-card:nth-child(7),
+  .nb-row:nth-child(7),
+  .rev-upcoming-row:nth-child(7),
+  .gm-stamp:nth-child(7),
+  .line-item:nth-child(7) { animation-delay: 260ms; }
+
+  .page:not(.home-page) > :nth-child(n + 8),
+  .home-body > :nth-child(n + 8),
+  .gm-page > :nth-child(n + 8),
+  .mv-topic-tile:nth-child(n + 8),
+  .mv-word-row:nth-child(n + 8),
+  .nd-deck-item:nth-child(n + 8),
+  .situation-card:nth-child(n + 8),
+  .video-card:nth-child(n + 8),
+  .nb-row:nth-child(n + 8),
+  .rev-upcoming-row:nth-child(n + 8),
+  .gm-stamp:nth-child(n + 8),
+  .line-item:nth-child(n + 8) { animation-delay: 300ms; }
+
+  /* Active exercise card glides in cleanly on each step */
+  .nd-step-card,
+  .mv-flip-scene,
+  .listen-card {
+    animation: m-card-in 280ms var(--m-ease-out) backwards;
+  }
+
+  /* ==========================================================================
+     2. Press feedback (scale .96 + spring back) & hover-only button shine
+     ========================================================================== */
+  .btn,
+  .icon-btn,
+  .chip,
+  .nb-seg-chip,
+  .lib-seg-btn,
+  .seg button,
+  .st-tab,
+  .st-chip,
+  .speed-chip,
+  .dock-btn,
+  .dusk-glass-btn,
+  .home-gear-btn,
+  .gm-back,
+  .gm-hud-btn,
+  .gm-mini-btn,
+  .line-save-btn,
+  .line-play-btn,
+  .bubble-speak,
+  .gn-info-pill,
+  a.tile,
+  button.tile,
+  .dock a,
+  .nb-row,
+  .mv-word-row,
+  .rev-upcoming-row,
+  .nd-tile,
+  .nd-choice,
+  .mv-choice-btn,
+  .home-stat-cell,
+  .gm-cup-btn {
+    transition:
+      transform 260ms var(--m-spring),
+      box-shadow 180ms ease-out,
+      background-color 180ms ease-out,
+      color 180ms ease-out,
+      border-color 180ms ease-out,
+      filter 180ms ease-out;
+  }
+
+  .btn:not(:disabled):active,
+  .icon-btn:not(:disabled):active,
+  button.chip:not(:disabled):active,
+  .chip:not(:disabled):active,
+  .nb-seg-chip:active,
+  .lib-seg-btn:active,
+  .seg button:active,
+  .st-tab:active,
+  .speed-chip:active,
+  .dock-btn:not(:disabled):active,
+  button.dusk-glass-btn:active,
+  button.home-gear-btn:active,
+  a.gm-back:active,
+  .gm-hud-btn:active,
+  .gm-mini-btn:active,
+  .line-save-btn:active,
+  .line-play-btn:active,
+  .bubble-speak:active,
+  button.gn-info-pill:active,
+  a.tile:active,
+  button.tile:not(:disabled):active,
+  .dock a:active,
+  .nb-row:active,
+  button.nd-tile:not(:disabled):active,
+  button.nd-choice:not(:disabled):active,
+  button.mv-choice-btn:not(:disabled):active,
+  .home-stat-cell:active,
+  button.gm-cup-btn:not(:disabled):active {
+    transform: scale(0.96);
+    transition-duration: 75ms;
+    transition-timing-function: ease-out;
+  }
+
+  @media (hover: hover) {
+    @keyframes m-btn-shine {
+      0% {
+        transform: translateX(-130%) skewX(-20deg);
+        opacity: 0;
+      }
+      18% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(130%) skewX(-20deg);
+        opacity: 0;
+      }
+    }
+
+    .btn:not(.ghost):not(.speak-mic-btn) {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:not(.ghost):not(.speak-mic-btn)::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        108deg,
+        transparent 24%,
+        rgb(255 255 255 / 0.28) 50%,
+        transparent 76%
+      );
+      transform: translateX(-130%) skewX(-20deg);
+      opacity: 0;
+    }
+
+    .btn:not(.ghost):not(.speak-mic-btn):not(:disabled):hover::after {
+      animation: m-btn-shine 540ms var(--m-ease-out);
+    }
+
+    .btn:not(:disabled):hover {
+      filter: brightness(1.03);
+    }
+
+    a.tile:hover,
+    button.tile:not(:disabled):hover {
+      transform: translateY(-1.5px);
+    }
+
+    .mv-flip-scene .mv-flip-card:not(.flipped):hover {
+      transform: rotateY(5deg) translateY(-2px);
+    }
+  }
+
+  /* ==========================================================================
+     3. Dock (.dock): active icon pop, breathing mic glow ring, due badge pulse
+     ========================================================================== */
+  @keyframes m-dock-pop {
+    0% {
+      transform: scale(0.72) translateY(2px);
+    }
+    55% {
+      transform: scale(1.22) translateY(-2px);
+    }
+    80% {
+      transform: scale(0.94);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes m-mic-breathe {
+    0%, 100% {
+      transform: scale(0.96);
+      opacity: 0.28;
+    }
+    50% {
+      transform: scale(1.13);
+      opacity: 0.85;
+    }
+  }
+
+  @keyframes m-badge-pulse {
+    0%, 100% {
+      transform: translate(12px, -12px) scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: translate(12px, -12px) scale(1.14);
+      opacity: 0.9;
+    }
+  }
+
+  .dock a .ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .dock a.active .ico {
+    animation: m-dock-pop 420ms var(--m-spring);
+  }
+
+  .dock .mic::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-2);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 55%, transparent);
+    pointer-events: none;
+    animation: m-mic-breathe 2.8s ease-in-out infinite;
+  }
+
+  .dock .mic.active::before {
+    border-color: #c4b5fd;
+    box-shadow: 0 0 12px rgb(167 139 250 / 0.55);
+  }
+
+  .dock .badge {
+    animation: m-badge-pulse 2.4s ease-in-out infinite;
+  }
+
+  /* ==========================================================================
+     4. Home: hero text/CTA slide-in, golden shimmer, stats pop, path stagger & pulse
+        (Never targets .hs-svg or anything inside HeroScene art)
+     ========================================================================== */
+  @keyframes m-slide-in-x {
+    from {
+      opacity: 0;
+      transform: translateX(-14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes m-cta-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes m-stat-pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.76) translateY(6px);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes m-gold-shimmer {
+    0%, 58% {
+      transform: translateX(-130%);
+      opacity: 0;
+    }
+    65% {
+      opacity: 1;
+    }
+    92% {
+      transform: translateX(130%);
+      opacity: 0.9;
+    }
+    100% {
+      transform: translateX(130%);
+      opacity: 0;
+    }
+  }
+
+  @keyframes m-path-pop {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes m-node-pulse {
+    0% {
+      transform: scale(0.88);
+      opacity: 0.85;
+    }
+    72%, 100% {
+      transform: scale(1.48);
+      opacity: 0;
+    }
+  }
+
+  @keyframes m-play-breathe {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.06);
+    }
+  }
+
+  @keyframes m-bar-rise {
+    from {
+      transform: scaleY(0.18);
+      opacity: 0.4;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+
+  /* Hero text & CTA over HeroScene (clipped safely by .home-hero / .dusk-banner) */
+  .home-hero-top {
+    animation: m-rise-in 300ms var(--m-ease-out) backwards;
+  }
+
+  .home-hero-title,
+  .home-ob-hero h1,
+  .dusk-banner-title {
+    animation: m-slide-in-x 380ms var(--m-ease-out) 70ms backwards;
+  }
+
+  .home-ob-hero p,
+  .dusk-banner-sub {
+    animation: m-slide-in-x 360ms var(--m-ease-out) 120ms backwards;
+  }
+
+  .home-hero-cta {
+    animation: m-cta-in 380ms var(--m-spring-soft) 140ms backwards;
+  }
+
+  .home-streak-pill {
+    animation: m-stat-pop 400ms var(--m-spring) 120ms backwards;
+  }
+
+  /* Overlapping 4-stat card & staggered count pop */
+  .home-stats-card {
+    animation: m-rise-in 340ms var(--m-ease-out) 110ms backwards;
+  }
+
+  .home-stat-cell .home-stat-val {
+    display: inline-block;
+    animation: m-stat-pop 400ms var(--m-spring) backwards;
+  }
+
+  .home-stat-cell:nth-child(1) .home-stat-val { animation-delay: 140ms; }
+  .home-stat-cell:nth-child(2) .home-stat-val { animation-delay: 190ms; }
+  .home-stat-cell:nth-child(3) .home-stat-val { animation-delay: 240ms; }
+  .home-stat-cell:nth-child(4) .home-stat-val { animation-delay: 290ms; }
+
+  /* Golden-time tile shimmer (Home + Review/Vocab GoldenCard) */
+  .home-golden {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .home-golden::after,
+  .gn-card.due::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      112deg,
+      transparent 28%,
+      rgb(255 255 255 / 0.36) 48%,
+      rgb(254 240 138 / 0.22) 56%,
+      transparent 74%
+    );
+    transform: translateX(-130%);
+    animation: m-gold-shimmer 4.6s ease-in-out infinite;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .home-golden::after,
+    .gn-card.due::after {
+      background: linear-gradient(
+        112deg,
+        transparent 28%,
+        rgb(253 230 138 / 0.16) 48%,
+        rgb(251 191 36 / 0.1) 56%,
+        transparent 74%
+      );
+    }
+  }
+
+  /* Staircase mini/full bars grow smoothly from bottom on mount via scaleY */
+  .home-mini-bar,
+  .gn-bar-fill {
+    transform-origin: center bottom;
+    animation: m-bar-rise 380ms var(--m-ease-out) backwards;
+  }
+
+  .home-mini-bar:nth-child(1), .gn-bar-col:nth-child(1) .gn-bar-fill { animation-delay: 60ms; }
+  .home-mini-bar:nth-child(2), .gn-bar-col:nth-child(2) .gn-bar-fill { animation-delay: 110ms; }
+  .home-mini-bar:nth-child(3), .gn-bar-col:nth-child(3) .gn-bar-fill { animation-delay: 160ms; }
+  .home-mini-bar:nth-child(4), .gn-bar-col:nth-child(4) .gn-bar-fill { animation-delay: 210ms; }
+  .home-mini-bar:nth-child(5), .gn-bar-col:nth-child(5) .gn-bar-fill { animation-delay: 260ms; }
+
+  /* Learning path nodes pop in sequentially; current node pulses */
+  .home-path-item {
+    animation: m-path-pop 340ms var(--m-ease-out) backwards;
+  }
+
+  .home-path-item:nth-child(1) { animation-delay: 40ms; }
+  .home-path-item:nth-child(2) { animation-delay: 85ms; }
+  .home-path-item:nth-child(3) { animation-delay: 130ms; }
+  .home-path-item:nth-child(4) { animation-delay: 175ms; }
+  .home-path-item:nth-child(5) { animation-delay: 220ms; }
+  .home-path-item:nth-child(6) { animation-delay: 265ms; }
+  .home-path-item:nth-child(7) { animation-delay: 300ms; }
+  .home-path-item:nth-child(n + 8) { animation-delay: 320ms; }
+
+  .home-path-item.current .home-path-dot::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--t-pink-edge);
+    pointer-events: none;
+    animation: m-node-pulse 2.2s var(--m-ease-out) infinite;
+  }
+
+  .home-path-card.current .home-play-circle {
+    animation: m-play-breathe 2.6s ease-in-out infinite;
+  }
+
+  /* ==========================================================================
+     5. Learning feedback (extend existing keyframes) & 3D flashcard flip feel
+     ========================================================================== */
+  @keyframes m-correct-pop {
+    0% {
+      transform: scale(0.97);
+      filter: drop-shadow(0 0 0 transparent);
+    }
+    45% {
+      transform: scale(1.03);
+      filter: drop-shadow(0 0 10px color-mix(in srgb, var(--good) 48%, transparent));
+    }
+    100% {
+      transform: none;
+      filter: drop-shadow(0 0 0 transparent);
+    }
+  }
+
+  @keyframes m-good-glow {
+    0% {
+      filter: drop-shadow(0 0 0 transparent);
+    }
+    40% {
+      filter: drop-shadow(0 0 12px color-mix(in srgb, var(--good) 44%, transparent));
+    }
+    100% {
+      filter: drop-shadow(0 0 0 transparent);
+    }
+  }
+
+  @keyframes m-mark-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.84) translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Correct choice / cup / build-zone: green pop + glow */
+  .nd-choice.correct,
+  .mv-choice-btn.correct,
+  .gm-cup-btn.flash-ok {
+    animation: m-correct-pop 380ms var(--m-spring);
+  }
+
+  /* Extend existing feedback-slide-up with green glow on correct banners */
+  .nd-feedback.good,
+  .nd-feedback.good.nd-flash-good,
+  .nd-feedback.good.mv-flash-good,
+  .listen-result-card.good,
+  .nd-build-zone.good,
+  .nd-build-zone.good.nd-flash-good {
+    animation:
+      feedback-slide-up 260ms var(--m-ease-out),
+      m-good-glow 480ms ease-out;
+  }
+
+  /* Wrong choice / cup / alert / result card: reuse existing nd-shake */
+  .nd-choice.wrong,
+  .mv-choice-btn.wrong,
+  .gm-cup-btn.flash-bad,
+  .st-alert.bad {
+    animation: nd-shake 340ms ease-in-out;
+  }
+
+  .listen-result-card.bad,
+  .nd-feedback.bad {
+    animation:
+      feedback-slide-up 220ms var(--m-ease-out),
+      nd-shake 340ms ease-in-out 80ms;
+  }
+
+  /* Word marks & placed sentence tiles pop cleanly */
+  .nd-word-mark,
+  .mark-word,
+  .nd-tile.placed {
+    animation: m-mark-pop 240ms var(--m-spring) backwards;
+  }
+
+  /* Review level pill extends existing gn-pill-pop */
+  .gn-level-pill.up {
+    position: relative;
+    animation:
+      gn-pill-pop 280ms var(--m-spring),
+      m-good-glow 480ms ease-out;
+  }
+
+  .gn-level-pill.down {
+    animation:
+      gn-pill-pop 240ms var(--m-ease-out),
+      nd-shake 320ms ease-in-out 100ms;
+  }
+
+  /* Flashcard 3D flip feel */
+  .mv-flip-scene {
+    perspective: 1100px;
+  }
+
+  .mv-flip-scene .mv-flip-card {
+    transition: transform 480ms var(--m-spring-soft);
+    will-change: transform;
+  }
+
+  .mv-flip-scene .mv-flip-card:not(.flipped):active {
+    transform: scale(0.975) rotateY(8deg);
+    transition-duration: 90ms;
+    transition-timing-function: ease-out;
+  }
+
+  .mv-flip-scene .mv-flip-card.flipped:active {
+    transform: rotateY(172deg) scale(0.975);
+    transition-duration: 90ms;
+    transition-timing-function: ease-out;
+  }
+
+  .mv-flip-scene .mv-emoji-circle {
+    animation: m-stat-pop 380ms var(--m-spring) 80ms backwards;
+  }
+
+  /* ==========================================================================
+     6. Mascot (.mascot, .mascot-bubble): avatar wiggles on mount, bubble pops
+     ========================================================================== */
+  @keyframes m-mascot-wiggle {
+    0% {
+      opacity: 0;
+      transform: scale(0.84) rotate(0deg);
+    }
+    28% {
+      opacity: 1;
+      transform: scale(1.06) rotate(-8deg);
+    }
+    56% {
+      transform: scale(1.02) rotate(7deg);
+    }
+    80% {
+      transform: scale(0.99) rotate(-3deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+  }
+
+  @keyframes m-bubble-pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.76) translateY(4px);
+    }
+    68% {
+      opacity: 1;
+      transform: scale(1.04) translateY(-1px);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .mascot img,
+  .mascot > svg {
+    transform-origin: 50% 82%;
+    animation:
+      m-mascot-wiggle 520ms var(--m-spring) 1,
+      mascot-bob 2.4s ease-in-out 540ms infinite;
+  }
+
+  .home-muop-avatar img,
+  .dusk-muop-avatar img,
+  .nd-mascot-react img,
+  .listen-mascot-row img {
+    transform-origin: 50% 82%;
+    animation: m-mascot-wiggle 500ms var(--m-spring) 1;
+  }
+
+  .mascot-bubble {
+    transform-origin: left bottom;
+    animation: m-bubble-pop 360ms var(--m-spring) 110ms backwards;
+  }
+
+  .dusk-finish .mascot-bubble {
+    transform-origin: center top;
+  }
+
+  .home-glass-bubble,
+  .dusk-glass-bubble {
+    transform-origin: left center;
+    animation: m-bubble-pop 340ms var(--m-spring) 90ms backwards;
+  }
+
+  /* ==========================================================================
+     7. Sheets, modals, overlays & toasts
+     ========================================================================== */
+  @keyframes m-backdrop-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes m-sheet-up {
+    from {
+      opacity: 0;
+      transform: translateY(36px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes m-toast-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, 10px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+  }
+
+  .gn-sheet-backdrop,
+  .nb-sheet-backdrop,
+  .sheet-backdrop,
+  .nd-overlay,
+  .gm-overlay {
+    animation: m-backdrop-in 220ms ease-out backwards;
+  }
+
+  .nb-sheet,
+  .sheet-panel,
+  .nd-dialog {
+    animation: m-sheet-up 300ms var(--m-ease-out) backwards;
+  }
+
+  .noidi-toast,
+  .talk-toast {
+    animation: m-toast-in 240ms var(--m-ease-out) backwards;
+  }
+
+  .hints-bar,
+  .chat-type-form {
+    animation: m-rise-in 200ms var(--m-ease-out) backwards;
+  }
+
+  /* ==========================================================================
+     8. Level up / streak / done screens: celebratory scale-in & sparkle burst
+     ========================================================================== */
+  @keyframes m-celebrate-in {
+    0% {
+      opacity: 0;
+      transform: scale(0.88) translateY(14px);
+    }
+    66% {
+      opacity: 1;
+      transform: scale(1.02) translateY(-2px);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes m-sparkle-burst {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.25) rotate(0deg);
+    }
+    28% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.38) rotate(28deg);
+    }
+  }
+
+  @keyframes m-sparkle-burst-alt {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.3) rotate(45deg);
+    }
+    30% {
+      opacity: 0.95;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.26) rotate(72deg);
+    }
+  }
+
+  @keyframes m-mini-burst {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.35);
+    }
+    32% {
+      opacity: 0.95;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.28);
+    }
+  }
+
+  .dusk-finish,
+  .gm-end-hero {
+    position: relative;
+    overflow: hidden;
+    animation: m-celebrate-in 500ms var(--m-spring-soft) backwards;
+  }
+
+  /* Pseudo-element sparkle burst on done/celebration heroes (GPU transform+opacity only) */
+  .dusk-finish-inner::before,
+  .dusk-finish-inner::after,
+  .gm-end-hero::before,
+  .gm-end-hero::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 34%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .dusk-finish-inner::before,
+  .gm-end-hero::before {
+    background: transparent;
+    box-shadow:
+      0 -56px 0 0 var(--sun),
+      44px -38px 0 0 var(--t-pink-edge),
+      62px 4px 0 0 var(--accent-2),
+      40px 44px 0 0 var(--good),
+      -40px 44px 0 0 var(--sun),
+      -62px 4px 0 0 var(--t-lav-edge),
+      -44px -38px 0 0 var(--accent-2),
+      0 56px 0 0 #ffffff;
+    animation: m-sparkle-burst 580ms var(--m-ease-out) 90ms;
+  }
+
+  .dusk-finish-inner::after,
+  .gm-end-hero::after {
+    width: 5px;
+    height: 5px;
+    border-radius: 1px;
+    background: transparent;
+    box-shadow:
+      26px -44px 0 0 #ffffff,
+      50px -10px 0 0 var(--sun),
+      32px 34px 0 0 var(--t-pink-edge),
+      -26px 40px 0 0 var(--accent-2),
+      -52px -8px 0 0 var(--good),
+      -28px -42px 0 0 var(--sun);
+    animation: m-sparkle-burst-alt 560ms var(--m-ease-out) 170ms;
+  }
+
+  /* Finish stat chips, game end score & stars stagger in */
+  .dusk-finish-stats .dusk-stat-chip,
+  .gm-stats-row .gm-stat-box {
+    animation: m-stat-pop 420ms var(--m-spring) backwards;
+  }
+
+  .dusk-finish-stats .dusk-stat-chip:nth-child(1),
+  .gm-stats-row .gm-stat-box:nth-child(1) { animation-delay: 140ms; }
+
+  .dusk-finish-stats .dusk-stat-chip:nth-child(2),
+  .gm-stats-row .gm-stat-box:nth-child(2) { animation-delay: 210ms; }
+
+  .dusk-finish-stats .dusk-stat-chip:nth-child(3),
+  .gm-stats-row .gm-stat-box:nth-child(3) { animation-delay: 280ms; }
+
+  .gm-end-score {
+    animation: m-stat-pop 460ms var(--m-spring) 110ms backwards;
+  }
+
+  .gm-stars-row > span {
+    display: inline-block;
+    animation: m-stat-pop 400ms var(--m-spring) backwards;
+  }
+
+  .gm-stars-row > span:nth-child(1) { animation-delay: 120ms; }
+  .gm-stars-row > span:nth-child(2) { animation-delay: 200ms; }
+  .gm-stars-row > span:nth-child(3) { animation-delay: 280ms; }
+
+  /* Hot combo streak & level-up pill mini sparkle burst */
+  .nd-combo-pill.hot,
+  .mv-combo.hot {
+    position: relative;
+  }
+
+  .nd-combo-pill.hot::after,
+  .mv-combo.hot::after,
+  .gn-level-pill.up::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    box-shadow:
+      -20px -14px 0 0 var(--sun),
+      20px -14px 0 0 var(--good),
+      24px 10px 0 0 var(--accent-2),
+      -24px 10px 0 0 var(--t-pink-edge),
+      0 -20px 0 0 var(--sun);
+    animation: m-mini-burst 500ms var(--m-ease-out) 40ms;
+  }
+
+  /* Mastery crowns pop in */
+  .nd-crown,
+  .mv-topic-crown {
+    animation: m-stat-pop 420ms var(--m-spring) 160ms backwards;
+  }
+}
