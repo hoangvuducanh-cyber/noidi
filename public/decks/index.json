@@ -1,0 +1,13 @@
+{
+ "situations": [
+  {
+   "id": "cafe-order",
+   "title": "Ordering at a café",
+   "titleVi": "Gọi đồ ở quán cà phê",
+   "emoji": "☕",
+   "level": "A2",
+   "category": "food",
+   "count": 10
+  }
+ ]
+}
