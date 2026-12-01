@@ -1,0 +1,126 @@
+{
+  "id": "talking-about-hobbies",
+  "title": "Talking about hobbies",
+  "titleVi": "Nói về sở thích cá nhân",
+  "emoji": "🎨",
+  "level": "A2",
+  "category": "social",
+  "roleplay": {
+    "aiRole": "a friendly new acquaintance chatting over coffee",
+    "userRole": "someone sharing what they enjoy doing in their free time",
+    "goal": "Share two things you enjoy doing in your free time, say how often you do one, and ask about their hobbies",
+    "opener": "So outside of work, what do you usually do for fun?"
+  },
+  "phrases": [
+    {
+      "id": "talking-about-hobbies-1",
+      "en": "What do you like to do in your free time?",
+      "vi": "Lúc rảnh rỗi bạn thích làm gì?",
+      "chunks": [
+        { "text": "in your free time", "vi": "lúc rảnh rỗi" }
+      ],
+      "alt": ["What do you do for fun?", "How do you usually spend your weekends?"]
+    },
+    {
+      "id": "talking-about-hobbies-2",
+      "en": "I'm really into photography lately.",
+      "vi": "Dạo gần đây mình mê chụp ảnh lắm.",
+      "chunks": [
+        { "text": "really into", "vi": "rất mê / cực thích" },
+        { "text": "lately", "vi": "dạo gần đây" }
+      ],
+      "slots": [
+        { "pattern": "I'm really into ___ lately.", "options": ["cooking", "running", "board games"] }
+      ],
+      "alt": ["I've been super into photography recently."]
+    },
+    {
+      "id": "talking-about-hobbies-3",
+      "en": "I try to play badminton twice a week.",
+      "vi": "Mình cố gắng đánh cầu lông tuần hai buổi.",
+      "chunks": [
+        { "text": "try to", "vi": "cố gắng duy trì việc..." },
+        { "text": "twice a week", "vi": "hai lần một tuần" }
+      ],
+      "slots": [
+        { "pattern": "I try to ___ twice a week.", "options": ["go swimming", "practice guitar", "hit the gym"] }
+      ],
+      "alt": ["I usually play badminton a couple times a week."]
+    },
+    {
+      "id": "talking-about-hobbies-4",
+      "en": "It helps me unwind after a long day.",
+      "vi": "Nó giúp mình xả stress sau một ngày dài.",
+      "chunks": [
+        { "text": "unwind", "vi": "thư giãn, xả hơi" },
+        { "text": "a long day", "vi": "một ngày dài mệt mỏi" }
+      ],
+      "alt": ["It's a great way to clear my head after work."]
+    },
+    {
+      "id": "talking-about-hobbies-5",
+      "en": "How did you get into that?",
+      "vi": "Sao bạn lại bén duyên với môn đó vậy?",
+      "chunks": [
+        { "text": "get into", "vi": "bắt đầu thích / bén duyên với" }
+      ],
+      "alt": ["When did you start doing that?"]
+    },
+    {
+      "id": "talking-about-hobbies-6",
+      "en": "A friend dragged me along and I got hooked.",
+      "vi": "Bạn mình rủ đi cùng xong mình ghiền luôn.",
+      "chunks": [
+        { "text": "dragged me along", "vi": "lôi / rủ mình đi theo" },
+        { "text": "got hooked", "vi": "bị cuốn / ghiền luôn" }
+      ],
+      "alt": ["I tried it once with a friend and loved it."]
+    },
+    {
+      "id": "talking-about-hobbies-7",
+      "en": "I'm still a total beginner, though.",
+      "vi": "Nhưng mà mình vẫn còn gà mờ lắm.",
+      "chunks": [
+        { "text": "total beginner", "vi": "người mới tinh / mới tập tành" }
+      ],
+      "alt": ["I'm not great at it yet, just doing it for fun."]
+    },
+    {
+      "id": "talking-about-hobbies-8",
+      "en": "I've been meaning to try pottery too.",
+      "vi": "Mình cũng đang định đi học làm gốm thử xem sao.",
+      "chunks": [
+        { "text": "been meaning to", "vi": "đang có ý định (nhưng chưa làm)" }
+      ],
+      "slots": [
+        { "pattern": "I've been meaning to try ___ too.", "options": ["baking", "yoga", "rock climbing"] }
+      ],
+      "alt": ["I've been wanting to give pottery a shot."]
+    },
+    {
+      "id": "talking-about-hobbies-9",
+      "en": "On lazy Sundays, I just binge-watch shows.",
+      "vi": "Mấy ngày Chủ nhật lười thì mình chỉ cày phim thôi.",
+      "chunks": [
+        { "text": "lazy Sundays", "vi": "những ngày Chủ nhật lười biếng" },
+        { "text": "binge-watch", "vi": "cày phim liên tục" }
+      ],
+      "slots": [
+        { "pattern": "On lazy Sundays, I just ___.", "options": ["read in a café", "listen to podcasts", "sleep in and cook"] }
+      ],
+      "alt": ["When I'm tired, I just chill on the couch with Netflix."]
+    },
+    {
+      "id": "talking-about-hobbies-10",
+      "en": "What about you? Anything you're obsessed with right now?",
+      "vi": "Còn bạn thì sao? Dạo này có đang mê mẩn thứ gì không?",
+      "chunks": [
+        { "text": "obsessed with", "vi": "mê mẩn, ghiền" }
+      ],
+      "slots": [
+        { "pattern": "What about you? Do you like ___?", "options": ["hiking", "traveling", "cooking"] }
+      ],
+      "alt": ["How about you — what keeps you busy on weekends?"]
+    }
+  ]
+}

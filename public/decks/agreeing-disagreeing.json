@@ -1,0 +1,119 @@
+{
+  "id": "agreeing-disagreeing",
+  "title": "Agreeing and disagreeing politely",
+  "titleVi": "Đồng tình và phản biện khéo léo",
+  "emoji": "🤝",
+  "level": "B1",
+  "category": "work",
+  "roleplay": {
+    "aiRole": "a colleague pitching an ambitious redesign right before a tight deadline",
+    "userRole": "a teammate giving constructive feedback",
+    "goal": "Acknowledge one good part of their idea, politely push back on a concern, and propose a middle ground",
+    "opener": "I think we should completely redesign the homepage before Friday's launch. What do you think?"
+  },
+  "phrases": [
+    {
+      "id": "agreeing-disagreeing-1",
+      "en": "I'm totally with you on that.",
+      "vi": "Khoản đó mình đồng ý hoàn toàn với bạn luôn.",
+      "chunks": [
+        { "text": "totally with you", "vi": "hoàn toàn đồng tình với bạn" }
+      ],
+      "alt": ["I completely agree.", "Spot on — I think so too."]
+    },
+    {
+      "id": "agreeing-disagreeing-2",
+      "en": "That's a really good point.",
+      "vi": "Ý đó hay lắm đó.",
+      "chunks": [
+        { "text": "good point", "vi": "điểm hợp lý / ý hay" }
+      ],
+      "alt": ["Fair point.", "You're right, I hadn't thought of that."]
+    },
+    {
+      "id": "agreeing-disagreeing-3",
+      "en": "I see where you're coming from, but I'm not sure.",
+      "vi": "Mình hiểu ý bạn, nhưng mình vẫn chưa chắc lắm.",
+      "chunks": [
+        { "text": "see where you're coming from", "vi": "hiểu góc nhìn / lý do của bạn" }
+      ],
+      "slots": [
+        { "pattern": "I see where you're coming from, but ___.", "options": ["it feels risky", "we're short on time", "I see it a bit differently"] }
+      ],
+      "alt": ["I get your point, though I have a small concern."]
+    },
+    {
+      "id": "agreeing-disagreeing-4",
+      "en": "I'd push back a little on the timeline.",
+      "vi": "Về tiến độ thì mình xin phản biện một chút nhé.",
+      "chunks": [
+        { "text": "push back", "vi": "phản biện / nêu ý kiến trái chiều" }
+      ],
+      "slots": [
+        { "pattern": "I'd push back a little on ___.", "options": ["the scope", "the pricing", "that assumption"] }
+      ],
+      "alt": ["I'm a bit hesitant about the timeline."]
+    },
+    {
+      "id": "agreeing-disagreeing-5",
+      "en": "To be fair, we haven't tested that yet.",
+      "vi": "Công bằng mà nói thì mình cũng chưa thử cách đó bao giờ.",
+      "chunks": [
+        { "text": "To be fair", "vi": "công bằng mà nói" }
+      ],
+      "alt": ["True, we don't have data on that yet."]
+    },
+    {
+      "id": "agreeing-disagreeing-6",
+      "en": "My only concern is we might miss the deadline.",
+      "vi": "Điều duy nhất mình lo là tụi mình sẽ bị trễ hạn.",
+      "chunks": [
+        { "text": "My only concern is", "vi": "mối lo duy nhất của mình là" }
+      ],
+      "slots": [
+        { "pattern": "My only concern is ___.", "options": ["the extra cost", "breaking existing features", "overloading the team"] }
+      ],
+      "alt": ["I'm just worried we won't finish in time."]
+    },
+    {
+      "id": "agreeing-disagreeing-7",
+      "en": "I agree with the goal, just not the approach.",
+      "vi": "Mình đồng ý với mục tiêu, chỉ chưa ổn lắm với cách làm thôi.",
+      "chunks": [
+        { "text": "just not the approach", "vi": "chỉ là chưa đồng ý cách làm" }
+      ],
+      "alt": ["We want the same outcome, just maybe a different route."]
+    },
+    {
+      "id": "agreeing-disagreeing-8",
+      "en": "Can we meet somewhere in the middle?",
+      "vi": "Mình tìm một phương án dung hòa ở giữa được không?",
+      "chunks": [
+        { "text": "meet somewhere in the middle", "vi": "dung hòa, thỏa hiệp ở giữa" }
+      ],
+      "alt": ["Is there a middle ground here?"]
+    },
+    {
+      "id": "agreeing-disagreeing-9",
+      "en": "Let's fix the biggest issues now and redesign later.",
+      "vi": "Giờ mình sửa mấy lỗi lớn nhất trước, rồi thiết kế lại sau nhé.",
+      "chunks": [
+        { "text": "biggest issues", "vi": "những vấn đề lớn nhất" }
+      ],
+      "slots": [
+        { "pattern": "Let's ___ now and revisit the rest later.", "options": ["ship the basics", "fix the main bugs", "focus on mobile"] }
+      ],
+      "alt": ["How about we tackle the urgent fixes first?"]
+    },
+    {
+      "id": "agreeing-disagreeing-10",
+      "en": "Sounds like a plan. Glad we talked it through.",
+      "vi": "Chốt vậy đi. Mừng là tụi mình đã bàn rõ với nhau.",
+      "chunks": [
+        { "text": "Sounds like a plan", "vi": "nghe hợp lý đấy, chốt vậy đi" },
+        { "text": "talked it through", "vi": "bàn bạc cho ra lẽ" }
+      ],
+      "alt": ["Works for me! Thanks for being open about it."]
+    }
+  ]
+}

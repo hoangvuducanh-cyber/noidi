@@ -1,0 +1,128 @@
+{
+  "id": "job-interview-strengths",
+  "title": "Job interview: Strengths and weaknesses",
+  "titleVi": "Phỏng vấn: Điểm mạnh, điểm yếu & câu hỏi ngược",
+  "emoji": "🌟",
+  "level": "B2",
+  "category": "interview",
+  "roleplay": {
+    "aiRole": "a senior interviewer probing your strengths, growth areas, and questions for the company",
+    "userRole": "a confident candidate interviewing for a mid-level or senior role",
+    "goal": "Share one strength backed by an example, one honest weakness you are improving, and ask the interviewer one thoughtful question",
+    "opener": "Your background looks solid. What would you say is your biggest strength — and one area you're still working on?"
+  },
+  "phrases": [
+    {
+      "id": "job-interview-strengths-1",
+      "en": "My biggest strength is breaking down messy problems.",
+      "vi": "Điểm mạnh lớn nhất của em là tách nhỏ những vấn đề rối rắm ra để xử lý.",
+      "chunks": [
+        { "text": "breaking down", "vi": "chia nhỏ / phân tách vấn đề" },
+        { "text": "messy problems", "vi": "những vấn đề phức tạp, rối rắm" }
+      ],
+      "slots": [
+        { "pattern": "My biggest strength is ___.", "options": ["staying calm under pressure", "bridging tech and business teams", "picking up new tools fast"] }
+      ],
+      "alt": ["I'd say I'm strongest at turning vague problems into clear steps."]
+    },
+    {
+      "id": "job-interview-strengths-2",
+      "en": "For example, when our launch slipped, I stepped in.",
+      "vi": "Ví dụ như đợt ra mắt bị trễ tiến độ, em đã chủ động đứng ra xử lý.",
+      "chunks": [
+        { "text": "stepped in", "vi": "chủ động nhảy vào hỗ trợ / xử lý" }
+      ],
+      "alt": ["To give you a concrete example, I jumped in when our release fell behind."]
+    },
+    {
+      "id": "job-interview-strengths-3",
+      "en": "Teammates usually come to me when things get stuck.",
+      "vi": "Đồng nghiệp hay tìm đến em mỗi khi công việc bị tắc.",
+      "chunks": [
+        { "text": "come to me", "vi": "tìm đến mình nhờ giúp" },
+        { "text": "get stuck", "vi": "bị tắc / kẹt" }
+      ],
+      "alt": ["People on my team tend to rely on me to unblock tough issues."]
+    },
+    {
+      "id": "job-interview-strengths-4",
+      "en": "One area I'm actively working on is delegating.",
+      "vi": "Một điểm em đang chủ động cải thiện là kỹ năng giao việc.",
+      "chunks": [
+        { "text": "actively working on", "vi": "đang chủ động cải thiện" },
+        { "text": "delegating", "vi": "phân công / ủy quyền công việc" }
+      ],
+      "slots": [
+        { "pattern": "One area I'm actively working on is ___.", "options": ["speaking up earlier in meetings", "saying no to extra scope", "presenting to executives"] }
+      ],
+      "alt": ["Something I've been trying to get better at is delegating more."]
+    },
+    {
+      "id": "job-interview-strengths-5",
+      "en": "I used to take on too much myself.",
+      "vi": "Trước đây em hay ôm đồm quá nhiều việc một mình.",
+      "chunks": [
+        { "text": "used to", "vi": "trước đây từng hay..." },
+        { "text": "take on too much", "vi": "ôm đồm quá nhiều việc" }
+      ],
+      "slots": [
+        { "pattern": "I used to ___.", "options": ["overthink small details", "rush straight into solutions", "wait too long to ask for help"] }
+      ],
+      "alt": ["In the past, I tried to handle everything on my own."]
+    },
+    {
+      "id": "job-interview-strengths-6",
+      "en": "Now I check in early and share the load.",
+      "vi": "Giờ thì em trao đổi sớm và san sẻ công việc cùng cả nhóm.",
+      "chunks": [
+        { "text": "check in early", "vi": "trao đổi / báo sớm" },
+        { "text": "share the load", "vi": "san sẻ khối lượng công việc" }
+      ],
+      "slots": [
+        { "pattern": "Now I ___ before things pile up.", "options": ["flag risks early", "set clearer milestones", "ask for quick feedback"] }
+      ],
+      "alt": ["Lately, I've made a habit of looping teammates in much earlier."]
+    },
+    {
+      "id": "job-interview-strengths-7",
+      "en": "How do you handle tight deadlines or pressure?",
+      "vi": "Em thường xử lý thế nào khi gặp deadline gấp hoặc áp lực cao?",
+      "chunks": [
+        { "text": "tight deadlines", "vi": "hạn chót gấp gáp" }
+      ],
+      "alt": ["Tell me about a time you worked under a lot of pressure."]
+    },
+    {
+      "id": "job-interview-strengths-8",
+      "en": "I prioritize what matters most and cut the noise.",
+      "vi": "Em ưu tiên việc quan trọng nhất trước rồi gạt bớt những thứ râu ria.",
+      "chunks": [
+        { "text": "prioritize", "vi": "xếp thứ tự ưu tiên" },
+        { "text": "cut the noise", "vi": "loại bỏ những thứ gây xao nhãng" }
+      ],
+      "alt": ["I focus on the high-impact work first and communicate clearly."]
+    },
+    {
+      "id": "job-interview-strengths-9",
+      "en": "Do you have any questions for me about the team?",
+      "vi": "Em có câu hỏi nào muốn hỏi lại về team hay công ty không?",
+      "chunks": [
+        { "text": "any questions for me", "vi": "có câu hỏi nào dành cho tôi không" }
+      ],
+      "alt": ["What questions do you have for us?"]
+    },
+    {
+      "id": "job-interview-strengths-10",
+      "en": "What does success look like in the first ninety days?",
+      "vi": "Trong 90 ngày đầu, kết quả thế nào sẽ được coi là thành công ở vị trí này ạ?",
+      "chunks": [
+        { "text": "What does success look like", "vi": "thành công được định nghĩa thế nào" },
+        { "text": "first ninety days", "vi": "90 ngày đầu tiên" }
+      ],
+      "slots": [
+        { "pattern": "What does ___ look like on this team?", "options": ["a typical week", "onboarding", "career growth"] }
+      ],
+      "alt": ["How would you measure success in this role over the first three months?"]
+    }
+  ]
+}

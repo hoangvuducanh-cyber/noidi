@@ -1,0 +1,121 @@
+{
+  "id": "complaining-politely",
+  "title": "Complaining politely",
+  "titleVi": "Phàn nàn khéo léo và lịch sự",
+  "emoji": "🙋",
+  "level": "B1",
+  "category": "daily",
+  "roleplay": {
+    "aiRole": "a customer service agent handling an issue with a delayed or wrong delivery",
+    "userRole": "a calm customer asking for a fair fix",
+    "goal": "Explain the problem clearly without getting rude, ask for a specific solution, and confirm the next step",
+    "opener": "Hi, welcome to customer support. How can I help you today?"
+  },
+  "phrases": [
+    {
+      "id": "complaining-politely-1",
+      "en": "Excuse me, I hate to bother you, but there's a small issue.",
+      "vi": "Xin lỗi, mình ngại làm phiền nhưng đang có một vấn đề nhỏ.",
+      "chunks": [
+        { "text": "hate to bother you", "vi": "ngại làm phiền bạn" },
+        { "text": "small issue", "vi": "một vấn đề nhỏ" }
+      ],
+      "alt": ["Hi, sorry to bring this up, but I've got a quick issue."]
+    },
+    {
+      "id": "complaining-politely-2",
+      "en": "I'm really sorry about that — what happened?",
+      "vi": "Mình rất xin lỗi về việc này — cụ thể có chuyện gì vậy bạn?",
+      "chunks": [
+        { "text": "really sorry about that", "vi": "rất xin lỗi về chuyện đó" }
+      ],
+      "alt": ["Oh no, let me look into it. What went wrong?"]
+    },
+    {
+      "id": "complaining-politely-3",
+      "en": "I ordered this a week ago, and it still hasn't arrived.",
+      "vi": "Mình đặt món này từ tuần trước rồi mà giờ vẫn chưa tới.",
+      "chunks": [
+        { "text": "still hasn't arrived", "vi": "vẫn chưa được giao tới" }
+      ],
+      "slots": [
+        { "pattern": "I ordered this a week ago, and ___.", "options": ["the wrong item showed up", "it arrived damaged", "the tracking hasn't updated"] }
+      ],
+      "alt": ["My order's been stuck in transit for a week now."]
+    },
+    {
+      "id": "complaining-politely-4",
+      "en": "I think there might have been a mix-up on my bill.",
+      "vi": "Mình nghĩ hóa đơn của mình có chút nhầm lẫn rồi.",
+      "chunks": [
+        { "text": "a mix-up", "vi": "sự nhầm lẫn" }
+      ],
+      "slots": [
+        { "pattern": "I think there might have been a mix-up with ___.", "options": ["my booking", "my delivery address", "the charge on my card"] }
+      ],
+      "alt": ["Looks like I was charged twice by mistake."]
+    },
+    {
+      "id": "complaining-politely-5",
+      "en": "I know it's not your fault, I'm just pretty frustrated.",
+      "vi": "Mình biết không phải lỗi của bạn, chỉ là mình hơi bực một chút thôi.",
+      "chunks": [
+        { "text": "not your fault", "vi": "không phải lỗi của bạn" },
+        { "text": "pretty frustrated", "vi": "khá bực bội / nản" }
+      ],
+      "alt": ["I appreciate your help — it's just been a rough experience."]
+    },
+    {
+      "id": "complaining-politely-6",
+      "en": "Would it be possible to get a refund or replacement?",
+      "vi": "Bên mình có hỗ trợ hoàn tiền hoặc đổi sản phẩm mới được không?",
+      "chunks": [
+        { "text": "Would it be possible to", "vi": "liệu có thể... được không" },
+        { "text": "refund or replacement", "vi": "hoàn tiền hay đổi mới" }
+      ],
+      "slots": [
+        { "pattern": "Would it be possible to ___?", "options": ["switch to a quieter room", "waive the late fee", "send someone to fix it today"] }
+      ],
+      "alt": ["Can we arrange a replacement or a full refund?"]
+    },
+    {
+      "id": "complaining-politely-7",
+      "en": "Let me check what I can do for you.",
+      "vi": "Để mình kiểm tra xem có thể hỗ trợ bạn thế nào nhé.",
+      "chunks": [
+        { "text": "what I can do for you", "vi": "xem mình hỗ trợ được gì cho bạn" }
+      ],
+      "alt": ["Give me a second to look into your options."]
+    },
+    {
+      "id": "complaining-politely-8",
+      "en": "How long will that take to go through?",
+      "vi": "Thủ tục đó mất bao lâu thì hoàn tất vậy bạn?",
+      "chunks": [
+        { "text": "go through", "vi": "được xử lý xong (hoàn tiền, giao dịch)" }
+      ],
+      "slots": [
+        { "pattern": "How long will ___ take?", "options": ["the refund", "the new shipment", "the repair"] }
+      ],
+      "alt": ["When should I expect to see it back on my card?"]
+    },
+    {
+      "id": "complaining-politely-9",
+      "en": "Could you email me a confirmation number?",
+      "vi": "Bạn gửi giúp mình mã xác nhận qua email được không?",
+      "chunks": [
+        { "text": "confirmation number", "vi": "mã số xác nhận" }
+      ],
+      "alt": ["Mind sending that in writing so I have a record?"]
+    },
+    {
+      "id": "complaining-politely-10",
+      "en": "Thanks for sorting that out so quickly!",
+      "vi": "Cảm ơn bạn đã xử lý nhanh gọn giúp mình nhé!",
+      "chunks": [
+        { "text": "sorting that out", "vi": "giải quyết êm xuôi vụ đó" }
+      ],
+      "alt": ["Really appreciate you taking care of that."]
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "id": "bank-and-money",
+  "title": "At the bank and handling money",
+  "titleVi": "Giao dịch ngân hàng và tiền bạc",
+  "emoji": "🏦",
+  "level": "B1",
+  "category": "daily",
+  "roleplay": {
+    "aiRole": "a helpful bank teller at a local branch",
+    "userRole": "a customer opening an account or checking a card issue",
+    "goal": "State what banking help you need, ask about fees or required documents, and confirm when your card will be ready",
+    "opener": "Hello! Welcome to City Bank. What can I help you with today?"
+  },
+  "phrases": [
+    {
+      "id": "bank-and-money-1",
+      "en": "Hi, I'd like to open a checking account.",
+      "vi": "Chào bạn, mình muốn mở một tài khoản thanh toán.",
+      "chunks": [
+        { "text": "checking account", "vi": "tài khoản thanh toán / chi tiêu" }
+      ],
+      "slots": [
+        { "pattern": "Hi, I'd like to ___.", "options": ["open a savings account", "replace my debit card", "make an international transfer"] }
+      ],
+      "alt": ["I'm looking to set up a new bank account."]
+    },
+    {
+      "id": "bank-and-money-2",
+      "en": "Sure, do you have your passport and proof of address?",
+      "vi": "Được ạ, bạn có mang hộ chiếu với giấy tờ xác nhận địa chỉ không?",
+      "chunks": [
+        { "text": "proof of address", "vi": "giấy tờ chứng minh nơi ở" }
+      ],
+      "alt": ["Can I see a photo ID and something with your current address?"]
+    },
+    {
+      "id": "bank-and-money-3",
+      "en": "Are there any monthly fees for this account?",
+      "vi": "Tài khoản này có tốn phí duy trì hàng tháng không?",
+      "chunks": [
+        { "text": "monthly fees", "vi": "phí duy trì hàng tháng" }
+      ],
+      "slots": [
+        { "pattern": "Are there any ___ for this account?", "options": ["foreign transaction fees", "minimum balance rules", "ATM withdrawal fees"] }
+      ],
+      "alt": ["Does this account charge a monthly maintenance fee?"]
+    },
+    {
+      "id": "bank-and-money-4",
+      "en": "It's free as long as you keep a small balance.",
+      "vi": "Miễn phí miễn là bạn giữ một số dư nhỏ trong tài khoản.",
+      "chunks": [
+        { "text": "as long as", "vi": "miễn là" },
+        { "text": "keep a small balance", "vi": "duy trì số dư nhỏ" }
+      ],
+      "alt": ["No fee at all if you have direct deposit set up."]
+    },
+    {
+      "id": "bank-and-money-5",
+      "en": "My card got declined at the store earlier.",
+      "vi": "Hồi nãy thẻ của mình bị từ chối thanh toán ở cửa hàng.",
+      "chunks": [
+        { "text": "got declined", "vi": "bị từ chối (giao dịch thẻ)" }
+      ],
+      "slots": [
+        { "pattern": "My card ___ earlier.", "options": ["stopped working", "was charged twice", "got eaten by the ATM"] }
+      ],
+      "alt": ["My card wouldn't go through when I tried to pay."]
+    },
+    {
+      "id": "bank-and-money-6",
+      "en": "I'm traveling abroad next week — should I notify you?",
+      "vi": "Tuần sau mình đi nước ngoài — có cần báo trước cho ngân hàng không?",
+      "chunks": [
+        { "text": "traveling abroad", "vi": "đi nước ngoài" },
+        { "text": "notify you", "vi": "thông báo trước cho bên bạn" }
+      ],
+      "alt": ["Do I need to set a travel notice so my card won't get blocked?"]
+    },
+    {
+      "id": "bank-and-money-7",
+      "en": "What's the exchange rate for US dollars today?",
+      "vi": "Tỷ giá đô la Mỹ hôm nay bao nhiêu vậy bạn?",
+      "chunks": [
+        { "text": "exchange rate", "vi": "tỷ giá ngoại tệ" }
+      ],
+      "slots": [
+        { "pattern": "What's the exchange rate for ___ today?", "options": ["euros", "British pounds", "Japanese yen"] }
+      ],
+      "alt": ["How much is the dollar trading at today?"]
+    },
+    {
+      "id": "bank-and-money-8",
+      "en": "Could I raise my daily transfer limit?",
+      "vi": "Mình muốn nâng hạn mức chuyển khoản trong ngày lên được không?",
+      "chunks": [
+        { "text": "daily transfer limit", "vi": "hạn mức chuyển khoản hàng ngày" }
+      ],
+      "slots": [
+        { "pattern": "Could I ___ on my app?", "options": ["freeze my card", "change my PIN", "set up autopay"] }
+      ],
+      "alt": ["Is it possible to increase how much I can transfer per day?"]
+    },
+    {
+      "id": "bank-and-money-9",
+      "en": "When will my new debit card arrive in the mail?",
+      "vi": "Khoảng bao lâu thì thẻ ghi nợ mới sẽ gửi về nhà mình?",
+      "chunks": [
+        { "text": "debit card", "vi": "thẻ ghi nợ" },
+        { "text": "in the mail", "vi": "qua đường bưu điện" }
+      ],
+      "alt": ["How many days does it take for the card to show up?"]
+    },
+    {
+      "id": "bank-and-money-10",
+      "en": "Awesome, that's everything I needed. Thanks a lot!",
+      "vi": "Tuyệt quá, vậy là đủ hết việc mình cần rồi. Cảm ơn nhiều nhé!",
+      "chunks": [
+        { "text": "everything I needed", "vi": "tất cả những gì mình cần" }
+      ],
+      "alt": ["Perfect, you've been super helpful. Thanks!"]
+    }
+  ]
+}

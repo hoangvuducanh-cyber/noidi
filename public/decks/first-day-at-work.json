@@ -1,0 +1,125 @@
+{
+  "id": "first-day-at-work",
+  "title": "First day at work",
+  "titleVi": "Ngày đầu tiên đi làm",
+  "emoji": "💼",
+  "level": "A2",
+  "category": "work",
+  "roleplay": {
+    "aiRole": "a welcoming teammate showing a new hire around the office",
+    "userRole": "a new employee on their first day",
+    "goal": "Introduce yourself, ask where one office area is, and ask a practical question about your setup",
+    "opener": "Hey! Welcome to the team. I'm Alex — how's your first morning going?"
+  },
+  "phrases": [
+    {
+      "id": "first-day-at-work-1",
+      "en": "Hi, I'm Minh. Today's my first day.",
+      "vi": "Chào bạn, mình là Minh. Hôm nay là ngày đầu mình đi làm.",
+      "chunks": [
+        { "text": "Today's my first day", "vi": "hôm nay là ngày đầu tiên của mình" }
+      ],
+      "slots": [
+        { "pattern": "Hi, I'm ___. Today's my first day.", "options": ["Linh", "Nam", "Trang"] }
+      ],
+      "alt": ["Hey, I'm Minh — I just started today.", "Hi, I'm the new person on the team."]
+    },
+    {
+      "id": "first-day-at-work-2",
+      "en": "Welcome aboard! Let me show you around.",
+      "vi": "Chào mừng gia nhập đội nhé! Để mình dẫn bạn đi xem quanh đây.",
+      "chunks": [
+        { "text": "Welcome aboard", "vi": "chào mừng gia nhập (công ty/nhóm)" },
+        { "text": "show you around", "vi": "dẫn đi tham quan một vòng" }
+      ],
+      "alt": ["Glad to have you here! Let's take a quick tour."]
+    },
+    {
+      "id": "first-day-at-work-3",
+      "en": "Nice to meet you. What do you do here?",
+      "vi": "Rất vui được gặp bạn. Bạn làm mảng nào ở đây vậy?",
+      "chunks": [
+        { "text": "What do you do here", "vi": "bạn phụ trách việc gì ở đây" }
+      ],
+      "alt": ["Great to meet you! Which team are you on?"]
+    },
+    {
+      "id": "first-day-at-work-4",
+      "en": "I'm joining the design team as a junior.",
+      "vi": "Mình vào team thiết kế ở vị trí junior.",
+      "chunks": [
+        { "text": "joining the design team", "vi": "gia nhập nhóm thiết kế" }
+      ],
+      "slots": [
+        { "pattern": "I'm joining the ___ team.", "options": ["engineering", "marketing", "product"] }
+      ],
+      "alt": ["I'll be working with the design team."]
+    },
+    {
+      "id": "first-day-at-work-5",
+      "en": "Where's the kitchen and the restroom?",
+      "vi": "Khu bếp với nhà vệ sinh ở đâu vậy bạn?",
+      "chunks": [
+        { "text": "Where's", "vi": "ở đâu vậy" },
+        { "text": "restroom", "vi": "nhà vệ sinh" }
+      ],
+      "slots": [
+        { "pattern": "Where's the ___?", "options": ["coffee machine", "meeting room", "printer"] }
+      ],
+      "alt": ["Could you point me to the restroom?", "Where do people usually grab coffee?"]
+    },
+    {
+      "id": "first-day-at-work-6",
+      "en": "What's the Wi-Fi password here?",
+      "vi": "Mật khẩu Wi-Fi ở đây là gì vậy?",
+      "chunks": [
+        { "text": "Wi-Fi password", "vi": "mật khẩu Wi-Fi" }
+      ],
+      "alt": ["How do I get on the office Wi-Fi?"]
+    },
+    {
+      "id": "first-day-at-work-7",
+      "en": "Who should I ask if I have a question?",
+      "vi": "Có thắc mắc thì mình hỏi ai được nhỉ?",
+      "chunks": [
+        { "text": "Who should I ask", "vi": "mình nên hỏi ai" }
+      ],
+      "slots": [
+        { "pattern": "Who should I ask about ___?", "options": ["my laptop setup", "time off", "parking"] }
+      ],
+      "alt": ["Who's the best person to ask about this?"]
+    },
+    {
+      "id": "first-day-at-work-8",
+      "en": "Feel free to ping me anytime.",
+      "vi": "Cần gì cứ nhắn mình bất cứ lúc nào nhé.",
+      "chunks": [
+        { "text": "Feel free to", "vi": "cứ tự nhiên, đừng ngại" },
+        { "text": "ping me", "vi": "nhắn tin cho mình" }
+      ],
+      "alt": ["Just message me if you need anything.", "Don't hesitate to ask."]
+    },
+    {
+      "id": "first-day-at-work-9",
+      "en": "What time do people usually grab lunch?",
+      "vi": "Mọi người ở đây hay đi ăn trưa mấy giờ vậy?",
+      "chunks": [
+        { "text": "grab lunch", "vi": "đi ăn trưa" }
+      ],
+      "slots": [
+        { "pattern": "What time do people usually ___?", "options": ["get in", "head home", "take a break"] }
+      ],
+      "alt": ["When do you guys normally go for lunch?"]
+    },
+    {
+      "id": "first-day-at-work-10",
+      "en": "Thanks so much for showing me around!",
+      "vi": "Cảm ơn bạn nhiều vì đã dẫn mình đi xem nhé!",
+      "chunks": [
+        { "text": "Thanks so much for", "vi": "cảm ơn rất nhiều vì" },
+        { "text": "showing me around", "vi": "dẫn mình đi tham quan" }
+      ],
+      "alt": ["Really appreciate the tour!", "Thanks for helping me settle in."]
+    }
+  ]
+}

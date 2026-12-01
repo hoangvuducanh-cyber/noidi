@@ -1,0 +1,125 @@
+{
+  "id": "giving-opinion",
+  "title": "Giving your opinion at work",
+  "titleVi": "Nêu quan điểm trong công việc",
+  "emoji": "💡",
+  "level": "B1",
+  "category": "work",
+  "roleplay": {
+    "aiRole": "a product manager discussing whether to launch a feature now or wait two weeks",
+    "userRole": "a team member sharing your point of view",
+    "goal": "State your opinion clearly, give one concrete reason or trade-off, and suggest a practical next step",
+    "opener": "We're deciding whether to launch on Friday or push it back two weeks. What's your take?"
+  },
+  "phrases": [
+    {
+      "id": "giving-opinion-1",
+      "en": "What's your take on this?",
+      "vi": "Quan điểm của bạn về vụ này sao?",
+      "chunks": [
+        { "text": "What's your take", "vi": "bạn nhìn nhận / nghĩ sao" }
+      ],
+      "alt": ["How do you feel about this?", "What do you think?"]
+    },
+    {
+      "id": "giving-opinion-2",
+      "en": "Honestly, I think we should keep it simple.",
+      "vi": "Thật lòng thì mình nghĩ nên làm đơn giản thôi.",
+      "chunks": [
+        { "text": "Honestly", "vi": "thật lòng mà nói" },
+        { "text": "keep it simple", "vi": "giữ mọi thứ đơn giản" }
+      ],
+      "slots": [
+        { "pattern": "Honestly, I think we should ___.", "options": ["test it with users first", "wait until next week", "stick with the first idea"] }
+      ],
+      "alt": ["To be honest, simpler is probably better here."]
+    },
+    {
+      "id": "giving-opinion-3",
+      "en": "From my perspective, the timeline feels too tight.",
+      "vi": "Theo góc nhìn của mình thì tiến độ này hơi gấp quá.",
+      "chunks": [
+        { "text": "From my perspective", "vi": "theo góc nhìn của mình" },
+        { "text": "too tight", "vi": "quá gấp, quá sát" }
+      ],
+      "slots": [
+        { "pattern": "From my perspective, ___ feels too tight.", "options": ["the budget", "the schedule", "this deadline"] }
+      ],
+      "alt": ["The way I see it, we're cutting it really close."]
+    },
+    {
+      "id": "giving-opinion-4",
+      "en": "I'm leaning toward Option B.",
+      "vi": "Mình đang nghiêng về phương án B hơn.",
+      "chunks": [
+        { "text": "leaning toward", "vi": "nghiêng về hướng nào đó" }
+      ],
+      "slots": [
+        { "pattern": "I'm leaning toward ___.", "options": ["launching early", "the shorter version", "hiring a freelancer"] }
+      ],
+      "alt": ["I'd probably go with Option B."]
+    },
+    {
+      "id": "giving-opinion-5",
+      "en": "The main reason is it saves us a ton of time.",
+      "vi": "Lý do chính là cách này tiết kiệm được rất nhiều thời gian.",
+      "chunks": [
+        { "text": "The main reason is", "vi": "lý do chính là" },
+        { "text": "a ton of time", "vi": "rất nhiều thời gian" }
+      ],
+      "slots": [
+        { "pattern": "The main reason is it ___.", "options": ["cuts our costs", "reduces the risk", "is way easier to maintain"] }
+      ],
+      "alt": ["Mostly because it'll save us hours of work."]
+    },
+    {
+      "id": "giving-opinion-6",
+      "en": "On the flip side, it might confuse new users.",
+      "vi": "Ngược lại thì nó có thể làm người dùng mới bị rối.",
+      "chunks": [
+        { "text": "On the flip side", "vi": "ở mặt ngược lại" }
+      ],
+      "alt": ["The downside is it could confuse people at first."]
+    },
+    {
+      "id": "giving-opinion-7",
+      "en": "Just to play devil's advocate, what if it fails?",
+      "vi": "Nói ngược lại một chút để lường trước nhé, lỡ nó hỏng thì sao?",
+      "chunks": [
+        { "text": "play devil's advocate", "vi": "đứng ở góc nhìn phản biện để kiểm tra" }
+      ],
+      "alt": ["Let's think about the worst-case scenario for a second."]
+    },
+    {
+      "id": "giving-opinion-8",
+      "en": "I don't feel strongly either way.",
+      "vi": "Mình thấy hướng nào cũng ổn, không nghiêng hẳn bên nào.",
+      "chunks": [
+        { "text": "don't feel strongly", "vi": "không quá đặt nặng / sao cũng được" },
+        { "text": "either way", "vi": "đằng nào cũng được" }
+      ],
+      "alt": ["I'm happy to go with whatever the team prefers."]
+    },
+    {
+      "id": "giving-opinion-9",
+      "en": "What if we try a small test first?",
+      "vi": "Hay là mình chạy thử quy mô nhỏ trước xem sao?",
+      "chunks": [
+        { "text": "What if we", "vi": "hay là tụi mình thử..." }
+      ],
+      "slots": [
+        { "pattern": "What if we ___ first?", "options": ["ask a few customers", "build a quick prototype", "run it by the manager"] }
+      ],
+      "alt": ["How about running a quick pilot before we commit?"]
+    },
+    {
+      "id": "giving-opinion-10",
+      "en": "Does that make sense to everyone?",
+      "vi": "Mọi người thấy hướng đó hợp lý không?",
+      "chunks": [
+        { "text": "make sense", "vi": "hợp lý, dễ hiểu" }
+      ],
+      "alt": ["How does that sound to you guys?"]
+    }
+  ]
+}

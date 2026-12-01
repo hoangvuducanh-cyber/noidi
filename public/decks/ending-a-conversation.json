@@ -1,0 +1,119 @@
+{
+  "id": "ending-a-conversation",
+  "title": "Ending a conversation naturally",
+  "titleVi": "Kết thúc cuộc trò chuyện tự nhiên, lịch sự",
+  "emoji": "👋",
+  "level": "A2",
+  "category": "social",
+  "roleplay": {
+    "aiRole": "a chatty coworker or friend you bumped into on your way to another appointment",
+    "userRole": "someone who enjoyed chatting but really needs to leave soon",
+    "goal": "Politely signal you need to go, give a short reason, and close warmly with a plan to stay in touch",
+    "opener": "Oh, and I totally forgot to tell you about my trip to Thailand! We stayed at this tiny hotel..."
+  },
+  "phrases": [
+    {
+      "id": "ending-a-conversation-1",
+      "en": "Anyway, I should probably get going.",
+      "vi": "Thôi chắc mình phải đi bây giờ rồi.",
+      "chunks": [
+        { "text": "Anyway", "vi": "thôi thì / dù sao đi nữa (dùng để chuyển ý rời đi)" },
+        { "text": "get going", "vi": "lên đường / đi thôi" }
+      ],
+      "alt": ["Well, I'd better head out soon."]
+    },
+    {
+      "id": "ending-a-conversation-2",
+      "en": "Sorry to cut this short, I have a meeting at three.",
+      "vi": "Xin lỗi phải ngắt chuyện ngang nhé, 3 giờ mình có cuộc họp mất rồi.",
+      "chunks": [
+        { "text": "cut this short", "vi": "kết thúc sớm (cuộc trò chuyện)" }
+      ],
+      "slots": [
+        { "pattern": "Sorry to cut this short, ___.", "options": ["I need to catch my bus", "I have a call in five minutes", "my friend's waiting for me"] }
+      ],
+      "alt": ["I hate to run, but I've got a 3 o'clock meeting."]
+    },
+    {
+      "id": "ending-a-conversation-3",
+      "en": "I won't keep you any longer!",
+      "vi": "Thôi mình không làm mất thời gian của bạn thêm nữa nhé!",
+      "chunks": [
+        { "text": "won't keep you", "vi": "không giữ chân bạn lâu hơn nữa" }
+      ],
+      "alt": ["I'll let you get back to your day."]
+    },
+    {
+      "id": "ending-a-conversation-4",
+      "en": "It was really great catching up with you.",
+      "vi": "Hôm nay được trò chuyện cập nhật tình hình với bạn vui ghê.",
+      "chunks": [
+        { "text": "catching up", "vi": "hỏi thăm, trò chuyện sau một thời gian không gặp" }
+      ],
+      "slots": [
+        { "pattern": "It was really great ___.", "options": ["meeting you", "chatting with you", "seeing you again"] }
+      ],
+      "alt": ["So good to catch up!"]
+    },
+    {
+      "id": "ending-a-conversation-5",
+      "en": "Let's definitely do this again soon.",
+      "vi": "Nhất định hôm nào rảnh tụi mình lại gặp nhau nhé.",
+      "chunks": [
+        { "text": "do this again soon", "vi": "sớm gặp nhau / đi chơi lại nhé" }
+      ],
+      "alt": ["We should hang out again sometime soon."]
+    },
+    {
+      "id": "ending-a-conversation-6",
+      "en": "Totally! Text me when you're free.",
+      "vi": "Chắc chắn rồi! Khi nào rảnh cứ nhắn mình nhé.",
+      "chunks": [
+        { "text": "when you're free", "vi": "khi nào bạn rảnh" }
+      ],
+      "slots": [
+        { "pattern": "Totally! ___ when you're free.", "options": ["Ping me", "Drop me a message", "Give me a shout"] }
+      ],
+      "alt": ["For sure — just shoot me a text!"]
+    },
+    {
+      "id": "ending-a-conversation-7",
+      "en": "I'll let you go — talk to you later!",
+      "vi": "Thôi để bạn đi nhé — nói chuyện sau nha!",
+      "chunks": [
+        { "text": "let you go", "vi": "để bạn đi / kết thúc cuộc gọi" }
+      ],
+      "alt": ["Alright, I'll let you run. Chat later!"]
+    },
+    {
+      "id": "ending-a-conversation-8",
+      "en": "Get home safe, okay?",
+      "vi": "Về nhà cẩn thận nhé!",
+      "chunks": [
+        { "text": "Get home safe", "vi": "về nhà an toàn nhé" }
+      ],
+      "alt": ["Safe travels home!", "Text me when you get home."]
+    },
+    {
+      "id": "ending-a-conversation-9",
+      "en": "Have a great rest of your week!",
+      "vi": "Chúc những ngày còn lại trong tuần thật vui vẻ nhé!",
+      "chunks": [
+        { "text": "rest of your week", "vi": "phần còn lại của tuần" }
+      ],
+      "slots": [
+        { "pattern": "Have a great ___!", "options": ["rest of your day", "weekend", "trip"] }
+      ],
+      "alt": ["Enjoy the rest of your week!"]
+    },
+    {
+      "id": "ending-a-conversation-10",
+      "en": "Take care — see you next time!",
+      "vi": "Giữ gìn sức khỏe nha — hẹn gặp lại lần sau!",
+      "chunks": [
+        { "text": "Take care", "vi": "bảo trọng / giữ gìn sức khỏe nhé" }
+      ],
+      "alt": ["Bye for now! Catch you later."]
+    }
+  ]
+}

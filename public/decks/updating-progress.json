@@ -1,0 +1,124 @@
+{
+  "id": "updating-progress",
+  "title": "Giving a work progress update",
+  "titleVi": "Báo cáo tiến độ công việc",
+  "emoji": "📊",
+  "level": "B1",
+  "category": "work",
+  "roleplay": {
+    "aiRole": "a team lead running a quick morning stand-up",
+    "userRole": "a teammate giving a status update",
+    "goal": "Share what you finished, mention one blocker or delay, and state what you will do next",
+    "opener": "Morning! Let's do a quick round of updates — how's your task coming along?"
+  },
+  "phrases": [
+    {
+      "id": "updating-progress-1",
+      "en": "How's the landing page coming along?",
+      "vi": "Cái trang landing page tiến triển tới đâu rồi bạn?",
+      "chunks": [
+        { "text": "coming along", "vi": "tiến triển thế nào" }
+      ],
+      "slots": [
+        { "pattern": "How's ___ coming along?", "options": ["the report", "the client pitch", "the bug fix"] }
+      ],
+      "alt": ["Where are we at with the landing page?"]
+    },
+    {
+      "id": "updating-progress-2",
+      "en": "Good news — I just wrapped up the first draft.",
+      "vi": "Tin vui là mình vừa hoàn thành xong bản nháp đầu tiên rồi.",
+      "chunks": [
+        { "text": "wrapped up", "vi": "hoàn thành xong" },
+        { "text": "first draft", "vi": "bản nháp đầu tiên" }
+      ],
+      "slots": [
+        { "pattern": "Good news — I just wrapped up ___.", "options": ["the user interviews", "the testing", "the design review"] }
+      ],
+      "alt": ["I've finished the first draft and shared it."]
+    },
+    {
+      "id": "updating-progress-3",
+      "en": "Right now I'm working on the checkout flow.",
+      "vi": "Hiện tại mình đang làm phần luồng thanh toán.",
+      "chunks": [
+        { "text": "working on", "vi": "đang làm việc về phần..." }
+      ],
+      "slots": [
+        { "pattern": "Right now I'm working on ___.", "options": ["the slides", "the API integration", "the feedback from QA"] }
+      ],
+      "alt": ["At the moment I'm focused on the checkout flow."]
+    },
+    {
+      "id": "updating-progress-4",
+      "en": "We're still on track for Thursday.",
+      "vi": "Mình vẫn đang đúng tiến độ cho thứ Năm nhé.",
+      "chunks": [
+        { "text": "on track", "vi": "đúng tiến độ" }
+      ],
+      "alt": ["Everything's looking good for Thursday."]
+    },
+    {
+      "id": "updating-progress-5",
+      "en": "Quick heads-up, I ran into a small blocker.",
+      "vi": "Báo trước một chút là mình gặp một vướng mắc nhỏ.",
+      "chunks": [
+        { "text": "heads-up", "vi": "thông báo trước" },
+        { "text": "ran into", "vi": "gặp phải (vấn đề)" }
+      ],
+      "slots": [
+        { "pattern": "Quick heads-up, ___.", "options": ["we're a bit behind schedule", "the file won't export", "I need design sign-off"] }
+      ],
+      "alt": ["Just flagging a quick issue I hit this morning."]
+    },
+    {
+      "id": "updating-progress-6",
+      "en": "I'm waiting on approval from the legal team.",
+      "vi": "Mình đang chờ bên pháp chế duyệt.",
+      "chunks": [
+        { "text": "waiting on approval", "vi": "đang chờ phê duyệt" }
+      ],
+      "slots": [
+        { "pattern": "I'm waiting on ___.", "options": ["feedback from the client", "access to the server", "the final numbers"] }
+      ],
+      "alt": ["I'm blocked until legal signs off on it."]
+    },
+    {
+      "id": "updating-progress-7",
+      "en": "We might need an extra day to test everything.",
+      "vi": "Có khi mình cần thêm một ngày để kiểm thử kỹ mọi thứ.",
+      "chunks": [
+        { "text": "an extra day", "vi": "thêm một ngày nữa" }
+      ],
+      "alt": ["Could we push the deadline by a day just to be safe?"]
+    },
+    {
+      "id": "updating-progress-8",
+      "en": "Do you need any help unblocking that?",
+      "vi": "Bạn có cần mình hỗ trợ gỡ vướng chỗ đó không?",
+      "chunks": [
+        { "text": "unblocking that", "vi": "gỡ vướng chỗ đó" }
+      ],
+      "alt": ["Want me to jump in and help with that?"]
+    },
+    {
+      "id": "updating-progress-9",
+      "en": "Next up, I'll send it over for review.",
+      "vi": "Bước tiếp theo mình sẽ gửi qua để mọi người duyệt.",
+      "chunks": [
+        { "text": "Next up", "vi": "bước tiếp theo là" },
+        { "text": "for review", "vi": "để xem xét / duyệt" }
+      ],
+      "alt": ["After that, I'll share it for your feedback."]
+    },
+    {
+      "id": "updating-progress-10",
+      "en": "I'll keep you posted if anything changes.",
+      "vi": "Có gì thay đổi mình sẽ báo bạn liền nhé.",
+      "chunks": [
+        { "text": "keep you posted", "vi": "cập nhật tin tức liên tục cho bạn" }
+      ],
+      "alt": ["I'll let you know as soon as I have an update."]
+    }
+  ]
+}

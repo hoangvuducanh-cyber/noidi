@@ -1,0 +1,122 @@
+{
+  "id": "making-friends-abroad",
+  "title": "Making friends abroad",
+  "titleVi": "Kết bạn khi sống hoặc du lịch nước ngoài",
+  "emoji": "🌍",
+  "level": "B1",
+  "category": "social",
+  "roleplay": {
+    "aiRole": "a friendly local you met at a language meetup or casual community event",
+    "userRole": "someone who recently moved or is visiting from Vietnam",
+    "goal": "Break the ice, find one thing in common, and exchange contacts to hang out again",
+    "opener": "Hey! Is this your first time at this meetup too? I'm Jamie."
+  },
+  "phrases": [
+    {
+      "id": "making-friends-abroad-1",
+      "en": "Hey, mind if I join you?",
+      "vi": "Chào bạn, mình ngồi cùng đây được không?",
+      "chunks": [
+        { "text": "mind if I join you", "vi": "có phiền nếu mình ngồi/nhập bọn cùng không" }
+      ],
+      "alt": ["Is anyone sitting here?", "Hey, can I join your table?"]
+    },
+    {
+      "id": "making-friends-abroad-2",
+      "en": "Not at all, grab a seat!",
+      "vi": "Không phiền chút nào, ngồi đi bạn!",
+      "chunks": [
+        { "text": "Not at all", "vi": "không phiền chút nào" },
+        { "text": "grab a seat", "vi": "kéo ghế ngồi đi" }
+      ],
+      "alt": ["Please do! Pull up a chair."]
+    },
+    {
+      "id": "making-friends-abroad-3",
+      "en": "How long have you been living here?",
+      "vi": "Bạn sống ở đây được bao lâu rồi?",
+      "chunks": [
+        { "text": "How long have you been", "vi": "bạn đã... được bao lâu rồi" }
+      ],
+      "alt": ["Are you from around here, or did you move here?"]
+    },
+    {
+      "id": "making-friends-abroad-4",
+      "en": "I just moved here from Vietnam three months ago.",
+      "vi": "Mình mới từ Việt Nam chuyển sang đây được ba tháng.",
+      "chunks": [
+        { "text": "just moved here", "vi": "mới chuyển tới đây" }
+      ],
+      "slots": [
+        { "pattern": "I just moved here ___.", "options": ["for grad school", "for a new job", "a couple of weeks ago"] }
+      ],
+      "alt": ["I'm pretty new in town — moved here three months back."]
+    },
+    {
+      "id": "making-friends-abroad-5",
+      "en": "How are you finding the city so far?",
+      "vi": "Tới giờ bạn thấy thành phố này thế nào?",
+      "chunks": [
+        { "text": "How are you finding", "vi": "bạn thấy / cảm nhận... thế nào" }
+      ],
+      "alt": ["How are you settling in so far?"]
+    },
+    {
+      "id": "making-friends-abroad-6",
+      "en": "Love it so far, though I'm still getting used to the cold.",
+      "vi": "Tới giờ mình thích lắm, mỗi tội vẫn đang tập quen với trời lạnh.",
+      "chunks": [
+        { "text": "getting used to", "vi": "đang làm quen dần với" }
+      ],
+      "slots": [
+        { "pattern": "Love it so far, though I'm still getting used to ___.", "options": ["the early sunsets", "the train system", "the local accent"] }
+      ],
+      "alt": ["It's been great, just taking a bit to adjust to the weather."]
+    },
+    {
+      "id": "making-friends-abroad-7",
+      "en": "No way, I love indie concerts too!",
+      "vi": "Thật á, mình cũng mê đi xem nhạc indie lắm luôn!",
+      "chunks": [
+        { "text": "No way", "vi": "thật hả / không thể tin được (hào hứng)" }
+      ],
+      "slots": [
+        { "pattern": "No way, I love ___ too!", "options": ["bouldering", "trying new cafés", "thrifting"] }
+      ],
+      "alt": ["Really? Me too — we should definitely go sometime!"]
+    },
+    {
+      "id": "making-friends-abroad-8",
+      "en": "Got any favorite coffee spots around here?",
+      "vi": "Quanh đây bạn có quán cà phê ruột nào không?",
+      "chunks": [
+        { "text": "favorite coffee spots", "vi": "quán cà phê yêu thích" }
+      ],
+      "slots": [
+        { "pattern": "Got any favorite ___ around here?", "options": ["brunch places", "parks", "Asian grocery stores"] }
+      ],
+      "alt": ["Any good cafés nearby you'd recommend?"]
+    },
+    {
+      "id": "making-friends-abroad-9",
+      "en": "We should grab coffee sometime this week.",
+      "vi": "Tuần này hôm nào rảnh tụi mình đi uống cà phê đi.",
+      "chunks": [
+        { "text": "grab coffee sometime", "vi": "hôm nào đi uống cà phê nhé" }
+      ],
+      "slots": [
+        { "pattern": "We should ___ sometime this week.", "options": ["check out that new market", "go for a run", "get ramen"] }
+      ],
+      "alt": ["Let's hang out again soon!"]
+    },
+    {
+      "id": "making-friends-abroad-10",
+      "en": "Can I get your Instagram or WhatsApp?",
+      "vi": "Cho mình xin Instagram hoặc WhatsApp của bạn nhé?",
+      "chunks": [
+        { "text": "Can I get your", "vi": "cho mình xin... của bạn được không" }
+      ],
+      "alt": ["Want to swap numbers?", "Are you on Instagram?"]
+    }
+  ]
+}

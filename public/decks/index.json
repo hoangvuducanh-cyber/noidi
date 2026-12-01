@@ -1,6 +1,15 @@
 {
  "situations": [
   {
+   "id": "agreeing-disagreeing",
+   "title": "Agreeing and disagreeing politely",
+   "titleVi": "Đồng tình và phản biện khéo léo",
+   "emoji": "🤝",
+   "level": "B1",
+   "category": "work",
+   "count": 10
+  },
+  {
    "id": "airport-checkin",
    "title": "Airport check-in",
    "titleVi": "Làm thủ tục ở sân bay",
@@ -16,6 +25,24 @@
    "emoji": "🙏",
    "level": "A2",
    "category": "social",
+   "count": 10
+  },
+  {
+   "id": "asking-a-favor-at-work",
+   "title": "Asking a coworker for a favor",
+   "titleVi": "Nhờ đồng nghiệp giúp đỡ khéo léo",
+   "emoji": "🙏",
+   "level": "B1",
+   "category": "work",
+   "count": 10
+  },
+  {
+   "id": "asking-clarification",
+   "title": "Asking for clarification at work",
+   "titleVi": "Hỏi lại cho rõ ý trong công việc",
+   "emoji": "❓",
+   "level": "A2",
+   "category": "work",
    "count": 10
   },
   {
@@ -46,6 +73,15 @@
    "count": 10
   },
   {
+   "id": "bank-and-money",
+   "title": "At the bank and handling money",
+   "titleVi": "Giao dịch ngân hàng và tiền bạc",
+   "emoji": "🏦",
+   "level": "B1",
+   "category": "daily",
+   "count": 10
+  },
+  {
    "id": "cafe-order",
    "title": "Ordering at a café",
    "titleVi": "Gọi đồ ở quán cà phê",
@@ -55,10 +91,55 @@
    "count": 10
   },
   {
+   "id": "complaining-politely",
+   "title": "Complaining politely",
+   "titleVi": "Phàn nàn khéo léo và lịch sự",
+   "emoji": "🙋",
+   "level": "B1",
+   "category": "daily",
+   "count": 10
+  },
+  {
+   "id": "ending-a-conversation",
+   "title": "Ending a conversation naturally",
+   "titleVi": "Kết thúc cuộc trò chuyện tự nhiên, lịch sự",
+   "emoji": "👋",
+   "level": "A2",
+   "category": "social",
+   "count": 10
+  },
+  {
+   "id": "first-day-at-work",
+   "title": "First day at work",
+   "titleVi": "Ngày đầu tiên đi làm",
+   "emoji": "💼",
+   "level": "A2",
+   "category": "work",
+   "count": 10
+  },
+  {
+   "id": "giving-opinion",
+   "title": "Giving your opinion at work",
+   "titleVi": "Nêu quan điểm trong công việc",
+   "emoji": "💡",
+   "level": "B1",
+   "category": "work",
+   "count": 10
+  },
+  {
    "id": "greetings-small-talk",
    "title": "Greetings & small talk",
    "titleVi": "Chào hỏi & bắt chuyện",
    "emoji": "👋",
+   "level": "A2",
+   "category": "social",
+   "count": 10
+  },
+  {
+   "id": "gym-and-sports",
+   "title": "At the gym and talking sports",
+   "titleVi": "Đi tập gym và nói chuyện thể thao",
+   "emoji": "🏋️",
    "level": "A2",
    "category": "social",
    "count": 10
@@ -82,12 +163,66 @@
    "count": 10
   },
   {
+   "id": "job-interview-intro",
+   "title": "Job interview: Tell me about yourself",
+   "titleVi": "Phỏng vấn xin việc: Giới thiệu bản thân",
+   "emoji": "🎯",
+   "level": "B1",
+   "category": "interview",
+   "count": 10
+  },
+  {
+   "id": "job-interview-strengths",
+   "title": "Job interview: Strengths and weaknesses",
+   "titleVi": "Phỏng vấn: Điểm mạnh, điểm yếu & câu hỏi ngược",
+   "emoji": "🌟",
+   "level": "B2",
+   "category": "interview",
+   "count": 10
+  },
+  {
+   "id": "making-friends-abroad",
+   "title": "Making friends abroad",
+   "titleVi": "Kết bạn khi sống hoặc du lịch nước ngoài",
+   "emoji": "🌍",
+   "level": "B1",
+   "category": "social",
+   "count": 10
+  },
+  {
    "id": "making-plans",
    "title": "Making plans with friends",
    "titleVi": "Hẹn hò & lên kèo với bạn",
    "emoji": "📅",
    "level": "A2",
    "category": "social",
+   "count": 10
+  },
+  {
+   "id": "meeting-small-talk",
+   "title": "Small talk before a meeting",
+   "titleVi": "Nói chuyện phiếm trước cuộc họp",
+   "emoji": "💬",
+   "level": "B1",
+   "category": "online",
+   "count": 10
+  },
+  {
+   "id": "movies-and-music",
+   "title": "Talking about movies and music",
+   "titleVi": "Nói chuyện về phim ảnh và âm nhạc",
+   "emoji": "🎬",
+   "level": "A2",
+   "category": "social",
+   "count": 10
+  },
+  {
+   "id": "online-meeting",
+   "title": "Running an online meeting",
+   "titleVi": "Họp trực tuyến trên Zoom / Meet",
+   "emoji": "💻",
+   "level": "B1",
+   "category": "online",
    "count": 10
   },
   {
@@ -104,6 +239,15 @@
    "title": "Making everyday phone calls",
    "titleVi": "Gọi điện thoại cơ bản",
    "emoji": "📞",
+   "level": "B1",
+   "category": "daily",
+   "count": 10
+  },
+  {
+   "id": "renting-apartment",
+   "title": "Renting an apartment",
+   "titleVi": "Đi xem và thuê căn hộ",
+   "emoji": "🏠",
    "level": "B1",
    "category": "daily",
    "count": 10
@@ -163,6 +307,33 @@
    "count": 10
   },
   {
+   "id": "talking-about-family",
+   "title": "Talking about family",
+   "titleVi": "Nói chuyện về gia đình",
+   "emoji": "👨‍👩‍👧‍👦",
+   "level": "A2",
+   "category": "social",
+   "count": 10
+  },
+  {
+   "id": "talking-about-hobbies",
+   "title": "Talking about hobbies",
+   "titleVi": "Nói về sở thích cá nhân",
+   "emoji": "🎨",
+   "level": "A2",
+   "category": "social",
+   "count": 10
+  },
+  {
+   "id": "talking-about-vietnam",
+   "title": "Talking about Vietnam",
+   "titleVi": "Giới thiệu về Việt Nam với bạn bè quốc tế",
+   "emoji": "🇻🇳",
+   "level": "B1",
+   "category": "social",
+   "count": 10
+  },
+  {
    "id": "taxi-grab",
    "title": "Taking a taxi or rideshare",
    "titleVi": "Đi taxi & đặt xe công nghệ",
@@ -178,6 +349,15 @@
    "emoji": "✨",
    "level": "A2",
    "category": "social",
+   "count": 10
+  },
+  {
+   "id": "updating-progress",
+   "title": "Giving a work progress update",
+   "titleVi": "Báo cáo tiến độ công việc",
+   "emoji": "📊",
+   "level": "B1",
+   "category": "work",
    "count": 10
   },
   {

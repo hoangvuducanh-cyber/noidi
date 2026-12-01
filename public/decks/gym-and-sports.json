@@ -1,0 +1,121 @@
+{
+  "id": "gym-and-sports",
+  "title": "At the gym and talking sports",
+  "titleVi": "Đi tập gym và nói chuyện thể thao",
+  "emoji": "🏋️",
+  "level": "A2",
+  "category": "social",
+  "roleplay": {
+    "aiRole": "a friendly regular at your neighborhood gym",
+    "userRole": "a gym member working out nearby",
+    "goal": "Ask if they are using a machine or can alternate sets, chat briefly about your workout routine, and wish them a good workout",
+    "opener": "Hey! Need the bench next? I've only got one set left."
+  },
+  "phrases": [
+    {
+      "id": "gym-and-sports-1",
+      "en": "Hey, are you using this machine?",
+      "vi": "Chào bạn, bạn có đang tập máy này không?",
+      "chunks": [
+        { "text": "using this machine", "vi": "đang dùng cái máy này" }
+      ],
+      "slots": [
+        { "pattern": "Hey, are you using ___?", "options": ["these dumbbells", "this bench", "that mat"] }
+      ],
+      "alt": ["Is anyone on this machine?"]
+    },
+    {
+      "id": "gym-and-sports-2",
+      "en": "How many sets do you have left?",
+      "vi": "Bạn còn mấy hiệp nữa vậy?",
+      "chunks": [
+        { "text": "sets", "vi": "hiệp tập" },
+        { "text": "have left", "vi": "còn lại" }
+      ],
+      "alt": ["Are you almost done with this?"]
+    },
+    {
+      "id": "gym-and-sports-3",
+      "en": "Mind if I work in between your sets?",
+      "vi": "Mình tập xen kẽ lúc bạn nghỉ giữa hiệp được không?",
+      "chunks": [
+        { "text": "work in", "vi": "tập luân phiên chung một máy" }
+      ],
+      "alt": ["Can we share this between sets?"]
+    },
+    {
+      "id": "gym-and-sports-4",
+      "en": "Not at all, go right ahead!",
+      "vi": "Thoải mái luôn, cứ tập đi bạn!",
+      "chunks": [
+        { "text": "go right ahead", "vi": "cứ tự nhiên làm đi" }
+      ],
+      "alt": ["Sure, jump right in!"]
+    },
+    {
+      "id": "gym-and-sports-5",
+      "en": "Could you spot me on this last set?",
+      "vi": "Bạn đứng đỡ tạ giúp mình hiệp cuối này được không?",
+      "chunks": [
+        { "text": "spot me", "vi": "đứng hỗ trợ / đỡ tạ giúp mình" }
+      ],
+      "alt": ["Mind giving me a quick spot?"]
+    },
+    {
+      "id": "gym-and-sports-6",
+      "en": "What are you training today?",
+      "vi": "Hôm nay bạn tập nhóm cơ nào thế?",
+      "chunks": [
+        { "text": "training today", "vi": "tập bài gì hôm nay" }
+      ],
+      "alt": ["What's on the workout plan today?"]
+    },
+    {
+      "id": "gym-and-sports-7",
+      "en": "Just doing legs and a bit of cardio.",
+      "vi": "Mình chỉ tập chân với chạy bộ nhẹ chút thôi.",
+      "chunks": [
+        { "text": "doing legs", "vi": "tập chân" },
+        { "text": "a bit of cardio", "vi": "một chút bài tập tim mạch" }
+      ],
+      "slots": [
+        { "pattern": "Just doing ___ today.", "options": ["upper body", "core and stretching", "a quick 30-minute run"] }
+      ],
+      "alt": ["It's leg day for me, plus twenty minutes on the treadmill."]
+    },
+    {
+      "id": "gym-and-sports-8",
+      "en": "I'm trying to get back in shape this year.",
+      "vi": "Năm nay mình đang cố lấy lại vóc dáng.",
+      "chunks": [
+        { "text": "get back in shape", "vi": "lấy lại vóc dáng / thể lực" }
+      ],
+      "slots": [
+        { "pattern": "I'm trying to ___ this year.", "options": ["run my first 5K", "build more strength", "work out three times a week"] }
+      ],
+      "alt": ["Trying to stay consistent with working out lately."]
+    },
+    {
+      "id": "gym-and-sports-9",
+      "en": "Do you play any sports outside the gym?",
+      "vi": "Ngoài đi gym ra bạn có chơi môn thể thao nào khác không?",
+      "chunks": [
+        { "text": "play any sports", "vi": "chơi môn thể thao nào không" }
+      ],
+      "slots": [
+        { "pattern": "Do you ever ___ on weekends?", "options": ["play soccer", "go cycling", "join a running club"] }
+      ],
+      "alt": ["Are you into any team sports?"]
+    },
+    {
+      "id": "gym-and-sports-10",
+      "en": "Have a great workout! See you around.",
+      "vi": "Tập vui vẻ nhé! Hẹn gặp lại quanh đây.",
+      "chunks": [
+        { "text": "Have a great workout", "vi": "chúc tập luyện thật tốt" },
+        { "text": "See you around", "vi": "hẹn gặp lại nhé" }
+      ],
+      "alt": ["Enjoy the rest of your workout!"]
+    }
+  ]
+}
