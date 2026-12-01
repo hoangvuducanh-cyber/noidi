@@ -27,6 +27,7 @@ import './home/home.css'
 const MINUTE_OPTIONS = [5, 10, 15, 20] as const
 const NEW_PER_DAY_OPTIONS = [3, 5, 8] as const
 const MINI_STAIR_FLOOR = [22, 34, 46, 58, 70] as const
+const iconSrc = (name: string) => `${import.meta.env.BASE_URL}icons/${name}.png`
 
 function Onboarding({ initial }: { initial: Settings }) {
   const [categories, setCategories] = useState<string[]>(
@@ -59,7 +60,7 @@ function Onboarding({ initial }: { initial: Settings }) {
       <section className="home-ob-hero">
         <HeroScene variant="cafe" />
         <div className="home-tip-row">
-          <span className="home-muop-avatar">
+          <span className="home-buddy-avatar">
             <img src={mascotSrc('cat')} alt="" draggable={false} />
           </span>
           <span className="home-glass-bubble">
@@ -330,12 +331,14 @@ export default function Today() {
         <div className="home-hero-top">
           <div className="home-level-pill" aria-label={`Cấp ${levelInfo.level}, ${levelInfo.progressPct}%`}>
             <SmallXpRing level={levelInfo.level} progressPct={levelInfo.progressPct} />
+            <img className="home-level-ico" src={iconSrc('level')} width={18} height={18} alt="" draggable={false} />
             <span>Cấp {levelInfo.level}</span>
           </div>
 
           <div className="home-hero-actions">
             <span className="home-streak-pill" aria-label={`${currentStreak} ngày liên tiếp`}>
-              🔥 {currentStreak}
+              <img className="home-streak-ico" src={iconSrc('flame')} width={19} height={19} alt="" draggable={false} />
+              {currentStreak}
             </span>
             <button
               type="button"
@@ -343,14 +346,14 @@ export default function Today() {
               aria-label="Cài đặt"
               onClick={() => navigate('/settings')}
             >
-              ⚙️
+              <img className="home-gear-ico" src={iconSrc('gear')} width={22} height={22} alt="" draggable={false} />
             </button>
           </div>
         </div>
 
         <div className="home-hero-main">
           <div className="home-tip-row">
-            <span className="home-muop-avatar">
+            <span className="home-buddy-avatar">
               <img src={mascotSrc('cat')} alt="" draggable={false} />
             </span>
             <span className="home-glass-bubble">{heroLine}</span>

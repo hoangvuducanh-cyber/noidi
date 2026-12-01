@@ -35,26 +35,181 @@
   height: 100%;
   display: block;
   pointer-events: none;
+  overflow: hidden;
 }
 
-.hs-twinkle {
-  animation: hs-twinkle-kf 3.4s ease-in-out infinite;
+.hs-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  display: block;
 }
 
-@keyframes hs-twinkle-kf {
-  0%, 100% { opacity: 0.92; }
-  50% { opacity: 0.32; }
+/* Layered drifting clouds (GPU transform only) */
+.hs-cloud {
+  position: absolute;
+  left: 0;
+  height: auto;
+  pointer-events: none;
+  will-change: transform;
 }
 
-/* Soft readability scrims keeping right-side café & mascots crisp */
+.hs-cloud-far {
+  top: 10%;
+  width: 58%;
+  opacity: 0.24;
+  animation: hs-cloud-drift 34s linear infinite;
+}
+
+.hs-cloud-mid {
+  top: 44%;
+  width: 72%;
+  opacity: 0.32;
+  animation: hs-cloud-drift-rev 26s linear infinite;
+}
+
+.hs-cloud-near {
+  bottom: -14%;
+  width: 82%;
+  opacity: 0.42;
+  animation: hs-cloud-drift 20s linear infinite;
+  animation-delay: -9s;
+}
+
+@keyframes hs-cloud-drift {
+  0% { transform: translate3d(-48%, 0, 0); }
+  100% { transform: translate3d(135%, 0, 0); }
+}
+
+@keyframes hs-cloud-drift-rev {
+  0% { transform: translate3d(125%, 0, 0); }
+  100% { transform: translate3d(-55%, 0, 0); }
+}
+
+/* Rising glowing spirit particles (transform + opacity only) */
+.hs-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hs-particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-name: hs-particle-rise;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.hs-p-gold {
+  background: #fde68a;
+  box-shadow: 0 0 8px 2px rgb(251 191 36 / 0.72);
+}
+
+.hs-p-jade {
+  background: #99f6e4;
+  box-shadow: 0 0 8px 2px rgb(45 212 191 / 0.68);
+}
+
+.hs-p-sky {
+  background: #bae6fd;
+  box-shadow: 0 0 8px 2px rgb(96 165 250 / 0.68);
+}
+
+@keyframes hs-particle-rise {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  75% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(10px, -138px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* Soft left-heavy readability gradient for WCAG AA text over art */
+.hs-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgb(10 17 28 / 0.42) 0%, rgb(10 17 28 / 0.06) 36%, rgb(10 17 28 / 0.62) 100%),
+    linear-gradient(96deg, rgb(10 17 28 / 0.82) 0%, rgb(10 17 28 / 0.56) 46%, rgb(10 17 28 / 0.12) 74%, rgb(10 17 28 / 0) 94%);
+}
+
+/* Xianxia cast floating on right */
+.hs-cast {
+  position: absolute;
+  right: 6px;
+  bottom: 22px;
+  width: 158px;
+  height: 122px;
+  pointer-events: none;
+}
+
+.hs-master {
+  position: absolute;
+  right: 2px;
+  top: 0;
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgb(8 14 24 / 0.46));
+  will-change: transform;
+  animation: hs-master-float 4.6s ease-in-out infinite;
+}
+
+.hs-buddy {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 12px rgb(8 14 24 / 0.44));
+  will-change: transform;
+  animation: hs-buddy-float 3.8s ease-in-out infinite;
+  animation-delay: -1.7s;
+}
+
+@keyframes hs-master-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.5deg); }
+  50% { transform: translate3d(0, -9px, 0) rotate(2deg); }
+}
+
+@keyframes hs-buddy-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(1deg); }
+  50% { transform: translate3d(0, -8px, 0) rotate(-1.8deg); }
+}
+
+.home-ob-hero .hs-cast {
+  top: 8px;
+  bottom: auto;
+  right: 4px;
+  opacity: 0.85;
+  transform: scale(0.84);
+  transform-origin: top right;
+}
+
+/* Soft readability scrims keeping right-side scenery & mascots crisp */
 .home-hero::after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    linear-gradient(180deg, rgb(10 17 28 / 0.42) 0%, rgb(10 17 28 / 0.04) 36%, rgb(10 17 28 / 0.54) 100%),
-    linear-gradient(96deg, rgb(10 17 28 / 0.72) 0%, rgb(10 17 28 / 0.42) 48%, rgb(10 17 28 / 0.06) 80%);
+  background: linear-gradient(180deg, rgb(10 17 28 / 0.16) 0%, transparent 32%, rgb(10 17 28 / 0.24) 100%);
 }
 
 .home-hero-top,
@@ -169,7 +324,30 @@
   max-width: 100%;
 }
 
-.home-muop-avatar {
+.home-level-ico {
+  width: 18px;
+  height: 18px;
+  display: block;
+  object-fit: contain;
+  flex: none;
+}
+
+.home-streak-ico {
+  width: 19px;
+  height: 19px;
+  display: block;
+  object-fit: contain;
+  flex: none;
+}
+
+.home-gear-ico {
+  width: 22px;
+  height: 22px;
+  display: block;
+  object-fit: contain;
+}
+
+.home-buddy-avatar {
   width: 34px;
   height: 34px;
   border-radius: 50%;
@@ -181,9 +359,10 @@
   overflow: hidden;
 }
 
-.home-muop-avatar img {
-  width: 28px;
-  height: 28px;
+.home-buddy-avatar img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
   display: block;
 }
 
@@ -888,14 +1067,34 @@
 @media (max-width: 390px) {
   .home-hero-title {
     font-size: 21px;
-    max-width: 64%;
+    max-width: 60%;
+  }
+  .hs-cast {
+    right: 2px;
+    bottom: 20px;
+    width: 144px;
+    height: 112px;
+  }
+  .hs-master {
+    width: 88px;
+    height: 88px;
+  }
+  .hs-buddy {
+    width: 80px;
+    height: 80px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hs-twinkle,
+  .hs-cloud,
+  .hs-particle,
+  .hs-master,
+  .hs-buddy,
   .home-postcard-seal {
     animation: none;
+  }
+  .hs-particle {
+    display: none;
   }
   .home-mini-bar,
   .home-xp-bar > i,

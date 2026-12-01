@@ -404,7 +404,7 @@ export default function HarborGame() {
           <h1 style={{ margin: 0, fontSize: 20 }}>Câu đèn ở bến cảng</h1>
         </div>
         <div className="card gm-empty">
-          <Mascot mood="thinking" size={64} line="Cún đang treo đèn ở bến cảng…" />
+          <Mascot mood="thinking" size={64} line="Sư phụ Hạc đang treo đèn ở bến cảng…" />
         </div>
       </main>
     )
@@ -420,7 +420,7 @@ export default function HarborGame() {
         <div className="card gm-empty">
           <Mascot mood="empty" size={76} line="Bến cảng cần ít nhất 4 từ để thả chai đèn!" />
           <h2>Học thêm vài từ trước nhé</h2>
-          <p className="small">Bộ từ hiện tại mới có {pool.length} từ. Học thêm vài từ rồi ra bến cảng câu đèn cùng Cún nha.</p>
+          <p className="small">Bộ từ hiện tại mới có {pool.length} từ. Học thêm vài từ rồi ra bến cảng câu đèn cùng Sư phụ Hạc nha.</p>
           <Link to="/vocab" className="btn primary">Đi học từ vựng</Link>
         </div>
       </main>
