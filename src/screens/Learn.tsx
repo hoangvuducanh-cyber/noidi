@@ -1,3 +1,15 @@
+import { Route, Routes } from 'react-router-dom'
+import './learn/learn.css'
+import DeckList from './learn/DeckList'
+import LessonSession from './learn/LessonSession'
+import ReviewSession from './learn/ReviewSession'
+
 export default function Learn() {
-  return <main className="page"><h1>Học câu</h1><p className="muted">Đang xây…</p></main>
+  return (
+    <Routes>
+      <Route index element={<DeckList />} />
+      <Route path="review" element={<ReviewSession />} />
+      <Route path=":id" element={<LessonSession />} />
+    </Routes>
+  )
 }
