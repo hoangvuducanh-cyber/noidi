@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Perfect 100 stamp badge (all shapes/paths, zero text/fonts) -->
+  <!-- Stamp body -->
+  <rect x="6" y="11" width="52" height="42" rx="12" fill="#f6c744" stroke="#33261f" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Inner cream ticket face -->
+  <rect x="10.5" y="15.5" width="43" height="33" rx="8" fill="#fffaf0" stroke="#33261f" stroke-width="2.6"/>
+  <!-- Double underline (like classic 100 emoji) -->
+  <line x1="16" y1="41.5" x2="48" y2="41.5" stroke="#e86a58" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="20" y1="45.8" x2="44" y2="45.8" stroke="#e86a58" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Digit "1" drawn as clean rounded stroke path -->
+  <path d="M16.5 25 L20.5 21.5 V36" fill="none" stroke="#e86a58" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- First "0" drawn as rounded rect -->
+  <rect x="26.5" y="21.5" width="9.2" height="14.5" rx="4.6" fill="none" stroke="#e86a58" stroke-width="4.2"/>
+  <!-- Second "0" drawn as rounded rect -->
+  <rect x="40" y="21.5" width="9.2" height="14.5" rx="4.6" fill="none" stroke="#e86a58" stroke-width="4.2"/>
+  <!-- Tiny sparkle accent top-right -->
+  <circle cx="54" cy="12" r="3" fill="#fffaf0" stroke="#33261f" stroke-width="2.4"/>
+</svg>

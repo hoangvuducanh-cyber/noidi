@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Trio of plump kawaii sparkles readable at 24px -->
+  <!-- Left-bottom big golden sparkle -->
+  <path d="M24 16 C27.5 29.5 30.5 32.5 44 36 C30.5 39.5 27.5 42.5 24 56 C20.5 42.5 17.5 39.5 4 36 C17.5 32.5 20.5 29.5 24 16 Z" fill="#f6c744" stroke="#33261f" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="24" cy="36" r="4" fill="#fffaf0"/>
+  <!-- Top-right medium sky sparkle -->
+  <path d="M46 6 C48.4 15.2 50 16.8 59 19 C50 21.2 48.4 22.8 46 32 C43.6 22.8 42 21.2 33 19 C42 16.8 43.6 15.2 46 6 Z" fill="#9fd3ec" stroke="#33261f" stroke-width="3.2" stroke-linejoin="round"/>
+  <circle cx="46" cy="19" r="2.6" fill="#fffaf0"/>
+  <!-- Bottom-right small pink sparkle -->
+  <path d="M49 38 C50.8 44 52 45.2 58 47 C52 48.8 50.8 50 49 56 C47.2 50 46 48.8 40 47 C46 45.2 47.2 44 49 38 Z" fill="#f5a6b8" stroke="#33261f" stroke-width="3" stroke-linejoin="round"/>
+</svg>

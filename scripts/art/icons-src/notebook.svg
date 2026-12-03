@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Notebook with red seal -->
+  <!-- Gold bookmark peeking bottom -->
+  <path d="M38 51 V59 L42.5 56 L47 59 V51 Z" fill="#f6c744" stroke="#33261f" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Notebook cover -->
+  <rect x="13" y="8" width="38" height="45" rx="6" fill="#fffaf0" stroke="#33261f" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Left spine band -->
+  <path d="M19 8 H19.5 A0 0 0 0 1 19.5 8 V53 H19 A6 6 0 0 1 13 47 V14 A6 6 0 0 1 19 8 Z" fill="#9fd3ec"/>
+  <rect x="13" y="8" width="10" height="45" rx="4" fill="#9fd3ec" stroke="#33261f" stroke-width="3.5"/>
+  <!-- Spine stitching notches -->
+  <line x1="11" y1="18" x2="18" y2="18" stroke="#33261f" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="11" y1="30.5" x2="18" y2="30.5" stroke="#33261f" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="11" y1="43" x2="18" y2="43" stroke="#33261f" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Subtle right page shade -->
+  <line x1="47.5" y1="12" x2="47.5" y2="49" stroke="#efe3cf" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Title lines -->
+  <line x1="29" y1="18" x2="44" y2="18" stroke="#33261f" stroke-width="3" stroke-linecap="round"/>
+  <line x1="29" y1="25" x2="41" y2="25" stroke="#33261f" stroke-width="3" stroke-linecap="round"/>
+  <!-- Red traditional seal stamp -->
+  <rect x="30" y="32" width="14" height="14" rx="3.5" fill="#e86a58" stroke="#33261f" stroke-width="3"/>
+  <!-- Inner seal emblem (tiny cream cross/diamond) -->
+  <path d="M37 35.5 L40.5 39 L37 42.5 L33.5 39 Z" fill="#fffaf0"/>
+</svg>

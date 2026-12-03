@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Gold medal/seal with star -->
+  <!-- Ribbons behind -->
+  <path d="M22 39 L16 57 L24 53 L29 58 L32 43 Z" fill="#f7b59a" stroke="#33261f" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M42 39 L48 57 L40 53 L35 58 L32 43 Z" fill="#e86a58" stroke="#33261f" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Scalloped / chunky round medal body -->
+  <circle cx="32" cy="26" r="19" fill="#f6c744" stroke="#33261f" stroke-width="3.5"/>
+  <!-- Inner shade ring -->
+  <path d="M45 35 A16 16 0 0 1 19 35" fill="none" stroke="#e4a92a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Highlight arc -->
+  <path d="M18 19 A15 15 0 0 1 28 11.5" fill="none" stroke="#fff2b8" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Crisp 5-point star inside -->
+  <path d="M32 14.5 L35.2 21.2 L42.5 22.2 L37.2 27.3 L38.5 34.6 L32 31.1 L25.5 34.6 L26.8 27.3 L21.5 22.2 L28.8 21.2 Z" fill="#fffaf0" stroke="#33261f" stroke-width="3" stroke-linejoin="round"/>
+</svg>

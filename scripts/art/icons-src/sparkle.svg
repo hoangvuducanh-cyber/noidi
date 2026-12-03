@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Plump golden 4-point sparkle + two readable mini stars -->
+  <path d="M28 7 C31.5 21 35 24.5 49 28 C35 31.5 31.5 35 28 49 C24.5 35 21 31.5 7 28 C21 24.5 24.5 21 28 7 Z" fill="#f6c744" stroke="#33261f" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Center cream gleam -->
+  <circle cx="28" cy="28" r="4.5" fill="#fffaf0"/>
+  <!-- Top-right mini sky sparkle -->
+  <path d="M49 8 C50.8 14 52 15.2 58 17 C52 18.8 50.8 20 49 26 C47.2 20 46 18.8 40 17 C46 15.2 47.2 14 49 8 Z" fill="#9fd3ec" stroke="#33261f" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Bottom-right mini pink sparkle -->
+  <path d="M46 39 C47.8 45 49 46.2 55 48 C49 49.8 47.8 51 46 57 C44.2 51 43 49.8 37 48 C43 46.2 44.2 45 46 39 Z" fill="#f5a6b8" stroke="#33261f" stroke-width="3" stroke-linejoin="round"/>
+</svg>

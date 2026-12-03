@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Cute sprouting jade seedling in a tiny warm soil mound -->
+  <!-- Outlined jade stem (visible on both light and dark) -->
+  <path d="M32 43 V26" fill="none" stroke="#33261f" stroke-width="9" stroke-linecap="round"/>
+  <path d="M32 43 V26" fill="none" stroke="#7cc7a5" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Soil mound -->
+  <path d="M13 53.5 C13 45.5 21.5 41 32 41 C42.5 41 51 45.5 51 53.5 Z" fill="#f7b59a" stroke="#33261f" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M17 50.5 H47" stroke="#e59378" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Left plump leaf -->
+  <path d="M31.5 29 C29 16 18 11 9.5 15 C10.5 26.5 20 33.5 31.5 29 Z" fill="#7cc7a5" stroke="#33261f" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M15.5 19 Q22 22 27 26" fill="none" stroke="#fffaf0" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Right plump leaf -->
+  <path d="M32.5 27 C34.5 14 45 9 54.5 13 C53.5 24.5 44 31.5 32.5 27 Z" fill="#7cc7a5" stroke="#33261f" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M48.5 16.5 Q42 19.5 37 23.5" fill="none" stroke="#58a987" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Cute tiny face on soil mound -->
+  <circle cx="27.2" cy="48.5" r="1.8" fill="#33261f"/>
+  <circle cx="36.8" cy="48.5" r="1.8" fill="#33261f"/>
+  <path d="M30.5 49.5 Q32 51.2 33.5 49.5" fill="none" stroke="#33261f" stroke-width="2" stroke-linecap="round"/>
+</svg>
