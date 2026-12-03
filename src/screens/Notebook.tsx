@@ -9,18 +9,20 @@ import type { Card } from '../core/types'
 import './learn/learn.css'
 import './notebook/notebook.css'
 import { cardsToCsv } from './learn/lessonHelpers'
-import HeroScene from './home/HeroScene'
 import AddCardSheet from './notebook/AddCardSheet'
 import CardSheet from './notebook/CardSheet'
 
-type Segment = 'all' | 'hard' | 'speakable' | 'video' | 'ai'
+const iconSrc = (name: string) => `${import.meta.env.BASE_URL}icons/${name}.png`
 
-const SEGMENTS: { key: Segment; label: string; emoji: string }[] = [
-  { key: 'all', label: 'Tất cả', emoji: '📚' },
-  { key: 'hard', label: 'Hay sai', emoji: '🔥' },
-  { key: 'speakable', label: 'Nói được', emoji: '🌟' },
-  { key: 'video', label: 'Từ video', emoji: '🎬' },
-  { key: 'ai', label: 'Từ AI', emoji: '🤖' },
+type Segment = 'all' | 'hard' | 'speakable' | 'reading' | 'video' | 'ai'
+
+const SEGMENTS: { key: Segment; label: string; icon: string }[] = [
+  { key: 'all', label: 'Tất cả', icon: 'notebook' },
+  { key: 'hard', label: 'Hay sai', icon: 'flame' },
+  { key: 'speakable', label: 'Nói được', icon: 'sparkle' },
+  { key: 'reading', label: 'Bài đọc', icon: 'read' },
+  { key: 'video', label: 'Từ video', icon: 'play' },
+  { key: 'ai', label: 'Từ AI', icon: 'chat' },
 ]
 
 function downloadBlob(content: string, filename: string, mime: string) {
@@ -52,6 +54,7 @@ export default function Notebook() {
       all: list.length,
       hard: list.filter(c => c.wrong >= 2).length,
       speakable: list.filter(isSpeakable).length,
+      reading: list.filter(c => c.source === 'reading').length,
       video: list.filter(c => c.source === 'video').length,
       ai: list.filter(c => c.source === 'ai').length,
     }),
@@ -63,6 +66,7 @@ export default function Notebook() {
     return list.filter(c => {
       if (segment === 'hard' && c.wrong < 2) return false
       if (segment === 'speakable' && !isSpeakable(c)) return false
+      if (segment === 'reading' && c.source !== 'reading') return false
       if (segment === 'video' && c.source !== 'video') return false
       if (segment === 'ai' && c.source !== 'ai') return false
       if (q) {
@@ -115,35 +119,34 @@ export default function Notebook() {
   }
 
   return (
-    <main className="page stack" style={{ gap: 14 }}>
-      <header className="dusk-banner compact">
-        <HeroScene variant="bookshop" />
-        <div className="dusk-banner-content">
-          <div className="dusk-banner-top" style={{ alignItems: 'center' }}>
-            <div className="grow">
-              <h1 className="dusk-banner-title">Sổ tay</h1>
-              <p className="dusk-banner-sub">
-                {list.length} thẻ đã lưu · {counts.speakable} nói được
-              </p>
-            </div>
-            <div className="row" style={{ gap: 8 }}>
-              <button
-                type="button"
-                className="dusk-glass-btn"
-                aria-label="Thêm câu mới"
-                onClick={() => setShowAdd(true)}
-              >
-                ＋
-              </button>
-              <button
-                type="button"
-                className="dusk-glass-btn"
-                aria-label="Mở menu xuất và sao lưu"
-                onClick={() => setShowMenu(true)}
-              >
-                ⋯
-              </button>
-            </div>
+    <main className="page stack" style={{ gap: 16 }}>
+      <header className="nb-hero">
+        <div className="nb-hero-blob" aria-hidden="true" />
+        <div className="nb-hero-top">
+          <div className="grow" style={{ minWidth: 0 }}>
+            <span className="label">BÍ KÍP ĐÃ LƯU</span>
+            <h1 className="nb-hero-title">Sổ tay</h1>
+            <p className="nb-hero-sub">
+              {list.length} thẻ đã lưu · {counts.speakable} nói được
+            </p>
+          </div>
+          <div className="row" style={{ gap: 8, flexShrink: 0 }}>
+            <button
+              type="button"
+              className="nb-action-btn primary"
+              aria-label="Thêm câu mới"
+              onClick={() => setShowAdd(true)}
+            >
+              ＋
+            </button>
+            <button
+              type="button"
+              className="nb-action-btn"
+              aria-label="Mở menu xuất và sao lưu"
+              onClick={() => setShowMenu(true)}
+            >
+              ⋯
+            </button>
           </div>
         </div>
       </header>
@@ -157,7 +160,7 @@ export default function Notebook() {
       />
 
       {notice && (
-        <div className={`nd-feedback ${notice.kind} small`} role="status">
+        <div className={`nb-notice ${notice.kind} small`} role="status">
           <div className="row" style={{ justifyContent: 'space-between' }}>
             <span>{notice.text}</span>
             <button
@@ -182,7 +185,7 @@ export default function Notebook() {
             className={`nb-seg-chip seg-${seg.key} ${segment === seg.key ? 'on' : ''}`}
             onClick={() => setSegment(seg.key)}
           >
-            <span aria-hidden>{seg.emoji}</span>
+            <img src={iconSrc(seg.icon)} width={16} height={16} alt="" draggable={false} />
             <span>{seg.label}</span>
             <span className="nb-seg-count">{counts[seg.key]}</span>
           </button>
@@ -206,7 +209,7 @@ export default function Notebook() {
             line={
               list.length === 0
                 ? 'Sổ tay trống trơn nè… học thêm vài câu hoặc bấm ＋ tự thêm nha!'
-                : 'Không thấy thẻ nào khớp bộ lọc này hết á 👀'
+                : 'Không thấy thẻ nào khớp bộ lọc này hết á!'
             }
           />
           {list.length === 0 && (
@@ -223,7 +226,7 @@ export default function Notebook() {
             return (
               <div key={card.id} className={`nb-row${isWord ? ' is-word' : ''}`}>
                 {isWord && (
-                  <span className="nb-word-emoji" aria-hidden>
+                  <span className="nb-word-emoji" aria-hidden="true">
                     {card.emoji || '✨'}
                   </span>
                 )}
@@ -235,7 +238,7 @@ export default function Notebook() {
                   <div className="row" style={{ flexWrap: 'wrap', gap: 6 }}>
                     <strong
                       className={isWord ? 'hl' : ''}
-                      style={{ fontSize: 16, fontWeight: 700 }}
+                      style={{ fontSize: 16, fontWeight: 800 }}
                     >
                       {card.en}
                     </strong>
@@ -251,8 +254,8 @@ export default function Notebook() {
                       />
                     ))}
                     {speakable && (
-                      <span className="small ok" style={{ marginLeft: 4, fontWeight: 700 }}>
-                        🌟 Nói được
+                      <span className="small ok" style={{ marginLeft: 4, fontWeight: 800 }}>
+                        Nói được ✓
                       </span>
                     )}
                   </span>
@@ -300,17 +303,17 @@ export default function Notebook() {
               </button>
             </div>
             <button type="button" className="btn nb-menu-btn" onClick={handleExportCsv}>
-              📄 Xuất CSV (nhập vào Anki)
+              Xuất CSV (nhập vào Anki)
             </button>
             <button type="button" className="btn nb-menu-btn" onClick={() => void handleBackup()}>
-              💾 Sao lưu toàn bộ (.json)
+              Sao lưu toàn bộ (.json)
             </button>
             <button
               type="button"
               className="btn nb-menu-btn"
               onClick={() => fileInputRef.current?.click()}
             >
-              📂 Khôi phục từ file sao lưu
+              Khôi phục từ file sao lưu
             </button>
           </div>
         </div>

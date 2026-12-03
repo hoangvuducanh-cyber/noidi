@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useNavigate } from 'react-router-dom'
+import { Mascot } from '../../core/Mascot'
 import { db } from '../../core/db'
 import { dueQueue, untilText } from '../../core/srs'
 import GoldenCard from '../golden/GoldenCard'
@@ -8,27 +9,29 @@ import LevelChart from '../golden/LevelChart'
 import { cardFallbackEmoji, getUpcomingCards } from './reviewHelpers'
 import './review.css'
 
+const base = import.meta.env.BASE_URL
+const iconSrc = (name: string) => `${base}icons/${name}.png`
+const stickerSrc = (name: string) => `${base}stickers/${name}.png`
+
 function CafeGameArt() {
   return (
     <svg viewBox="0 0 56 56" aria-hidden="true">
-      {/* Twilight café backdrop */}
-      <rect x="2" y="2" width="52" height="52" rx="10" fill="#1e2f49" />
-      {/* Striped café awning */}
-      <rect x="4" y="6" width="48" height="10" rx="3" fill="#fef3c7" />
-      <rect x="8" y="6" width="8" height="10" fill="#ea580c" />
-      <rect x="24" y="6" width="8" height="10" fill="#ea580c" />
-      <rect x="40" y="6" width="8" height="10" fill="#ea580c" />
-      {/* Counter */}
-      <rect x="4" y="42" width="48" height="10" rx="2" fill="#7c2d12" />
+      {/* Bright pastel café backdrop */}
+      <rect x="2" y="2" width="52" height="52" rx="14" fill="#fff4cf" stroke="#33261f" strokeWidth="2.2" />
+      {/* Striped warm awning */}
+      <rect x="4" y="6" width="48" height="10" rx="4" fill="#ffffff" stroke="#33261f" strokeWidth="1.6" />
+      <rect x="8" y="6" width="8" height="10" fill="#f7b59a" />
+      <rect x="24" y="6" width="8" height="10" fill="#f7b59a" />
+      <rect x="40" y="6" width="8" height="10" fill="#f7b59a" />
+      {/* Wooden counter */}
+      <rect x="4" y="42" width="48" height="10" rx="3" fill="#e6b88a" stroke="#33261f" strokeWidth="1.6" />
       {/* Steaming coffee cup */}
-      <rect x="18" y="24" width="18" height="18" rx="4" fill="#fff7ed" />
-      <path d="M36,28 C41,28 41,36 36,36" fill="none" stroke="#fff7ed" strokeWidth="3" />
-      <rect x="20" y="26" width="14" height="4" rx="2" fill="#c2410c" />
-      {/* Pixel steam */}
-      <rect x="22" y="18" width="3" height="4" rx="1" fill="#fde68a" />
-      <rect x="28" y="16" width="3" height="5" rx="1" fill="#fde68a" />
-      {/* Speed star */}
-      <circle cx="45" cy="24" r="3" fill="#fbbf24" />
+      <rect x="17" y="24" width="18" height="18" rx="5" fill="#ffffff" stroke="#33261f" strokeWidth="2" />
+      <path d="M35,28 C41,28 41,36 35,36" fill="none" stroke="#33261f" strokeWidth="2.4" strokeLinecap="round" />
+      <rect x="20" y="27" width="12" height="4" rx="2" fill="#d97742" />
+      {/* Steam puffs */}
+      <circle cx="23" cy="19" r="2.2" fill="#f6c744" />
+      <circle cx="29" cy="17" r="2.2" fill="#f6c744" />
     </svg>
   )
 }
@@ -36,22 +39,20 @@ function CafeGameArt() {
 function HarborGameArt() {
   return (
     <svg viewBox="0 0 56 56" aria-hidden="true">
-      {/* Night harbor sky */}
-      <rect x="2" y="2" width="52" height="52" rx="10" fill="#12293d" />
-      {/* Stars & glowing lantern */}
-      <circle cx="12" cy="11" r="1.5" fill="#fef3c7" />
-      <circle cx="44" cy="12" r="1.5" fill="#bae6fd" />
-      <line x1="28" y1="4" x2="28" y2="11" stroke="#94a3b8" strokeWidth="1.5" />
-      <circle cx="28" cy="16" r="8" fill="#fbbf24" opacity="0.24" />
-      <rect x="24" y="11" width="8" height="10" rx="4" fill="#fbbf24" />
-      {/* Water waves */}
-      <path d="M2,34 Q14,29 28,34 T54,34 L54,54 L2,54 Z" fill="#0284c7" />
-      <path d="M2,42 Q14,38 28,42 T54,42 L54,54 L2,54 Z" fill="#0c4a6e" />
+      {/* Sunny pastel harbor sky */}
+      <rect x="2" y="2" width="52" height="52" rx="14" fill="#e2f1fb" stroke="#33261f" strokeWidth="2.2" />
+      {/* Warm sun & lantern */}
+      <circle cx="42" cy="14" r="6" fill="#f6c744" stroke="#33261f" strokeWidth="1.6" />
+      <circle cx="15" cy="15" r="4" fill="#ffffff" />
+      <circle cx="20" cy="16" r="3" fill="#ffffff" />
+      {/* Bright blue waves */}
+      <path d="M2,33 Q14,28 28,33 T54,33 L54,54 L2,54 Z" fill="#9fd3ec" stroke="#33261f" strokeWidth="1.6" />
+      <path d="M2,42 Q14,38 28,42 T54,42 L54,54 L2,54 Z" fill="#5fb4df" />
       {/* Message bottle + golden fish */}
-      <rect x="12" y="33" width="10" height="6" rx="2" fill="#e0f2fe" transform="rotate(-14 17 36)" />
-      <ellipse cx="38" cy="43" rx="7" ry="4" fill="#fbbf24" />
-      <polygon points="44,43 50,39 50,47" fill="#f59e0b" />
-      <circle cx="35" cy="42.5" r="1" fill="#181d27" />
+      <rect x="11" y="32" width="11" height="7" rx="3" fill="#fffaf0" stroke="#33261f" strokeWidth="1.6" transform="rotate(-12 16 35)" />
+      <ellipse cx="37" cy="43" rx="7" ry="4.5" fill="#f6c744" stroke="#33261f" strokeWidth="1.6" />
+      <polygon points="44,43 50,39 50,47" fill="#f08a24" stroke="#33261f" strokeWidth="1.4" />
+      <circle cx="34.5" cy="42.5" r="1.2" fill="#33261f" />
     </svg>
   )
 }
@@ -71,19 +72,30 @@ export default function ReviewHub() {
   const upcoming = useMemo(() => getUpcomingCards(allCards, now, 10), [allCards, now])
 
   return (
-    <main className="page stack" style={{ gap: 16 }}>
+    <main className="page stack" style={{ gap: 18 }}>
       <header className="rev-head">
-        <h1>Ôn thời điểm vàng ⏰</h1>
-        <p className="caption" style={{ margin: 0 }}>
-          Ôn đúng lúc sắp quên để biến trí nhớ ngắn hạn thành phản xạ tự nhiên.
-        </p>
+        <div className="rev-head-copy">
+          <span className="label">NHỊP NHỚ TỐI ƯU</span>
+          <h1>Ôn vàng</h1>
+          <p className="rev-head-sub">
+            Ôn đúng lúc sắp quên để biến trí nhớ ngắn hạn thành phản xạ tự nhiên.
+          </p>
+        </div>
+        <img
+          className="sticker rev-head-sticker"
+          src={stickerSrc('pet')}
+          width={68}
+          height={68}
+          alt=""
+          draggable={false}
+        />
       </header>
 
       <GoldenCard cards={allCards} hideAction />
 
       <button
         type="button"
-        className="btn sun block rev-primary-cta"
+        className="btn primary block rev-primary-cta"
         disabled={dueCount === 0}
         onClick={() => navigate('/learn/review')}
       >
@@ -92,10 +104,13 @@ export default function ReviewHub() {
 
       <LevelChart cards={allCards} showFilter title="Thang trí nhớ 5 cấp" />
 
-      <section className="stack" style={{ gap: 10 }} aria-label="Trò chơi ôn từ">
+      <section className="stack" style={{ gap: 12 }} aria-label="Trò chơi ôn từ">
         <div className="rev-section-head">
-          <h2>Trò chơi ôn từ</h2>
-          <span className="caption">Arcade phản xạ</span>
+          <div>
+            <span className="label">ARCADE PHẢN XẠ</span>
+            <h2>Trò chơi ôn từ</h2>
+          </div>
+          <img src={iconSrc('game')} width={24} height={24} alt="" draggable={false} />
         </div>
 
         <div className="rev-games">
@@ -113,7 +128,10 @@ export default function ReviewHub() {
                 Phản xạ nhanh: chạm đúng ly từ trước khi khách tới quầy
               </p>
               <div className="rev-game-foot">
-                <span className="rev-game-pill">☕ Chơi ngay →</span>
+                <span className="rev-game-pill">
+                  <img src={iconSrc('play')} width={14} height={14} alt="" draggable={false} />
+                  <span>Chơi ngay →</span>
+                </span>
               </div>
             </div>
           </button>
@@ -132,35 +150,44 @@ export default function ReviewHub() {
                 Nghe câu, câu đúng chai từ, nói to để bắt cá vàng
               </p>
               <div className="rev-game-foot">
-                <span className="rev-game-pill">🎣 Chơi ngay →</span>
+                <span className="rev-game-pill">
+                  <img src={iconSrc('play')} width={14} height={14} alt="" draggable={false} />
+                  <span>Chơi ngay →</span>
+                </span>
               </div>
             </div>
           </button>
         </div>
       </section>
 
-      <section className="stack" style={{ gap: 10 }} aria-label="Thẻ sắp đến hạn ôn">
+      <section className="stack" style={{ gap: 12 }} aria-label="Thẻ sắp đến hạn ôn">
         <div className="rev-section-head">
-          <h2>Sắp đến hạn</h2>
-          <span className="caption">
+          <div>
+            <span className="label">LỊCH ÔN SẮP TỚI</span>
+            <h2>Sắp đến hạn</h2>
+          </div>
+          <span className="tag">
             {upcoming.length > 0 ? `${upcoming.length} thẻ gần nhất` : 'Chưa có lịch chờ'}
           </span>
         </div>
 
         {upcoming.length === 0 ? (
           <div className="card rev-empty-upcoming">
-            <span style={{ fontSize: 28 }} aria-hidden>🌙</span>
-            <strong className="small">
-              {dueCount > 0
-                ? 'Tất cả thẻ của bạn đều đã đến hạn ôn ngay rồi!'
-                : 'Học thêm vài từ hoặc câu để lên lịch ôn tự động nhé.'}
-            </strong>
+            <Mascot
+              mood="empty"
+              size={64}
+              line={
+                dueCount > 0
+                  ? 'Tất cả thẻ đều đã đến hạn ôn ngay rồi, vào chiến thôi!'
+                  : 'Học thêm vài từ hoặc câu để lên lịch ôn vàng tự động nhé.'
+              }
+            />
           </div>
         ) : (
           <div className="rev-upcoming-list">
             {upcoming.map(card => (
               <div key={card.id} className="rev-upcoming-row">
-                <span className="rev-upcoming-emoji" aria-hidden>
+                <span className="rev-upcoming-emoji" aria-hidden="true">
                   {cardFallbackEmoji(card)}
                 </span>
                 <div className="rev-upcoming-copy">

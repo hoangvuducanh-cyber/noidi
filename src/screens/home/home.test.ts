@@ -6,6 +6,7 @@ import {
   claimDailySealConfetti,
   formatSealDate,
   getDailyChecklist,
+  getTimeGreeting,
   orderSituationsForPath,
   pickContinueAction,
   pickHeroVariant,
@@ -166,7 +167,15 @@ describe('review and library helpers', () => {
     expect(loadLibraryTab(mem)).toBe('vocab')
     saveLibraryTab('listen', mem)
     expect(loadLibraryTab(mem)).toBe('listen')
+    saveLibraryTab('read', mem)
+    expect(loadLibraryTab(mem)).toBe('read')
     mem.setItem('noidi.library.tab', 'invalid')
     expect(loadLibraryTab(mem)).toBe('vocab')
+  })
+
+  it('picks Vietnamese time greeting by hour', () => {
+    expect(getTimeGreeting(8)).toBe('CHÀO BUỔI SÁNG')
+    expect(getTimeGreeting(14)).toBe('CHÀO BUỔI CHIỀU')
+    expect(getTimeGreeting(21)).toBe('CHÀO BUỔI TỐI')
   })
 })

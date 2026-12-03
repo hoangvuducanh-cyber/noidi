@@ -58,7 +58,7 @@
   }
 
   /* Stagger top-level sections on screens (skip overlays, fixed layers, grids with own tile stagger) */
-  .page:not(.home-page) > :not(.confetti):not(.nb-sheet-backdrop):not(.gn-sheet-backdrop):not(.sheet-backdrop):not(.nd-overlay):not(.sticky-bottom):not(.lib-panel):not(.mv-topic-grid),
+  .page:not(.home-page) > :not(.confetti):not(.nb-sheet-backdrop):not(.gn-sheet-backdrop):not(.rd-sheet-backdrop):not(.sheet-backdrop):not(.nd-overlay):not(.sticky-bottom):not(.lib-panel):not(.mv-topic-grid),
   .home-body > :not(.sticky-bottom),
   .gm-page > :not(.gm-cards) {
     animation: m-rise-in 320ms var(--m-ease-out) backwards;
@@ -71,6 +71,7 @@
   .situation-card,
   .video-card,
   .nb-row,
+  .rd-article-row,
   .rev-game-card,
   .rev-upcoming-row,
   .gm-card,
@@ -232,7 +233,14 @@
   .speed-chip,
   .dock-btn,
   .dusk-glass-btn,
-  .home-gear-btn,
+  .home-circle-btn,
+  .home-avatar-btn,
+  .home-mode-pill,
+  .home-bento-card,
+  .nb-action-btn,
+  .rd-article-row,
+  .rd-para-btn,
+  .rd-quiz-opt,
   .gm-back,
   .gm-hud-btn,
   .gm-mini-btn,
@@ -271,7 +279,12 @@
   .speed-chip:active,
   .dock-btn:not(:disabled):active,
   button.dusk-glass-btn:active,
-  button.home-gear-btn:active,
+  button.home-circle-btn:active,
+  button.home-avatar-btn:active,
+  button.home-mode-pill:active,
+  button.nb-action-btn:active,
+  button.rd-para-btn:active,
+  button.rd-quiz-opt:not(:disabled):active,
   a.gm-back:active,
   .gm-hud-btn:active,
   .gm-mini-btn:active,
@@ -513,12 +526,12 @@
     }
   }
 
-  /* Hero text & CTA over HeroScene (clipped safely by .home-hero / .dusk-banner) */
-  .home-hero-top {
+  /* Home hero entrance */
+  .home-header {
     animation: m-rise-in 300ms var(--m-ease-out) backwards;
   }
 
-  .home-hero-title,
+  .home-hero-heading,
   .home-ob-hero h1,
   .dusk-banner-title {
     animation: m-slide-in-x 380ms var(--m-ease-out) 70ms backwards;
@@ -533,24 +546,15 @@
     animation: m-cta-in 380ms var(--m-spring-soft) 140ms backwards;
   }
 
-  .home-streak-pill {
-    animation: m-stat-pop 400ms var(--m-spring) 120ms backwards;
-  }
-
-  /* Overlapping 4-stat card & staggered count pop */
-  .home-stats-card {
-    animation: m-rise-in 340ms var(--m-ease-out) 110ms backwards;
-  }
-
-  .home-stat-cell .home-stat-val {
+  .home-bento-card .home-bento-val {
     display: inline-block;
     animation: m-stat-pop 400ms var(--m-spring) backwards;
   }
 
-  .home-stat-cell:nth-child(1) .home-stat-val { animation-delay: 140ms; }
-  .home-stat-cell:nth-child(2) .home-stat-val { animation-delay: 190ms; }
-  .home-stat-cell:nth-child(3) .home-stat-val { animation-delay: 240ms; }
-  .home-stat-cell:nth-child(4) .home-stat-val { animation-delay: 290ms; }
+  .home-bento-card:nth-child(1) .home-bento-val { animation-delay: 120ms; }
+  .home-bento-card:nth-child(2) .home-bento-val { animation-delay: 170ms; }
+  .home-bento-card:nth-child(3) .home-bento-val { animation-delay: 220ms; }
+  .home-bento-card:nth-child(4) .home-bento-val { animation-delay: 270ms; }
 
   /* Golden-time tile shimmer (Home + Review/Vocab GoldenCard) */
   .home-golden {
@@ -567,25 +571,12 @@
     background: linear-gradient(
       112deg,
       transparent 28%,
-      rgb(255 255 255 / 0.36) 48%,
-      rgb(254 240 138 / 0.22) 56%,
+      rgb(255 255 255 / 0.44) 48%,
+      rgb(254 240 138 / 0.24) 56%,
       transparent 74%
     );
     transform: translateX(-130%);
     animation: m-gold-shimmer 4.6s ease-in-out infinite;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .home-golden::after,
-    .gn-card.due::after {
-      background: linear-gradient(
-        112deg,
-        transparent 28%,
-        rgb(253 230 138 / 0.16) 48%,
-        rgb(251 191 36 / 0.1) 56%,
-        transparent 74%
-      );
-    }
   }
 
   /* Staircase mini/full bars grow smoothly from bottom on mount via scaleY */
@@ -857,6 +848,7 @@
 
   .gn-sheet-backdrop,
   .nb-sheet-backdrop,
+  .rd-sheet-backdrop,
   .sheet-backdrop,
   .nd-overlay,
   .gm-overlay {
@@ -864,6 +856,7 @@
   }
 
   .nb-sheet,
+  .rd-sheet,
   .sheet-panel,
   .nd-dialog {
     animation: m-sheet-up 300ms var(--m-ease-out) backwards;

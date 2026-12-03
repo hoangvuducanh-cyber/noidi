@@ -1,5 +1,96 @@
-/* Cosmopolitan Dusk styles for Notebook & bottom sheets — uses ONLY src/index.css tokens. */
-@import '../learn/dusk.css';
+/* Bright Mochi Sticker styles for Notebook & bottom sheets — uses ONLY src/index.css tokens. */
+
+.nb-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.nb-hero-blob {
+  position: absolute;
+  top: -36px;
+  right: -28px;
+  width: 156px;
+  height: 156px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(183 198 194 / 0.34) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.nb-hero-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nb-hero-title {
+  margin: 2px 0 0;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.12;
+}
+
+.nb-hero-sub {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.nb-hero-sticker {
+  position: absolute;
+  right: 16px;
+  bottom: -6px;
+  opacity: 0.24;
+  pointer-events: none;
+}
+
+.nb-action-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.nb-action-btn.primary {
+  background: var(--cta);
+  border-color: var(--cta-lip);
+  color: #ffffff;
+  box-shadow: 0 3px 0 var(--cta-lip);
+}
+
+.nb-notice {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+
+.nb-notice.good {
+  background: var(--t-mint);
+  border: 1.5px solid var(--t-mint-edge);
+  color: var(--t-mint-ink);
+}
+
+.nb-notice.bad {
+  background: var(--bad-soft);
+  border: 1.5px solid var(--bad);
+  color: var(--bad);
+}
 
 .nb-segments {
   display: flex;
@@ -19,20 +110,21 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 13px;
+  padding: 6px 14px;
   border-radius: 999px;
   border: 1.5px solid var(--border);
   background: var(--surface);
   color: var(--text);
   font-size: 13.5px;
-  font-weight: 700;
-  transition: background 0.14s ease-out, color 0.14s ease-out, border-color 0.14s ease-out;
+  font-weight: 800;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.14s ease-out, color 0.14s ease-out, border-color 0.14s ease-out;
 }
 
 .nb-seg-chip.on {
   background: var(--ink);
   border-color: var(--ink);
-  color: var(--ink-text);
+  color: #ffffff;
 }
 
 .nb-seg-count {
@@ -45,8 +137,8 @@
 }
 
 .nb-seg-chip.on .nb-seg-count {
-  background: color-mix(in srgb, var(--ink-text) 18%, transparent);
-  color: var(--ink-text);
+  background: rgb(255 255 255 / 0.18);
+  color: #ffffff;
 }
 
 .nb-row {
@@ -56,27 +148,26 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 12px 12px 12px 14px;
-  box-shadow: var(--shadow);
+  padding: 13px 12px 13px 14px;
+  box-shadow: var(--shadow-sm);
 }
 
 .nb-row.is-word {
-  background: var(--t-peach);
-  border: 1.5px solid var(--t-peach-edge);
-  box-shadow: 0 2px 0 var(--t-peach-edge), var(--shadow);
-  color: var(--t-peach-ink);
+  background: var(--sun-soft);
+  border: 1.5px solid var(--sun);
+  color: var(--sun-ink);
 }
 
 .nb-word-emoji {
   width: 48px;
   height: 48px;
-  border-radius: 50%;
+  border-radius: 16px;
   background: var(--surface);
-  border: 1.5px solid var(--t-peach-edge);
+  border: 1.5px solid var(--sun);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 25px;
+  font-size: 24px;
   line-height: 1;
   flex-shrink: 0;
 }
@@ -89,7 +180,7 @@
   border: 1px solid var(--border);
   color: var(--muted);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .nb-pos {
@@ -100,7 +191,7 @@
   border: 1px solid var(--t-lav-edge);
   color: var(--t-lav-ink);
   font-size: 11.5px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .nb-row-main {
@@ -118,11 +209,12 @@
 
 .nb-row-vi {
   font-size: 13.5px;
+  font-weight: 600;
   color: var(--muted);
 }
 
 .nb-row.is-word .nb-row-vi {
-  color: color-mix(in srgb, var(--t-peach-ink) 82%, var(--muted));
+  color: color-mix(in srgb, var(--sun-ink) 80%, transparent);
 }
 
 .nb-dots {
@@ -140,7 +232,7 @@
 }
 
 .nb-row.is-word .nb-dot {
-  background: color-mix(in srgb, var(--t-peach-edge) 55%, var(--surface));
+  background: color-mix(in srgb, var(--sun) 45%, var(--surface));
 }
 
 .nb-dot.on {
@@ -168,7 +260,7 @@
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgb(14 19 27 / 0.56);
+  background: rgb(23 30 25 / 0.42);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   display: flex;

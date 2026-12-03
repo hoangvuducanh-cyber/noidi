@@ -10,6 +10,8 @@ import {
 } from '../../core/cloud'
 import { isIOSDevice } from './helpers'
 
+const iconSrc = (name: string) => `${import.meta.env.BASE_URL}icons/${name}.png`
+
 interface Props {
   session: Session | null
   remindAt: string
@@ -143,13 +145,13 @@ export default function ReminderCard({ session, remindAt, onSaveRemindAt }: Prop
   return (
     <section className="tile tile-gold st-card" aria-label="Nhắc học">
       <div className="st-card-head">
-        <span className="st-card-ico" aria-hidden>
-          🔔
+        <span className="st-card-ico" aria-hidden="true">
+          <img src={iconSrc('clock')} width={24} height={24} alt="" draggable={false} />
         </span>
         <div className="grow">
           <h2 className="st-card-title">Nhắc học</h2>
           <p className="st-card-sub">
-            Mướp sẽ nhắc đúng lúc thẻ đến hạn ôn (thời điểm vàng) và nhắc giữ chuỗi vào giờ mày chọn.
+            Tiểu Vân sẽ nhắc đúng lúc thẻ đến hạn ôn (thời điểm vàng) và nhắc giữ chuỗi vào giờ bạn chọn.
           </p>
         </div>
       </div>
@@ -190,7 +192,7 @@ export default function ReminderCard({ session, remindAt, onSaveRemindAt }: Prop
         <label htmlFor={timeId} className="grow" style={{ cursor: 'pointer' }}>
           <div style={{ fontWeight: 700, lineHeight: 1.3 }}>Giờ nhắc giữ chuỗi hằng ngày</div>
           <div className="small muted">
-            {savedTime ? `Đã lưu giờ nhắc ${savedTime}` : 'Chọn khung giờ mày rảnh nhất'}
+            {savedTime ? `Đã lưu giờ nhắc ${savedTime}` : 'Chọn khung giờ bạn rảnh nhất'}
           </div>
         </label>
         <input

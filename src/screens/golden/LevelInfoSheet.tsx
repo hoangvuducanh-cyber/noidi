@@ -3,6 +3,8 @@ import { MAX_LEVEL } from '../../core/srs'
 import './golden.css'
 import { getLevelMetas } from './goldenHelpers'
 
+const iconSrc = (name: string) => `${import.meta.env.BASE_URL}icons/${name}.png`
+
 export interface LevelInfoSheetProps {
   counts?: number[]
   onClose: () => void
@@ -32,10 +34,10 @@ export default function LevelInfoSheet({ counts, onClose }: LevelInfoSheetProps)
       <div className="gn-sheet">
         <div className="gn-sheet-head">
           <div>
-            <h2 id="gn-level-info-title" style={{ margin: 0 }}>
-              {MAX_LEVEL} cấp độ Thời điểm vàng ⏰
+            <span className="label">THANG TRÍ NHỚ</span>
+            <h2 id="gn-level-info-title" style={{ margin: '2px 0 0' }}>
+              {MAX_LEVEL} cấp độ Thời điểm vàng
             </h2>
-            <span className="caption">Cấp càng cao càng nhớ lâu</span>
           </div>
           <button type="button" className="icon-btn" aria-label="Đóng" onClick={onClose}>
             ✕
@@ -63,7 +65,8 @@ export default function LevelInfoSheet({ counts, onClose }: LevelInfoSheetProps)
                       {lv.title}
                     </strong>
                     <span className="gn-level-wait">
-                      ⏱ Ôn sau {lv.waitLabel}
+                      <img src={iconSrc('clock')} width={14} height={14} alt="" draggable={false} />
+                      <span>Ôn sau {lv.waitLabel}</span>
                     </span>
                   </div>
                   <p className="small gn-level-desc" style={{ margin: 0 }}>

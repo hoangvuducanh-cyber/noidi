@@ -5,6 +5,8 @@ import type { Card } from '../../core/types'
 import './golden.css'
 import { formatNextGoldenLine, getGoldenState } from './goldenHelpers'
 
+const iconSrc = (name: string) => `${import.meta.env.BASE_URL}icons/${name}.png`
+
 export interface GoldenCardProps {
   cards: Card[]
   scopeLabel?: string
@@ -35,13 +37,20 @@ export default function GoldenCard({
 
   return (
     <section
-      className={`tile tile-gold gn-card ${state.status}`}
+      className={`gn-card ${state.status}`}
       aria-label="Thời điểm vàng ôn tập"
       aria-live="polite"
     >
       <div className="gn-card-top">
-        <div className="gn-clock-badge" aria-hidden>
-          <span className="gn-clock-emoji">⏰</span>
+        <div className="gn-clock-badge" aria-hidden="true">
+          <img
+            src={iconSrc('clock')}
+            className="gn-clock-ico"
+            width={32}
+            height={32}
+            alt=""
+            draggable={false}
+          />
           <img
             src={mascotSrc('star')}
             className="gn-clock-star"
@@ -54,7 +63,7 @@ export default function GoldenCard({
 
         <div className="gn-card-copy">
           <span className="gn-card-kicker">
-            ✨ Thời điểm vàng{scopeLabel ? ` · ${scopeLabel}` : ''}
+            THỜI ĐIỂM VÀNG{scopeLabel ? ` · ${scopeLabel.toUpperCase()}` : ''}
           </span>
 
           {state.status === 'due' && (
@@ -93,7 +102,7 @@ export default function GoldenCard({
       {state.status === 'due' && !hideAction && (
         <button
           type="button"
-          className="btn sun block gn-review-btn"
+          className="btn primary block gn-review-btn"
           onClick={handleReview}
         >
           Ôn ngay ({state.count} thẻ) →

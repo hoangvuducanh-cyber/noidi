@@ -11,13 +11,14 @@ import Vocab from './screens/Vocab'
 import Settings from './screens/Settings'
 import Review from './screens/Review'
 import Library from './screens/Library'
+import Read from './screens/Read'
 
 // `match` = first path segments that light the item up.
 const DOCK = [
   { to: '/', ico: 'home', label: 'Hôm nay', match: [''] },
   { to: '/review', ico: 'review', label: 'Ôn vàng', match: ['review'] },
   { to: '/talk', ico: 'mic', label: 'Nói', match: ['talk'], mic: true },
-  { to: '/library', ico: 'library', label: 'Thư viện', match: ['library', 'vocab', 'learn', 'listen'] },
+  { to: '/library', ico: 'library', label: 'Thư viện', match: ['library', 'vocab', 'learn', 'listen', 'read'] },
   { to: '/notebook', ico: 'notebook', label: 'Sổ tay', match: ['notebook'] },
 ]
 
@@ -56,6 +57,7 @@ export default function App() {
         <Route path="/vocab/*" element={<Vocab />} />
         <Route path="/learn/*" element={<Learn />} />
         <Route path="/listen/*" element={<Listen />} />
+        <Route path="/read/*" element={<Read />} />
         <Route path="/talk/*" element={<Talk />} />
         <Route path="/notebook/*" element={<Notebook />} />
         <Route path="/settings/*" element={<Settings />} />

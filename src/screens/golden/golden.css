@@ -1,23 +1,29 @@
-/* Golden-time ("Thời điểm vàng") UI components — Cosmopolitan Dusk tokens only. */
+/* Golden-time ("Thời điểm vàng") UI components — Bright Mochi Sticker tokens only. */
 
-/* === GoldenCard (tile-gold) === */
+/* === GoldenCard (Mochi Yellow) === */
 .gn-card {
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 14px;
+  padding: 20px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--sun-soft);
+  border: 1.5px solid var(--sun);
+  box-shadow: var(--shadow);
+  color: var(--sun-ink);
 }
 
 .gn-card::before {
   content: '';
   position: absolute;
-  top: -36px;
+  top: -38px;
   right: -24px;
-  width: 120px;
-  height: 120px;
+  width: 132px;
+  height: 132px;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--t-gold-edge) 28%, transparent);
+  background: rgb(255 255 255 / 0.55);
   pointer-events: none;
 }
 
@@ -31,25 +37,26 @@
 
 .gn-clock-badge {
   position: relative;
-  width: 58px;
-  height: 58px;
+  width: 60px;
+  height: 60px;
   flex: none;
-  border-radius: var(--radius);
+  border-radius: 20px;
   background: var(--surface);
-  border: 1.5px solid var(--t-gold-edge);
-  box-shadow: 0 2px 0 var(--t-gold-edge);
+  border: 1.5px solid var(--sun);
+  box-shadow: var(--shadow-sm);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.gn-clock-emoji {
-  font-size: 30px;
-  line-height: 1;
-  display: inline-block;
+.gn-clock-ico {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  display: block;
 }
 
-.gn-card.due .gn-clock-emoji {
+.gn-card.due .gn-clock-ico {
   animation: gn-ring 2.8s ease-in-out infinite;
   transform-origin: center;
 }
@@ -60,6 +67,7 @@
   right: -8px;
   width: 24px;
   height: 24px;
+  object-fit: contain;
 }
 
 .gn-card-copy {
@@ -75,42 +83,42 @@
   align-items: center;
   gap: 5px;
   align-self: flex-start;
-  padding: 2px 10px;
+  padding: 3px 10px;
   border-radius: 999px;
   background: var(--surface);
-  border: 1px solid var(--t-gold-edge);
-  color: var(--t-gold-ink);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  border: 1px solid var(--sun);
+  color: var(--sun-ink);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
 }
 
 .gn-card-title {
   margin: 0;
-  font-family: var(--font-display);
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 900;
   line-height: 1.24;
-  color: var(--t-gold-ink);
+  color: var(--sun-ink);
 }
 
 .gn-card-num {
-  font-size: 24px;
+  font-size: 26px;
+  font-weight: 900;
   font-variant-numeric: tabular-nums;
 }
 
 .gn-card-sub {
   margin: 0;
   font-size: 13.5px;
-  font-weight: 500;
-  color: color-mix(in srgb, var(--t-gold-ink) 84%, var(--muted));
-  line-height: 1.4;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--sun-ink) 82%, transparent);
+  line-height: 1.42;
 }
 
 .gn-review-btn {
   position: relative;
   z-index: 1;
-  min-height: 48px;
+  min-height: 50px;
 }
 
 @keyframes gn-ring {
@@ -125,7 +133,7 @@
 .gn-chart-card {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .gn-chart-head {
@@ -137,22 +145,21 @@
 
 .gn-chart-title {
   margin: 0;
-  font-family: var(--font-display);
   font-size: 19px;
-  font-weight: 700;
+  font-weight: 900;
   color: var(--text);
 }
 
 .gn-info-pill {
   min-height: 44px;
   min-width: 44px;
-  padding: 6px 12px;
+  padding: 6px 14px;
   border-radius: 999px;
   border: 1.5px solid var(--border);
   background: var(--surface-2);
-  color: var(--muted);
+  color: var(--text);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
   white-space: nowrap;
   flex-shrink: 0;
   display: inline-flex;
@@ -199,7 +206,7 @@
   justify-content: flex-end;
   gap: 12px;
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--muted);
 }
 
@@ -256,7 +263,7 @@
 
 .gn-bar-count {
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 900;
   color: var(--text);
   font-variant-numeric: tabular-nums;
   line-height: 1.05;
@@ -269,7 +276,7 @@
 
 .gn-bar-delta {
   font-size: 11.5px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -297,14 +304,14 @@
   position: relative;
   width: 100%;
   max-width: 48px;
-  border-radius: 12px 12px 5px 5px;
+  border-radius: 14px 14px 6px 6px;
   border: 1.5px solid var(--bar-edge, var(--border));
   background: var(--bar-fill, var(--surface-2));
   box-shadow: 0 2px 0 var(--bar-edge, var(--border));
   transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   display: flex;
   justify-content: center;
-  padding-top: 5px;
+  padding-top: 6px;
 }
 
 .gn-bar-fill.zero {
@@ -320,7 +327,7 @@
   height: 6px;
   border-radius: 50%;
   background: var(--bar-edge, var(--border));
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .gn-bar-prev {
@@ -340,7 +347,7 @@
 
 .gn-bar-label {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -355,7 +362,7 @@
 
 .gn-chart-caption {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--muted);
 }
 
@@ -364,7 +371,7 @@
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgb(14 19 27 / 0.56);
+  background: rgb(23 30 25 / 0.42);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   display: flex;
@@ -378,7 +385,7 @@
   max-height: 88dvh;
   overflow-y: auto;
   background: var(--surface);
-  border-top: 1.5px solid var(--border);
+  border-top: 1px solid var(--border);
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   padding: 20px 16px calc(22px + var(--safe-b));
   box-shadow: var(--shadow);
@@ -418,8 +425,7 @@
   min-width: 56px;
   padding: 5px 8px;
   border-radius: var(--radius-sm);
-  font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 900;
   font-size: 13px;
   text-align: center;
   background: var(--surface);
@@ -430,12 +436,13 @@
 .gn-level-wait {
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   padding: 2px 9px;
   border-radius: 999px;
   background: var(--surface);
   border: 1px solid var(--edge, var(--border));
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--tink, var(--text));
   white-space: nowrap;
 }
@@ -446,7 +453,7 @@
 
 .gn-level-count {
   color: var(--tink, var(--text));
-  font-weight: 700;
+  font-weight: 800;
 }
 
 /* === ReviewSession Level-change pill & Next-golden banner === */
@@ -458,7 +465,7 @@
   padding: 5px 12px;
   border-radius: 999px;
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.25;
   animation: gn-pill-pop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -486,17 +493,17 @@
 .gn-next-banner {
   border-radius: var(--radius);
   padding: 14px 16px;
-  background: var(--t-gold);
-  border: 1.5px solid var(--t-gold-edge);
-  box-shadow: 0 2px 0 var(--t-gold-edge);
-  color: var(--t-gold-ink);
+  background: var(--sun-soft);
+  border: 1.5px solid var(--sun);
+  box-shadow: var(--shadow-sm);
+  color: var(--sun-ink);
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gn-card.due .gn-clock-emoji,
+  .gn-card.due .gn-clock-ico,
   .gn-sheet,
   .gn-level-pill {
     animation: none;
