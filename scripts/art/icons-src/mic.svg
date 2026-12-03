@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Cute microphone readable on light & dark -->
+  <!-- Stand stem -->
+  <line x1="32" y1="44" x2="32" y2="53" stroke="#33261f" stroke-width="9.5" stroke-linecap="round"/>
+  <line x1="32" y1="44" x2="32" y2="53" stroke="#f6c744" stroke-width="3.4" stroke-linecap="round"/>
+  <!-- U-cradle -->
+  <path d="M15.5 29 V31.5 A16.5 16.5 0 0 0 48.5 31.5 V29" fill="none" stroke="#33261f" stroke-width="9" stroke-linecap="round"/>
+  <path d="M15.5 29 V31.5 A16.5 16.5 0 0 0 48.5 31.5 V29" fill="none" stroke="#f6c744" stroke-width="3" stroke-linecap="round"/>
+  <!-- Stand base -->
+  <rect x="19" y="51.5" width="26" height="6.5" rx="3.2" fill="#f6c744" stroke="#33261f" stroke-width="3.5"/>
+  <!-- Mic capsule -->
+  <rect x="21" y="7.5" width="22" height="31" rx="11" fill="#9fd3ec" stroke="#33261f" stroke-width="3.5"/>
+  <!-- Soft right shade -->
+  <path d="M35 10 A9.5 9.5 0 0 1 41 18.5 V27.5 A9.5 9.5 0 0 1 35 36.2" fill="none" stroke="#78b7d9" stroke-width="3.4" stroke-linecap="round"/>
+  <!-- Lower capsule collar -->
+  <path d="M22.5 31.5 H41.5 V33 A9.5 9.5 0 0 1 22.5 33 Z" fill="#f7b59a"/>
+  <path d="M21 30.5 H43" stroke="#33261f" stroke-width="3" stroke-linecap="round"/>
+  <!-- Grille stripes -->
+  <line x1="25" y1="18.5" x2="31" y2="18.5" stroke="#33261f" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="25" y1="24.5" x2="31" y2="24.5" stroke="#33261f" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="35" y1="18.5" x2="39" y2="18.5" stroke="#33261f" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="35" y1="24.5" x2="39" y2="24.5" stroke="#33261f" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Re-outline capsule cleanly -->
+  <rect x="21" y="7.5" width="22" height="31" rx="11" fill="none" stroke="#33261f" stroke-width="3.5"/>
+  <!-- Highlight -->
+  <path d="M26 12.6 Q28 11 31.5 11" fill="none" stroke="#fffaf0" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

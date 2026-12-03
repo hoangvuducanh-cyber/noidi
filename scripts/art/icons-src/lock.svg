@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Cute rounded gold padlock -->
+  <!-- Shackle -->
+  <path d="M21 29 V20 A11 11 0 0 1 43 20 V29" fill="none" stroke="#33261f" stroke-width="9.5" stroke-linecap="round"/>
+  <path d="M21 29 V20 A11 11 0 0 1 43 20 V29" fill="none" stroke="#9fd3ec" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Lock body -->
+  <rect x="13" y="27" width="38" height="29" rx="9" fill="#f6c744" stroke="#33261f" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Bottom soft shade -->
+  <path d="M18 52.5 H46" stroke="#e4a92a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Highlight -->
+  <line x1="19" y1="32" x2="27" y2="32" stroke="#fff2b8" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Keyhole -->
+  <circle cx="32" cy="39" r="4" fill="#33261f"/>
+  <path d="M30 41 L29 48.5 H35 L34 41 Z" fill="#33261f"/>
+</svg>

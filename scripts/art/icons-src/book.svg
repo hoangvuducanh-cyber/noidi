@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Cute closed textbook / storybook with ribbon -->
+  <!-- Gold bookmark peeking bottom -->
+  <path d="M35 51 V59 L39.5 56 L44 59 V51 Z" fill="#f6c744" stroke="#33261f" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Bottom white pages edge -->
+  <path d="M16 47 H51 V53 H17 C13 53 11 50.5 11 47.5 V47 Z" fill="#fffaf0" stroke="#33261f" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Front cover -->
+  <path d="M17 8 H49 A3 3 0 0 1 52 11 V47 H17 C13.5 47 11 44.5 11 41 V14 C11 10.5 13.5 8 17 8 Z" fill="#9fd3ec" stroke="#33261f" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Spine band -->
+  <path d="M19 8 V47" stroke="#33261f" stroke-width="3.2"/>
+  <path d="M17 9.8 H17.2 V45.2 H17 C14.5 45.2 12.8 43.5 12.8 41 V14 C12.8 11.5 14.5 9.8 17 9.8 Z" fill="#78b7d9"/>
+  <!-- Cream title plaque on cover -->
+  <rect x="25" y="16" width="21" height="14" rx="3.5" fill="#fffaf0" stroke="#33261f" stroke-width="3"/>
+  <line x1="29.5" y1="21.2" x2="41.5" y2="21.2" stroke="#f7b59a" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="29.5" y1="26" x2="38.5" y2="26" stroke="#7cc7a5" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Cute tiny star emblem below plaque -->
+  <circle cx="35.5" cy="38.5" r="3.4" fill="#f6c744" stroke="#33261f" stroke-width="2.4"/>
+</svg>

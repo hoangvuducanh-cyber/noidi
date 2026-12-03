@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Open book with round glasses -->
+  <!-- Book cover backing -->
+  <rect x="6" y="18" width="52" height="35" rx="6" fill="#7cc7a5" stroke="#33261f" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Left & right open pages -->
+  <path d="M10 15 H28 A4 4 0 0 1 32 19 V48 A4 4 0 0 0 28 45 H10 Z" fill="#fffaf0" stroke="#33261f" stroke-width="3.3" stroke-linejoin="round"/>
+  <path d="M54 15 H36 A4 4 0 0 0 32 19 V48 A4 4 0 0 1 36 45 H54 Z" fill="#fffaf0" stroke="#33261f" stroke-width="3.3" stroke-linejoin="round"/>
+  <!-- Soft spine shade -->
+  <line x1="29.5" y1="20" x2="29.5" y2="44" stroke="#efe3cf" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Page lines -->
+  <line x1="15" y1="23" x2="26" y2="23" stroke="#33261f" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="38" y1="23" x2="49" y2="23" stroke="#33261f" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Round glasses resting across the lower book -->
+  <circle cx="21" cy="37" r="8.5" fill="#9fd3ec" fill-opacity="0.88" stroke="#33261f" stroke-width="3.5"/>
+  <circle cx="43" cy="37" r="8.5" fill="#9fd3ec" fill-opacity="0.88" stroke="#33261f" stroke-width="3.5"/>
+  <!-- Glasses bridge -->
+  <path d="M29.5 36.5 Q32 34 34.5 36.5" fill="none" stroke="#33261f" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Lens highlights -->
+  <path d="M16.5 34 A5 5 0 0 1 20 31.5" fill="none" stroke="#fffaf0" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M38.5 34 A5 5 0 0 1 42 31.5" fill="none" stroke="#fffaf0" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

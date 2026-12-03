@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Cute pagoda house -->
+  <!-- Base platform -->
+  <rect x="11" y="51" width="42" height="6.5" rx="3.2" fill="#f6c744" stroke="#33261f" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- House body -->
+  <rect x="16" y="31" width="32" height="20.5" rx="3" fill="#fffaf0" stroke="#33261f" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Soft under-roof shade on body -->
+  <rect x="17.8" y="32" width="28.4" height="4.5" fill="#efe3cf"/>
+  <!-- Arched doorway -->
+  <path d="M26 51.5 V41.5 A6 6 0 0 1 38 41.5 V51.5 Z" fill="#7cc7a5" stroke="#33261f" stroke-width="3.2" stroke-linejoin="round"/>
+  <circle cx="34.5" cy="45.5" r="1.4" fill="#33261f"/>
+  <!-- Pagoda top finial -->
+  <circle cx="32" cy="10.5" r="3.5" fill="#f6c744" stroke="#33261f" stroke-width="3.2"/>
+  <!-- Swept pagoda roof -->
+  <path d="M32 13.5 C24 19 16 25 7.5 27.5 C9.5 32.5 14 33 19 32.5 L45 32.5 C50 33 54.5 32.5 56.5 27.5 C48 25 40 19 32 13.5 Z" fill="#f7b59a" stroke="#33261f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Roof soft shade bottom band -->
+  <path d="M13 30.2 Q32 32 51 30.2" fill="none" stroke="#e59378" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Roof highlight -->
+  <path d="M25 21.5 Q29 18.2 33 17.5" fill="none" stroke="#fffaf0" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

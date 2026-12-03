@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Cute speech bubble -->
+  <path d="M32 10 C17 10 8 19 8 30.5 C8 37 11.2 42.5 16.5 46 L13 55.5 L24 50.2 C26.5 50.8 29.2 51 32 51 C47 51 56 42 56 30.5 C56 19 47 10 32 10 Z" fill="#fffaf0" stroke="#33261f" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Soft bottom shade -->
+  <path d="M22 47.5 C26 48.2 38 48.2 46 44" fill="none" stroke="#efe3cf" stroke-width="3" stroke-linecap="round"/>
+  <!-- Three lively dots -->
+  <circle cx="21" cy="30.5" r="4" fill="#f7b59a" stroke="#33261f" stroke-width="2.6"/>
+  <circle cx="32" cy="30.5" r="4" fill="#f6c744" stroke="#33261f" stroke-width="2.6"/>
+  <circle cx="43" cy="30.5" r="4" fill="#7cc7a5" stroke="#33261f" stroke-width="2.6"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Streak flame, warm orange-yellow with cute face -->
+  <!-- Outer flame -->
+  <path d="M32 7 C39 16 49 24 49 38 C49 49 41.5 56.5 32 56.5 C22.5 56.5 15 49 15 38 C15 30 19 24 22.5 20.5 C22 25.5 24.5 28 26.5 28 C25 21 27.5 12.5 32 7 Z" fill="#f79256" stroke="#33261f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Soft warm shade bottom right -->
+  <path d="M44 37 C44 46 39 52.5 32 53.5" fill="none" stroke="#e5723c" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Inner bright yellow flame -->
+  <path d="M32 23 C37 29.5 42 34.5 42 42.5 C42 49 37.5 53.5 32 53.5 C26.5 53.5 22 49 22 42.5 C22 36 27 30 32 23 Z" fill="#f6c744"/>
+  <!-- Highlight droplet -->
+  <path d="M29.5 15 C28.5 18 28.5 21 29.5 23.5" fill="none" stroke="#fff2b8" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Cute tiny face -->
+  <circle cx="27.2" cy="42.5" r="2.1" fill="#33261f"/>
+  <circle cx="36.8" cy="42.5" r="2.1" fill="#33261f"/>
+  <ellipse cx="24" cy="45.5" rx="2.6" ry="1.5" fill="#f5a6b8"/>
+  <ellipse cx="40" cy="45.5" rx="2.6" ry="1.5" fill="#f5a6b8"/>
+  <path d="M30 45.2 Q32 47.4 34 45.2" fill="none" stroke="#33261f" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

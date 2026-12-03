@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Cute chunky sticker headphones -->
+  <!-- Headband arch -->
+  <path d="M13 35 V30 A19 19 0 0 1 51 30 V35" fill="none" stroke="#33261f" stroke-width="9.5" stroke-linecap="round"/>
+  <path d="M13 35 V30 A19 19 0 0 1 51 30 V35" fill="none" stroke="#f6c744" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Left ear cushion -->
+  <rect x="17" y="33" width="6" height="19" rx="3" fill="#fffaf0" stroke="#33261f" stroke-width="3"/>
+  <!-- Left ear cup -->
+  <rect x="7" y="31" width="12" height="23" rx="6" fill="#9fd3ec" stroke="#33261f" stroke-width="3.5"/>
+  <line x1="11.5" y1="36" x2="11.5" y2="41" stroke="#fffaf0" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Right ear cushion -->
+  <rect x="41" y="33" width="6" height="19" rx="3" fill="#fffaf0" stroke="#33261f" stroke-width="3"/>
+  <!-- Right ear cup -->
+  <rect x="45" y="31" width="12" height="23" rx="6" fill="#9fd3ec" stroke="#33261f" stroke-width="3.5"/>
+  <line x1="49.5" y1="36" x2="49.5" y2="41" stroke="#fffaf0" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Cute pink center music dot/heart accent on band? Keep clean highlight! -->
+  <path d="M22 15 A17 17 0 0 1 33 11.5" fill="none" stroke="#fff2b8" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Stack of chunky books + tied scroll on top -->
+  <!-- Bottom jade book (offset slightly right) -->
+  <path d="M15 41 H54 A3 3 0 0 1 57 44 V53 A3 3 0 0 1 54 56 H15 C11 56 9 53 9 48.5 C9 44 11 41 15 41 Z" fill="#7cc7a5" stroke="#33261f" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="19" y="45.5" width="35" height="6" rx="2" fill="#fffaf0" stroke="#33261f" stroke-width="2.6"/>
+  <!-- Middle peach book (offset slightly left) -->
+  <path d="M11 26 H49 C53 26 55 29 55 33.5 C55 38 53 41 49 41 H11 A3 3 0 0 1 8 38 V29 A3 3 0 0 1 11 26 Z" fill="#f7b59a" stroke="#33261f" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="12" y="30.5" width="34" height="6" rx="2" fill="#fffaf0" stroke="#33261f" stroke-width="2.6"/>
+  <!-- Top scroll -->
+  <rect x="9" y="13" width="46" height="7" rx="3.5" fill="#f6c744" stroke="#33261f" stroke-width="3.2"/>
+  <rect x="15" y="9" width="34" height="15" rx="6" fill="#fffaf0" stroke="#33261f" stroke-width="3.5"/>
+  <path d="M18 20.8 H46" stroke="#efe3cf" stroke-width="2.6" stroke-linecap="round"/>
+  <rect x="28" y="8.5" width="8" height="16" rx="2.5" fill="#9fd3ec" stroke="#33261f" stroke-width="3"/>
+</svg>

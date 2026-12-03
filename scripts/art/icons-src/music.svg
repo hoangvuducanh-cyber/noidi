@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Double music note, chunky sticker style readable on light & dark -->
+  <!-- Outlined stems -->
+  <path d="M24 44 V16 L51 10 V38" fill="none" stroke="#33261f" stroke-width="9.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24 44 V16 L51 10 V38" fill="none" stroke="#f6c744" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Colored top beam bar -->
+  <path d="M22.5 13 L52.5 7 V16.5 L22.5 22.5 Z" fill="#f6c744" stroke="#33261f" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Left note head -->
+  <ellipse cx="18" cy="45.5" rx="9.2" ry="7.4" transform="rotate(-16 18 45.5)" fill="#7cc7a5" stroke="#33261f" stroke-width="3.5"/>
+  <ellipse cx="15.5" cy="43.5" rx="2.7" ry="1.5" transform="rotate(-18 15.5 43.5)" fill="#fffaf0"/>
+  <!-- Right note head -->
+  <ellipse cx="44.5" cy="39.5" rx="9.2" ry="7.4" transform="rotate(-16 44.5 39.5)" fill="#f5a6b8" stroke="#33261f" stroke-width="3.5"/>
+  <ellipse cx="42" cy="37.5" rx="2.7" ry="1.5" transform="rotate(-18 42 37.5)" fill="#fffaf0"/>
+</svg>

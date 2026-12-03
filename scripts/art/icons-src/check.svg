@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Checkmark in a bright jade circle -->
+  <circle cx="32" cy="32" r="24" fill="#7cc7a5" stroke="#33261f" stroke-width="3.5"/>
+  <!-- Soft bottom shade -->
+  <path d="M48 44 A20 20 0 0 1 16 44" fill="none" stroke="#58a987" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Top-left highlight -->
+  <path d="M16 20 A20 20 0 0 1 29 12" fill="none" stroke="#fffaf0" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Chunky outlined cream checkmark -->
+  <path d="M20.5 33 L28.5 41 L44.5 23.5" fill="none" stroke="#33261f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20.5 33 L28.5 41 L44.5 23.5" fill="none" stroke="#fffaf0" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

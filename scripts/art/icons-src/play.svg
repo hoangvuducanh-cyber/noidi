@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Play triangle in a cheerful circle -->
+  <circle cx="32" cy="32" r="24" fill="#7cc7a5" stroke="#33261f" stroke-width="3.5"/>
+  <!-- Soft bottom shade arc -->
+  <path d="M48 44 A20 20 0 0 1 16 44" fill="none" stroke="#58a987" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Top-left highlight arc -->
+  <path d="M16 20 A20 20 0 0 1 29 12" fill="none" stroke="#fffaf0" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Plump rounded play triangle -->
+  <path d="M26 21.5 C26 19.5 28.2 18.4 30 19.4 L45.5 29.8 C47.2 30.9 47.2 33.1 45.5 34.2 L30 44.6 C28.2 45.6 26 44.5 26 42.5 Z" fill="#fffaf0" stroke="#33261f" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>
