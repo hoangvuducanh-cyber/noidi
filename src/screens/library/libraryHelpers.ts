@@ -1,15 +1,16 @@
-export type LibraryTab = 'vocab' | 'learn' | 'listen'
+export type LibraryTab = 'vocab' | 'learn' | 'listen' | 'read'
 
 export const LIBRARY_TABS: ReadonlyArray<{ id: LibraryTab; label: string; icon: string }> = [
-  { id: 'vocab', label: 'Từ vựng', icon: '🧠' },
-  { id: 'learn', label: 'Câu', icon: '💬' },
-  { id: 'listen', label: 'Nghe', icon: '🎧' },
+  { id: 'vocab', label: 'Từ vựng', icon: 'sparkle' },
+  { id: 'learn', label: 'Câu', icon: 'chat' },
+  { id: 'listen', label: 'Nghe', icon: 'play' },
+  { id: 'read', label: 'Đọc', icon: 'read' },
 ]
 
 const STORAGE_KEY = 'noidi.library.tab'
 
 function isLibraryTab(v: string | null): v is LibraryTab {
-  return v === 'vocab' || v === 'learn' || v === 'listen'
+  return v === 'vocab' || v === 'learn' || v === 'listen' || v === 'read'
 }
 
 export function loadLibraryTab(

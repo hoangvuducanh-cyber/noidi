@@ -5,6 +5,7 @@ import './listen/listen.css'
 import VocabHome from './vocab/VocabHome'
 import DeckList from './learn/DeckList'
 import VideoList from './listen/VideoList'
+import ReadingList from './read/ReadingList'
 import {
   LIBRARY_TABS,
   type LibraryTab,
@@ -12,6 +13,8 @@ import {
   saveLibraryTab,
 } from './library/libraryHelpers'
 import './library/library.css'
+
+const iconSrc = (name: string) => `${import.meta.env.BASE_URL}icons/${name}.png`
 
 export default function Library() {
   const [tab, setTab] = useState<LibraryTab>(() => loadLibraryTab())
@@ -24,7 +27,14 @@ export default function Library() {
   return (
     <div className="page stack" style={{ gap: 16 }}>
       <header className="lib-header">
-        <h1>Thư viện</h1>
+        <div className="lib-title-row">
+          <div>
+            <span className="label">KHO BÍ KÍP</span>
+            <h1>Thư viện</h1>
+          </div>
+          <img src={iconSrc('library')} width={30} height={30} alt="" draggable={false} />
+        </div>
+
         <div className="lib-segmented" role="tablist" aria-label="Mục thư viện">
           {LIBRARY_TABS.map(item => {
             const active = tab === item.id
@@ -39,7 +49,14 @@ export default function Library() {
                 className={`lib-seg-btn ${active ? 'on' : ''}`}
                 onClick={() => selectTab(item.id)}
               >
-                <span aria-hidden>{item.icon}</span>
+                <img
+                  className="lib-seg-ico"
+                  src={iconSrc(item.icon)}
+                  width={16}
+                  height={16}
+                  alt=""
+                  draggable={false}
+                />
                 <span>{item.label}</span>
               </button>
             )
@@ -56,6 +73,7 @@ export default function Library() {
         {tab === 'vocab' && <VocabHome />}
         {tab === 'learn' && <DeckList />}
         {tab === 'listen' && <VideoList />}
+        {tab === 'read' && <ReadingList embedded />}
       </div>
     </div>
   )

@@ -1,6 +1,14 @@
 import type { Card, DayStat, SituationMeta } from '../../core/types'
 import type { HeroVariant } from './HeroScene'
 
+export function getTimeGreeting(hour: number): string {
+  if (hour >= 5 && hour < 12) return 'CHÀO BUỔI SÁNG'
+  if (hour >= 12 && hour < 18) return 'CHÀO BUỔI CHIỀU'
+  return 'CHÀO BUỔI TỐI'
+}
+
+export type HomeModeId = 'review' | 'learn' | 'vocab' | 'listen' | 'read' | 'talk'
+
 export function pickHeroVariant(category?: string): HeroVariant {
   if (category === 'travel') return 'airport'
   if (category === 'shopping') return 'market'

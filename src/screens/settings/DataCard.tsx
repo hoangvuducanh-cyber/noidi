@@ -144,6 +144,7 @@ export default function DataCard({ onRestored }: Props) {
           <button
             type="button"
             className="btn primary"
+            style={{ padding: '0 14px', whiteSpace: 'nowrap' }}
             disabled={backingUp}
             aria-busy={backingUp}
             onClick={() => void handleBackup()}
@@ -154,15 +155,16 @@ export default function DataCard({ onRestored }: Props) {
                 Đang xuất…
               </>
             ) : (
-              '⬇️ Sao lưu'
+              'Sao lưu'
             )}
           </button>
           <button
             type="button"
             className="btn sun"
+            style={{ padding: '0 14px', whiteSpace: 'nowrap' }}
             onClick={() => fileRef.current?.click()}
           >
-            📂 Khôi phục
+            Khôi phục
           </button>
         </div>
       )}

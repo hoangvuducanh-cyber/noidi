@@ -6,41 +6,40 @@ import { mascotSrc } from '../core/Mascot'
 import { getSession, onAuth } from '../core/cloud'
 import { DEFAULT_SETTINGS, getSettings, saveSettings } from '../core/db'
 import type { Settings as AppSettings } from '../core/types'
-import HeroScene from './home/HeroScene'
 import AccountCard from './settings/AccountCard'
 import DataCard from './settings/DataCard'
 import ReminderCard from './settings/ReminderCard'
+import SoundCard from './settings/SoundCard'
 import StudyCard from './settings/StudyCard'
 import { BUILD_DATE } from './settings/helpers'
 import './settings/settings.css'
 
 const SettingsHero = memo(function SettingsHero({ onBack }: { onBack: () => void }) {
   return (
-    <header className="dusk-banner" aria-label="Cài đặt">
-      <HeroScene variant="airport" />
-      <div className="dusk-banner-content">
-        <div className="dusk-banner-top" style={{ alignItems: 'center' }}>
-          <button
-            type="button"
-            className="dusk-glass-btn"
-            aria-label="Quay lại Hôm nay"
-            onClick={onBack}
-          >
-            ←
-          </button>
-          <div className="grow">
-            <h1 className="dusk-banner-title">Cài đặt</h1>
-            <p className="dusk-banner-sub">Đồng bộ, nhắc giờ vàng &amp; nhịp học mỗi ngày</p>
-          </div>
+    <header className="st-hero" aria-label="Cài đặt">
+      <div className="st-hero-blob" aria-hidden="true" />
+      <div className="st-hero-top">
+        <button
+          type="button"
+          className="icon-btn st-back-btn"
+          aria-label="Quay lại Hôm nay"
+          onClick={onBack}
+        >
+          ←
+        </button>
+        <div className="grow">
+          <span className="label">TÙY CHỈNH</span>
+          <h1 className="st-hero-title">Cài đặt</h1>
+          <p className="st-hero-sub">Âm thanh, đồng bộ, nhắc giờ vàng &amp; nhịp học mỗi ngày</p>
         </div>
-        <div className="dusk-tip-row">
-          <span className="dusk-muop-avatar">
-            <img src={mascotSrc('cat')} alt="" draggable={false} />
-          </span>
-          <span className="dusk-glass-bubble">
-            Chỉnh đồng bộ, nhắc học với nhịp học ở đây để học cho mượt nha 😼
-          </span>
-        </div>
+        <img
+          className="sticker st-hero-sticker"
+          src={mascotSrc('cat')}
+          width={64}
+          height={64}
+          alt=""
+          draggable={false}
+        />
       </div>
     </header>
   )
@@ -109,8 +108,10 @@ export default function Settings() {
   const goHome = useCallback(() => navigate('/'), [navigate])
 
   return (
-    <main className="page st-page">
+    <main className="page full st-page">
       <SettingsHero onBack={goHome} />
+
+      <SoundCard />
 
       <AccountCard session={session} sessionReady={sessionReady} />
 
@@ -132,7 +133,7 @@ export default function Settings() {
         <div>
           Nói Đi · Bản {import.meta.env.MODE} · {BUILD_DATE}
         </div>
-        <div>Hình mascot: Microsoft Fluent Emoji (MIT)</div>
+        <div>Bộ sticker gốc: Tiểu Vân &amp; Sư phụ Hạc</div>
       </footer>
     </main>
   )

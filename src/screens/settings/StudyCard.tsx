@@ -1,7 +1,7 @@
-import { useState } from 'react'
 import { sync } from '../../core/cloud'
-import { setMuted, sfx } from '../../core/fx'
-import { MINUTES_PER_DAY_OPTIONS, NEW_PER_DAY_OPTIONS, readSfxEnabled } from './helpers'
+import { MINUTES_PER_DAY_OPTIONS, NEW_PER_DAY_OPTIONS } from './helpers'
+
+const iconSrc = (name: string) => `${import.meta.env.BASE_URL}icons/${name}.png`
 
 interface Props {
   newPerDay: number
@@ -10,8 +10,6 @@ interface Props {
 }
 
 export default function StudyCard({ newPerDay, minutesPerDay, onSave }: Props) {
-  const [soundOn, setSoundOn] = useState(() => readSfxEnabled())
-
   async function selectNewPerDay(n: number) {
     await onSave({ newPerDay: n })
     void sync()
@@ -22,18 +20,11 @@ export default function StudyCard({ newPerDay, minutesPerDay, onSave }: Props) {
     void sync()
   }
 
-  function toggleSound() {
-    const next = !soundOn
-    setSoundOn(next)
-    setMuted(!next)
-    if (next) sfx.flip()
-  }
-
   return (
     <section className="tile tile-lav st-card" aria-label="Cài đặt học tập">
       <div className="st-card-head">
-        <span className="st-card-ico" aria-hidden>
-          🎯
+        <span className="st-card-ico" aria-hidden="true">
+          <img src={iconSrc('target')} width={24} height={24} alt="" draggable={false} />
         </span>
         <div className="grow">
           <h2 className="st-card-title">Học tập</h2>
@@ -79,27 +70,6 @@ export default function StudyCard({ newPerDay, minutesPerDay, onSave }: Props) {
             )
           })}
         </div>
-      </div>
-
-      <div className="st-switch-row">
-        <div className="grow">
-          <div style={{ fontWeight: 700, lineHeight: 1.3 }}>Âm thanh hiệu ứng</div>
-          <div className="small muted">
-            {soundOn ? 'Đang bật tiếng ting khi trả lời đúng/lên cấp' : 'Đang tắt âm thanh hiệu ứng'}
-          </div>
-        </div>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={soundOn}
-          aria-label="Âm thanh hiệu ứng"
-          className="st-switch-btn"
-          onClick={toggleSound}
-        >
-          <span className="st-switch-track">
-            <span className="st-switch-thumb" />
-          </span>
-        </button>
       </div>
     </section>
   )

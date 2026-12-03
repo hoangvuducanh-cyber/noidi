@@ -1,5 +1,4 @@
-/* Cosmopolitan Dusk styles for Settings — uses ONLY src/index.css tokens (light + dark safe). */
-@import '../learn/dusk.css';
+/* Bright Mochi Sticker styles for Settings — uses ONLY src/index.css tokens. */
 
 .st-page {
   display: flex;
@@ -7,12 +6,105 @@
   gap: 16px;
 }
 
+/* Bright Mochi Header */
+.st-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 20px 18px;
+  box-shadow: var(--shadow);
+}
+
+.st-hero-blob {
+  position: absolute;
+  top: -36px;
+  right: -28px;
+  width: 156px;
+  height: 156px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(246 199 68 / 0.34) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.st-hero-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.st-back-btn {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  font-weight: 900;
+}
+
+.st-hero-title {
+  margin: 2px 0 0;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.12;
+}
+
+.st-hero-sub {
+  margin: 3px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.38;
+}
+
+.st-hero-sticker {
+  width: 62px;
+  height: 62px;
+  flex: none;
+}
+
+/* Sound Card */
+.st-sound-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.st-sound-sticker {
+  width: 76px;
+  height: 76px;
+  flex: none;
+}
+
+.st-row-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.st-sound-note {
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--sun-soft);
+  border: 1px solid var(--sun);
+  color: var(--sun-ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
 /* Section cards & pastel tiles */
 .st-card {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 18px 16px;
+  padding: 20px 18px;
 }
 
 .st-card-head {
@@ -22,9 +114,9 @@
 }
 
 .st-card-ico {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-sm);
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -40,19 +132,21 @@
 }
 
 .st-card-title {
-  margin: 0;
-  font-size: 18px;
+  margin: 2px 0 0;
+  font-size: 19px;
+  font-weight: 900;
   color: var(--tink, var(--text));
 }
 
 .st-card-sub {
   margin: 2px 0 0;
   font-size: 13px;
+  font-weight: 600;
   color: color-mix(in srgb, var(--tink, var(--muted)) 78%, var(--muted));
   line-height: 1.38;
 }
 
-/* Auth tabs — Library-style pill switch */
+/* Auth tabs — pill switch */
 .st-tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -71,14 +165,14 @@
   background: transparent;
   color: var(--muted);
   font-family: var(--font);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 14px;
-  transition: background 0.15s ease-out, color 0.15s ease-out;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
 }
 
 .st-tab[aria-selected='true'] {
   background: var(--ink);
-  color: var(--ink-text);
+  color: #ffffff;
 }
 
 /* Form fields */
@@ -90,7 +184,7 @@
 
 .st-label {
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--tink, var(--text));
 }
 
@@ -130,7 +224,7 @@
   border-radius: var(--radius-sm);
   border: 1.5px solid var(--border);
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.42;
 }
 
@@ -164,8 +258,7 @@
 }
 
 .st-email {
-  font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 16.5px;
   word-break: break-all;
   color: var(--text);
@@ -210,16 +303,16 @@
 
 .st-btn-danger {
   background: var(--bad);
-  color: var(--accent-ink);
+  color: #ffffff;
   border-color: var(--bad-shade);
-  box-shadow: 0 2px 0 var(--bad-shade);
+  box-shadow: 0 3px 0 var(--bad-shade);
 }
 
 /* Needs-confirm screen inside account card */
 .st-confirm-email {
-  background: var(--t-gold);
-  border: 1.5px solid var(--t-gold-edge);
-  color: var(--t-gold-ink);
+  background: var(--sun-soft);
+  border: 1.5px solid var(--sun);
+  color: var(--sun-ink);
   border-radius: var(--radius);
   padding: 16px;
   display: flex;
@@ -238,7 +331,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 12px 14px;
-  min-height: 60px;
+  min-height: 64px;
 }
 
 .st-switch-btn {
@@ -260,8 +353,8 @@
   height: 30px;
   border-radius: 999px;
   background: var(--surface-2);
-  border: 1.5px solid var(--border);
-  transition: background 0.18s, border-color 0.18s;
+  border: 1.5px solid var(--sage);
+  transition: background-color 0.18s, border-color 0.18s;
   display: block;
 }
 
@@ -277,8 +370,8 @@
   width: 23px;
   height: 23px;
   border-radius: 50%;
-  background: var(--accent-ink);
-  box-shadow: 0 2px 4px rgb(0 0 0 / 0.18);
+  background: #ffffff;
+  box-shadow: 0 2px 4px rgb(23 30 25 / 0.18);
   transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -310,11 +403,11 @@
   min-width: 112px;
   padding: 8px 12px;
   border-radius: var(--radius-sm);
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--sage);
   background: var(--surface-2);
   color: var(--text);
   font-family: var(--font);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 16px;
   text-align: center;
 }
@@ -328,7 +421,7 @@
 .st-ios-guide {
   background: var(--surface);
   color: var(--text);
-  border: 1.5px dashed var(--t-gold-edge);
+  border: 1.5px dashed var(--sun);
   border-radius: var(--radius);
   padding: 14px;
   display: flex;
@@ -339,7 +432,7 @@
 .st-ios-guide-title {
   margin: 0;
   font-size: 15.5px;
-  color: var(--t-gold-ink);
+  color: var(--sun-ink);
 }
 
 .st-ios-steps {
@@ -383,7 +476,7 @@
   border-radius: 50%;
   background: var(--sun);
   color: var(--sun-ink);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 12px;
   margin-right: 6px;
   vertical-align: middle;
@@ -410,7 +503,7 @@
   font-size: 13.5px;
   white-space: nowrap;
   color: var(--text);
-  transition: transform 0.1s, background 0.15s, border-color 0.15s;
+  transition: transform 0.1s, background-color 0.15s, border-color 0.15s;
 }
 
 .st-chip:active {
@@ -456,6 +549,7 @@
   flex-direction: column;
   gap: 4px;
   font-size: 12.5px;
+  font-weight: 600;
   color: var(--muted);
 }
 
