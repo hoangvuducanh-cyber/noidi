@@ -3,6 +3,8 @@ import { defineConfig } from 'vitest/config'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
+  // Build time shown in Settings so the user can tell whether the phone already runs the new version.
+  define: { __BUILD_TIME__: JSON.stringify(new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false })) },
   base: './', // works on any GitHub Pages sub-path; routing uses HashRouter
   plugins: [
     react(),

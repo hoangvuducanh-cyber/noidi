@@ -3,7 +3,8 @@
 export const NEW_PER_DAY_OPTIONS = [3, 5, 8, 10] as const
 export const MINUTES_PER_DAY_OPTIONS = [5, 10, 15, 20] as const
 
-export const BUILD_DATE = '2026-12-01'
+declare const __BUILD_TIME__: string
+export const BUILD_DATE = typeof __BUILD_TIME__ === 'string' ? __BUILD_TIME__ : 'dev'
 
 /** Format a Unix timestamp (ms) into local 24h "HH:mm". */
 export function formatSyncTime(at: number): string {
