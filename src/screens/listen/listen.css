@@ -1,5 +1,5 @@
-/* Cosmopolitan Dusk styles for Listen, VideoPlayer, Dictation, Shadowing & WordSheet.
-   Uses ONLY src/index.css tokens — zero hard-coded hex colors. */
+/* Bright Mochi Sticker styles for Listen, VideoPlayer, Dictation, Shadowing & WordSheet.
+   Uses ONLY src/index.css tokens — light only. */
 @import '../learn/dusk.css';
 
 .listen-chips {
@@ -22,25 +22,29 @@
 .video-card {
   display: flex;
   flex-direction: column;
-  padding: 12px;
+  padding: 14px;
   gap: 12px;
   text-align: left;
   width: 100%;
-  transition: transform 0.12s ease-out;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.14s ease-out;
 }
 
 .video-card:active {
-  transform: translateY(1.5px);
+  transform: scale(0.985);
 }
 
 .video-thumb-wrap {
   position: relative;
   aspect-ratio: 16 / 9;
   width: 100%;
-  border-radius: var(--radius-sm);
+  border-radius: 20px;
   background: var(--surface-2);
   overflow: hidden;
-  border: 1px solid var(--edge, var(--border));
+  border: 1px solid var(--border);
 }
 
 .video-thumb {
@@ -59,8 +63,8 @@
   background: var(--t-gold);
   color: var(--t-gold-ink);
   border: 1.5px solid var(--t-gold-edge);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 11.5px;
+  font-weight: 900;
 }
 
 .video-level-badge.lvl-A2 {
@@ -85,12 +89,13 @@
   position: absolute;
   bottom: 10px;
   right: 10px;
-  background: var(--ink);
-  color: var(--ink-text);
-  padding: 5px 12px;
+  background: var(--cta);
+  color: #ffffff;
+  padding: 5px 13px;
   border-radius: 999px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgb(202 0 19 / 0.35);
 }
 
 .video-card-body {
@@ -101,31 +106,31 @@
 }
 
 .video-card-title {
-  font-family: var(--font-display);
-  font-weight: 700;
+  font-family: var(--font);
+  font-weight: 900;
   font-size: 17px;
   line-height: 1.3;
-  color: var(--tink, var(--text));
+  color: var(--text);
 }
 
 .video-cat-tag {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 10px;
+  padding: 3px 11px;
   border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--edge, var(--border));
-  color: var(--tink, var(--text));
+  background: var(--fill, var(--sun-soft));
+  border: 1px solid var(--edge, var(--sun));
+  color: var(--tink, var(--sun-ink));
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 /* === Player session layout === */
 .player-page {
   padding: 0 0 calc(108px + var(--safe-b));
   min-height: 100dvh;
-  background: var(--bg);
+  background: transparent;
   display: flex;
   flex-direction: column;
 }
@@ -134,32 +139,47 @@
   position: sticky;
   top: 0;
   z-index: 8;
-  background: var(--bg);
+  background: rgb(247 242 231 / 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
-  padding-top: var(--safe-t);
+  padding: calc(8px + var(--safe-t)) 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .player-topbar {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 14px;
 }
 
 .player-title {
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 900;
+  color: var(--text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* Bright white card framing the YouTube player */
+.yt-frame {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px;
+  box-shadow: var(--shadow-sm);
 }
 
 .yt-box {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: var(--hero-a);
+  border-radius: 18px;
+  background: var(--sun-soft);
   overflow: hidden;
 }
 
@@ -182,23 +202,20 @@
   gap: 6px;
   padding: 16px;
   text-align: center;
-  background: linear-gradient(160deg, var(--hero-a), var(--hero-b));
-  color: var(--accent-ink);
+  background: linear-gradient(145deg, var(--sun-soft) 0%, var(--t-peach) 100%);
+  color: var(--sun-ink);
 }
 
 /* Segmented mode switch — matches Library pill switch */
-.seg-wrap {
-  padding: 10px 14px;
-}
-
 .seg {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
-  background: var(--surface-2);
-  padding: 4px;
+  background: var(--surface);
+  padding: 5px;
   border-radius: 999px;
   border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
 }
 
 .seg button {
@@ -208,7 +225,7 @@
   background: transparent;
   color: var(--muted);
   font-family: var(--font);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 13.5px;
   padding: 6px 8px;
   white-space: nowrap;
@@ -218,6 +235,7 @@
 .seg button.on {
   background: var(--ink);
   color: var(--ink-text);
+  box-shadow: 0 4px 12px -4px rgb(23 30 25 / 0.35);
 }
 
 /* Transcript list (Xem mode) */
@@ -230,25 +248,27 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 12px;
+  padding: 13px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
   background: var(--surface);
-  transition: border-color 0.14s ease-out, background 0.14s ease-out;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s ease-out, background-color 0.16s ease-out, box-shadow 0.16s ease-out;
 }
 
+/* Active subtitle line highlighted in Mochi yellow */
 .line-item.active {
-  border: 1.5px solid var(--t-mint-edge);
-  background: var(--t-mint);
-  color: var(--t-mint-ink);
-  box-shadow: 0 2px 0 var(--t-mint-edge);
+  border: 1.5px solid var(--sun);
+  background: var(--sun-soft);
+  color: var(--sun-ink);
+  box-shadow: 0 4px 0 var(--sun), var(--shadow-sm);
 }
 
 .line-play-btn {
   flex: 0 0 auto;
-  min-width: 46px;
-  min-height: 46px;
-  border-radius: var(--radius-sm);
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 16px;
   border: 1.5px solid var(--border);
   background: var(--surface-2);
   color: var(--text);
@@ -257,16 +277,16 @@
   align-items: center;
   justify-content: center;
   font-size: 11.5px;
-  font-weight: 700;
+  font-weight: 800;
   gap: 1px;
   padding: 4px 6px;
   font-variant-numeric: tabular-nums;
 }
 
 .line-item.active .line-play-btn {
-  background: var(--ink);
-  color: var(--ink-text);
-  border-color: var(--ink);
+  background: var(--sun);
+  color: var(--sun-ink);
+  border-color: var(--sun-shade);
 }
 
 .line-text-wrap {
@@ -278,6 +298,7 @@
 
 .line-text {
   font-size: 15.5px;
+  font-weight: 700;
   line-height: 1.54;
   margin: 0;
 }
@@ -291,24 +312,24 @@
   color: inherit;
   font: inherit;
   border-radius: 5px;
-  text-decoration: underline dotted color-mix(in srgb, currentColor 55%, transparent);
+  text-decoration: underline dotted color-mix(in srgb, currentColor 58%, transparent);
   text-underline-offset: 4px;
 }
 
 .word-btn:active {
-  background: var(--t-gold);
-  color: var(--t-gold-ink);
+  background: var(--sun);
+  color: var(--sun-ink);
 }
 
 .line-hint-tip {
   font-size: 12px;
   color: var(--muted);
   margin-top: 4px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .line-item.active .line-hint-tip {
-  color: color-mix(in srgb, var(--t-mint-ink) 78%, var(--muted));
+  color: color-mix(in srgb, var(--sun-ink) 78%, var(--muted));
 }
 
 .line-save-btn {
@@ -320,7 +341,7 @@
   background: var(--surface);
   color: var(--text);
   font-size: 19px;
-  font-weight: 700;
+  font-weight: 900;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -328,7 +349,7 @@
 
 .line-save-btn.saved {
   background: var(--t-mint);
-  border-color: var(--t-mint-edge);
+  border-color: var(--good);
   color: var(--t-mint-ink);
 }
 
@@ -340,8 +361,8 @@
   gap: 6px;
   padding: 5px 12px;
   border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 800;
 }
 
 .listen-mode-chip.dictation {
@@ -357,8 +378,9 @@
 }
 
 .listen-progress {
-  height: 8px;
-  background: var(--surface-2);
+  height: 10px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
   border-radius: 99px;
   overflow: hidden;
 }
@@ -366,7 +388,7 @@
 .listen-progress > i {
   display: block;
   height: 100%;
-  background: var(--ink);
+  background: var(--sun);
   border-radius: 99px;
   transition: width 0.28s ease-out;
 }
@@ -375,7 +397,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 20px 18px;
+  padding: 22px 18px;
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
@@ -394,36 +416,37 @@
 
 .listen-result-card.good {
   background: var(--t-mint);
-  border: 1.5px solid var(--t-mint-edge);
-  box-shadow: 0 2px 0 var(--t-mint-edge);
+  border: 1.5px solid var(--good);
+  box-shadow: 0 3px 0 var(--t-mint-edge);
   color: var(--t-mint-ink);
 }
 
 .listen-result-card.bad {
   background: var(--bad-soft);
   border: 1.5px solid var(--bad);
-  box-shadow: 0 2px 0 var(--bad);
+  box-shadow: 0 3px 0 rgb(202 0 19 / 0.28);
   color: var(--text);
 }
 
 .listen-mascot-row {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: 10px;
 }
 
 .listen-mascot-row img {
-  width: 42px;
-  height: 42px;
+  width: 50px;
+  height: 50px;
   flex: none;
   object-fit: contain;
+  filter: drop-shadow(0 5px 6px rgb(51 38 31 / 0.14));
 }
 
-.listen-mascot-line {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 16px;
-  line-height: 1.3;
+.listen-mascot-row .mascot-bubble {
+  flex: 1;
+  min-width: 0;
+  font-size: 14.5px;
+  color: var(--text);
 }
 
 .marks-box {
@@ -431,16 +454,16 @@
   flex-wrap: wrap;
   gap: 6px;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.5;
   padding: 10px 12px;
-  border-radius: var(--radius-sm);
+  border-radius: 16px;
   background: var(--surface);
   border: 1px solid var(--border);
 }
 
 .mark-word {
-  padding: 3px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
 }
 
@@ -458,16 +481,17 @@
 .hint-preview {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 15px;
+  font-weight: 700;
   letter-spacing: 0.04em;
-  background: var(--t-gold);
-  border: 1.5px solid var(--t-gold-edge);
-  padding: 10px 12px;
-  border-radius: var(--radius-sm);
-  color: var(--t-gold-ink);
+  background: var(--sun-soft);
+  border: 1.5px solid var(--sun);
+  padding: 11px 13px;
+  border-radius: 16px;
+  color: var(--sun-ink);
 }
 
 .mic-big.prompt {
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--sun) 55%, transparent), 0 2px 0 var(--accent-shade);
+  box-shadow: 0 0 0 5px rgb(246 199 68 / 0.55), 0 3px 0 var(--cta-lip);
 }
 
 /* Bottom thumb-reachable player control bar */
@@ -479,8 +503,8 @@
   z-index: 12;
   max-width: 560px;
   margin: 0 auto;
-  padding: 8px 14px calc(10px + var(--safe-b));
-  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  padding: 9px 14px calc(10px + var(--safe-b));
+  background: rgb(255 255 255 / 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--border);
@@ -500,21 +524,21 @@
   min-width: 44px;
   min-height: 44px;
   border-radius: 999px;
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--sage);
   background: var(--surface);
   color: var(--text);
   font-size: 17px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 0 var(--border);
+  box-shadow: 0 2px 0 var(--sage);
 }
 
 .dock-btn.primary {
-  background: var(--ink);
-  color: var(--ink-text);
-  border-color: var(--ink);
-  box-shadow: 0 2px 0 var(--ink-lip);
+  background: var(--cta);
+  color: #ffffff;
+  border-color: var(--cta-lip);
+  box-shadow: 0 2px 0 var(--cta-lip);
 }
 
 .dock-btn:disabled {
@@ -536,7 +560,7 @@
   background: var(--surface);
   color: var(--muted);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .speed-chip.on {
@@ -550,7 +574,7 @@
   position: fixed;
   inset: 0;
   z-index: 30;
-  background: rgb(14 19 27 / 0.56);
+  background: rgb(23 30 25 / 0.42);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   display: flex;
@@ -582,7 +606,7 @@
   padding: 10px 16px;
   border-radius: 999px;
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 800;
   box-shadow: var(--shadow);
   pointer-events: none;
   white-space: nowrap;

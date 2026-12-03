@@ -1,44 +1,47 @@
-/* Cosmopolitan Dusk styles for TalkHome & RoleplaySession — uses ONLY src/index.css tokens. */
+/* Bright Mochi Sticker styles for TalkHome & RoleplaySession — uses ONLY src/index.css tokens. */
 @import '../learn/dusk.css';
 
 .situation-card {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 13px;
   width: 100%;
   text-align: left;
   padding: 14px;
-  transition: transform 0.12s ease-out;
+  border-radius: var(--radius);
+  transition: transform 0.14s ease-out;
 }
 
 .situation-card:active {
-  transform: translateY(1.5px);
+  transform: scale(0.985);
 }
 
 .situation-emoji {
-  width: 52px;
-  height: 52px;
-  border-radius: var(--radius-sm);
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
   background: var(--surface);
-  border: 1px solid var(--edge, var(--border));
+  border: 1.5px solid var(--edge, var(--border));
+  box-shadow: var(--shadow-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
+  font-size: 27px;
   flex: 0 0 auto;
 }
 
 .situation-title {
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: 16.5px;
-  font-weight: 700;
+  font-weight: 900;
   line-height: 1.24;
   color: var(--tink, var(--text));
 }
 
 .situation-sub {
   font-size: 13px;
-  color: color-mix(in srgb, var(--tink, var(--text)) 78%, var(--muted));
+  font-weight: 600;
+  color: color-mix(in srgb, var(--tink, var(--text)) 74%, var(--muted));
 }
 
 .talk-lvl {
@@ -46,8 +49,8 @@
   align-items: center;
   padding: 2px 9px;
   border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 800;
   border: 1px solid transparent;
 }
 
@@ -72,39 +75,56 @@
 .talk-pill-tag {
   display: inline-flex;
   align-items: center;
-  padding: 2px 9px;
+  gap: 4px;
+  padding: 3px 10px;
   border-radius: 999px;
   background: var(--surface);
   border: 1px solid var(--edge, var(--border));
   color: var(--tink, var(--text));
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.talk-it-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--sun-ink);
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .free-topic-card {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  border-radius: var(--radius-lg);
+  padding: 18px;
 }
 
 .free-topic-title {
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.25;
-  color: var(--t-lav-ink);
+  font-family: var(--font);
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.24;
+  color: var(--sun-ink);
 }
 
 .free-topic-goal {
   margin: 0;
   font-size: 13.5px;
-  color: color-mix(in srgb, var(--t-lav-ink) 82%, var(--muted));
+  font-weight: 700;
+  color: color-mix(in srgb, var(--sun-ink) 80%, var(--muted));
 }
 
-/* === Roleplay screen layout (clean alabaster canvas) === */
+/* === Roleplay screen layout (bright cream canvas) === */
 .chat-page {
   height: 100dvh;
-  background: var(--bg);
+  background: transparent;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -113,7 +133,9 @@
 .chat-header {
   flex: 0 0 auto;
   z-index: 10;
-  background: var(--bg);
+  background: rgb(247 242 231 / 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   padding: calc(10px + var(--safe-t)) 14px 10px;
   display: flex;
@@ -121,28 +143,31 @@
   gap: 8px;
 }
 
+/* Mochi-yellow turn progress bar */
 .chat-progress {
-  height: 7px;
+  height: 8px;
   border-radius: 99px;
-  background: var(--surface-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
   overflow: hidden;
 }
 
 .chat-progress > i {
   display: block;
   height: 100%;
-  background: var(--ink);
+  background: var(--sun);
   border-radius: 99px;
   transition: width 0.28s ease-out;
 }
 
 .chat-goal-bar {
-  padding: 8px 12px;
-  border-radius: var(--radius-sm);
-  background: var(--t-gold);
-  border: 1.5px solid var(--t-gold-edge);
-  color: var(--t-gold-ink);
+  padding: 9px 13px;
+  border-radius: 16px;
+  background: var(--sun-soft);
+  border: 1.5px solid var(--sun);
+  color: var(--sun-ink);
   font-size: 13px;
+  font-weight: 700;
   line-height: 1.4;
 }
 
@@ -178,48 +203,52 @@
   max-width: 100%;
 }
 
+/* Small master avatar next to AI bubble */
 .chat-avatar {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: var(--t-lav);
-  border: 1.5px solid var(--t-lav-edge);
-  padding: 3px;
+  background: var(--surface);
+  border: 1.5px solid var(--sage);
+  box-shadow: var(--shadow-sm);
+  padding: 2px;
   flex: 0 0 auto;
   object-fit: contain;
 }
 
 .bubble {
-  max-width: 82%;
-  padding: 12px 15px;
+  max-width: 78%;
+  padding: 13px 16px;
   line-height: 1.48;
   word-break: break-word;
-  font-weight: 500;
+  font-weight: 700;
+  font-size: 15.5px;
 }
 
-/* AI bubble = lavender tile */
+/* AI bubble = white with sage border */
 .bubble.ai {
-  background: var(--t-lav);
-  border: 1.5px solid var(--t-lav-edge);
-  box-shadow: 0 2px 0 var(--t-lav-edge);
-  color: var(--t-lav-ink);
-  border-radius: 20px 20px 20px 6px;
+  background: var(--surface);
+  border: 1.5px solid var(--sage);
+  box-shadow: 0 3px 0 rgb(183 198 194 / 0.55), var(--shadow-sm);
+  color: var(--text);
+  border-radius: 22px 22px 22px 6px;
 }
 
-/* User bubble = ink pill bubble (white text) */
+/* User bubble = --sun-soft with Mochi yellow border & charcoal text */
 .bubble.user {
-  background: var(--ink);
-  color: var(--ink-text);
-  border: 1.5px solid var(--ink);
+  background: var(--sun-soft);
+  color: var(--text);
+  border: 1.5px solid var(--sun);
+  box-shadow: 0 3px 0 var(--sun);
   border-radius: 22px 22px 6px 22px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .bubble-user-warn {
-  margin-top: 4px;
+  margin-top: 6px;
   font-size: 12.5px;
-  font-weight: 700;
-  color: var(--sun);
+  font-weight: 800;
+  color: var(--bad);
 }
 
 .bubble-speak {
@@ -229,6 +258,7 @@
   border-radius: 50%;
   border: 1.5px solid var(--border);
   background: var(--surface);
+  box-shadow: var(--shadow-sm);
   color: var(--text);
   display: inline-flex;
   align-items: center;
@@ -236,10 +266,11 @@
   font-size: 17px;
 }
 
-/* "Người bản xứ hay nói" card = gold tile */
+/* "Người bản xứ hay nói" card */
 .feedback-card {
   max-width: 92%;
-  padding: 14px;
+  padding: 14px 16px;
+  border-radius: 22px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -251,27 +282,28 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 2px 10px;
+  padding: 3px 10px;
   border-radius: 999px;
   background: var(--surface);
   border: 1px solid var(--t-gold-edge);
   color: var(--t-gold-ink);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 11.5px;
+  font-weight: 800;
   margin-bottom: 4px;
 }
 
 .feedback-tip {
   font-size: 13px;
+  font-weight: 600;
   color: color-mix(in srgb, var(--t-gold-ink) 84%, var(--muted));
 }
 
-/* Hints strip above input dock */
+/* Hints strip above input dock — clickable chips */
 .hints-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 10px 12px;
+  padding: 10px 14px;
   background: var(--surface);
   border-top: 1px solid var(--border);
 }
@@ -281,14 +313,18 @@
   text-align: left;
   white-space: normal;
   height: auto;
-  line-height: 1.3;
+  line-height: 1.32;
+  border-color: var(--sage);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 2px 0 rgb(183 198 194 / 0.6);
 }
 
 /* Bottom thumb-reachable chat dock */
 .chat-dock-wrap {
   flex: 0 0 auto;
   z-index: 12;
-  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  background: rgb(255 255 255 / 0.95);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--border);
@@ -300,7 +336,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px 14px;
+  padding: 10px 16px;
 }
 
 .talk-mic-btn {
@@ -319,14 +355,15 @@
 .chat-type-form {
   display: flex;
   gap: 8px;
-  padding: 10px 12px 0;
+  padding: 10px 14px 0;
 }
 
 .chat-status {
   text-align: center;
   font-size: 12.5px;
+  font-weight: 700;
   color: var(--muted);
-  padding: 0 12px 8px;
+  padding: 0 14px 8px;
 }
 
 .talk-toast {
@@ -340,7 +377,7 @@
   padding: 10px 16px;
   border-radius: 999px;
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 800;
   box-shadow: var(--shadow);
   pointer-events: none;
   white-space: nowrap;

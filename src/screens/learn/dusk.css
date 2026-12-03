@@ -1,205 +1,226 @@
-/* Shared Cosmopolitan Dusk helpers: compact dusk headers, finish heroes, speaking pulse rings, SVG scene base.
-   Uses ONLY src/index.css design tokens — zero hard-coded hex colors. */
+/* Shared Mochi Sticker helpers: bright hero cards, finish celebration cards, speaking mic pulse, slide-up feedback.
+   Uses ONLY src/index.css design tokens — light only, zero dark-theme rules. */
 
-.hs-svg {
+/* === Bright Mochi Hero Card (hubs & list screens) === */
+.mc-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 22px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mc-hero.compact {
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  gap: 10px;
+}
+
+.mc-hero-blob {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
+  top: -44px;
+  right: -30px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(246 199 68 / 0.34) 0%,
+    rgb(183 198 194 / 0.16) 60%,
+    transparent 76%
+  );
   pointer-events: none;
 }
 
-.hs-twinkle {
-  animation: dusk-twinkle 3.4s ease-in-out infinite;
-}
-
-@keyframes dusk-twinkle {
-  0%, 100% { opacity: 0.92; }
-  50% { opacity: 0.32; }
-}
-
-/* === Compact Dusk Header Band (hubs & list screens) === */
-.dusk-banner {
+.mc-hero-top {
   position: relative;
-  min-height: 148px;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: linear-gradient(160deg, var(--hero-a) 0%, var(--hero-b) 100%);
-  color: var(--accent-ink);
-  padding: 16px;
+  z-index: 1;
   display: flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  box-shadow: var(--shadow);
 }
 
-.dusk-banner.compact {
-  min-height: 112px;
-  padding: 14px 16px;
-  gap: 8px;
-}
-
-.dusk-banner::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, rgb(10 17 28 / 0.36) 0%, rgb(10 17 28 / 0.08) 42%, rgb(10 17 28 / 0.58) 100%),
-    linear-gradient(96deg, rgb(10 17 28 / 0.78) 0%, rgb(10 17 28 / 0.48) 56%, rgb(10 17 28 / 0.14) 88%);
-}
-
-.dusk-banner-content {
-  position: relative;
-  z-index: 2;
+.mc-hero-copy {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 4px;
 }
 
-.dusk-banner-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.dusk-banner-title {
+.mc-hero-title {
   margin: 0;
-  color: var(--accent-ink);
-  font-size: 24px;
-  line-height: 1.18;
-  text-shadow: 0 2px 10px rgb(8 14 24 / 0.45);
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text);
 }
 
-.dusk-banner-sub {
-  margin: 3px 0 0;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.38;
-  color: color-mix(in srgb, var(--accent-ink) 86%, transparent);
+.mc-hero.compact .mc-hero-title {
+  font-size: 21px;
 }
 
-.dusk-glass-pill {
+.mc-hero-sub {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.mc-hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.mc-hero-pill {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  min-height: 36px;
+  gap: 6px;
+  min-height: 30px;
   padding: 4px 12px;
   border-radius: 999px;
-  background: rgb(14 22 36 / 0.58);
-  border: 1px solid rgb(255 255 255 / 0.24);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: var(--accent-ink);
-  font-size: 13px;
-  font-weight: 700;
+  background: var(--sun-soft);
+  border: 1.5px solid var(--sun);
+  color: var(--sun-ink);
+  font-size: 12.5px;
+  font-weight: 800;
   white-space: nowrap;
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
 }
 
-.dusk-glass-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgb(14 22 36 / 0.58);
-  border: 1px solid rgb(255 255 255 / 0.26);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: var(--accent-ink);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 19px;
-  font-weight: 700;
+.mc-hero-pill img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  display: block;
+}
+
+.mc-hero-art {
+  position: relative;
+  z-index: 1;
   flex: none;
-  transition: transform 0.12s ease-out;
-}
-
-.dusk-glass-btn:active {
-  transform: scale(0.94);
-}
-
-.dusk-tip-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  max-width: 100%;
+  justify-content: center;
 }
 
-.dusk-muop-avatar {
-  width: 36px;
-  height: 36px;
+.mc-hero-sticker {
+  width: 98px;
+  height: 98px;
+  object-fit: contain;
+  animation: mc-sticker-float 3.6s ease-in-out infinite;
+}
+
+.mc-hero-sticker-sm {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  margin-left: -14px;
+  margin-top: 34px;
+}
+
+@keyframes mc-sticker-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-6px) rotate(1.8deg); }
+}
+
+.mc-tip-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  background: rgb(183 198 194 / 0.22);
+  border: 1px solid var(--border);
+}
+
+.mc-tip-avatar {
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  background: rgb(255 255 255 / 0.16);
-  border: 1.5px solid rgb(255 255 255 / 0.34);
+  background: var(--surface);
+  border: 1.5px solid var(--sun);
   display: grid;
   place-items: center;
   flex: none;
   overflow: hidden;
 }
 
-.dusk-muop-avatar img {
-  width: 28px;
-  height: 28px;
+.mc-tip-avatar img {
+  width: 30px;
+  height: 30px;
   display: block;
   object-fit: contain;
 }
 
-.dusk-glass-bubble {
-  padding: 6px 12px;
-  border-radius: 14px 14px 14px 4px;
-  background: rgb(16 26 43 / 0.62);
-  border: 1px solid rgb(255 255 255 / 0.2);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--accent-ink);
+.mc-tip-bubble {
+  flex: 1;
   min-width: 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--text);
 }
 
-.dusk-glass-bar {
+.mc-hero-bar {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 12px 14px;
-  border-radius: var(--radius);
-  background: rgb(14 22 36 / 0.56);
-  border: 1px solid rgb(255 255 255 / 0.18);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  border-radius: 22px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
 }
 
-/* === Finish Dusk Hero Band === */
-.dusk-finish {
+/* === Finish Celebration Hero Card (bright Mochi card) === */
+.mc-finish {
   position: relative;
-  border-radius: var(--radius-lg);
   overflow: hidden;
-  background: linear-gradient(160deg, var(--hero-a) 0%, var(--hero-b) 100%);
-  color: var(--accent-ink);
-  padding: 24px 18px 22px;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 28px 20px 24px;
   box-shadow: var(--shadow);
 }
 
-.dusk-finish::after {
+.mc-finish::before {
   content: '';
   position: absolute;
-  inset: 0;
+  top: -54px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(246 199 68 / 0.36) 0%,
+    rgb(246 199 68 / 0.08) 58%,
+    transparent 76%
+  );
   pointer-events: none;
-  background:
-    radial-gradient(circle at 50% 35%, rgb(16 26 43 / 0.28) 0%, rgb(10 17 28 / 0.72) 100%),
-    linear-gradient(180deg, rgb(10 17 28 / 0.34) 0%, rgb(10 17 28 / 0.64) 100%);
 }
 
-.dusk-finish-inner {
+.mc-finish-inner {
   position: relative;
-  z-index: 2;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -207,72 +228,80 @@
   gap: 10px;
 }
 
-.dusk-finish-title {
+.mc-finish-sticker {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+}
+
+.mc-finish-title {
   margin: 0;
-  color: var(--accent-ink);
-  font-family: var(--font-display);
-  font-size: 26px;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 27px;
+  font-weight: 900;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+}
+
+.mc-finish-sub {
+  margin: 0;
+  font-size: 14.5px;
   font-weight: 700;
-  line-height: 1.18;
-  text-shadow: 0 2px 12px rgb(8 14 24 / 0.5);
+  line-height: 1.42;
+  color: var(--muted);
 }
 
-.dusk-finish-sub {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.4;
-  color: color-mix(in srgb, var(--accent-ink) 88%, transparent);
-}
-
-.dusk-finish .mascot {
+.mc-finish .mascot {
   flex-direction: column;
   align-items: center;
   gap: 8px;
 }
 
-.dusk-finish .mascot-bubble {
-  background: rgb(16 26 43 / 0.68);
-  border: 1px solid rgb(255 255 255 / 0.22);
-  color: var(--accent-ink);
-  border-radius: 16px;
-  font-size: 13.5px;
+.mc-finish .mascot-bubble {
+  border-radius: 18px;
+  font-size: 14px;
   max-width: 100%;
+  text-align: center;
 }
 
-/* 3 pastel stat chips on finish screens */
-.dusk-finish-stats {
+/* 3 bento stat chips on finish screens */
+.mc-finish-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   width: 100%;
 }
 
-.dusk-stat-chip {
-  padding: 12px 8px;
+.mc-stat-chip {
+  padding: 14px 8px;
+  border-radius: 22px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 3px;
 }
 
-.dusk-stat-val {
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.12;
+.mc-stat-val {
+  font-family: var(--font);
+  font-size: 23px;
+  font-weight: 900;
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
   color: var(--tink, var(--text));
 }
 
-.dusk-stat-lbl {
-  font-size: 12px;
-  font-weight: 600;
-  color: color-mix(in srgb, var(--tink, var(--text)) 82%, var(--muted));
+.mc-stat-lbl {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--tink, var(--text)) 78%, var(--muted));
 }
 
-/* === Speaking circular button with cobalt pulsing ring === */
+/* === Speaking circular mic CTA with pulsing ring === */
 .speak-mic-btn {
   position: relative;
   width: 78px;
@@ -280,7 +309,14 @@
   min-height: 78px;
   padding: 0;
   border-radius: 50%;
-  font-size: 30px;
+  font-size: 28px;
+}
+
+.speak-mic-btn img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  display: block;
 }
 
 .speak-mic-btn.recording::before,
@@ -289,7 +325,7 @@
   position: absolute;
   inset: -4px;
   border-radius: 50%;
-  border: 2.5px solid var(--accent);
+  border: 2.5px solid var(--cta);
   pointer-events: none;
   animation: speak-ring-pulse 1.35s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
@@ -309,7 +345,7 @@
   }
 }
 
-/* === Slide-up Feedback Banner (mint right / rose wrong) === */
+/* === Slide-up Feedback Banner === */
 @keyframes feedback-slide-up {
   from {
     opacity: 0;
@@ -322,15 +358,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hs-twinkle,
+  .mc-hero-sticker,
   .speak-mic-btn.recording::before,
   .speak-mic-btn.recording::after {
     animation: none;
   }
   .speak-mic-btn.recording {
-    box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 32%, transparent);
-  }
-  .dusk-glass-btn {
-    transition: none;
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--cta) 28%, transparent);
   }
 }

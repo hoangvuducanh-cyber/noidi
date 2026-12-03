@@ -4,12 +4,15 @@ import { chatTurn, type Feedback, type Roleplay, type Turn } from '../../core/ai
 import { loadSituation } from '../../core/content'
 import { bump, saveCard } from '../../core/db'
 import { Confetti, sfx } from '../../core/fx'
-import { Mascot, mascotSrc } from '../../core/Mascot'
+import { mascotLine, mascotSrc } from '../../core/Mascot'
 import { speak, startRecording, type Recording } from '../../core/speech'
 import { newCard } from '../../core/srs'
 import { diff } from '../../core/text'
-import HeroScene from '../home/HeroScene'
 import { getTopicOfTheDay } from './topics'
+
+const base = import.meta.env.BASE_URL
+const iconSrc = (name: string) => `${base}icons/${name}.png`
+const stickerSrc = (name: string) => `${base}stickers/${name}.png`
 
 const MAX_USER_TURNS = 8
 const HOLD_THRESHOLD_MS = 450
@@ -33,12 +36,6 @@ interface SessionConfig {
   rp: Roleplay
   opener: string
   initialHints: string[]
-}
-
-function pickAiMascot(situationId: string): 'cat' | 'dog' {
-  let h = 0
-  for (let i = 0; i < situationId.length; i++) h = (h * 31 + situationId.charCodeAt(i)) | 0
-  return Math.abs(h) % 2 === 0 ? 'cat' : 'dog'
 }
 
 function normWord(tok: string): string {
@@ -115,7 +112,6 @@ export default function RoleplaySession() {
 function RoleplayInner({ situationId }: { situationId: string }) {
   const navigate = useNavigate()
   const isFree = situationId === 'free'
-  const aiMascot = pickAiMascot(situationId)
   const [initialFree] = useState<SessionConfig | null>(() => (isFree ? buildFreeConfig() : null))
 
   const [config, setConfig] = useState<SessionConfig | null>(initialFree)
@@ -137,6 +133,7 @@ function RoleplayInner({ situationId }: { situationId: string }) {
   const [savedMsgIds, setSavedMsgIds] = useState<Record<string, boolean>>({})
   const [savedSentences, setSavedSentences] = useState<SavedItem[]>([])
   const [done, setDone] = useState(false)
+  const [doneLine] = useState(() => mascotLine('done'))
   const [toast, setToast] = useState('')
 
   const recorderRef = useRef<{ stop: () => Promise<Recording> } | null>(null)
@@ -389,41 +386,49 @@ function RoleplayInner({ situationId }: { situationId: string }) {
           <h1 style={{ margin: 0, fontSize: 21 }}>Tổng kết hội thoại</h1>
         </div>
 
-        <div className="dusk-finish">
-          <HeroScene variant="cafe" />
-          <div className="dusk-finish-inner">
-            <Mascot mood={isPerfect ? 'perfect' : 'done'} size={86} />
-            <h2 className="dusk-finish-title">
-              {isPerfect ? 'Nói quá tự nhiên! 🎉' : 'Hoàn thành hội thoại!'}
+        <div className="mc-finish">
+          <div className="mc-finish-inner">
+            <img
+              className="sticker mc-finish-sticker"
+              src={mascotSrc(isPerfect ? 'party' : 'cat-happy')}
+              width={112}
+              height={112}
+              alt=""
+              draggable={false}
+            />
+            <span className="label">HOÀN THÀNH HỘI THOẠI</span>
+            <h2 className="mc-finish-title">
+              {isPerfect ? 'Nói quá tự nhiên!' : 'Hoàn thành hội thoại!'}
             </h2>
-            <p className="dusk-finish-sub">{config.title}</p>
+            <p className="mc-finish-sub">{config.title}</p>
+            <div className="mascot-bubble">{doneLine}</div>
             {lastAi && (
-              <p className="dusk-finish-sub" style={{ fontStyle: 'italic' }}>
-                {aiMascot === 'cat' ? 'Mướp' : 'Cún'}: “{lastAi.text}”
+              <p className="mc-finish-sub" style={{ fontStyle: 'italic' }}>
+                Sư phụ Hạc: “{lastAi.text}”
               </p>
             )}
           </div>
         </div>
 
-        <div className="dusk-finish-stats">
-          <div className="tile tile-sky dusk-stat-chip">
-            <div className="dusk-stat-val">{userTurnCount}</div>
-            <div className="dusk-stat-lbl">Lượt nói</div>
+        <div className="mc-finish-stats">
+          <div className="tile tile-sky mc-stat-chip">
+            <div className="mc-stat-val">{userTurnCount}</div>
+            <div className="mc-stat-lbl">Lượt nói</div>
           </div>
-          <div className="tile tile-mint dusk-stat-chip">
-            <div className="dusk-stat-val">{understoodCount}</div>
-            <div className="dusk-stat-lbl">Nghe hiểu</div>
+          <div className="tile tile-mint mc-stat-chip">
+            <div className="mc-stat-val">{understoodCount}</div>
+            <div className="mc-stat-lbl">Nghe hiểu</div>
           </div>
-          <div className="tile tile-gold dusk-stat-chip">
-            <div className="dusk-stat-val">+{displayXp}</div>
-            <div className="dusk-stat-lbl">XP</div>
+          <div className="tile tile-gold mc-stat-chip">
+            <div className="mc-stat-val">+{displayXp}</div>
+            <div className="mc-stat-lbl">XP</div>
           </div>
         </div>
 
         {config.rp.targetPhrases.length > 0 && (
           <div className="card stack">
             <h3>
-              🎯 Câu mục tiêu đã dùng ({phrasesUsed.length}/{config.rp.targetPhrases.length})
+              Câu mục tiêu đã dùng ({phrasesUsed.length}/{config.rp.targetPhrases.length})
             </h3>
             {phrasesUsed.length > 0 ? (
               <div className="stack" style={{ gap: 6 }}>
@@ -436,19 +441,19 @@ function RoleplayInner({ situationId }: { situationId: string }) {
               </div>
             ) : (
               <p className="muted small" style={{ margin: 0 }}>
-                Chưa khớp câu mẫu nào trong tình huống này — thử nói lại và dùng nút “💡 Gợi ý” nhé!
+                Chưa khớp câu mẫu nào trong tình huống này — thử nói lại và dùng nút “Gợi ý” nhé!
               </p>
             )}
           </div>
         )}
 
         <div className="card stack">
-          <h3>📒 Câu đã lưu vào Sổ tay ({savedSentences.length})</h3>
+          <h3>Câu đã lưu vào Sổ tay ({savedSentences.length})</h3>
           {savedSentences.length > 0 ? (
             <div className="stack" style={{ gap: 8 }}>
               {savedSentences.map((s, idx) => (
                 <div key={`${s.en}-${idx}`}>
-                  <div style={{ fontWeight: 700 }}>{s.en}</div>
+                  <div style={{ fontWeight: 800 }}>{s.en}</div>
                   {s.vi && <div className="muted small">{s.vi}</div>}
                 </div>
               ))}
@@ -459,8 +464,8 @@ function RoleplayInner({ situationId }: { situationId: string }) {
         </div>
 
         <div className="stack">
-          <button type="button" className="btn speak block" onClick={restart}>
-            🔁 Nói lại tình huống này
+          <button type="button" className="btn primary block" onClick={restart}>
+            Nói lại tình huống này
           </button>
           <button type="button" className="btn sun block" onClick={() => navigate('/talk')}>
             Về danh sách Nói
@@ -487,7 +492,7 @@ function RoleplayInner({ situationId }: { situationId: string }) {
           <div className="grow stack" style={{ gap: 4, minWidth: 0 }}>
             <div
               className="display"
-              style={{ fontWeight: 700, fontSize: 16, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}
+              style={{ fontWeight: 900, fontSize: 16, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}
             >
               {config.title}
             </div>
@@ -503,11 +508,11 @@ function RoleplayInner({ situationId }: { situationId: string }) {
           <button
             type="button"
             className={`chip${hideAiText ? ' on' : ''}`}
-            style={{ minHeight: 44, padding: '6px 10px', fontSize: 13 }}
+            style={{ minHeight: 44, padding: '6px 12px', fontSize: 13 }}
             aria-pressed={hideAiText}
             onClick={() => setHideAiText(v => !v)}
           >
-            {hideAiText ? '👁️ Hiện' : '🙈 Ẩn'}
+            {hideAiText ? 'Hiện' : 'Ẩn chữ'}
           </button>
           {userTurnCount > 0 && (
             <button
@@ -522,7 +527,7 @@ function RoleplayInner({ situationId }: { situationId: string }) {
         </div>
 
         <div className="chat-goal-bar">
-          <strong>🎯 Mục tiêu:</strong> {config.rp.goal}
+          <strong>Mục tiêu:</strong> {config.rp.goal}
         </div>
       </header>
 
@@ -535,16 +540,16 @@ function RoleplayInner({ situationId }: { situationId: string }) {
                 <div className="chat-ai-wrap">
                   <img
                     className="chat-avatar"
-                    src={mascotSrc(aiMascot)}
-                    width={38}
-                    height={38}
-                    alt={aiMascot === 'cat' ? 'Mướp' : 'Cún'}
+                    src={stickerSrc('master-teach')}
+                    width={40}
+                    height={40}
+                    alt="Sư phụ Hạc"
                     draggable={false}
                   />
                   <div className="bubble ai">
                     {hidden ? (
                       <div className="stack" style={{ gap: 6 }}>
-                        <span className="small" style={{ opacity: 0.85 }}>Đã ẩn chữ để luyện nghe. Bấm 🔊 để nghe lại.</span>
+                        <span className="small muted">Đã ẩn chữ để luyện nghe. Bấm 🔊 để nghe lại.</span>
                         <button
                           type="button"
                           className="btn ghost small"
@@ -590,8 +595,8 @@ function RoleplayInner({ situationId }: { situationId: string }) {
                   {msg.better && (
                     <div className="row" style={{ alignItems: 'flex-start' }}>
                       <div className="grow">
-                        <div className="feedback-label">✨ Người bản xứ hay nói</div>
-                        <div style={{ fontWeight: 700, fontSize: 15.5, lineHeight: 1.48 }}>
+                        <div className="feedback-label">Người bản xứ hay nói</div>
+                        <div style={{ fontWeight: 800, fontSize: 15.5, lineHeight: 1.48 }}>
                           <HighlightedBetter said={msg.text} better={msg.better} />
                         </div>
                       </div>
@@ -610,7 +615,7 @@ function RoleplayInner({ situationId }: { situationId: string }) {
                     <button
                       type="button"
                       className={`btn ${isSaved ? 'good' : 'primary'}`}
-                      style={{ minHeight: 44, alignSelf: 'flex-start', padding: '0 14px', fontSize: 13.5 }}
+                      style={{ minHeight: 44, alignSelf: 'flex-start', padding: '0 16px', fontSize: 13.5 }}
                       disabled={isSaved}
                       onClick={() => void handleSaveBetter(msg)}
                     >
@@ -628,13 +633,13 @@ function RoleplayInner({ situationId }: { situationId: string }) {
             <div className="chat-ai-wrap">
               <img
                 className="chat-avatar"
-                src={mascotSrc(aiMascot)}
-                width={38}
-                height={38}
+                src={stickerSrc('master-teach')}
+                width={40}
+                height={40}
                 alt=""
                 draggable={false}
               />
-              <div className="bubble ai" style={{ opacity: 0.85 }}>Đang nghe và phản hồi… 🤔</div>
+              <div className="bubble ai" style={{ opacity: 0.85 }}>Đang nghe và phản hồi…</div>
             </div>
           </div>
         )}
@@ -659,7 +664,7 @@ function RoleplayInner({ situationId }: { situationId: string }) {
         )}
 
         {micError && (
-          <div className="small no" style={{ padding: '8px 14px 0' }}>
+          <div className="small no" style={{ padding: '8px 14px 0', fontWeight: 700 }}>
             {micError}
           </div>
         )}
@@ -693,19 +698,23 @@ function RoleplayInner({ situationId }: { situationId: string }) {
               setShowHints(v => !v)
             }}
           >
-            💡 Gợi ý
+            Gợi ý
           </button>
 
           <button
             type="button"
-            className={`btn speak speak-mic-btn talk-mic-btn${recording ? ' recording' : ''}`}
+            className={`btn primary speak-mic-btn talk-mic-btn${recording ? ' recording' : ''}`}
             disabled={sending}
             aria-label={recording ? 'Dừng ghi âm và gửi' : 'Giữ hoặc chạm để nói'}
             onPointerDown={() => void handleMicPointerDown()}
             onPointerUp={() => void handleMicPointerUp()}
             onKeyDown={handleMicKeyDown}
           >
-            {recording ? '⏹' : '🎙️'}
+            {recording ? (
+              '⏹'
+            ) : (
+              <img src={iconSrc('mic')} width={30} height={30} alt="" draggable={false} />
+            )}
           </button>
 
           <button
@@ -728,7 +737,7 @@ function RoleplayInner({ situationId }: { situationId: string }) {
             ? 'AI đang nghe và trả lời…'
             : recording
               ? 'Đang thu âm — thả tay hoặc bấm lại để gửi'
-              : 'Giữ hoặc chạm 🎙️ để nói • chạm ⌨️ để gõ thay'}
+              : 'Giữ hoặc chạm micro đỏ để nói • chạm ⌨️ để gõ thay'}
         </div>
       </div>
 

@@ -3,8 +3,9 @@ import { useNavigate } from 'react-router-dom'
 import { loadVideoIndex } from '../../core/content'
 import { Mascot, mascotSrc } from '../../core/Mascot'
 import type { VideoIndex } from '../../core/types'
-import HeroScene from '../home/HeroScene'
 import { categoryTile } from '../learn/categories'
+
+const iconSrc = (name: string) => `${import.meta.env.BASE_URL}icons/${name}.png`
 
 const CATEGORY_LABELS: Record<string, string> = {
   food: '🍜 Ăn uống',
@@ -16,6 +17,9 @@ const CATEGORY_LABELS: Record<string, string> = {
   interview: '🎯 Phỏng vấn',
   health: '🩺 Sức khỏe',
   online: '💻 Trực tuyến',
+  'it-work': '🧑‍💻 IT · Sếp & team',
+  'it-school': '🎓 IT · Thầy cô & lớp',
+  'it-friends': '🌏 IT · Bạn quốc tế',
 }
 
 function categoryLabel(cat: string): string {
@@ -56,29 +60,52 @@ export default function VideoList() {
   )
 
   return (
-    <main className="page stack" style={{ gap: 16 }}>
-      <section className="dusk-banner">
-        <HeroScene variant="market" />
-        <div className="dusk-banner-content">
-          <div className="dusk-banner-top">
-            <div className="grow">
-              <h1 className="dusk-banner-title">Nghe &amp; Nhại</h1>
-              <p className="dusk-banner-sub">
-                Xem video thực tế, chép chính tả và nói theo từng câu.
-              </p>
-            </div>
+    <main className="page stack" style={{ gap: 18 }}>
+      <section className="mc-hero" aria-label="Luyện nghe và nhại">
+        <div className="mc-hero-blob" aria-hidden="true" />
+        <div className="mc-hero-top">
+          <div className="mc-hero-copy">
+            <span className="label">LUYỆN TAI &amp; NGỮ ĐIỆU</span>
+            <h1 className="mc-hero-title">Nghe &amp; Nhại</h1>
+            <p className="mc-hero-sub">
+              Xem video bản xứ, chép chính tả và nói theo từng câu.
+            </p>
             {videos.length > 0 && (
-              <span className="dusk-glass-pill">🎧 {videos.length} video</span>
+              <div className="mc-hero-pills">
+                <span className="mc-hero-pill">
+                  <img src={iconSrc('play')} width={15} height={15} alt="" draggable={false} />
+                  <span>{videos.length} video</span>
+                </span>
+              </div>
             )}
           </div>
-          <div className="dusk-tip-row">
-            <span className="dusk-muop-avatar">
-              <img src={mascotSrc('cat')} alt="" draggable={false} />
-            </span>
-            <span className="dusk-glass-bubble">
-              Bật tai nghe lên! Nghe người bản xứ nói rồi chép và nhại theo nha 🎧
-            </span>
+          <div className="mc-hero-art" aria-hidden="true">
+            <img
+              className="sticker mc-hero-sticker"
+              src={mascotSrc('cat')}
+              width={92}
+              height={92}
+              alt=""
+              draggable={false}
+            />
+            <img
+              className="sticker mc-hero-sticker-sm"
+              src={mascotSrc('headphone')}
+              width={48}
+              height={48}
+              alt=""
+              draggable={false}
+            />
           </div>
+        </div>
+
+        <div className="mc-tip-row">
+          <span className="mc-tip-avatar">
+            <img src={mascotSrc('headphone')} alt="" draggable={false} />
+          </span>
+          <span className="mc-tip-bubble">
+            Đeo tai nghe lên! Nghe người bản xứ nói rồi chép và nhại từng câu nha!
+          </span>
         </div>
       </section>
 
@@ -91,7 +118,7 @@ export default function VideoList() {
             className={`chip${category === 'all' ? ' on' : ''}`}
             onClick={() => setCategory('all')}
           >
-            ✨ Tất cả ({videos.length})
+            Tất cả ({videos.length})
           </button>
           {categories.map(cat => (
             <button
@@ -128,7 +155,7 @@ export default function VideoList() {
             <button
               key={v.id}
               type="button"
-              className={`tile tile-${tile} video-card`}
+              className="video-card"
               onClick={() => navigate(`/listen/${v.id}`)}
             >
               <div className="video-thumb-wrap">
@@ -144,7 +171,7 @@ export default function VideoList() {
               <div className="video-card-body">
                 <div className="video-card-title">{v.title}</div>
                 <div className="row" style={{ justifyContent: 'space-between' }}>
-                  <span className="video-cat-tag">{categoryLabel(v.category)}</span>
+                  <span className={`video-cat-tag tile-${tile}`}>{categoryLabel(v.category)}</span>
                   <span className="caption">Trình độ {v.level}</span>
                 </div>
               </div>

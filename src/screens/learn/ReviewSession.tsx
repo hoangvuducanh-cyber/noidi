@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Mascot, mascotLine, type Mood } from '../../core/Mascot'
+import { Mascot, mascotLine, mascotSrc, type Mood } from '../../core/Mascot'
 import { checkSpeech, type SpeakCheck } from '../../core/ai'
 import { bump, db } from '../../core/db'
 import { Confetti, sfx } from '../../core/fx'
@@ -29,7 +29,8 @@ import {
 import SpeakInput, { type SpeakSubmission } from './SpeakInput'
 import WordMarks from './WordMarks'
 import { buildChoices } from './lessonHelpers'
-import HeroScene from '../home/HeroScene'
+
+const iconSrc = (name: string) => `${import.meta.env.BASE_URL}icons/${name}.png`
 
 interface Outcome {
   ok: boolean
@@ -288,7 +289,7 @@ export default function ReviewSession() {
           <button type="button" className="icon-btn" aria-label="Đóng" onClick={() => navigate('/')}>
             ✕
           </button>
-          <strong className="grow">Ôn tập thời điểm vàng ⏰</strong>
+          <strong className="grow">Ôn tập thời điểm vàng</strong>
         </div>
 
         <div className="nd-session-body">
@@ -298,8 +299,8 @@ export default function ReviewSession() {
               size={82}
               line={
                 hasUpcoming
-                  ? 'Giỏi lắm! Chưa có thẻ nào cần ôn lúc này, nghỉ ngơi chờ giờ vàng tiếp theo nha 🎉'
-                  : 'Chưa có thẻ nào đến giờ ôn! Đi học thêm từ mới đi nha 👀'
+                  ? 'Giỏi lắm! Chưa có thẻ nào cần ôn lúc này, nghỉ ngơi chờ giờ vàng tiếp theo nha!'
+                  : 'Chưa có thẻ nào đến giờ ôn! Đi học thêm từ mới đi nha!'
               }
             />
           </div>
@@ -309,10 +310,10 @@ export default function ReviewSession() {
 
         <div className="nd-session-foot">
           <button type="button" className="btn sun block" onClick={() => navigate('/vocab')}>
-            🧠 Học từ mới
+            Học từ mới
           </button>
           <button type="button" className="btn primary block" onClick={() => navigate('/learn')}>
-            💬 Học câu mới
+            Học câu mới
           </button>
           <button type="button" className="btn block" onClick={() => navigate('/')}>
             Về trang chủ
@@ -323,7 +324,7 @@ export default function ReviewSession() {
   }
 
   if (done) {
-    const finishMood: Mood = reviewedCount > 0 && goodCount === reviewedCount ? 'perfect' : 'done'
+    const perfect = reviewedCount > 0 && goodCount === reviewedCount
     const remainingDue = dueQueue(allCards, endNow).length
     const upcoming = nextGolden(allCards, endNow)
 
@@ -331,31 +332,39 @@ export default function ReviewSession() {
       <main className="nd-session">
         <Confetti />
         <div className="nd-session-body" style={{ justifyContent: 'flex-start' }}>
-          <div className="dusk-finish">
-            <HeroScene variant="cafe" />
-            <div className="dusk-finish-inner">
-              <Mascot mood={finishMood} size={86} line={finishLine} />
-              <h1 className="dusk-finish-title">Ôn xong rồi! ⏰</h1>
-              <p className="dusk-finish-sub">
+          <div className="mc-finish">
+            <div className="mc-finish-inner">
+              <img
+                className="sticker mc-finish-sticker"
+                src={mascotSrc(perfect ? 'party' : 'cat-happy')}
+                width={112}
+                height={112}
+                alt=""
+                draggable={false}
+              />
+              <span className="label">THỜI ĐIỂM VÀNG</span>
+              <h1 className="mc-finish-title">Ôn xong rồi!</h1>
+              <p className="mc-finish-sub">
                 Ôn tập thời điểm vàng giúp não chốt đơn trí nhớ dài hạn.
               </p>
+              <div className="mascot-bubble">{finishLine}</div>
             </div>
           </div>
 
-          <div className="dusk-finish-stats">
-            <div className="tile tile-sky dusk-stat-chip">
-              <div className="dusk-stat-val">{reviewedCount}</div>
-              <div className="dusk-stat-lbl">Thẻ đã ôn</div>
+          <div className="mc-finish-stats">
+            <div className="tile tile-sky mc-stat-chip">
+              <div className="mc-stat-val">{reviewedCount}</div>
+              <div className="mc-stat-lbl">Thẻ đã ôn</div>
             </div>
-            <div className="tile tile-mint dusk-stat-chip">
-              <div className="dusk-stat-val">{goodCount}</div>
-              <div className="dusk-stat-lbl">Nhớ tốt</div>
+            <div className="tile tile-mint mc-stat-chip">
+              <div className="mc-stat-val">{goodCount}</div>
+              <div className="mc-stat-lbl">Nhớ tốt</div>
             </div>
-            <div className="tile tile-gold dusk-stat-chip">
-              <div className="dusk-stat-val">
+            <div className="tile tile-gold mc-stat-chip">
+              <div className="mc-stat-val">
                 <XpCountUp target={reviewedCount * 5} suffix="" />
               </div>
-              <div className="dusk-stat-lbl">XP</div>
+              <div className="mc-stat-lbl">XP</div>
             </div>
           </div>
 
@@ -366,9 +375,7 @@ export default function ReviewSession() {
           />
 
           <div className="gn-next-banner" role="status">
-            <span style={{ fontSize: 28, lineHeight: 1 }} aria-hidden>
-              ⏰
-            </span>
+            <img src={iconSrc('clock')} width={28} height={28} alt="" draggable={false} />
             <div className="grow stack" style={{ gap: 2 }}>
               <strong className="display" style={{ fontSize: '0.98rem' }}>
                 {upcoming
@@ -385,7 +392,7 @@ export default function ReviewSession() {
 
           {newSpeakable > 0 && (
             <div className="nd-feedback good" style={{ textAlign: 'center' }}>
-              <strong>🎉 +{newSpeakable} câu mới đạt mốc “Câu nói được”!</strong>
+              <strong>+{newSpeakable} câu mới đạt mốc “Câu nói được”!</strong>
             </div>
           )}
         </div>
@@ -393,7 +400,7 @@ export default function ReviewSession() {
         <div className="nd-session-foot">
           {remainingDue > 0 && (
             <button type="button" className="btn sun block" onClick={() => void loadNextBatch()}>
-              ⏰ Ôn tiếp {remainingDue} thẻ
+              Ôn tiếp {remainingDue} thẻ
             </button>
           )}
           <button type="button" className="btn primary block" onClick={() => navigate('/')}>
@@ -411,15 +418,15 @@ export default function ReviewSession() {
 
   const stepMeta = cardIsWord
     ? wordMode === 'listen-pick'
-      ? { label: '🎧 Nghe chọn nghĩa', cls: 'step-listen' }
+      ? { label: 'Nghe chọn nghĩa', cls: 'step-listen' }
       : wordMode === 'example-blank'
-        ? { label: '✍️ Điền từ', cls: 'step-fill' }
-        : { label: '🧠 Nhớ từ', cls: 'step-build' }
+        ? { label: 'Điền từ', cls: 'step-fill' }
+        : { label: 'Nhớ từ', cls: 'step-build' }
     : isListeningSentence
-      ? { label: '🎧 Nghe chọn nghĩa', cls: 'step-listen' }
+      ? { label: 'Nghe chọn nghĩa', cls: 'step-listen' }
       : quiet
-        ? { label: '🤫 Yên lặng', cls: 'step-substitute' }
-        : { label: '🎙️ Nói câu', cls: 'step-shadow' }
+        ? { label: 'Yên lặng', cls: 'step-substitute' }
+        : { label: 'Nói câu', cls: 'step-shadow' }
 
   return (
     <main className="nd-session">
@@ -442,7 +449,7 @@ export default function ReviewSession() {
         <button
           type="button"
           className={`chip ${quiet ? 'on' : ''}`}
-          style={{ minHeight: 44, padding: '6px 10px', fontSize: 13 }}
+          style={{ minHeight: 44, padding: '6px 12px', fontSize: 13 }}
           aria-pressed={quiet}
           aria-label="Chế độ chỗ đông người"
           onClick={() => setQuiet(q => !q)}
@@ -454,7 +461,7 @@ export default function ReviewSession() {
       <div className="nd-session-meta">
         <span className={`nd-step-label ${stepMeta.cls}`}>{stepMeta.label}</span>
         <span className="caption" style={{ fontVariantNumeric: 'tabular-nums' }}>
-          ⏰ {idx + 1}/{queue.length}
+          {idx + 1}/{queue.length}
         </span>
       </div>
 
@@ -468,7 +475,7 @@ export default function ReviewSession() {
                   {card.emoji}
                 </span>
               )}
-              <div className="big">{card.vi}</div>
+              <div className="nd-phrase-en">{card.vi}</div>
               {card.pos && <span className="tag">{POS_LABEL[card.pos] ?? card.pos}</span>}
             </div>
 
@@ -489,7 +496,7 @@ export default function ReviewSession() {
                       disabled={!!outcome}
                       onClick={() => handleChoicePick(ch)}
                     >
-                      <span style={{ fontSize: 16, fontWeight: 700 }}>{ch.text}</span>
+                      <span style={{ fontSize: 16, fontWeight: 800 }}>{ch.text}</span>
                       {outcome && ch.correct && <span>✓</span>}
                       {outcome && picked && !ch.correct && <span>✕</span>}
                     </button>
@@ -501,7 +508,7 @@ export default function ReviewSession() {
                     className="btn ghost small"
                     onClick={() => setQuietTyping(true)}
                   >
-                    ⌨️ Tự gõ từ tiếng Anh
+                    Tự gõ từ tiếng Anh
                   </button>
                 )}
               </div>
@@ -548,7 +555,7 @@ export default function ReviewSession() {
               <div className="row" style={{ width: '100%' }}>
                 <button
                   type="button"
-                  className="btn primary grow"
+                  className="btn sun grow"
                   onClick={() => void speak(card.en, 1)}
                 >
                   🔊 Nghe từ
@@ -629,14 +636,14 @@ export default function ReviewSession() {
           </div>
         )}
 
-        {/* === SENTENCE CARD FORMATS (keep existing behavior) === */}
+        {/* === SENTENCE CARD FORMATS === */}
         {!cardIsWord && isListeningSentence && (
           <div className="nd-step-card">
             <span className="caption">Nghe câu và chọn nghĩa đúng</span>
             <div className="row">
               <button
                 type="button"
-                className="btn primary grow"
+                className="btn sun grow"
                 onClick={() => void speak(card.en, 1)}
               >
                 🔊 Nghe câu
@@ -679,7 +686,7 @@ export default function ReviewSession() {
 
         {!cardIsWord && !isListeningSentence && quiet && (
           <div className="nd-step-card">
-            <div className="stack" style={{ gap: 4 }}>
+            <div className="stack" style={{ gap: 6 }}>
               <span className="caption">Chọn hoặc gõ câu tiếng Anh tương ứng</span>
               <div className="nd-phrase-en">{card.vi}</div>
             </div>
@@ -713,7 +720,7 @@ export default function ReviewSession() {
                     className="btn ghost small"
                     onClick={() => setQuietTyping(true)}
                   >
-                    ⌨️ Hoặc tự gõ câu tiếng Anh
+                    Hoặc tự gõ câu tiếng Anh
                   </button>
                 )}
               </div>
@@ -755,7 +762,7 @@ export default function ReviewSession() {
 
         {!cardIsWord && !isListeningSentence && !quiet && (
           <div className="nd-step-card">
-            <div className="stack" style={{ gap: 4 }}>
+            <div className="stack" style={{ gap: 6 }}>
               <span className="caption">Nói câu này bằng tiếng Anh</span>
               <div className="nd-phrase-en">{card.vi}</div>
             </div>
@@ -782,24 +789,24 @@ export default function ReviewSession() {
                 outcome.gradedAt,
               )}
             </span>
-            <Mascot mood={outcome.mood} size={52} line={outcome.line} />
+            <Mascot mood={outcome.mood} size={56} line={outcome.line} />
             {outcome.becameSpeakable && (
-              <span className="small" style={{ fontWeight: 700 }}>
-                🌟 Câu này đã vào danh sách “Câu nói được”!
+              <span className="small" style={{ fontWeight: 800 }}>
+                Câu này đã vào danh sách “Câu nói được”!
               </span>
             )}
             {outcome.speakResult && <WordMarks target={card.en} result={outcome.speakResult} />}
             <div className="row" style={{ justifyContent: 'space-between', marginTop: 4 }}>
               <div className="grow stack" style={{ gap: 2 }}>
                 <div>
-                  <span className={cardIsWord ? 'hl display' : ''} style={{ fontWeight: 700 }}>
+                  <span className={cardIsWord ? 'hl display' : ''} style={{ fontWeight: 800 }}>
                     {card.en}
                   </span>{' '}
                   {card.ipa && <span className="small muted">{card.ipa}</span>}
                 </div>
                 <div className="small muted">{card.vi}</div>
                 {cardIsWord && card.example && (
-                  <div className="small" style={{ marginTop: 2 }}>
+                  <div className="small" style={{ marginTop: 4 }}>
                     <HighlightedSentence sentence={card.example} word={card.en} />
                   </div>
                 )}
@@ -807,7 +814,7 @@ export default function ReviewSession() {
               <button
                 type="button"
                 className="icon-btn"
-                aria-label="Nghe đáp án"
+                aria-label="Nghe câu mẫu"
                 onClick={() => void speak(card.en, 1)}
               >
                 🔊
@@ -824,7 +831,7 @@ export default function ReviewSession() {
             className={`btn ${outcome.ok ? 'good' : 'primary'} block`}
             onClick={nextCard}
           >
-            {idx + 1 < queue.length ? 'Thẻ tiếp theo →' : 'Xem kết quả 🎉'}
+            {idx + 1 < queue.length ? 'Thẻ tiếp theo →' : 'Xem kết quả'}
           </button>
         </div>
       )}
@@ -832,15 +839,23 @@ export default function ReviewSession() {
       {confirmClose && (
         <div className="nd-overlay" role="dialog" aria-modal="true" aria-label="Xác nhận thoát ôn tập">
           <div className="nd-dialog">
-            <h3>Dừng ôn tập?</h3>
+            <h3>Dừng phiên ôn?</h3>
             <p className="muted" style={{ margin: 0 }}>
-              Các thẻ bạn đã ôn xong đã được lưu lại rồi.
+              Các thẻ bạn đã ôn xong đã được lưu kết quả rồi.
             </p>
             <div className="row">
-              <button type="button" className="btn grow" onClick={() => setConfirmClose(false)}>
+              <button
+                type="button"
+                className="btn grow"
+                onClick={() => setConfirmClose(false)}
+              >
                 Ôn tiếp
               </button>
-              <button type="button" className="btn primary grow" onClick={() => navigate('/')}>
+              <button
+                type="button"
+                className="btn primary grow"
+                onClick={() => navigate('/')}
+              >
                 Thoát
               </button>
             </div>

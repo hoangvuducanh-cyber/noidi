@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { startRecording, type Recording } from '../../core/speech'
 
+const iconSrc = (name: string) => `${import.meta.env.BASE_URL}icons/${name}.png`
+
 export type SpeakSubmission =
   | { kind: 'audio'; audio: Blob; url: string }
   | { kind: 'text'; text: string }
@@ -91,12 +93,16 @@ export default function SpeakInput({
         <div className="nd-mic-area">
           <button
             type="button"
-            className={`btn speak speak-mic-btn ${recording ? 'recording' : ''}`}
+            className={`btn primary speak-mic-btn ${recording ? 'recording' : ''}`}
             onClick={toggleMic}
             disabled={busy}
             aria-label={recording ? 'Dừng ghi âm' : 'Bắt đầu ghi âm'}
           >
-            {recording ? '⏹' : '🎙️'}
+            {recording ? (
+              '⏹'
+            ) : (
+              <img src={iconSrc('mic')} width={32} height={32} alt="" draggable={false} />
+            )}
           </button>
           <span className="caption">
             {busy
@@ -111,7 +117,7 @@ export default function SpeakInput({
             onClick={() => setTyping(true)}
             disabled={recording || busy}
           >
-            ⌨️ Gõ phím thay
+            Gõ phím thay
           </button>
         </div>
       ) : (
@@ -137,7 +143,8 @@ export default function SpeakInput({
               }}
               disabled={busy}
             >
-              🎙️ Nói
+              <img src={iconSrc('mic')} width={18} height={18} alt="" draggable={false} />
+              <span>Nói</span>
             </button>
             <button
               type="submit"

@@ -24,17 +24,26 @@ function HighlightedPhrase({ phrase }: { phrase: Phrase }) {
   )
 }
 
-function MascotFeedback({ ok, line }: { ok: boolean; line: string }) {
+function MascotFeedback({
+  ok,
+  line,
+  pose,
+}: {
+  ok: boolean
+  line: string
+  pose?: 'cat-happy' | 'cat-weary' | 'clown' | 'mindblown'
+}) {
+  const img = pose ?? (ok ? 'cat-happy' : 'cat-weary')
   return (
     <div className="nd-mascot-react">
       <img
-        src={mascotSrc(ok ? 'cat-happy' : 'cat-weary')}
-        width={44}
-        height={44}
+        src={mascotSrc(img)}
+        width={52}
+        height={52}
         alt=""
         draggable={false}
       />
-      <div className="nd-mascot-line">{line}</div>
+      <div className="mascot-bubble">{line}</div>
     </div>
   )
 }
@@ -93,16 +102,16 @@ export function StepListen({ phrase, onNext, onSkip }: { phrase: Phrase; onNext:
 
           {phrase.chunks.length > 0 && !selectedChunk && (
             <p className="caption" style={{ margin: 0 }}>
-              ✨ Chạm vào cụm tô vàng để xem nghĩa nhanh
+              Chạm vào cụm tô vàng để xem nghĩa nhanh
             </p>
           )}
 
-          <p className="muted" style={{ fontSize: 16, fontWeight: 600, margin: 0 }}>
+          <p className="muted" style={{ fontSize: 16.5, fontWeight: 700, margin: 0 }}>
             {phrase.vi}
           </p>
 
           <div className="row" style={{ marginTop: 4 }}>
-            <button type="button" className="btn primary grow" onClick={() => play(1)}>
+            <button type="button" className="btn sun grow" onClick={() => play(1)}>
               🔊 {played ? 'Nghe lại' : 'Nghe'}
             </button>
             <button
@@ -116,8 +125,8 @@ export function StepListen({ phrase, onNext, onSkip }: { phrase: Phrase; onNext:
           </div>
 
           {phrase.alt && phrase.alt.length > 0 && (
-            <div className="stack" style={{ gap: 8, paddingTop: 4, borderTop: '1px solid var(--border)' }}>
-              <span className="caption">💡 Cách nói khác</span>
+            <div className="stack" style={{ gap: 8, paddingTop: 10, borderTop: '1px solid var(--border)' }}>
+              <span className="caption">Cách nói khác</span>
               <div className="nd-alt-list">
                 {phrase.alt.map((alt, i) => (
                   <div key={i} className="nd-alt-item">
@@ -143,7 +152,7 @@ export function StepListen({ phrase, onNext, onSkip }: { phrase: Phrase; onNext:
           Tiếp: Nói theo →
         </button>
         {onSkip && (
-          <button type="button" className="btn ghost block" onClick={onSkip}>
+          <button type="button" className="btn nd-skip-btn block" onClick={onSkip}>
             ✅ Câu này nói được rồi, bỏ qua
           </button>
         )}
@@ -165,6 +174,7 @@ export function StepShadow({
   const [busy, setBusy] = useState(false)
   const [result, setResult] = useState<SpeakCheck | null>(null)
   const [reactLine, setReactLine] = useState('')
+  const [reactPose, setReactPose] = useState<'cat-happy' | 'cat-weary' | 'clown' | 'mindblown'>('cat-happy')
   const [animKey, setAnimKey] = useState(0)
   const [error, setError] = useState<string | null>(null)
   const [attemptKey, setAttemptKey] = useState(0)
@@ -177,6 +187,7 @@ export function StepShadow({
       const res = await checkSpeech(phrase.en, said, 'repeat')
       setResult(res)
       setReactLine(mascotLine(res.understood ? 'correct' : 'wrong'))
+      setReactPose(res.understood ? (res.score >= 0.95 ? 'mindblown' : 'cat-happy') : 'cat-weary')
       setAnimKey(k => k + 1)
       if (res.understood) sfx.correct()
       else sfx.wrong()
@@ -202,9 +213,9 @@ export function StepShadow({
           <div className="nd-phrase-en">
             <HighlightedPhrase phrase={phrase} />
           </div>
-          <p className="muted" style={{ margin: 0 }}>{phrase.vi}</p>
+          <p className="muted" style={{ margin: 0, fontWeight: 700 }}>{phrase.vi}</p>
           <div className="row">
-            <button type="button" className="btn grow" onClick={() => void speak(phrase.en, 1)}>
+            <button type="button" className="btn sun grow" onClick={() => void speak(phrase.en, 1)}>
               🔊 Nghe mẫu
             </button>
             <button
@@ -229,7 +240,7 @@ export function StepShadow({
             key={animKey}
             className={`nd-feedback ${result.understood ? 'good nd-flash-good' : 'bad nd-shake'}`}
           >
-            <MascotFeedback ok={result.understood} line={reactLine} />
+            <MascotFeedback ok={result.understood} line={reactLine} pose={reactPose} />
             <WordMarks target={phrase.en} result={result} />
           </div>
         )}
@@ -325,7 +336,7 @@ export function StepBuild({
         <div className="nd-step-card">
           <div className="stack" style={{ gap: 4 }}>
             <span className="caption">Ráp thành câu tiếng Anh</span>
-            <div className="big">{phrase.vi}</div>
+            <div className="nd-phrase-en">{phrase.vi}</div>
           </div>
 
           <div
@@ -369,8 +380,8 @@ export function StepBuild({
 
         {status === 'right' && (
           <div className="nd-feedback good nd-flash-good">
-            <MascotFeedback ok line={reactLine} />
-            <div>
+            <MascotFeedback ok line={reactLine} pose="cat-happy" />
+            <div style={{ fontWeight: 800 }}>
               <HighlightedPhrase phrase={phrase} />
             </div>
           </div>
@@ -378,7 +389,7 @@ export function StepBuild({
 
         {status === 'wrong' && (
           <div className="nd-feedback bad nd-shake">
-            <MascotFeedback ok={false} line={reactLine} />
+            <MascotFeedback ok={false} line={reactLine} pose="clown" />
             <span className="small">
               Đáp án: <strong>{phrase.en}</strong>
             </span>
@@ -458,7 +469,7 @@ export function StepFill({
           <div className="row">
             <button
               type="button"
-              className="btn primary grow"
+              className="btn sun grow"
               onClick={() => void speak(phrase.en, 1)}
             >
               🔊 Nghe câu
@@ -484,7 +495,7 @@ export function StepFill({
             <span>{exercise.after}</span>
           </div>
 
-          <p className="small muted" style={{ margin: 0 }}>
+          <p className="small muted" style={{ margin: 0, fontWeight: 700 }}>
             {phrase.vi}
             {exercise.hintVi ? (
               <>
@@ -514,8 +525,8 @@ export function StepFill({
 
         {status === 'right' && (
           <div className="nd-feedback good nd-flash-good">
-            <MascotFeedback ok line={reactLine} />
-            <div>
+            <MascotFeedback ok line={reactLine} pose="mindblown" />
+            <div style={{ fontWeight: 800 }}>
               <HighlightedPhrase phrase={phrase} />
             </div>
           </div>
@@ -523,7 +534,7 @@ export function StepFill({
 
         {status === 'wrong' && (
           <div className="nd-feedback bad nd-shake">
-            <MascotFeedback ok={false} line={reactLine} />
+            <MascotFeedback ok={false} line={reactLine} pose="cat-weary" />
             <span>
               Chỗ trống là: <strong className="hl">{exercise.blank}</strong>
             </span>
@@ -582,6 +593,7 @@ export function StepTranslate({
   const [busy, setBusy] = useState(false)
   const [result, setResult] = useState<SpeakCheck | null>(null)
   const [reactLine, setReactLine] = useState('')
+  const [reactPose, setReactPose] = useState<'cat-happy' | 'cat-weary' | 'clown' | 'mindblown'>('cat-happy')
   const [animKey, setAnimKey] = useState(0)
   const [error, setError] = useState<string | null>(null)
   const [attemptKey, setAttemptKey] = useState(0)
@@ -594,6 +606,7 @@ export function StepTranslate({
       const res = await checkSpeech(phrase.en, said, 'translate')
       setResult(res)
       setReactLine(mascotLine(res.understood ? 'correct' : 'wrong'))
+      setReactPose(res.understood ? (res.score >= 0.95 ? 'mindblown' : 'cat-happy') : 'clown')
       setAnimKey(k => k + 1)
       if (res.understood) sfx.correct()
       else sfx.wrong()
@@ -610,7 +623,7 @@ export function StepTranslate({
     <>
       <div className="nd-session-body">
         <div className="nd-step-card">
-          <div className="stack" style={{ gap: 4 }}>
+          <div className="stack" style={{ gap: 6 }}>
             <span className="caption">Bạn sẽ nói câu này bằng tiếng Anh thế nào?</span>
             <div className="nd-phrase-en">{phrase.vi}</div>
           </div>
@@ -628,7 +641,7 @@ export function StepTranslate({
               key={animKey}
               className={`nd-feedback ${result.understood ? 'good nd-flash-good' : 'bad nd-shake'}`}
             >
-              <MascotFeedback ok={result.understood} line={reactLine} />
+              <MascotFeedback ok={result.understood} line={reactLine} pose={reactPose} />
               <WordMarks target={phrase.en} result={result} />
             </div>
 
@@ -652,7 +665,7 @@ export function StepTranslate({
 
               {phrase.alt && phrase.alt.length > 0 && (
                 <div className="nd-alt-list">
-                  <span className="caption">💡 Cách nói khác</span>
+                  <span className="caption">Cách nói khác</span>
                   {phrase.alt.map((alt, i) => (
                     <div key={i} className="nd-alt-item">
                       <span>{alt}</span>
@@ -755,7 +768,7 @@ export function StepSubstitute({
           <div className="row">
             <button
               type="button"
-              className="btn grow"
+              className="btn sun grow"
               disabled={!chosen}
               onClick={() => void speak(fullSentence, 1)}
             >
@@ -795,7 +808,7 @@ export function StepSubstitute({
 
         {practiced && (
           <div className="nd-feedback good nd-flash-good">
-            <MascotFeedback ok line={reactLine} />
+            <MascotFeedback ok line={reactLine} pose="cat-happy" />
             {saidText && <span className="small">“{saidText}”</span>}
           </div>
         )}
@@ -804,10 +817,10 @@ export function StepSubstitute({
       <div className="nd-session-foot">
         <button
           type="button"
-          className={`btn ${practiced ? 'good' : 'ghost'} block`}
+          className={`btn ${practiced ? 'good' : 'primary'} block`}
           onClick={onDone}
         >
-          {practiced ? 'Hoàn thành câu →' : 'Bỏ qua bước này'}
+          {practiced ? 'Hoàn thành câu →' : 'Bỏ qua & tiếp →'}
         </button>
       </div>
     </>
