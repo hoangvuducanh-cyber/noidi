@@ -8,9 +8,15 @@ export const CATEGORY_LABELS: Record<string, string> = {
   daily: 'Hằng ngày',
   shopping: 'Mua sắm',
   health: 'Sức khỏe',
+  'it-work': 'IT · Sếp & team',
+  'it-school': 'IT · Thầy cô & lớp',
+  'it-friends': 'IT · Bạn quốc tế',
 }
 
 export const CATEGORY_ORDER = [
+  'it-work',
+  'it-school',
+  'it-friends',
   'food',
   'daily',
   'travel',
@@ -32,6 +38,9 @@ export const CATEGORY_EMOJI: Record<string, string> = {
   daily: '☀️',
   shopping: '🛍️',
   health: '🩺',
+  'it-work': '🧑‍💻',
+  'it-school': '🎓',
+  'it-friends': '🌏',
 }
 
 export type CategoryTone = 'accent' | 'sun' | 'orange' | 'purple' | 'good'
@@ -48,6 +57,9 @@ export const CATEGORY_TILE: Record<string, PastelTile> = {
   daily: 'mint',
   shopping: 'peach',
   health: 'mint',
+  'it-work': 'sky',
+  'it-school': 'gold',
+  'it-friends': 'pink',
 }
 
 export function categoryTile(category: string): PastelTile {
@@ -64,6 +76,9 @@ export const CATEGORY_TONE: Record<string, CategoryTone> = {
   online: 'purple',
   interview: 'sun',
   health: 'good',
+  'it-work': 'accent',
+  'it-school': 'sun',
+  'it-friends': 'purple',
 }
 
 export function categoryTone(category: string): CategoryTone {

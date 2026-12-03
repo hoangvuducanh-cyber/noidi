@@ -16,6 +16,7 @@ const SOURCE_LABELS: Record<Source, string> = {
   ai: '🤖 Hội thoại AI',
   manual: '✍️ Tự thêm',
   vocab: '🧠 Từ vựng',
+  reading: '📖 Bài đọc',
 }
 
 interface Props {

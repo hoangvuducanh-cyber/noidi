@@ -1,0 +1,71 @@
+{
+  "id": "cpu-cache-basics",
+  "title": "Why does a CPU need a cache?",
+  "titleVi": "Vì sao CPU cần bộ nhớ đệm (cache)?",
+  "subject": "comp-arch",
+  "level": "B1",
+  "emoji": "⚡",
+  "minutes": 4,
+  "order": 1,
+  "summaryVi": "CPU chạy nhanh hơn RAM rất nhiều, nên nó giữ một vùng nhớ nhỏ, cực nhanh ngay bên cạnh để khỏi phải chờ. Bài này giải thích cache hit, cache miss và vì sao chương trình viết khéo lại chạy nhanh hơn.",
+  "paragraphs": [
+    {
+      "en": "A modern processor can finish an instruction in less than a nanosecond, but reading a value from main memory can take around a hundred nanoseconds. If the CPU had to wait for memory every time, it would spend most of its life doing nothing. This gap between processor speed and memory speed is often called the memory wall.",
+      "vi": "Một bộ xử lý hiện đại có thể chạy xong một lệnh trong chưa tới một nano giây, nhưng đọc một giá trị từ bộ nhớ chính có thể mất khoảng một trăm nano giây. Nếu lần nào CPU cũng phải chờ bộ nhớ, nó sẽ dành gần hết thời gian để ngồi không. Khoảng cách giữa tốc độ bộ xử lý và tốc độ bộ nhớ này thường được gọi là \"bức tường bộ nhớ\"."
+    },
+    {
+      "en": "To get around this, the CPU keeps a small amount of very fast memory close to its cores, called a cache. When the CPU needs some data, it checks the cache first. If the data is there, we call it a cache hit, and the CPU gets it in just a few cycles. If it is not there, we have a cache miss, and the data must be fetched from a slower level.",
+      "vi": "Để vượt qua chuyện này, CPU giữ một lượng nhỏ bộ nhớ cực nhanh nằm sát các lõi, gọi là cache. Khi cần dữ liệu, CPU kiểm tra cache trước. Nếu dữ liệu có sẵn ở đó, ta gọi là cache hit (trúng cache) và CPU lấy được chỉ trong vài chu kỳ. Nếu không có, đó là cache miss (trượt cache) và dữ liệu phải được lấy từ một tầng chậm hơn."
+    },
+    {
+      "en": "Most chips have several levels of cache. The L1 cache is the smallest and fastest, and each core usually has its own. The L2 cache is bigger but a little slower, and the L3 cache is often shared by all cores. Together with main memory and storage, these levels form the memory hierarchy: the closer to the core, the faster and smaller it gets.",
+      "vi": "Hầu hết các chip có nhiều tầng cache. Cache L1 nhỏ nhất và nhanh nhất, thường mỗi lõi có một cái riêng. Cache L2 lớn hơn nhưng chậm hơn một chút, còn cache L3 thường dùng chung cho tất cả các lõi. Cùng với bộ nhớ chính và ổ lưu trữ, các tầng này tạo thành hệ thống phân cấp bộ nhớ: càng gần lõi thì càng nhanh và càng nhỏ."
+    },
+    {
+      "en": "Caches work well because programs are predictable. If a program uses a value now, it will probably use it again soon; this is temporal locality. If it reads one address, it will probably read the next addresses too; this is spatial locality. That is why the cache does not copy single bytes. It copies a whole block, called a cache line, which is usually 64 bytes.",
+      "vi": "Cache hoạt động hiệu quả vì chương trình khá dễ đoán. Nếu chương trình dùng một giá trị bây giờ, nhiều khả năng nó sẽ dùng lại sớm; đó là tính cục bộ theo thời gian. Nếu nó đọc một địa chỉ, nhiều khả năng nó cũng sẽ đọc các địa chỉ kế tiếp; đó là tính cục bộ theo không gian. Vì vậy cache không chép từng byte lẻ mà chép nguyên một khối, gọi là cache line, thường dài 64 byte."
+    },
+    {
+      "en": "This has a real effect on your code. Looping through an array from start to end is fast, because each cache line brings in the next few elements for free. Jumping around memory at random, for example by following pointers in a large linked list, causes many misses and can make the same algorithm several times slower.",
+      "vi": "Điều này ảnh hưởng thật sự tới code của bạn. Duyệt một mảng từ đầu đến cuối thì nhanh, vì mỗi cache line mang theo sẵn vài phần tử kế tiếp. Còn nhảy lung tung trong bộ nhớ, ví dụ lần theo con trỏ trong một danh sách liên kết lớn, sẽ gây rất nhiều lần miss và có thể khiến cùng một thuật toán chậm đi vài lần."
+    },
+    {
+      "en": "Engineers measure this with the hit rate, the share of accesses that are found in the cache. Even a small change, from a 95 percent to a 99 percent hit rate, can cut the average memory access time a lot, because every miss is so expensive.",
+      "vi": "Kỹ sư đo điều này bằng tỉ lệ trúng (hit rate), tức là phần trăm số lần truy cập tìm thấy dữ liệu trong cache. Chỉ một thay đổi nhỏ, từ 95% lên 99%, cũng có thể giảm thời gian truy cập bộ nhớ trung bình đi rất nhiều, vì mỗi lần miss đều tốn kém."
+    }
+  ],
+  "terms": [
+    { "term": "instruction", "vi": "lệnh (máy)", "ipa": "/ɪnˈstrʌkʃən/", "pos": "n" },
+    { "term": "main memory", "vi": "bộ nhớ chính (RAM)", "pos": "n" },
+    { "term": "memory wall", "vi": "bức tường bộ nhớ: CPU nhanh hơn RAM quá nhiều", "pos": "n" },
+    { "term": "cache hit", "vi": "trúng cache: dữ liệu có sẵn trong cache", "pos": "n" },
+    { "term": "cache miss", "vi": "trượt cache: phải lấy dữ liệu từ tầng chậm hơn", "pos": "n" },
+    { "term": "cycles", "vi": "chu kỳ xung nhịp", "ipa": "/ˈsaɪkəlz/", "pos": "n" },
+    { "term": "memory hierarchy", "vi": "phân cấp bộ nhớ", "ipa": "/ˈmeməri ˈhaɪərɑːrki/", "pos": "n" },
+    { "term": "temporal locality", "vi": "tính cục bộ theo thời gian", "pos": "n" },
+    { "term": "spatial locality", "vi": "tính cục bộ theo không gian", "ipa": "/ˈspeɪʃəl loʊˈkæləti/", "pos": "n" },
+    { "term": "cache line", "vi": "khối dữ liệu cache chép một lần (thường 64 byte)", "pos": "n" },
+    { "term": "pointers", "vi": "con trỏ", "ipa": "/ˈpɔɪntərz/", "pos": "n" },
+    { "term": "hit rate", "vi": "tỉ lệ trúng cache", "pos": "n" }
+  ],
+  "questions": [
+    {
+      "q": "What happens on a cache miss?",
+      "options": ["The CPU crashes", "The data is fetched from a slower level", "The cache line is deleted", "The CPU skips the instruction"],
+      "answer": 1,
+      "explainVi": "Miss nghĩa là cache không có dữ liệu, nên CPU phải lấy từ tầng chậm hơn (L2, L3 hoặc RAM)."
+    },
+    {
+      "q": "Why is looping through an array usually fast?",
+      "options": ["Arrays are stored in the L1 cache forever", "Each cache line brings in the next elements (spatial locality)", "Arrays never cause cache misses", "The compiler removes the loop"],
+      "answer": 1,
+      "explainVi": "Các phần tử mảng nằm liền nhau, nên một cache line 64 byte mang theo luôn vài phần tử kế tiếp: đó là tính cục bộ theo không gian."
+    },
+    {
+      "q": "Which cache level is usually shared by all cores?",
+      "options": ["L1", "L2", "L3"],
+      "answer": 2,
+      "explainVi": "L1 (và thường cả L2) là của riêng từng lõi; L3 lớn nhất và thường dùng chung."
+    }
+  ]
+}

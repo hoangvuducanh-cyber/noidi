@@ -15,7 +15,8 @@ export interface Situation {
   titleVi: string
   emoji: string
   level: 'A2' | 'B1' | 'B2'
-  category: string      // work | travel | food | social | interview | online | daily
+  category: string      // work | travel | food | social | interview | online | daily | shopping | health | it-work | it-school | it-friends
+  order?: number        // priority inside its category: 1 = the most useful, learn first
   roleplay: { aiRole: string; userRole: string; goal: string; opener: string }
   phrases: Phrase[]
 }
@@ -40,7 +41,7 @@ export interface Word {
 export interface VocabSet { situationId: string; words: Word[] }
 
 // User data (IndexedDB) ------------------------------------------------------
-export type Source = 'lesson' | 'video' | 'ai' | 'manual' | 'vocab'
+export type Source = 'lesson' | 'video' | 'ai' | 'manual' | 'vocab' | 'reading'
 export interface Card {
   id: string            // phrase id, word id `w-...`, `v:${videoId}:${line}` / `u:${uuid}`
   kind?: 'sentence' | 'word' // missing = sentence (cards saved before vocab existed)
@@ -72,3 +73,24 @@ export interface Settings {
   newPerDay: number
   freezes: number
 }
+
+// Reading (public/reading/<id>.json): short English articles about IT / university subjects
+export interface ArticleTerm { term: string; vi: string; ipa?: string; pos?: string; note?: string }
+export interface ArticleQuestion { q: string; options: string[]; answer: number; explainVi: string }
+export interface ArticleMeta {
+  id: string
+  title: string
+  titleVi: string
+  subject: string        // comp-arch | math-model | prob-stat | dsa | os | network | database | linear-algebra | discrete-math | software-eng
+  level: 'B1' | 'B2' | 'C1'
+  emoji: string
+  minutes: number        // reading time
+  order: number          // reading order inside the subject (1 = start here)
+}
+export interface Article extends ArticleMeta {
+  summaryVi: string      // 1-2 sentence Vietnamese summary shown before reading
+  paragraphs: { en: string; vi: string }[]
+  terms: ArticleTerm[]   // every term appears verbatim (case-insensitive) in at least one paragraph
+  questions: ArticleQuestion[]
+}
+export interface ReadingIndex { articles: ArticleMeta[] }

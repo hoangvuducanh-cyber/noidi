@@ -1,0 +1,14 @@
+{
+ "articles": [
+  {
+   "id": "cpu-cache-basics",
+   "title": "Why does a CPU need a cache?",
+   "titleVi": "Vì sao CPU cần bộ nhớ đệm (cache)?",
+   "subject": "comp-arch",
+   "level": "B1",
+   "emoji": "⚡",
+   "minutes": 4,
+   "order": 1
+  }
+ ]
+}

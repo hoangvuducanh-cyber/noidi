@@ -2,6 +2,7 @@
  * speak(): natural AI voice (Gemini TTS, cached as static WAV in Supabase Storage) with the device voice as fallback.
  * rate < 1 plays slower (pitch preserved). Resolves when playback ends.
  */
+import { duckMusic } from './music'
 const SB = import.meta.env.VITE_SUPABASE_URL as string | undefined
 const ANON = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
 const VOICE = 'Kore' // must match supabase/functions/tts VOICE
@@ -75,12 +76,17 @@ export async function speak(text: string, rate = 1): Promise<void> {
       audio.pause()
       audio.src = url
       audio.playbackRate = rate
-      await audio.play()
-      await new Promise<void>(res => { audio.onended = () => res(); audio.onerror = () => res(); audio.onpause = () => res() })
+      duckMusic('speech')
+      try {
+        await audio.play()
+        await new Promise<void>(res => { audio.onended = () => res(); audio.onerror = () => res(); audio.onpause = () => res() })
+      } finally { if (mine === token) duckMusic('normal') }
       return
     } catch { /* fall back to the device voice */ }
   }
-  if (mine === token) await deviceSpeak(t, rate)
+  if (mine !== token) return
+  duckMusic('speech')
+  try { await deviceSpeak(t, rate) } finally { if (mine === token) duckMusic('normal') }
 }
 
 /** Warm the cache for upcoming lines (e.g. the next sentences of a lesson). */
@@ -92,7 +98,9 @@ export function prefetchSpeech(texts: string[]) {
 /** Microphone recording. iOS Safari records audio/mp4; others webm. */
 export interface Recording { blob: Blob; mime: string; url: string }
 export async function startRecording(): Promise<{ stop: () => Promise<Recording> }> {
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+  duckMusic('mute') // keep the music out of the recording
+  let stream: MediaStream
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }) } catch (e) { duckMusic('normal'); throw e }
   const mime = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(m => MediaRecorder.isTypeSupported(m)) ?? ''
   const rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined)
   const parts: Blob[] = []
@@ -102,6 +110,7 @@ export async function startRecording(): Promise<{ stop: () => Promise<Recording>
     stop: () => new Promise(resolve => {
       rec.onstop = () => {
         stream.getTracks().forEach(t => t.stop())
+        duckMusic('normal')
         const blob = new Blob(parts, { type: rec.mimeType || mime })
         resolve({ blob, mime: blob.type, url: URL.createObjectURL(blob) })
       }
