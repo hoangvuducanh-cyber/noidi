@@ -1,0 +1,79 @@
+{
+  "id": "transactions-and-acid",
+  "title": "Database transactions and the ACID properties",
+  "titleVi": "Giao dịch cơ sở dữ liệu và bốn tính chất ACID",
+  "subject": "database",
+  "level": "B2",
+  "emoji": "🏦",
+  "minutes": 3,
+  "order": 3,
+  "summaryVi": "Một giao dịch gom nhiều thao tác thành một khối công việc duy nhất để sự cố mất điện hay truy cập đồng thời không bao giờ làm lệch dữ liệu. Bài này dùng ví dụ chuyển khoản ngân hàng để giải thích 4 tính chất ACID.",
+  "paragraphs": [
+    {
+      "en": "Suppose Alice transfers 100 dollars to Bob in a banking app. Inside the database, this requires two separate writes: subtract 100 dollars from Alice's account, then add 100 dollars to Bob's account. If the server crashes right after the first write, Alice loses 100 dollars and Bob receives nothing. To prevent half-finished states like this, databases group related operations into a single unit of work called a transaction.",
+      "vi": "Giả sử Alice chuyển 100 đô la cho Bob trên ứng dụng ngân hàng. Bên trong cơ sở dữ liệu, việc này cần hai thao tác ghi riêng: trừ 100 đô la từ tài khoản Alice, rồi cộng 100 đô la vào tài khoản Bob. Nếu máy chủ sập ngay sau thao tác đầu tiên, Alice mất 100 đô la còn Bob chẳng nhận được gì. Để ngăn các trạng thái dở dang như vậy, cơ sở dữ liệu gom các thao tác liên quan thành một đơn vị công việc duy nhất gọi là giao dịch (transaction)."
+    },
+    {
+      "en": "Reliable databases protect transactions with four guarantees known by the acronym ACID. The first is Atomicity — the all-or-nothing rule. Either every statement inside the transaction succeeds and the transaction finishes with a COMMIT, or if any error or crash occurs, the database performs a ROLLBACK that undoes every partial change as if the transaction never started.",
+      "vi": "Các cơ sở dữ liệu tin cậy bảo vệ giao dịch bằng bốn cam kết gọi tắt là ACID. Thứ nhất là Tính nguyên tử (Atomicity) — quy tắc \"tất cả hoặc không có gì\". Hoặc mọi câu lệnh trong giao dịch đều thành công và kết thúc bằng xác nhận (COMMIT), hoặc nếu có lỗi hay sập máy, cơ sở dữ liệu thực hiện hoàn tác (ROLLBACK) để xóa sạch mọi thay đổi dở dang như thể giao dịch chưa từng chạy."
+    },
+    {
+      "en": "The second property is Consistency. Every committed transaction must move the database from one valid state to another, respecting all defined rules and constraints — such as account balances never dropping below zero and total money across both accounts staying unchanged. If an update violates a constraint, the transaction aborts.",
+      "vi": "Tính chất thứ hai là Tính nhất quán (Consistency). Mọi giao dịch đã xác nhận phải đưa cơ sở dữ liệu từ trạng thái hợp lệ này sang trạng thái hợp lệ khác, tuân thủ mọi quy tắc và ràng buộc đã định nghĩa — ví dụ số dư tài khoản không bao giờ âm và tổng tiền giữa hai tài khoản không đổi. Nếu một cập nhật vi phạm ràng buộc, giao dịch sẽ bị hủy bỏ (aborts)."
+    },
+    {
+      "en": "The third property is Isolation. Real systems serve thousands of users at the same time. Isolation ensures that concurrent transactions do not see each other's unfinished, uncommitted work. For instance, a reporting query running during Alice's transfer will not read a dirty intermediate total where 100 dollars has temporarily vanished. Databases achieve isolation using locks or multi-version snapshots.",
+      "vi": "Tính chất thứ ba là Tính cô lập (Isolation). Hệ thống thực tế phục vụ hàng nghìn người dùng cùng lúc. Tính cô lập đảm bảo các giao dịch chạy đồng thời không nhìn thấy kết quả dở dang, chưa COMMIT của nhau. Chẳng hạn, một truy vấn thống kê chạy đúng lúc Alice đang chuyển khoản sẽ không đọc phải tổng tiền tạm thời bị hụt mất 100 đô la. Cơ sở dữ liệu đạt được tính cô lập nhờ cơ chế khóa hoặc ảnh chụp đa phiên bản (snapshots)."
+    },
+    {
+      "en": "The fourth property is Durability: once the database tells you a transaction has committed, those changes are permanent and will survive power outages or hardware crashes. Most engines guarantee durability with a write-ahead log (WAL), recording each change sequentially to disk before acknowledging COMMIT so the database can replay committed transactions after a reboot.",
+      "vi": "Tính chất thứ tư là Tính bền vững (Durability): một khi cơ sở dữ liệu đã báo giao dịch được COMMIT, các thay đổi đó là vĩnh viễn và sẽ sống sót qua sự cố mất điện hay sập phần cứng. Phần lớn hệ quản trị bảo đảm tính bền vững bằng nhật ký ghi trước (write-ahead log, viết tắt WAL), ghi tuần tự từng thay đổi xuống đĩa trước khi báo COMMIT để có thể phát lại các giao dịch đã chốt sau khi khởi động lại."
+    }
+  ],
+  "terms": [
+    { "term": "transaction", "vi": "giao dịch cơ sở dữ liệu (một khối thao tác đi cùng nhau)", "ipa": "/trænˈzækʃən/", "pos": "n" },
+    { "term": "Atomicity", "vi": "tính nguyên tử (thành công tất cả hoặc hủy sạch)", "ipa": "/ˌætəˈmɪsəti/", "pos": "n" },
+    { "term": "COMMIT", "vi": "lệnh xác nhận lưu vĩnh viễn giao dịch", "ipa": "/kəˈmɪt/", "pos": "n" },
+    { "term": "ROLLBACK", "vi": "lệnh hoàn tác toàn bộ thay đổi dở dang của giao dịch", "ipa": "/ˈroʊlbæk/", "pos": "n" },
+    { "term": "Consistency", "vi": "tính nhất quán (luôn giữ đúng mọi ràng buộc dữ liệu)", "ipa": "/kənˈsɪstənsi/", "pos": "n" },
+    { "term": "aborts", "vi": "hủy bỏ giữa chừng khi có lỗi", "ipa": "/əˈbɔːrts/", "pos": "v" },
+    { "term": "Isolation", "vi": "tính cô lập (các giao dịch đồng thời không làm nhiễu nhau)", "ipa": "/ˌaɪsəˈleɪʃən/", "pos": "n" },
+    { "term": "uncommitted", "vi": "chưa được xác nhận (chưa COMMIT)", "pos": "adj" },
+    { "term": "Durability", "vi": "tính bền vững (đã COMMIT thì không mất dù sập điện)", "ipa": "/ˌdʊrəˈbɪləti/", "pos": "n" },
+    { "term": "write-ahead log", "vi": "nhật ký ghi trước xuống đĩa (WAL) để phục hồi sau sự cố", "pos": "n" }
+  ],
+  "questions": [
+    {
+      "q": "A server loses power halfway through a bank transfer after debiting Alice but before crediting Bob. Which ACID property ensures Alice's debit is undone on recovery?",
+      "options": [
+        "Atomicity",
+        "Durability",
+        "Isolation",
+        "Indexing"
+      ],
+      "answer": 0,
+      "explainVi": "Tính nguyên tử (Atomicity) đảm bảo giao dịch chỉ có hai trạng thái: hoàn tất cả hai bước hoặc hoàn tác (ROLLBACK) sạch sẽ nếu đứt gánh giữa đường."
+    },
+    {
+      "q": "What does the Isolation property prevent when two transactions run concurrently?",
+      "options": [
+        "Data being lost after a power outage",
+        "One transaction reading another transaction's uncommitted, partial changes",
+        "A table from having a primary key",
+        "The write-ahead log from growing"
+      ],
+      "answer": 1,
+      "explainVi": "Tính cô lập (Isolation) ngăn các giao dịch chạy song song nhìn thấy hoặc can thiệp vào dữ liệu trung gian chưa COMMIT của nhau."
+    },
+    {
+      "q": "How does a write-ahead log (WAL) help guarantee Durability?",
+      "options": [
+        "It deletes old tables to free up disk space",
+        "It prevents two users from logging in at the same time",
+        "It records changes to disk before acknowledging COMMIT so committed data can be replayed after a crash"
+      ],
+      "answer": 2,
+      "explainVi": "WAL ghi tuần tự thay đổi xuống ổ đĩa trước khi báo COMMIT thành công, nhờ đó nếu máy sập ngay sau đó, hệ thống vẫn đọc lại WAL để khôi phục dữ liệu đã chốt."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "normal-distribution-and-clt",
+  "title": "The normal distribution and the Central Limit Theorem",
+  "titleVi": "Phân phối chuẩn và Định lý Giới hạn Trung tâm",
+  "subject": "prob-stat",
+  "level": "B2",
+  "emoji": "🔔",
+  "minutes": 3,
+  "order": 2,
+  "summaryVi": "Phân phối chuẩn có dạng hình chuông đối xứng đặc trưng bởi trung bình và độ lệch chuẩn. Bài này giải thích quy tắc 68–95–99,7, điểm chuẩn hóa z-score và lý do phân phối chuẩn xuất hiện khắp nơi nhờ Định lý Giới hạn Trung tâm (CLT).",
+  "paragraphs": [
+    {
+      "en": "The normal distribution, also called the Gaussian distribution, is the famous symmetric bell curve of statistics. Its exact shape is determined by just two parameters: the mean (mu), which sets the center peak, and the standard deviation (sigma), which controls the width. A small sigma makes the bell tall and narrow, while a large sigma makes it flat and wide.",
+      "vi": "Phân phối chuẩn (normal distribution), còn gọi là phân phối Gauss, là đường cong hình chuông đối xứng nổi tiếng của thống kê. Hình dạng chính xác của nó chỉ phụ thuộc vào hai tham số: giá trị trung bình (mean, ký hiệu mu) quyết định vị trí đỉnh giữa, và độ lệch chuẩn (sigma) điều khiển độ rộng. Sigma nhỏ làm chuông cao và hẹp, còn sigma lớn làm chuông dẹt và rộng."
+    },
+    {
+      "en": "For any normal distribution, the empirical rule gives a quick picture of spread: about 68 percent of values fall within one standard deviation of the mean, 95 percent within two, and 99.7 percent within three. Suppose exam scores follow a normal distribution with a mean of 70 and a standard deviation of 10. Then roughly 95 percent of students score between 50 and 90, and scores above 100 are extremely rare.",
+      "vi": "Với mọi phân phối chuẩn, quy tắc thực nghiệm (empirical rule) cho ta bức tranh nhanh về độ phân tán: khoảng 68% giá trị nằm trong phạm vi một độ lệch chuẩn quanh trung bình, 95% trong hai độ lệch chuẩn và 99,7% trong ba độ lệch chuẩn. Giả sử điểm thi có phân phối chuẩn với trung bình 70 và độ lệch chuẩn 10, khi đó khoảng 95% sinh viên đạt từ 50 đến 90 điểm, còn điểm trên 100 thì cực kỳ hiếm."
+    },
+    {
+      "en": "To compare values from different normal distributions, we convert any observation x into a z-score: z = (x - mu) / sigma. This standardization shifts the mean to 0 and scales the standard deviation to 1, producing the standard normal distribution. In our exam example, a score of 85 has z = (85 - 70) / 10 = 1.5, meaning it sits 1.5 standard deviations above average.",
+      "vi": "Để so sánh giá trị từ các phân phối chuẩn khác nhau, ta đổi mỗi quan sát x thành điểm z (z-score): z = (x - mu) / sigma. Phép chuẩn hóa (standardization) này đưa trung bình về 0 và độ lệch chuẩn về 1, tạo ra phân phối chuẩn tắc (standard normal distribution). Trong ví dụ điểm thi trên, điểm 85 có z = (85 - 70) / 10 = 1,5, nghĩa là cao hơn trung bình 1,5 độ lệch chuẩn."
+    },
+    {
+      "en": "Why does this bell curve appear so often in science and engineering? The answer is the Central Limit Theorem, or CLT. Take a random sample of n independent observations from almost any population with a finite mean mu and finite variance sigma^2 — even a skewed or flat distribution like rolling a die. As the sample size n grows (often n >= 30 is enough), the distribution of the sample mean becomes approximately normal.",
+      "vi": "Vì sao đường cong hình chuông này lại xuất hiện dày đặc trong khoa học và kỹ thuật? Câu trả lời là Định lý Giới hạn Trung tâm (Central Limit Theorem, viết tắt CLT). Hãy lấy một mẫu ngẫu nhiên (random sample) gồm n quan sát độc lập từ hầu như bất kỳ tổng thể nào có trung bình mu và phương sai sigma^2 hữu hạn — kể cả phân phối lệch hay phẳng như tung xúc xắc. Khi cỡ mẫu n đủ lớn (thường n >= 30 là đủ), phân phối của trung bình mẫu (sample mean) sẽ xấp xỉ phân phối chuẩn."
+    },
+    {
+      "en": "Even better, the sample mean stays centered at mu, while its standard deviation shrinks to sigma / sqrt(n), a quantity called the standard error. Averaging 100 measurements cuts the standard error by a factor of ten. That is why engineers repeat noisy measurements and why normal formulas work so reliably in statistical inference.",
+      "vi": "Tuyệt vời hơn nữa, trung bình mẫu vẫn có tâm tại mu, trong khi độ lệch chuẩn của nó thu nhỏ lại còn sigma / căn(n), đại lượng này gọi là sai số chuẩn (standard error). Lấy trung bình 100 lần đo sẽ giảm sai số chuẩn đi 10 lần. Đó là lý do kỹ sư luôn lặp lại các phép đo có nhiễu và các công thức phân phối chuẩn hoạt động tin cậy trong suy luận thống kê."
+    }
+  ],
+  "terms": [
+    { "term": "normal distribution", "vi": "phân phối chuẩn", "pos": "n" },
+    { "term": "bell curve", "vi": "đường cong hình chuông", "pos": "n" },
+    { "term": "mean", "vi": "giá trị trung bình", "ipa": "/miːn/", "pos": "n" },
+    { "term": "empirical rule", "vi": "quy tắc thực nghiệm (68–95–99,7%)", "ipa": "/ɪmˈpɪrɪkəl ruːl/", "pos": "n" },
+    { "term": "z-score", "vi": "điểm chuẩn hóa z", "pos": "n" },
+    { "term": "standardization", "vi": "phép chuẩn hóa (về trung bình 0, độ lệch chuẩn 1)", "ipa": "/ˌstændərdəˈzeɪʃən/", "pos": "n" },
+    { "term": "standard normal distribution", "vi": "phân phối chuẩn tắc N(0, 1)", "pos": "n" },
+    { "term": "Central Limit Theorem", "vi": "Định lý Giới hạn Trung tâm (CLT)", "pos": "n" },
+    { "term": "skewed", "vi": "bị lệch (không đối xứng)", "ipa": "/skjuːd/", "pos": "adj" },
+    { "term": "sample mean", "vi": "trung bình mẫu", "pos": "n" },
+    { "term": "standard error", "vi": "sai số chuẩn của trung bình mẫu", "pos": "n" },
+    { "term": "statistical inference", "vi": "suy luận thống kê", "ipa": "/stəˈtɪstɪkəl ˈɪnfərəns/", "pos": "n" }
+  ],
+  "questions": [
+    {
+      "q": "Exam scores are normal with mean 70 and standard deviation 10. What is the z-score of a student who scores 55?",
+      "options": [
+        "1.5",
+        "-1.5",
+        "-15",
+        "0.55"
+      ],
+      "answer": 1,
+      "explainVi": "Áp dụng z = (x - mu) / sigma = (55 - 70) / 10 = -1,5 (thấp hơn trung bình 1,5 độ lệch chuẩn)."
+    },
+    {
+      "q": "What does the Central Limit Theorem say about a non-normal population with finite variance?",
+      "options": [
+        "Every single observation becomes normal once you collect 30 points",
+        "The population variance drops to zero as n increases",
+        "The distribution of the sample mean approaches a normal distribution as n grows",
+        "The theorem only works if the population is already symmetric"
+      ],
+      "answer": 2,
+      "explainVi": "CLT khẳng định phân phối của trung bình mẫu (chứ không phải từng điểm dữ liệu riêng lẻ) sẽ tiệm cận phân phối chuẩn khi cỡ mẫu n đủ lớn, ngay cả khi tổng thể ban đầu bị lệch."
+    },
+    {
+      "q": "If you increase the sample size n from 25 to 100, how does the standard error sigma / sqrt(n) change?",
+      "options": [
+        "It is cut in half",
+        "It becomes four times smaller",
+        "It doubles"
+      ],
+      "answer": 0,
+      "explainVi": "Cỡ mẫu tăng gấp 4 lần (25 → 100) thì sqrt(n) tăng gấp 2 lần (5 → 10), nên sai số chuẩn sigma / sqrt(n) giảm đi một nửa."
+    }
+  ]
+}

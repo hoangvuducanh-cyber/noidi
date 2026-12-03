@@ -1,0 +1,79 @@
+{
+  "id": "hypothesis-testing-p-values",
+  "title": "Hypothesis testing and what p-values really mean",
+  "titleVi": "Kiểm định giả thuyết và ý nghĩa thật sự của p-value",
+  "subject": "prob-stat",
+  "level": "B2",
+  "emoji": "🧪",
+  "minutes": 3,
+  "order": 3,
+  "summaryVi": "Kiểm định giả thuyết giúp quyết định dữ liệu có đủ mạnh để bác bỏ giả thuyết mặc định hay không. Bài này giải thích giả thuyết không (H0), mức ý nghĩa alpha, cách hiểu đúng về p-value và hai loại sai lầm trong kiểm định.",
+  "paragraphs": [
+    {
+      "en": "Suppose you flip a coin 100 times and get 62 heads. A fair coin expects 50 heads, so 62 looks suspicious — yet random luck could still produce it. Hypothesis testing is a structured framework for deciding whether observed data is likely just chance or strong evidence of a real effect.",
+      "vi": "Giả sử bạn tung một đồng xu 100 lần và thu được 62 mặt ngửa. Đồng xu cân đối có kỳ vọng là 50 mặt ngửa, nên 62 nghe có vẻ đáng ngờ — nhưng sự may rủi ngẫu nhiên vẫn có thể tạo ra con số đó. Kiểm định giả thuyết (hypothesis testing) là khung phương pháp chặt chẽ để quyết định xem dữ liệu quan sát được chỉ do ngẫu nhiên hay là bằng chứng thuyết phục cho một tác động thật."
+    },
+    {
+      "en": "We start by stating two competing claims. The null hypothesis, written H0, represents the default assumption of no effect or no bias: here, the coin is fair (p = 0.5). The alternative hypothesis, H1, states what we want to test for: the coin is biased (p != 0.5). Just like a courtroom presuming innocence until proven guilty, we assume H0 is true and see whether the data contradicts it.",
+      "vi": "Ta bắt đầu bằng cách phát biểu hai mệnh đề đối lập. Giả thuyết không (null hypothesis), ký hiệu H0, biểu diễn giả định mặc định rằng không có tác động hay thiên lệch nào: ở đây đồng xu cân đối (p = 0,5). Giả thuyết đối (alternative hypothesis), H1, nêu điều ta muốn kiểm chứng: đồng xu bị lệch (p != 0,5). Giống như tòa án suy đoán vô tội cho đến khi có bằng chứng, ta tạm giả sử H0 đúng rồi xem dữ liệu có mâu thuẫn với nó không."
+    },
+    {
+      "en": "Next, we compute a p-value. The p-value is the probability of obtaining data at least as extreme as our result, assuming H0 is true. For 100 flips of a fair coin, the probability of seeing 62 or more heads, or 38 or fewer heads, is about 0.021. In other words, a truly fair coin produces a result this extreme only about 2.1 percent of the time.",
+      "vi": "Tiếp theo, ta tính giá trị p (p-value). P-value là xác suất thu được dữ liệu ít nhất cũng cực đoan bằng kết quả vừa quan sát, với điều kiện H0 là đúng. Khi tung đồng xu cân đối 100 lần, xác suất ra từ 62 mặt ngửa trở lên hoặc từ 38 mặt ngửa trở xuống là khoảng 0,021. Nói cách khác, một đồng xu thật sự cân đối chỉ tạo ra kết quả lệch cỡ này trong khoảng 2,1% trường hợp."
+    },
+    {
+      "en": "Before looking at the data, researchers choose a cutoff called the significance level, alpha, commonly set to 0.05. Because our p-value (0.021) is smaller than alpha (0.05), we reject H0 and call the result statistically significant. If the p-value were larger than 0.05, we would fail to reject H0 — we never say we proved H0 true, only that the evidence was not strong enough.",
+      "vi": "Trước khi xem dữ liệu, nhà nghiên cứu chọn một ngưỡng gọi là mức ý nghĩa (significance level) alpha, thường đặt là 0,05. Vì p-value (0,021) nhỏ hơn alpha (0,05), ta bác bỏ (reject) H0 và gọi kết quả có ý nghĩa thống kê (statistically significant). Nếu p-value lớn hơn 0,05, ta chỉ kết luận chưa đủ cơ sở bác bỏ H0 — không bao giờ nói đã chứng minh H0 đúng, mà chỉ là bằng chứng chưa đủ mạnh."
+    },
+    {
+      "en": "Students often misread p = 0.021 as a 2.1 percent chance that H0 is true. That is wrong: the p-value is calculated under the assumption that H0 is true, so it measures how surprising the data is, not the probability of the hypothesis. Finally, any decision can err: rejecting a true H0 is a Type I error (false positive), while failing to reject a false H0 is a Type II error (false negative).",
+      "vi": "Sinh viên rất hay hiểu nhầm p = 0,021 là \"có 2,1% khả năng H0 đúng\". Điều này sai: p-value được tính dưới giả định H0 đang đúng, nên nó đo độ bất ngờ của dữ liệu chứ không phải xác suất đúng của giả thuyết. Cuối cùng, mọi quyết định đều có thể sai sót: bác bỏ H0 khi H0 thật sự đúng là sai lầm loại I (Type I error, dương tính giả), còn không bác bỏ được H0 khi H0 sai là sai lầm loại II (Type II error, âm tính giả)."
+    }
+  ],
+  "terms": [
+    { "term": "hypothesis testing", "vi": "kiểm định giả thuyết", "ipa": "/haɪˈpɑːθəsɪs ˈtestɪŋ/", "pos": "n" },
+    { "term": "null hypothesis", "vi": "giả thuyết không (H0)", "pos": "n" },
+    { "term": "alternative hypothesis", "vi": "giả thuyết đối (H1)", "pos": "n" },
+    { "term": "biased", "vi": "bị lệch, không cân đối", "ipa": "/ˈbaɪəst/", "pos": "adj" },
+    { "term": "p-value", "vi": "giá trị p (xác suất dữ liệu cực đoan cỡ này nếu H0 đúng)", "pos": "n" },
+    { "term": "significance level", "vi": "mức ý nghĩa thống kê (alpha)", "ipa": "/sɪɡˈnɪfɪkəns ˈlevəl/", "pos": "n" },
+    { "term": "reject", "vi": "bác bỏ (giả thuyết)", "ipa": "/rɪˈdʒekt/", "pos": "v" },
+    { "term": "statistically significant", "vi": "có ý nghĩa thống kê", "pos": "adj" },
+    { "term": "Type I error", "vi": "sai lầm loại I (bác bỏ H0 đúng / dương tính giả)", "pos": "n" },
+    { "term": "Type II error", "vi": "sai lầm loại II (không bác bỏ H0 sai / âm tính giả)", "pos": "n" }
+  ],
+  "questions": [
+    {
+      "q": "What does a p-value of 0.021 actually mean?",
+      "options": [
+        "There is a 2.1% probability that the null hypothesis H0 is true",
+        "Assuming H0 is true, there is a 2.1% chance of seeing data at least this extreme",
+        "The alternative hypothesis H1 has a 97.9% chance of being false",
+        "The experiment had a 2.1% measurement error"
+      ],
+      "answer": 1,
+      "explainVi": "P-value luôn được tính với giả định H0 đúng: nó là xác suất quan sát được kết quả cực đoan bằng hoặc hơn thế do ngẫu nhiên, không phải xác suất H0 đúng."
+    },
+    {
+      "q": "A new medicine actually has no effect (H0 is true), yet a clinical trial rejects H0 and approves it. What error occurred?",
+      "options": [
+        "A Type I error (false positive)",
+        "A Type II error (false negative)",
+        "A standard error"
+      ],
+      "answer": 0,
+      "explainVi": "Bác bỏ H0 trong khi H0 thật sự đúng là sai lầm loại I (Type I error — báo động giả / dương tính giả)."
+    },
+    {
+      "q": "When a p-value is 0.18 with alpha = 0.05, what is the correct conclusion?",
+      "options": [
+        "Reject H0 because 0.18 is larger than 0.05",
+        "We have proved with certainty that H0 is true",
+        "Fail to reject H0 because the data does not provide strong enough evidence against it",
+        "Lower alpha to 0.01 to make the result significant"
+      ],
+      "answer": 2,
+      "explainVi": "Khi p-value > alpha (0,18 > 0,05), ta không bác bỏ H0 — tức là bằng chứng chưa đủ mạnh, chứ không phải đã chứng minh H0 chắc chắn đúng."
+    }
+  ]
+}

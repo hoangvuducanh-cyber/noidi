@@ -1,0 +1,82 @@
+{
+  "id": "instruction-pipelining",
+  "title": "How instruction pipelining speeds up a CPU",
+  "titleVi": "Kỹ thuật đường ống lệnh (pipelining) tăng tốc CPU thế nào?",
+  "subject": "comp-arch",
+  "level": "B2",
+  "emoji": "⚙️",
+  "minutes": 3,
+  "order": 2,
+  "summaryVi": "Thay vì làm xong hẳn một lệnh rồi mới nhận lệnh kế tiếp, CPU chia việc thành nhiều công đoạn để nhiều lệnh chạy gối đầu lên nhau. Bài này giải thích 5 công đoạn cơ bản, các xung đột (hazards) và cách xử lý bằng stall hay forwarding.",
+  "paragraphs": [
+    {
+      "en": "Executing one CPU instruction takes several distinct steps. In a classic five-stage processor, an instruction goes through fetch, decode, execute, memory access, and write-back. Without pipelining, the processor must wait until the first instruction finishes write-back before it fetches the next one. If each stage takes one nanosecond, one instruction takes five nanoseconds, and most hardware units sit idle during each cycle.",
+      "vi": "Thực thi một lệnh CPU gồm nhiều bước riêng biệt. Trong bộ xử lý 5 công đoạn (stage) kinh điển, một lệnh lần lượt đi qua nạp lệnh (fetch), giải mã (decode), thực thi (execute), truy cập bộ nhớ (memory access) và ghi ngược kết quả (write-back). Nếu không có kỹ thuật đường ống (pipelining), bộ xử lý phải đợi lệnh đầu tiên hoàn tất bước ghi ngược rồi mới nạp lệnh tiếp theo. Nếu mỗi công đoạn mất một nano giây, một lệnh cần năm nano giây và phần lớn mạch phần cứng bị bỏ không trong mỗi chu kỳ."
+    },
+    {
+      "en": "Instruction pipelining solves this problem the way a car factory does. As soon as instruction one moves from fetch to decode, the CPU fetches instruction two. When the pipeline is full, five instructions are in progress at the same time, each in a different stage. Notice that pipelining does not reduce the latency of a single instruction, which is still five nanoseconds. Instead, it increases throughput: one instruction finishes every nanosecond, up to five times faster.",
+      "vi": "Đường ống lệnh giải quyết vấn đề này giống như dây chuyền lắp ráp ô tô. Ngay khi lệnh một chuyển từ nạp sang giải mã, CPU lập tức nạp lệnh hai. Khi đường ống đã đầy, năm lệnh cùng được xử lý đồng thời, mỗi lệnh ở một công đoạn khác nhau. Lưu ý rằng pipelining không làm giảm độ trễ (latency) của từng lệnh riêng lẻ — nó vẫn mất năm nano giây. Thay vào đó, nó tăng thông lượng (throughput): cứ mỗi nano giây lại có một lệnh hoàn thành, nhanh gấp tới năm lần."
+    },
+    {
+      "en": "In practice, instructions rarely remain completely independent, which creates pipeline hazards. A data hazard happens when an instruction needs a value that a previous instruction has not written back yet. For example, if instruction one computes R1 = R2 + R3 and instruction two immediately computes R4 = R1 + 5, instruction two risks reading the old value of R1.",
+      "vi": "Trong thực tế, các lệnh hiếm khi hoàn toàn độc lập, và điều này sinh ra xung đột đường ống (hazards). Xung đột dữ liệu (data hazard) xảy ra khi một lệnh cần một giá trị mà lệnh trước đó chưa kịp ghi lại vào thanh ghi. Ví dụ, nếu lệnh một tính R1 = R2 + R3 và lệnh hai lập tức tính R4 = R1 + 5, lệnh hai có nguy cơ đọc nhầm giá trị cũ của R1."
+    },
+    {
+      "en": "Two other hazards also disturb the pipeline. A structural hazard occurs when two instructions need the same hardware unit in the same cycle, such as a single memory port. A control hazard happens at a branch instruction, because the CPU does not know which instruction comes next until it checks the branch condition.",
+      "vi": "Hai loại xung đột khác cũng làm gián đoạn đường ống. Xung đột cấu trúc (structural hazard) xảy ra khi hai lệnh cùng cần một đơn vị phần cứng trong cùng một chu kỳ, chẳng hạn chung một cổng bộ nhớ. Xung đột điều khiển (control hazard) xuất hiện tại lệnh rẽ nhánh (branch), vì CPU chưa biết lệnh kế tiếp là lệnh nào cho đến khi kiểm tra xong điều kiện rẽ nhánh."
+    },
+    {
+      "en": "The simplest fix for a hazard is a stall, also called a pipeline bubble, which pauses the later instruction for one or more cycles until the conflict clears. Because stalls waste cycles, modern CPUs use forwarding to send a computed result directly from the execute stage to the next instruction without waiting for write-back. For branches, CPUs rely on branch prediction to guess the next path and keep the pipeline busy.",
+      "vi": "Cách sửa đơn giản nhất cho xung đột là chèn độ trễ (stall), còn gọi là bong bóng đường ống, tạm dừng lệnh phía sau một hoặc vài chu kỳ cho tới khi hết xung đột. Vì stall làm lãng phí chu kỳ, CPU hiện đại dùng kỹ thuật chuyển tiếp (forwarding) để đưa kết quả vừa tính ở công đoạn thực thi thẳng sang lệnh kế tiếp mà không đợi ghi ngược. Với lệnh rẽ nhánh, CPU dựa vào dự đoán rẽ nhánh (branch prediction) để đoán hướng đi tiếp theo và giữ cho đường ống luôn bận rộn."
+    }
+  ],
+  "terms": [
+    { "term": "pipelining", "vi": "kỹ thuật đường ống lệnh (chạy gối đầu các công đoạn)", "ipa": "/ˈpaɪplaɪnɪŋ/", "pos": "n" },
+    { "term": "stage", "vi": "công đoạn trong đường ống xử lý", "ipa": "/steɪdʒ/", "pos": "n" },
+    { "term": "fetch", "vi": "nạp lệnh từ bộ nhớ", "ipa": "/fetʃ/", "pos": "n" },
+    { "term": "decode", "vi": "giải mã lệnh", "ipa": "/diːˈkoʊd/", "pos": "n" },
+    { "term": "latency", "vi": "độ trễ (thời gian hoàn tất một lệnh)", "ipa": "/ˈleɪtənsi/", "pos": "n" },
+    { "term": "throughput", "vi": "thông lượng (số lệnh hoàn thành mỗi đơn vị thời gian)", "ipa": "/ˈθruːpʊt/", "pos": "n" },
+    { "term": "hazards", "vi": "xung đột trong đường ống lệnh", "ipa": "/ˈhæzərdz/", "pos": "n" },
+    { "term": "data hazard", "vi": "xung đột dữ liệu (lệnh sau cần kết quả lệnh trước chưa ghi xong)", "pos": "n" },
+    { "term": "structural hazard", "vi": "xung đột cấu trúc (tranh chấp phần cứng)", "pos": "n" },
+    { "term": "control hazard", "vi": "xung đột điều khiển (do lệnh rẽ nhánh)", "pos": "n" },
+    { "term": "stall", "vi": "tạm dừng đường ống để chờ hết xung đột", "ipa": "/stɔːl/", "pos": "n" },
+    { "term": "forwarding", "vi": "chuyển tiếp trực tiếp kết quả giữa các công đoạn", "ipa": "/ˈfɔːrwərdɪŋ/", "pos": "n" },
+    { "term": "branch prediction", "vi": "dự đoán rẽ nhánh", "pos": "n" }
+  ],
+  "questions": [
+    {
+      "q": "In a 5-stage pipeline where each stage takes 1 ns, what does pipelining improve?",
+      "options": [
+        "It cuts a single instruction's latency from 5 ns to 1 ns",
+        "It raises throughput so one instruction can finish every 1 ns",
+        "It removes the need for a decode stage",
+        "It eliminates all memory accesses"
+      ],
+      "answer": 1,
+      "explainVi": "Đường ống không giảm độ trễ của một lệnh riêng lẻ (vẫn đi qua đủ 5 công đoạn = 5 ns), mà tăng thông lượng nhờ nhiều lệnh chạy song song ở các công đoạn khác nhau."
+    },
+    {
+      "q": "Why does forwarding reduce the number of stalls for data hazards?",
+      "options": [
+        "It skips the execute stage completely",
+        "It guesses the value before computing it",
+        "It routes the result straight from execute to the next instruction",
+        "It runs the two instructions on separate cores"
+      ],
+      "answer": 2,
+      "explainVi": "Forwarding truyền thẳng kết quả vừa tính ở công đoạn execute sang đầu vào lệnh kế tiếp mà không phải chờ đến bước write-back."
+    },
+    {
+      "q": "Which type of hazard is caused by a conditional branch instruction?",
+      "options": [
+        "Control hazard",
+        "Data hazard",
+        "Structural hazard"
+      ],
+      "answer": 0,
+      "explainVi": "Lệnh rẽ nhánh gây xung đột điều khiển (control hazard) vì CPU chưa biết phải nạp lệnh nào tiếp theo cho đến khi biết điều kiện đúng hay sai."
+    }
+  ]
+}

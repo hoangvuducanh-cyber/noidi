@@ -1,0 +1,79 @@
+{
+  "id": "tcp-vs-udp",
+  "title": "TCP vs. UDP: reliability or speed?",
+  "titleVi": "TCP và UDP: chọn độ tin cậy hay tốc độ?",
+  "subject": "network",
+  "level": "B1",
+  "emoji": "📦",
+  "minutes": 3,
+  "order": 3,
+  "summaryVi": "TCP và UDP là hai giao thức chính của tầng giao vận với hai triết lý đối lập: TCP đảm bảo mọi byte đến đủ và đúng thứ tự, còn UDP bỏ qua bắt tay và gửi lại để đạt độ trễ thấp nhất cho gọi thoại, video trực tiếp và game.",
+  "paragraphs": [
+    {
+      "en": "When an application sends data across the Internet, it usually picks one of two transport-layer protocols: TCP or UDP. Both run on top of IP and use port numbers to reach the right program, yet they make opposite design choices. Choosing between them comes down to one trade-off: perfect reliability versus minimum delay.",
+      "vi": "Khi một ứng dụng gửi dữ liệu qua Internet, nó thường chọn một trong hai giao thức tầng giao vận: TCP hoặc UDP. Cả hai đều chạy trên nền IP và dùng số cổng để đưa dữ liệu tới đúng chương trình, nhưng lại có triết lý thiết kế trái ngược nhau. Lựa chọn giữa chúng quy về một sự đánh đổi (trade-off): độ tin cậy tuyệt đối hay độ trễ thấp nhất."
+    },
+    {
+      "en": "TCP, the Transmission Control Protocol, is connection-oriented. Before sending data, sender and receiver establish a session with a three-way handshake. TCP breaks data into numbered segments and expects an acknowledgment (ACK) for what arrives. If a packet is lost in the network, TCP detects the missing ACK and triggers a retransmission. It also reassembles segments in their exact original order.",
+      "vi": "TCP (Giao thức Điều khiển Truyền vận) là giao thức hướng kết nối (connection-oriented). Trước khi gửi dữ liệu, bên gửi và bên nhận thiết lập phiên làm việc bằng bắt tay ba bước. TCP chia dữ liệu thành các phân đoạn (segments) có đánh số thứ tự và chờ tín hiệu xác nhận (acknowledgment, viết tắt ACK) cho phần đã tới nơi. Nếu gói tin bị mất trên mạng, TCP phát hiện thiếu ACK và thực hiện gửi lại (retransmission), đồng thời ghép các phân đoạn theo đúng thứ tự ban đầu."
+    },
+    {
+      "en": "TCP adds two more safeguards: flow control prevents a fast sender from flooding a slow receiver's buffer, and congestion control slows sending down when the network itself gets crowded. These features make TCP ideal for web pages, file downloads, emails, and database queries — anywhere a single missing or scrambled byte would corrupt the result.",
+      "vi": "TCP bổ sung thêm hai cơ chế bảo vệ: điều khiển luồng (flow control) ngăn bên gửi quá nhanh làm tràn bộ đệm của bên nhận chậm, và điều khiển tắc nghẽn (congestion control) tự giảm tốc độ gửi khi chính mạng bị quá tải. Những tính năng này khiến TCP lý tưởng cho trang web, tải tệp, email và truy vấn cơ sở dữ liệu — những nơi chỉ cần thiếu hay xáo trộn một byte là hỏng dữ liệu."
+    },
+    {
+      "en": "UDP, the User Datagram Protocol, takes the minimalist path. It is connectionless: there is no handshake, no acknowledgments, no retransmissions, and no ordering guarantee. A UDP header is only 8 bytes long, compared to at least 20 bytes for TCP. The sender simply fires independent messages called datagrams into the network as fast as possible.",
+      "vi": "UDP (Giao thức Gói dữ liệu Người dùng) đi theo hướng tối giản. Nó là giao thức không kết nối (connectionless): không bắt tay, không xác nhận, không gửi lại và không đảm bảo thứ tự. Phần đầu của UDP chỉ dài 8 byte, so với tối thiểu 20 byte của TCP. Bên gửi chỉ việc bắn thẳng các thông điệp độc lập gọi là datagram vào mạng nhanh nhất có thể."
+    },
+    {
+      "en": "Why would anyone choose an unreliable protocol? Think of a live voice call or a fast-paced online game. If one audio packet goes missing, waiting 200 milliseconds for TCP to retransmit it would freeze the conversation — and by the time the old sound arrived, it would already be useless. With UDP, the app simply skips the tiny glitch and plays the newest audio right on time.",
+      "vi": "Vì sao lại có người chọn một giao thức không đảm bảo tin cậy? Hãy nghĩ tới cuộc gọi thoại trực tiếp hay game online tốc độ cao. Nếu một gói âm thanh bị rơi, chờ 200 mili giây để TCP gửi lại sẽ làm đứng tiếng cả cuộc trò chuyện — và khi âm thanh cũ tới nơi thì nó đã lỗi thời vô ích. Với UDP, ứng dụng chỉ cần bỏ qua vết khựng siêu nhỏ đó và phát ngay âm thanh mới nhất đúng lúc."
+    }
+  ],
+  "terms": [
+    { "term": "trade-off", "vi": "sự đánh đổi (được mặt này mất mặt kia)", "ipa": "/ˈtreɪd ɔːf/", "pos": "n" },
+    { "term": "connection-oriented", "vi": "hướng kết nối (cần bắt tay thiết lập phiên trước khi gửi)", "pos": "adj" },
+    { "term": "segments", "vi": "các phân đoạn dữ liệu của TCP", "ipa": "/ˈseɡmənts/", "pos": "n" },
+    { "term": "acknowledgment", "vi": "tín hiệu xác nhận đã nhận dữ liệu (ACK)", "ipa": "/əkˈnɑːlɪdʒmənt/", "pos": "n" },
+    { "term": "retransmission", "vi": "sự gửi lại gói tin bị mất", "ipa": "/ˌriːtrænzˈmɪʃən/", "pos": "n" },
+    { "term": "flow control", "vi": "điều khiển luồng (tránh làm tràn bộ đệm bên nhận)", "pos": "n" },
+    { "term": "congestion control", "vi": "điều khiển tắc nghẽn mạng", "ipa": "/kənˈdʒestʃən kənˈtroʊl/", "pos": "n" },
+    { "term": "connectionless", "vi": "không kết nối (gửi thẳng không cần bắt tay)", "pos": "adj" },
+    { "term": "datagrams", "vi": "các gói dữ liệu độc lập của UDP", "ipa": "/ˈdeɪtəɡræmz/", "pos": "n" },
+    { "term": "glitch", "vi": "lỗi khựng nhỏ thoáng qua", "ipa": "/ɡlɪtʃ/", "pos": "n" }
+  ],
+  "questions": [
+    {
+      "q": "Why do live voice calls and real-time online games usually prefer UDP over TCP?",
+      "options": [
+        "UDP guarantees that zero packets are ever lost",
+        "Waiting for TCP retransmissions adds delay that makes live audio or movement stale",
+        "UDP has a larger header that carries more sound",
+        "TCP cannot run over Wi-Fi networks"
+      ],
+      "answer": 1,
+      "explainVi": "Với dữ liệu thời gian thực, chờ TCP gửi lại gói tin cũ bị mất gây trễ và giật; bỏ qua gói lỗi thời rồi nhận ngay gói mới bằng UDP mang lại trải nghiệm mượt hơn."
+    },
+    {
+      "q": "Which mechanism in TCP stops a fast sender from overflowing a slow receiver's buffer?",
+      "options": [
+        "Flow control",
+        "Three-way handshake",
+        "UDP datagrams",
+        "Port numbering"
+      ],
+      "answer": 0,
+      "explainVi": "Điều khiển luồng (flow control) giới hạn lượng dữ liệu bên gửi đẩy ra theo sức chứa bộ đệm còn trống của bên nhận."
+    },
+    {
+      "q": "For downloading a 500 MB software installer, why is TCP the right choice?",
+      "options": [
+        "Because TCP skips the handshake step",
+        "Because an installer cannot tolerate missing or out-of-order bytes, and TCP guarantees intact, ordered delivery",
+        "Because UDP cannot send files larger than 8 bytes"
+      ],
+      "answer": 1,
+      "explainVi": "Tệp cài đặt phần mềm chỉ cần hỏng hoặc thiếu một byte là không chạy được; TCP đảm bảo mọi byte đến đầy đủ và đúng thứ tự nhờ ACK và gửi lại."
+    }
+  ]
+}

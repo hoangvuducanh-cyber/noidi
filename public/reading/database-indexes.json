@@ -1,0 +1,79 @@
+{
+  "id": "database-indexes",
+  "title": "How database indexes speed up queries",
+  "titleVi": "Chỉ mục cơ sở dữ liệu (index) tăng tốc truy vấn thế nào?",
+  "subject": "database",
+  "level": "B2",
+  "emoji": "🔍",
+  "minutes": 3,
+  "order": 2,
+  "summaryVi": "Không có chỉ mục, cơ sở dữ liệu phải quét toàn bộ hàng triệu dòng trên đĩa. Bài này giải thích cách cấu trúc cây B-tree rút gọn tìm kiếm xuống O(log n), hỗ trợ truy vấn khoảng và sự đánh đổi khi ghi dữ liệu.",
+  "paragraphs": [
+    {
+      "en": "Imagine searching a 1,000-page textbook for the topic \"B-tree\" by reading every page from page 1 onward. That is what a database does when you query an unindexed column: a full table scan. On a table with 10 million rows stored on disk, reading every row in O(n) time can take several seconds and saturate disk bandwidth.",
+      "vi": "Hãy tưởng tượng bạn tìm mục \"B-tree\" trong cuốn giáo trình dày 1.000 trang bằng cách đọc từng trang từ trang 1. Đó chính là điều cơ sở dữ liệu làm khi bạn truy vấn một cột chưa đánh chỉ mục: quét toàn bảng (full table scan). Trên bảng 10 triệu hàng lưu trên ổ đĩa, đọc hết từng hàng với thời gian O(n) có thể mất vài giây và làm nghẽn băng thông ổ đĩa."
+    },
+    {
+      "en": "A database index works just like the alphabetical index at the back of a textbook. It is a separate data structure that stores a sorted copy of one or more columns along with pointers to the full rows on disk. Instead of scanning millions of records, the database looks up the target key in the index and jumps directly to the matching row in a few milliseconds.",
+      "vi": "Chỉ mục cơ sở dữ liệu (index) hoạt động hệt như bảng tra cứu theo chữ cái ở cuối sách. Nó là một cấu trúc dữ liệu riêng lưu bản sao đã sắp xếp của một hoặc nhiều cột kèm theo con trỏ dẫn tới hàng dữ liệu đầy đủ trên đĩa. Thay vì quét hàng triệu bản ghi, hệ quản trị tra khóa cần tìm trong chỉ mục rồi nhảy thẳng tới hàng khớp chỉ trong vài mili giây."
+    },
+    {
+      "en": "Most relational databases implement indexes using a B-tree (specifically a B+ tree), a self-balancing search tree designed for disk storage. Unlike a binary search tree where each node has only two children, a B-tree node fits one disk page and holds hundreds of sorted keys. With a branching factor of 500, a tree only three levels deep can index up to 125 million rows, so any lookup takes just three or four disk reads — O(log n) with a tiny constant.",
+      "vi": "Hầu hết cơ sở dữ liệu quan hệ cài đặt chỉ mục bằng cây B-tree (cụ thể là cây B+ tree), một cây tìm kiếm tự cân bằng được thiết kế riêng cho lưu trữ đĩa. Khác với cây tìm kiếm nhị phân mà mỗi nút chỉ có hai con, một nút B-tree khớp với một trang đĩa và chứa hàng trăm khóa đã sắp xếp. Với hệ số phân nhánh (branching factor) là 500, một cây chỉ cao ba tầng đã lập chỉ mục được tới 125 triệu hàng, nên mọi tra cứu chỉ tốn ba hoặc bốn lần đọc đĩa — O(log n) với hằng số cực nhỏ."
+    },
+    {
+      "en": "Because B-tree keys are stored in sorted order and leaf nodes link to their neighbors, a B-tree index speeds up more than exact matches like WHERE student_id = 42. It also accelerates range queries such as WHERE gpa BETWEEN 3.5 AND 4.0 and eliminates expensive sorting steps for ORDER BY queries.",
+      "vi": "Vì các khóa trong B-tree được lưu theo thứ tự sắp xếp và các nút lá (leaf nodes) liên kết với nhau, chỉ mục B-tree tăng tốc không chỉ phép so khớp chính xác như WHERE student_id = 42. Nó còn tăng tốc truy vấn khoảng (range queries) như WHERE gpa BETWEEN 3.5 AND 4.0 và loại bỏ bước sắp xếp tốn kém cho các câu lệnh ORDER BY."
+    },
+    {
+      "en": "If indexes are so fast, why not index every column? Every index comes with a write penalty and storage cost. Whenever you INSERT, UPDATE, or DELETE a row, the database must update not only the table itself but also every affected index to keep it balanced and accurate. Good database design adds indexes carefully to columns that appear frequently in WHERE, JOIN, and ORDER BY clauses.",
+      "vi": "Nếu chỉ mục nhanh vậy, sao không đánh chỉ mục cho mọi cột? Mỗi chỉ mục đều đi kèm chi phí ghi (write penalty) và tốn thêm dung lượng lưu trữ. Mỗi khi bạn INSERT, UPDATE hay DELETE một hàng, cơ sở dữ liệu không chỉ sửa bảng chính mà còn phải cập nhật mọi chỉ mục liên quan để giữ cây luôn cân bằng và chính xác. Thiết kế cơ sở dữ liệu tốt chỉ thêm chỉ mục chọn lọc cho các cột hay xuất hiện trong WHERE, JOIN và ORDER BY."
+    }
+  ],
+  "terms": [
+    { "term": "full table scan", "vi": "quét toàn bộ bảng (đọc từng hàng từ đầu tới cuối)", "pos": "n" },
+    { "term": "index", "vi": "chỉ mục cơ sở dữ liệu", "ipa": "/ˈɪndeks/", "pos": "n" },
+    { "term": "B-tree", "vi": "cây B (cây tìm kiếm cân bằng nhiều nhánh tối ưu cho ổ đĩa)", "pos": "n" },
+    { "term": "self-balancing", "vi": "tự cân bằng (giữ chiều cao cây luôn thấp)", "pos": "adj" },
+    { "term": "disk page", "vi": "trang đĩa (đơn vị đọc/ghi cố định của ổ đĩa)", "pos": "n" },
+    { "term": "branching factor", "vi": "hệ số phân nhánh (số nhánh con tối đa của mỗi nút)", "pos": "n" },
+    { "term": "leaf nodes", "vi": "các nút lá (tầng dưới cùng của cây)", "pos": "n" },
+    { "term": "range queries", "vi": "truy vấn theo khoảng giá trị (BETWEEN, >, <)", "pos": "n" },
+    { "term": "write penalty", "vi": "chi phí chậm thêm khi ghi (INSERT/UPDATE/DELETE)", "pos": "n" },
+    { "term": "clauses", "vi": "các mệnh đề trong câu lệnh SQL (WHERE, JOIN, ORDER BY)", "ipa": "/ˈklɔːzɪz/", "pos": "n" }
+  ],
+  "questions": [
+    {
+      "q": "Why does a B-tree index need far fewer disk reads than a binary search tree on 10 million rows?",
+      "options": [
+        "Each B-tree node holds hundreds of keys (high branching factor), keeping the tree only 3–4 levels deep",
+        "B-trees store the entire table inside one CPU register",
+        "B-trees skip sorting keys completely",
+        "Binary search trees cannot store integer keys"
+      ],
+      "answer": 0,
+      "explainVi": "Mỗi nút B-tree khớp với một trang đĩa và chứa hàng trăm khóa nên cây rất nông (chỉ 3–4 tầng cho hàng trăm triệu hàng), giảm tối đa số lần đọc đĩa."
+    },
+    {
+      "q": "What is the main downside of adding indexes to every column in a table?",
+      "options": [
+        "SELECT queries can no longer use WHERE clauses",
+        "Every INSERT, UPDATE, and DELETE becomes slower and extra disk space is consumed",
+        "The database loses referential integrity",
+        "Range queries stop returning sorted results"
+      ],
+      "answer": 1,
+      "explainVi": "Mỗi lần thêm, sửa, xóa dữ liệu, hệ quản trị phải cập nhật lại tất cả các chỉ mục liên quan (write penalty) và mỗi chỉ mục đều tốn thêm bộ nhớ/đĩa."
+    },
+    {
+      "q": "Why is a B-tree index particularly effective for a query like WHERE gpa BETWEEN 3.5 AND 4.0?",
+      "options": [
+        "Because B-tree keys are sorted and leaf nodes are linked, allowing fast sequential range scans",
+        "Because B-trees hash every GPA into a random bucket",
+        "Because B-trees automatically delete rows outside the range"
+      ],
+      "answer": 0,
+      "explainVi": "Do các khóa trong B-tree (B+ tree) được sắp xếp tăng dần và các nút lá nối liền nhau, cơ sở dữ liệu chỉ cần tìm điểm đầu 3.5 rồi duyệt tuần tự tới 4.0."
+    }
+  ]
+}

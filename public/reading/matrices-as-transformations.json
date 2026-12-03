@@ -1,0 +1,78 @@
+{
+  "id": "matrices-as-transformations",
+  "title": "Matrices as linear transformations of space",
+  "titleVi": "Hiểu ma trận như phép biến đổi tuyến tính không gian",
+  "subject": "linear-algebra",
+  "level": "B2",
+  "emoji": "🔄",
+  "minutes": 3,
+  "order": 2,
+  "summaryVi": "Thay vì xem ma trận chỉ là bảng số khô khan, hãy xem nó là phép biến đổi hình học (xoay, giãn, trượt) tác động lên toàn bộ không gian. Bài này giải thích vai trò vector cơ sở, tích ma trận là ghép phép biến đổi và ý nghĩa diện tích của định thức.",
+  "paragraphs": [
+    {
+      "en": "Most students first learn matrices as static grids of numbers. A far deeper view is to think of a matrix as a function — specifically, a linear transformation that moves every vector in space to a new position. Linear transformations obey two strict geometric rules: the origin stays fixed, and grid lines remain straight, parallel, and evenly spaced. Rotations, reflections, scaling, and shears are all linear transformations.",
+      "vi": "Hầu hết sinh viên ban đầu học ma trận như những bảng số tĩnh. Một góc nhìn sâu sắc hơn nhiều là coi ma trận như một hàm số — cụ thể là phép biến đổi tuyến tính (linear transformation) dịch chuyển mọi vector trong không gian tới vị trí mới. Phép biến đổi tuyến tính tuân theo hai quy tắc hình học chặt chẽ: gốc tọa độ (origin) đứng yên, và các đường lưới vẫn thẳng, song song và cách đều nhau. Phép xoay, đối xứng, co giãn và kéo trượt (shears) đều là phép biến đổi tuyến tính."
+    },
+    {
+      "en": "Remarkably, you only need to track where two vectors land to describe any 2D linear transformation: the standard basis vectors i = [1, 0] and j = [0, 1]. Because every vector [x, y] equals x*i + y*j, its new position is simply x*(new i) + y*(new j). Those two landing vectors are literally the two columns of the 2-by-2 matrix.",
+      "vi": "Đáng kinh ngạc là bạn chỉ cần theo dõi đích đến của hai vector để mô tả trọn vẹn mọi phép biến đổi tuyến tính 2D: hai vector cơ sở chuẩn (basis vectors) i = [1, 0] và j = [0, 1]. Vì mọi vector [x, y] đều bằng x*i + y*j, vị trí mới của nó đơn giản là x*(i mới) + y*(j mới). Hai vector đích đó chính xác là hai cột của ma trận 2x2."
+    },
+    {
+      "en": "Let us test this idea. A 90-degree counterclockwise rotation moves i = [1, 0] to [0, 1] and j = [0, 1] to [-1, 0]. Putting those two vectors side by side as columns gives the rotation matrix [[0, -1], [1, 0]]. Similarly, stretching horizontally by 2 and vertically by 3 sends i to [2, 0] and j to [0, 3], forming the scaling matrix [[2, 0], [0, 3]].",
+      "vi": "Hãy kiểm chứng ý tưởng này. Phép xoay ngược chiều kim đồng hồ 90 độ đưa i = [1, 0] thành [0, 1] và đưa j = [0, 1] thành [-1, 0]. Đặt hai vector đó cạnh nhau làm hai cột, ta có ngay ma trận xoay [[0, -1], [1, 0]]. Tương tự, kéo giãn theo chiều ngang gấp 2 và chiều dọc gấp 3 đưa i thành [2, 0] và j thành [0, 3], tạo ra ma trận co giãn [[2, 0], [0, 3]]."
+    },
+    {
+      "en": "This geometric view immediately explains matrix multiplication: multiplying two matrices A and B represents composition — applying transformation B first, then applying A to the result, written A(Bx) = (AB)x. It also explains why matrix multiplication is not commutative: rotating a shape and then stretching it horizontally gives a different picture from stretching first and rotating afterward, so AB usually differs from BA.",
+      "vi": "Góc nhìn hình học này lập tức giải thích phép nhân ma trận: nhân hai ma trận A và B biểu diễn phép hợp (composition) — áp dụng phép biến đổi B trước rồi áp dụng A lên kết quả, viết là A(Bx) = (AB)x. Nó cũng lý giải vì sao phép nhân ma trận không có tính giao hoán (commutative): xoay một hình rồi mới kéo ngang cho kết quả khác hẳn với kéo ngang trước rồi mới xoay, nên nói chung AB khác BA."
+    },
+    {
+      "en": "Finally, the determinant of a square matrix, det(A), measures the factor by which the transformation scales area in 2D (or volume in 3D). Our scaling matrix [[2, 0], [0, 3]] has determinant 2 * 3 = 6, meaning every unit square stretches to area 6. If det(A) = 0, the matrix squishes all of 2D space onto a single line or point — destroying information so no inverse matrix exists to undo the transformation.",
+      "vi": "Cuối cùng, định thức (determinant) của ma trận vuông, det(A), đo hệ số co giãn diện tích trong 2D (hoặc thể tích trong 3D) của phép biến đổi. Ma trận co giãn [[2, 0], [0, 3]] có định thức 2 * 3 = 6, nghĩa là mỗi hình vuông đơn vị bị kéo giãn thành diện tích 6. Nếu det(A) = 0, ma trận ép bẹp toàn bộ mặt phẳng 2D xuống một đường thẳng hoặc một điểm — làm mất thông tin nên không tồn tại ma trận nghịch đảo (inverse matrix) để đảo ngược phép biến đổi."
+    }
+  ],
+  "terms": [
+    { "term": "linear transformation", "vi": "phép biến đổi tuyến tính", "pos": "n" },
+    { "term": "origin", "vi": "gốc tọa độ (0, 0)", "ipa": "/ˈɔːrɪdʒɪn/", "pos": "n" },
+    { "term": "shears", "vi": "các phép kéo trượt không gian", "ipa": "/ʃɪrz/", "pos": "n" },
+    { "term": "basis vectors", "vi": "các vector cơ sở (i, j)", "ipa": "/ˈbeɪsɪs ˈvektərz/", "pos": "n" },
+    { "term": "counterclockwise", "vi": "ngược chiều kim đồng hồ", "ipa": "/ˌkaʊntərˈklɑːkwaɪz/", "pos": "adj" },
+    { "term": "composition", "vi": "phép hợp (thực hiện liên tiếp hai biến đổi)", "ipa": "/ˌkɑːmpəˈzɪʃən/", "pos": "n" },
+    { "term": "commutative", "vi": "có tính giao hoán (AB = BA)", "ipa": "/kəˈmjuːtətɪv/", "pos": "adj" },
+    { "term": "determinant", "vi": "định thức của ma trận vuông (hệ số co giãn diện tích/thể tích)", "ipa": "/dɪˈtɜːrmɪnənt/", "pos": "n" },
+    { "term": "inverse matrix", "vi": "ma trận nghịch đảo (A^-1, hoàn tác phép biến đổi A)", "pos": "n" }
+  ],
+  "questions": [
+    {
+      "q": "In the geometric view of a 2-by-2 matrix, what do its two columns represent?",
+      "options": [
+        "The coordinates where the standard basis vectors i and j land after the transformation",
+        "Two random points on the transformed grid",
+        "The determinant and inverse of the matrix",
+        "The origin before and after rotation"
+      ],
+      "answer": 0,
+      "explainVi": "Cột thứ nhất là ảnh của vector cơ sở i = [1, 0], cột thứ hai là ảnh của j = [0, 1] sau phép biến đổi tuyến tính."
+    },
+    {
+      "q": "What does it mean geometrically when a 2-by-2 matrix has determinant det(A) = 0?",
+      "options": [
+        "The transformation rotates space by 90 degrees",
+        "The transformation squishes 2D space onto a line or a point, so it cannot be inverted",
+        "Every area doubles in size",
+        "The matrix commutes with all other matrices"
+      ],
+      "answer": 1,
+      "explainVi": "Định thức là hệ số co giãn diện tích; det(A) = 0 nghĩa là diện tích bị ép về 0 (mặt phẳng bị bóp thành đường thẳng hoặc điểm), làm mất thông tin và không thể có ma trận nghịch đảo."
+    },
+    {
+      "q": "Why does the matrix product AB usually not equal BA?",
+      "options": [
+        "Because matrices cannot be multiplied twice",
+        "Because basis vectors change size randomly",
+        "Because applying transformation B then A generally yields a different result than applying A then B"
+      ],
+      "answer": 2,
+      "explainVi": "Nhân ma trận tương ứng với việc ghép nối tiếp hai phép biến đổi; thứ tự thực hiện (ví dụ xoay rồi kéo ngang so với kéo ngang rồi xoay) cho kết quả hình học khác nhau."
+    }
+  ]
+}

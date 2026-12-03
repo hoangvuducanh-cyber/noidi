@@ -1,0 +1,79 @@
+{
+  "id": "linear-programming-basics",
+  "title": "Linear programming: optimizing under constraints",
+  "titleVi": "Quy hoạch tuyến tính: tối ưu hóa dưới các ràng buộc",
+  "subject": "math-model",
+  "level": "B2",
+  "emoji": "📊",
+  "minutes": 3,
+  "order": 3,
+  "summaryVi": "Quy hoạch tuyến tính tìm giá trị lớn nhất hoặc nhỏ nhất của một hàm mục tiêu tuyến tính dưới các bất đẳng thức ràng buộc. Bài này dùng ví dụ tiệm bánh để minh họa miền chấp nhận được và định lý điểm cực biên.",
+  "paragraphs": [
+    {
+      "en": "Many engineering and business problems ask the same question: how can we get the best result with limited resources? Linear programming is a mathematical method for finding the maximum or minimum of a linear function when the choices must satisfy linear inequalities. Airlines use it to schedule crews, factories use it to plan production, and networks use it to route traffic.",
+      "vi": "Nhiều bài toán kỹ thuật và kinh doanh cùng đặt một câu hỏi: làm sao đạt kết quả tốt nhất khi tài nguyên có hạn? Quy hoạch tuyến tính (linear programming) là phương pháp toán học để tìm giá trị lớn nhất hoặc nhỏ nhất của một hàm tuyến tính khi các lựa chọn phải thỏa mãn các bất đẳng thức tuyến tính. Hãng hàng không dùng nó để xếp lịch phi hành đoàn, nhà máy dùng để lập kế hoạch sản xuất, và hệ thống mạng dùng để định tuyến lưu lượng."
+    },
+    {
+      "en": "Suppose a small bakery makes x cakes and y pies each day. Every cake earns 10 dollars in profit and every pie earns 8 dollars. Here x and y are the decision variables. The bakery wants to maximize total profit, Z = 10x + 8y, which is called the objective function. Both the variables and the goal are linear because no variable is squared or multiplied by another.",
+      "vi": "Giả sử một tiệm bánh nhỏ làm x chiếc bánh kem và y chiếc bánh nướng mỗi ngày. Mỗi bánh kem lãi 10 đô la và mỗi bánh nướng lãi 8 đô la. Ở đây x và y là các biến quyết định (decision variables). Tiệm muốn tối đa hóa tổng lợi nhuận Z = 10x + 8y, gọi là hàm mục tiêu (objective function). Cả biến và mục tiêu đều tuyến tính vì không có biến nào bị bình phương hay nhân với biến khác."
+    },
+    {
+      "en": "Real production faces limits called constraints. Suppose the oven has 20 hours available: a cake needs 2 hours and a pie needs 1 hour, giving 2x + y <= 20. Flour supply adds a second constraint, x + 2y <= 22. Finally, the bakery cannot make negative items, so x >= 0 and y >= 0.",
+      "vi": "Sản xuất thực tế luôn gặp các giới hạn gọi là ràng buộc (constraints). Giả sử lò nướng có tối đa 20 giờ hoạt động: một bánh kem cần 2 giờ và một bánh nướng cần 1 giờ, ta có 2x + y <= 20. Lượng bột có sẵn tạo thêm ràng buộc thứ hai là x + 2y <= 22. Cuối cùng, tiệm không thể làm số bánh âm, nên x >= 0 và y >= 0."
+    },
+    {
+      "en": "When we draw these inequalities on a 2D graph, the set of all points (x, y) that satisfy every constraint forms a shaded polygon called the feasible region. Every point inside or on the border of this region is a valid daily plan. Points outside break at least one rule, such as exceeding the oven limit.",
+      "vi": "Khi vẽ các bất đẳng thức này lên mặt phẳng 2D, tập hợp mọi điểm (x, y) thỏa mãn tất cả ràng buộc tạo thành một đa giác tô bóng gọi là miền chấp nhận được (feasible region). Mọi điểm nằm bên trong hoặc trên biên của miền này đều là phương án hợp lệ. Các điểm nằm ngoài đều vi phạm ít nhất một quy định, chẳng hạn vượt quá giờ lò nướng."
+    },
+    {
+      "en": "A key theorem of linear programming makes solving this remarkably fast: if an optimal solution exists, at least one occurs at a vertex, or corner point, of the feasible region. Our bakery's polygon has four vertices: (0, 0) gives 0 dollars, (10, 0) gives 100, (0, 11) gives 88, and (6, 8) gives 124 dollars. Thus 6 cakes and 8 pies is optimal. For problems with thousands of variables, algorithms like the simplex method move efficiently from vertex to vertex until no better corner exists.",
+      "vi": "Một định lý quan trọng của quy hoạch tuyến tính giúp giải bài toán này cực kỳ nhanh: nếu tồn tại nghiệm tối ưu (optimal solution), ít nhất một nghiệm sẽ nằm tại một đỉnh (vertex) của miền chấp nhận được. Đa giác của tiệm bánh có bốn đỉnh: (0, 0) cho 0 đô la, (10, 0) cho 100, (0, 11) cho 88 và (6, 8) cho 124 đô la. Vậy 6 bánh kem và 8 bánh nướng là tối ưu. Với bài toán hàng nghìn biến, thuật toán như phương pháp đơn hình (simplex method) nhảy hiệu quả từ đỉnh này sang đỉnh khác cho đến khi không còn đỉnh nào tốt hơn."
+    }
+  ],
+  "terms": [
+    { "term": "linear programming", "vi": "quy hoạch tuyến tính", "pos": "n" },
+    { "term": "inequalities", "vi": "các bất đẳng thức", "ipa": "/ˌɪnɪˈkwɑːlətiz/", "pos": "n" },
+    { "term": "decision variables", "vi": "biến quyết định", "pos": "n" },
+    { "term": "maximize", "vi": "tối đa hóa", "ipa": "/ˈmæksɪmaɪz/", "pos": "v" },
+    { "term": "objective function", "vi": "hàm mục tiêu", "pos": "n" },
+    { "term": "constraints", "vi": "các ràng buộc", "ipa": "/kənˈstreɪnts/", "pos": "n" },
+    { "term": "feasible region", "vi": "miền chấp nhận được (miền nghiệm khả thi)", "ipa": "/ˈfiːzəbəl ˈriːdʒən/", "pos": "n" },
+    { "term": "optimal solution", "vi": "nghiệm tối ưu", "ipa": "/ˈɑːptɪməl səˈluːʃən/", "pos": "n" },
+    { "term": "vertex", "vi": "đỉnh (điểm cực biên của đa giác)", "ipa": "/ˈvɜːrteks/", "pos": "n" },
+    { "term": "simplex method", "vi": "phương pháp đơn hình", "pos": "n" }
+  ],
+  "questions": [
+    {
+      "q": "In a linear programming problem, what is the feasible region?",
+      "options": [
+        "The single point that gives the highest profit",
+        "The set of all points that satisfy every constraint",
+        "The area where all variables are negative",
+        "The line representing the objective function"
+      ],
+      "answer": 1,
+      "explainVi": "Miền chấp nhận được (feasible region) là tập hợp tất cả các điểm thỏa mãn đồng thời mọi ràng buộc của bài toán."
+    },
+    {
+      "q": "Why do we only need to check the vertices (corner points) of the feasible region?",
+      "options": [
+        "Because interior points always break the constraints",
+        "Because constraints only exist at corners",
+        "Because if an optimal solution exists, at least one lies at a vertex",
+        "Because the objective function is always quadratic"
+      ],
+      "answer": 2,
+      "explainVi": "Theo định lý cơ bản của quy hoạch tuyến tính, nếu bài toán có nghiệm tối ưu thì ít nhất một nghiệm tối ưu nằm tại một đỉnh của miền chấp nhận được."
+    },
+    {
+      "q": "Which of the following would break the rules of linear programming?",
+      "options": [
+        "Maximizing Z = 10x + 8y",
+        "Requiring x >= 0 and y >= 0",
+        "Using an objective function Z = 10x^2 + 8xy"
+      ],
+      "answer": 2,
+      "explainVi": "Quy hoạch tuyến tính yêu cầu hàm mục tiêu và các ràng buộc đều tuyến tính; các số hạng x^2 hay xy là phi tuyến."
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "deadlock",
+  "title": "Deadlock: when processes wait forever",
+  "titleVi": "Tắc nghẽn (deadlock): khi các tiến trình chờ nhau vô hạn",
+  "subject": "os",
+  "level": "B2",
+  "emoji": "🔒",
+  "minutes": 3,
+  "order": 3,
+  "summaryVi": "Tắc nghẽn xảy ra khi hai hay nhiều tiến trình giữ tài nguyên của nhau và chờ đợi vòng tròn mãi mãi. Bài này trình bày 4 điều kiện cần của Coffman và ba hướng xử lý: phòng ngừa, tránh né và phát hiện.",
+  "paragraphs": [
+    {
+      "en": "Imagine two threads sharing a printer and a scanner. Thread A locks the printer and then requests the scanner. At the exact same moment, Thread B locks the scanner and requests the printer. Neither thread can proceed until the other releases its lock, so both wait forever. This permanent freeze is called a deadlock.",
+      "vi": "Hãy tưởng tượng hai luồng dùng chung một máy in và một máy quét. Luồng A khóa máy in rồi yêu cầu máy quét. Đúng lúc đó, Luồng B khóa máy quét rồi yêu cầu máy in. Không luồng nào đi tiếp được cho đến khi luồng kia nhả khóa, nên cả hai chờ nhau mãi mãi. Trạng thái đóng băng vĩnh viễn này gọi là tắc nghẽn (deadlock)."
+    },
+    {
+      "en": "In 1971, Edward Coffman showed that a deadlock can happen if and only if four necessary conditions hold at the same time. The first is mutual exclusion: at least one resource can be held by only one thread at a time. The second is hold and wait: a thread holds at least one resource while waiting to acquire another.",
+      "vi": "Năm 1971, Edward Coffman chứng minh rằng tắc nghẽn chỉ có thể xảy ra khi và chỉ khi đồng thời thỏa mãn bốn điều kiện cần (necessary conditions). Thứ nhất là loại trừ tương hỗ (mutual exclusion): ít nhất một tài nguyên tại một thời điểm chỉ một luồng được giữ. Thứ hai là giữ và chờ (hold and wait): một luồng đang giữ ít nhất một tài nguyên trong khi chờ xin thêm tài nguyên khác."
+    },
+    {
+      "en": "The third condition is no preemption: the operating system cannot forcibly take a resource away from a thread; the thread must release it voluntarily. The fourth is circular wait: there is a closed cycle of threads where each thread waits for a resource held by the next thread in the chain. Notice that in our printer-scanner example, all four conditions are present.",
+      "vi": "Điều kiện thứ ba là không trưng dụng (no preemption): hệ điều hành không thể cưỡng chế thu hồi tài nguyên khỏi một luồng, mà luồng phải tự nguyện nhả ra. Thứ tư là chờ đợi vòng tròn (circular wait): tồn tại một chu trình khép kín các luồng mà mỗi luồng chờ tài nguyên do luồng kế tiếp nắm giữ. Hãy thấy rằng trong ví dụ máy in–máy quét ở trên, cả bốn điều kiện đều xuất hiện."
+    },
+    {
+      "en": "Because all four conditions are required, deadlock prevention works by breaking at least one of them by design. The most practical rule in real software is breaking circular wait through lock ordering. If every thread must acquire Lock 1 (printer) before Lock 2 (scanner), then Thread B cannot hold the scanner while asking for the printer, making a cycle impossible.",
+      "vi": "Vì cần đủ cả bốn điều kiện, phòng ngừa tắc nghẽn (deadlock prevention) hoạt động bằng cách thiết kế để phá vỡ ít nhất một điều kiện. Quy tắc thực tế nhất trong phần mềm là phá vỡ chờ đợi vòng tròn bằng thứ tự khóa (lock ordering). Nếu mọi luồng bắt buộc phải lấy Khóa 1 (máy in) trước Khóa 2 (máy quét), Luồng B sẽ không bao giờ giữ máy quét rồi mới xin máy in, nên chu trình không thể hình thành."
+    },
+    {
+      "en": "Operating systems also use two other approaches. Deadlock avoidance, such as Dijkstra's Banker's algorithm, checks every resource request in advance and grants it only if the system remains in a safe state. Deadlock detection and recovery allows deadlocks to occur, periodically searches a wait-for graph for cycles, and breaks any cycle by terminating or rolling back one of the stuck processes.",
+      "vi": "Hệ điều hành còn dùng hai hướng tiếp cận khác. Tránh tắc nghẽn (deadlock avoidance), như thuật toán Nhà băng (Banker's algorithm) của Dijkstra, kiểm tra trước mọi yêu cầu cấp tài nguyên và chỉ đồng ý nếu hệ thống vẫn ở trạng thái an toàn (safe state). Phát hiện và phục hồi (detection and recovery) cho phép tắc nghẽn xảy ra, định kỳ quét đồ thị chờ đợi (wait-for graph) để tìm chu trình rồi gỡ kẹt bằng cách hủy hoặc hoàn tác một tiến trình bị mắc."
+    }
+  ],
+  "terms": [
+    { "term": "deadlock", "vi": "tắc nghẽn (các tiến trình chờ nhau vô hạn)", "ipa": "/ˈdedlɑːk/", "pos": "n" },
+    { "term": "necessary conditions", "vi": "các điều kiện cần", "pos": "n" },
+    { "term": "mutual exclusion", "vi": "loại trừ tương hỗ (chỉ một luồng dùng tài nguyên cùng lúc)", "ipa": "/ˈmjuːtʃuəl ɪkˈskluːʒən/", "pos": "n" },
+    { "term": "hold and wait", "vi": "giữ và chờ (đang giữ tài nguyên này, chờ xin tài nguyên khác)", "pos": "n" },
+    { "term": "no preemption", "vi": "không trưng dụng (không thể cưỡng chế lấy lại tài nguyên)", "ipa": "/noʊ priːˈempʃən/", "pos": "n" },
+    { "term": "circular wait", "vi": "chờ đợi vòng tròn", "pos": "n" },
+    { "term": "deadlock prevention", "vi": "phòng ngừa tắc nghẽn", "pos": "n" },
+    { "term": "lock ordering", "vi": "quy định thứ tự lấy khóa thống nhất", "pos": "n" },
+    { "term": "deadlock avoidance", "vi": "tránh tắc nghẽn (chỉ cấp phát khi vẫn ở trạng thái an toàn)", "pos": "n" },
+    { "term": "safe state", "vi": "trạng thái an toàn", "pos": "n" },
+    { "term": "wait-for graph", "vi": "đồ thị chờ đợi (dùng để phát hiện chu trình tắc nghẽn)", "pos": "n" }
+  ],
+  "questions": [
+    {
+      "q": "How does enforcing a strict lock ordering (always lock A before B) prevent deadlock?",
+      "options": [
+        "It eliminates mutual exclusion so two threads can share A",
+        "It breaks the circular wait condition so no cycle can form",
+        "It forces the OS to preempt locks every millisecond",
+        "It allows threads to run without acquiring any locks"
+      ],
+      "answer": 1,
+      "explainVi": "Khi mọi luồng đều lấy khóa theo cùng một thứ tự tăng dần, không thể tạo thành vòng chờ khép kín (circular wait), nên deadlock không thể xảy ra."
+    },
+    {
+      "q": "If three of Coffman's four conditions hold, but the fourth condition is broken, can a deadlock occur?",
+      "options": [
+        "No, all four conditions must hold simultaneously for a deadlock to happen",
+        "Yes, any two conditions are enough to cause a deadlock",
+        "Yes, unless the Banker's algorithm is running"
+      ],
+      "answer": 0,
+      "explainVi": "Cả 4 điều kiện (mutual exclusion, hold and wait, no preemption, circular wait) đều là điều kiện cần đồng thời; phá được chỉ một điều kiện là đủ ngăn deadlock."
+    },
+    {
+      "q": "What does a deadlock detection algorithm look for in a wait-for graph?",
+      "options": [
+        "The longest path with no repeated nodes",
+        "Isolated vertices with zero edges",
+        "A cycle of processes waiting on one another",
+        "The vertex with the highest priority"
+      ],
+      "answer": 2,
+      "explainVi": "Trên đồ thị chờ đợi (mỗi cạnh P1 -> P2 nghĩa là P1 đang chờ tài nguyên P2 giữ), một chu trình khép kín chứng tỏ đang có deadlock."
+    }
+  ]
+}

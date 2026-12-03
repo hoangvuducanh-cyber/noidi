@@ -1,0 +1,80 @@
+{
+  "id": "processes-and-threads",
+  "title": "Processes and threads: how an OS runs tasks",
+  "titleVi": "Tiến trình và luồng: hệ điều hành chạy tác vụ ra sao?",
+  "subject": "os",
+  "level": "B1",
+  "emoji": "🧵",
+  "minutes": 3,
+  "order": 1,
+  "summaryVi": "Tiến trình là một chương trình đang chạy với không gian nhớ tách biệt, còn luồng là các nhánh thực thi nhẹ dùng chung bộ nhớ trong cùng tiến trình. Bài này so sánh cách ly, chuyển ngữ cảnh và điều kiện tranh chấp (race condition).",
+  "paragraphs": [
+    {
+      "en": "A program sitting on your disk is just a passive file of instructions. The moment you launch it, the operating system creates a process, which is an active running instance of that program. Every process gets its own private address space — including its code, heap memory, and list of open files — isolated from other processes. Because of this isolation, if one browser tab process crashes, your code editor keeps running safely.",
+      "vi": "Một chương trình nằm trên ổ đĩa chỉ là tệp lệnh thụ động. Ngay khi bạn mở nó lên, hệ điều hành tạo ra một tiến trình (process), tức là một thể hiện đang chạy của chương trình đó. Mỗi tiến trình có không gian địa chỉ (address space) riêng — gồm mã lệnh, bộ nhớ heap và danh sách tệp đang mở — được cách ly (isolated) khỏi các tiến trình khác. Nhờ sự cách ly này, nếu một tiến trình tab trình duyệt bị sập, trình soạn thảo code của bạn vẫn chạy an toàn."
+    },
+    {
+      "en": "Even on a CPU with a few cores, dozens of processes appear to run at once. The OS achieves this through a context switch: it pauses one process, saves its CPU registers and program counter, loads another process's state, and switches memory mappings. Switching between full processes is relatively expensive because it disrupts CPU caches and memory translation tables.",
+      "vi": "Ngay cả trên CPU chỉ có vài lõi, hàng chục tiến trình vẫn có vẻ chạy cùng lúc. Hệ điều hành làm được điều này nhờ chuyển ngữ cảnh (context switch): nó tạm dừng một tiến trình, lưu các thanh ghi CPU và bộ đếm chương trình, nạp trạng thái của tiến trình khác rồi đổi bảng ánh xạ bộ nhớ. Chuyển đổi giữa các tiến trình đầy đủ khá tốn kém vì nó làm xáo trộn cache CPU và bảng dịch địa chỉ."
+    },
+    {
+      "en": "Inside a single process, an application often needs to do several things concurrently. For example, a text editor may accept your keystrokes, check spelling in the background, and autosave the document. Instead of spawning three separate processes, the app uses three threads. A thread is the smallest unit of execution that the OS schedules on a CPU core.",
+      "vi": "Bên trong một tiến trình, ứng dụng thường cần làm nhiều việc đồng thời (concurrently). Ví dụ, trình soạn thảo văn bản vừa nhận phím bạn gõ, vừa kiểm tra chính tả ngầm, vừa tự động lưu tệp. Thay vì tạo ba tiến trình riêng, ứng dụng dùng ba luồng (threads). Luồng là đơn vị thực thi nhỏ nhất mà hệ điều hành lập lịch chạy trên một lõi CPU."
+    },
+    {
+      "en": "All threads inside the same process share the same code, heap memory, and open files, while each thread keeps its own private stack and registers. Because threads share memory, creating a thread and switching between threads of the same process are much faster than doing the same for processes, and threads can exchange data directly without copying it through the OS.",
+      "vi": "Mọi luồng trong cùng một tiến trình dùng chung mã lệnh, bộ nhớ heap và các tệp đang mở, trong khi mỗi luồng giữ một ngăn xếp (stack) và tập thanh ghi riêng. Nhờ dùng chung bộ nhớ, việc tạo luồng và chuyển đổi giữa các luồng trong cùng tiến trình nhanh hơn nhiều so với tiến trình, đồng thời các luồng trao đổi dữ liệu trực tiếp mà không phải sao chép qua hệ điều hành."
+    },
+    {
+      "en": "Shared memory also brings a classic hazard: a race condition. Suppose two threads both read a shared bank balance of 100 dollars, add 10, and write back 110 — one deposit is silently lost. To prevent corrupted data, programmers protect shared sections with synchronization tools such as a mutex, a lock that allows only one thread into the critical section at a time.",
+      "vi": "Bộ nhớ dùng chung cũng kéo theo một rủi ro kinh điển: điều kiện tranh chấp (race condition). Giả sử hai luồng cùng đọc số dư chung là 100 đô la, cùng cộng 10 rồi cùng ghi lại 110 — một khoản nạp đã âm thầm biến mất. Để tránh hỏng dữ liệu, lập trình viên bảo vệ đoạn mã dùng chung bằng công cụ đồng bộ hóa (synchronization) như mutex — một ổ khóa chỉ cho phép duy nhất một luồng đi vào vùng găng (critical section) tại một thời điểm."
+    }
+  ],
+  "terms": [
+    { "term": "process", "vi": "tiến trình (chương trình đang chạy có không gian nhớ riêng)", "ipa": "/ˈprɑːses/", "pos": "n" },
+    { "term": "address space", "vi": "không gian địa chỉ bộ nhớ", "pos": "n" },
+    { "term": "isolated", "vi": "được cách ly, tách biệt", "ipa": "/ˈaɪsəleɪtɪd/", "pos": "adj" },
+    { "term": "context switch", "vi": "chuyển ngữ cảnh (lưu tiến trình cũ, nạp tiến trình mới)", "pos": "n" },
+    { "term": "concurrently", "vi": "đồng thời", "ipa": "/kənˈkɜːrəntli/", "pos": "adv" },
+    { "term": "threads", "vi": "các luồng thực thi", "ipa": "/θredz/", "pos": "n" },
+    { "term": "stack", "vi": "ngăn xếp (lưu biến cục bộ và lời gọi hàm)", "ipa": "/stæk/", "pos": "n" },
+    { "term": "race condition", "vi": "điều kiện tranh chấp (kết quả sai lệch do thứ tự chạy luồng)", "pos": "n" },
+    { "term": "synchronization", "vi": "đồng bộ hóa giữa các luồng", "ipa": "/ˌsɪŋkrənəˈzeɪʃən/", "pos": "n" },
+    { "term": "mutex", "vi": "khóa loại trừ tương hỗ (mutual exclusion lock)", "ipa": "/ˈmjuːteks/", "pos": "n" },
+    { "term": "critical section", "vi": "vùng găng (đoạn mã truy cập dữ liệu dùng chung)", "pos": "n" }
+  ],
+  "questions": [
+    {
+      "q": "What do multiple threads inside the same process NOT share?",
+      "options": [
+        "Heap memory",
+        "Open files",
+        "Their own call stack and CPU registers",
+        "Program code"
+      ],
+      "answer": 2,
+      "explainVi": "Các luồng trong cùng tiến trình dùng chung mã lệnh, heap và tệp đang mở, nhưng mỗi luồng phải có ngăn xếp (stack) và thanh ghi riêng để theo dõi hàm mình đang gọi."
+    },
+    {
+      "q": "Why does one crashed browser tab process usually not crash your whole computer?",
+      "options": [
+        "Each process has an isolated address space protected by the OS",
+        "Browser tabs never use RAM",
+        "Processes share the same stack so they repair each other",
+        "The OS disables context switches for browsers"
+      ],
+      "answer": 0,
+      "explainVi": "Mỗi tiến trình có không gian địa chỉ riêng được hệ điều hành cách ly, nên lỗi bộ nhớ ở tiến trình này không làm hỏng bộ nhớ của tiến trình khác."
+    },
+    {
+      "q": "What is the main purpose of a mutex when multiple threads update a shared counter?",
+      "options": [
+        "To make every thread run on a separate computer",
+        "To let only one thread execute the critical section at a time, preventing race conditions",
+        "To increase the size of the heap"
+      ],
+      "answer": 1,
+      "explainVi": "Mutex đảm bảo chỉ một luồng được vào vùng găng sửa dữ liệu chung tại một thời điểm, tránh lỗi tranh chấp (race condition)."
+    }
+  ]
+}

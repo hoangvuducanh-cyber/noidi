@@ -1,0 +1,80 @@
+{
+  "id": "virtual-memory-paging",
+  "title": "Virtual memory and how paging works",
+  "titleVi": "Bộ nhớ ảo và cơ chế phân trang (paging)",
+  "subject": "os",
+  "level": "B2",
+  "emoji": "📄",
+  "minutes": 3,
+  "order": 2,
+  "summaryVi": "Bộ nhớ ảo cho mỗi tiến trình ảo giác có một dải RAM riêng liên tục, ngay cả khi RAM vật lý bị phân mảnh hoặc nhỏ hơn tổng nhu cầu. Bài này giải thích phân trang, bảng trang, lỗi trang (page fault) và bộ đệm TLB.",
+  "paragraphs": [
+    {
+      "en": "If every program used physical RAM addresses directly, running several apps at once would be chaos: one buggy program could overwrite another's data, and free memory would quickly break into tiny unusable gaps. To solve this, modern operating systems provide virtual memory. Each process sees its own private, contiguous range of virtual addresses, even though its actual bytes may be scattered across physical RAM.",
+      "vi": "Nếu mọi chương trình đều dùng trực tiếp địa chỉ RAM vật lý, việc chạy nhiều ứng dụng cùng lúc sẽ hỗn loạn: một chương trình lỗi có thể ghi đè dữ liệu của chương trình khác, và bộ nhớ trống nhanh chóng bị xé nhỏ thành các mảnh vụn không dùng được. Để giải quyết, hệ điều hành hiện đại cung cấp bộ nhớ ảo (virtual memory). Mỗi tiến trình nhìn thấy một dải địa chỉ ảo (virtual addresses) riêng và liên tục, dù các byte thật của nó có thể nằm rải rác khắp RAM vật lý."
+    },
+    {
+      "en": "The standard mechanism behind virtual memory is paging. The OS divides each process's virtual memory into fixed-size blocks called pages — typically 4 kilobytes — and divides physical RAM into matching blocks called frames. Any virtual page can sit in any available physical frame, so the OS never has to hunt for one giant contiguous chunk of free RAM.",
+      "vi": "Cơ chế tiêu chuẩn đằng sau bộ nhớ ảo là phân trang (paging). Hệ điều hành chia bộ nhớ ảo của mỗi tiến trình thành các khối kích thước cố định gọi là trang (pages) — thường là 4 kilobyte — và chia RAM vật lý thành các khối cùng kích thước gọi là khung trang (frames). Bất kỳ trang ảo nào cũng có thể đặt vào bất kỳ khung vật lý trống nào, nên hệ điều hành không cần tìm một vùng RAM trống khổng lồ liền kề."
+    },
+    {
+      "en": "To track where each page lives, the OS maintains a page table for each process. When a program reads a virtual address, hardware inside the CPU called the Memory Management Unit, or MMU, splits the address into a page number and an offset within that page. The MMU looks up the page number in the page table to find the physical frame number, then attaches the same offset to form the real RAM address.",
+      "vi": "Để theo dõi mỗi trang đang nằm ở đâu, hệ điều hành duy trì một bảng trang (page table) cho mỗi tiến trình. Khi chương trình đọc một địa chỉ ảo, mạch phần cứng trong CPU gọi là Đơn vị Quản lý Bộ nhớ (MMU) tách địa chỉ thành số hiệu trang và độ lệch (offset) bên trong trang đó. MMU tra số hiệu trang trong bảng trang để lấy số khung vật lý, rồi ghép nguyên độ lệch đó để tạo thành địa chỉ RAM thật."
+    },
+    {
+      "en": "Virtual memory also lets programs use more memory than physical RAM holds. Pages that are not actively used can be stored on disk in swap space. If a process tries to access a page that is not currently in RAM, the MMU triggers a page fault. The OS pauses the process, loads the missing page from disk into a free frame, updates the page table, and restarts the instruction.",
+      "vi": "Bộ nhớ ảo còn cho phép chương trình dùng nhiều bộ nhớ hơn dung lượng RAM vật lý. Những trang ít dùng có thể được cất tạm trên ổ đĩa trong vùng tráo đổi (swap space). Nếu tiến trình truy cập một trang hiện không có trong RAM, MMU phát ra lỗi trang (page fault). Hệ điều hành tạm dừng tiến trình, nạp trang còn thiếu từ đĩa vào một khung trống, cập nhật bảng trang rồi chạy lại lệnh đó."
+    },
+    {
+      "en": "Because the page table itself lives in RAM, checking it on every memory access would slow every load down by half. CPUs avoid this with a small, super-fast hardware cache called the Translation Lookaside Buffer, or TLB. The TLB stores recent page-to-frame translations so most address lookups finish in a single cycle without touching RAM.",
+      "vi": "Vì bản thân bảng trang cũng nằm trong RAM, nếu lần truy cập bộ nhớ nào cũng phải đọc bảng trang thì tốc độ sẽ giảm đi một nửa. CPU tránh việc này bằng một bộ đệm phần cứng nhỏ và cực nhanh gọi là Bộ đệm dịch địa chỉ (Translation Lookaside Buffer, viết tắt TLB). TLB lưu các ánh xạ trang–khung vừa dùng gần đây nên hầu hết phép dịch địa chỉ hoàn tất chỉ trong một chu kỳ mà không phải đọc RAM."
+    }
+  ],
+  "terms": [
+    { "term": "virtual memory", "vi": "bộ nhớ ảo", "pos": "n" },
+    { "term": "contiguous", "vi": "liền kề, liên tục", "ipa": "/kənˈtɪɡjuəs/", "pos": "adj" },
+    { "term": "paging", "vi": "cơ chế phân trang", "ipa": "/ˈpeɪdʒɪŋ/", "pos": "n" },
+    { "term": "pages", "vi": "các trang bộ nhớ ảo (thường 4 KB)", "ipa": "/ˈpeɪdʒɪz/", "pos": "n" },
+    { "term": "frames", "vi": "các khung trang trong RAM vật lý", "ipa": "/freɪmz/", "pos": "n" },
+    { "term": "page table", "vi": "bảng trang (ánh xạ trang ảo sang khung vật lý)", "pos": "n" },
+    { "term": "Memory Management Unit", "vi": "đơn vị quản lý bộ nhớ (MMU)", "pos": "n" },
+    { "term": "offset", "vi": "độ lệch (vị trí byte bên trong một trang)", "ipa": "/ˈɔːfset/", "pos": "n" },
+    { "term": "swap space", "vi": "vùng tráo đổi trên ổ đĩa", "pos": "n" },
+    { "term": "page fault", "vi": "lỗi trang (trang cần đọc chưa có trong RAM)", "pos": "n" },
+    { "term": "Translation Lookaside Buffer", "vi": "bộ đệm dịch địa chỉ nhanh (TLB)", "pos": "n" }
+  ],
+  "questions": [
+    {
+      "q": "When the MMU translates a virtual address to a physical address, what happens to the offset?",
+      "options": [
+        "It is multiplied by 4 kilobytes",
+        "It stays unchanged and is attached to the physical frame number",
+        "It is replaced by a random frame number",
+        "It is sent to swap space on disk"
+      ],
+      "answer": 1,
+      "explainVi": "Trang ảo và khung vật lý có cùng kích thước, nên vị trí tương đối bên trong khối (offset) giữ nguyên; MMU chỉ thay số trang ảo bằng số khung vật lý."
+    },
+    {
+      "q": "What does a page fault mean in a virtual memory system?",
+      "options": [
+        "The RAM hardware is permanently broken",
+        "The CPU's TLB is full and must reboot",
+        "The requested page is not currently in physical RAM, so the OS must load it from disk",
+        "Two processes have the same page size"
+      ],
+      "answer": 2,
+      "explainVi": "Page fault không phải hỏng phần cứng; nó báo rằng trang cần truy cập hiện chưa có trong RAM vật lý, để hệ điều hành nạp từ đĩa vào một khung trống rồi chạy tiếp."
+    },
+    {
+      "q": "Why do CPUs include a Translation Lookaside Buffer (TLB)?",
+      "options": [
+        "To cache recent virtual-to-physical translations and avoid an extra RAM read on every access",
+        "To increase the size of disk swap space",
+        "To prevent programs from using offsets"
+      ],
+      "answer": 0,
+      "explainVi": "Bảng trang nằm trong RAM nên tra cứu trực tiếp rất chậm; TLB lưu các bản dịch địa chỉ hay dùng ngay trong CPU để dịch chỉ trong 1 chu kỳ."
+    }
+  ]
+}

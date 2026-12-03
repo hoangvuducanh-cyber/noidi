@@ -1,0 +1,79 @@
+{
+  "id": "random-variables-and-expectation",
+  "title": "Random variables and expected value",
+  "titleVi": "Biến ngẫu nhiên và kỳ vọng toán học",
+  "subject": "prob-stat",
+  "level": "B1",
+  "emoji": "🎲",
+  "minutes": 3,
+  "order": 1,
+  "summaryVi": "Biến ngẫu nhiên gắn một con số cho mỗi kết quả thí nghiệm ngẫu nhiên, còn kỳ vọng là giá trị trung bình dài hạn có trọng số xác suất. Bài này phân biệt biến rời rạc với liên tục, giải thích kỳ vọng và phương sai.",
+  "paragraphs": [
+    {
+      "en": "In probability, an experiment such as tossing a coin or measuring server response time produces an uncertain outcome. The set of all possible outcomes is called the sample space. A random variable, usually written as a capital letter like X, is a rule that assigns a real number to each outcome so that we can do arithmetic with uncertainty.",
+      "vi": "Trong xác suất, một phép thử như tung đồng xu hay đo thời gian phản hồi máy chủ tạo ra một kết quả không chắc chắn. Tập hợp mọi kết quả có thể xảy ra gọi là không gian mẫu (sample space). Biến ngẫu nhiên (random variable), thường ký hiệu bằng chữ in hoa như X, là quy tắc gắn một số thực cho mỗi kết quả để ta có thể tính toán với sự ngẫu nhiên."
+    },
+    {
+      "en": "Random variables come in two main types. A discrete random variable takes countable values, such as the number of heads in five coin flips or the face of a fair six-sided die (1, 2, 3, 4, 5, or 6). A continuous random variable can take any value inside an interval, such as the exact time in seconds until the next packet arrives at a router.",
+      "vi": "Biến ngẫu nhiên có hai loại chính. Biến ngẫu nhiên rời rạc (discrete) nhận các giá trị đếm được, như số mặt ngửa trong năm lần tung đồng xu hoặc số chấm của con xúc xắc sáu mặt (1, 2, 3, 4, 5 hoặc 6). Biến ngẫu nhiên liên tục (continuous) có thể nhận mọi giá trị trong một khoảng, chẳng hạn thời gian chính xác tính bằng giây cho tới khi gói tin kế tiếp tới bộ định tuyến."
+    },
+    {
+      "en": "To summarize a random variable with a single center value, we compute its expected value, or expectation, written E[X]. For a discrete variable, E[X] is the weighted average of all possible values, where each value is multiplied by its probability: E[X] = sum of x * P(X = x). For a fair die, each face has probability 1/6, so E[X] = (1 + 2 + 3 + 4 + 5 + 6) / 6 = 3.5.",
+      "vi": "Để tóm tắt một biến ngẫu nhiên bằng một giá trị trung tâm duy nhất, ta tính kỳ vọng (expected value hay expectation), ký hiệu E[X]. Với biến rời rạc, E[X] là trung bình có trọng số của mọi giá trị có thể có, trong đó mỗi giá trị nhân với xác suất tương ứng: E[X] = tổng của x * P(X = x). Với xúc xắc cân đối, mỗi mặt có xác suất 1/6, nên E[X] = (1 + 2 + 3 + 4 + 5 + 6) / 6 = 3,5."
+    },
+    {
+      "en": "Notice something important: you can never roll 3.5 on a single die toss. Expected value is not necessarily a possible outcome. Instead, it is the long-run average you approach if you repeat the experiment thousands of times and average the results.",
+      "vi": "Hãy chú ý một điều quan trọng: bạn không bao giờ gieo ra số 3,5 trong một lần tung xúc xắc. Kỳ vọng không nhất thiết phải là một kết quả có thể xảy ra. Thay vào đó, nó là giá trị trung bình dài hạn mà kết quả tiến gần tới nếu bạn lặp lại phép thử hàng nghìn lần rồi lấy trung bình."
+    },
+    {
+      "en": "Expectation alone does not tell the whole story. Compare two games: Game A always pays 0 dollars, while Game B flips a fair coin to pay either +100 or -100 dollars. Both games have E[X] = 0, yet Game B carries much more risk. To measure how spread out the values are around the mean, we use variance, Var(X) = E[(X - mu)^2], and its square root, the standard deviation.",
+      "vi": "Chỉ riêng kỳ vọng chưa kể hết câu chuyện. Hãy so sánh hai trò chơi: Trò A luôn trả 0 đô la, còn Trò B tung đồng xu cân đối để trả +100 hoặc -100 đô la. Cả hai đều có E[X] = 0, nhưng Trò B rủi ro hơn nhiều. Để đo mức độ phân tán của các giá trị quanh trung bình, ta dùng phương sai (variance), Var(X) = E[(X - mu)^2], và căn bậc hai của nó là độ lệch chuẩn (standard deviation)."
+    }
+  ],
+  "terms": [
+    { "term": "outcome", "vi": "kết quả của một phép thử", "ipa": "/ˈaʊtkʌm/", "pos": "n" },
+    { "term": "sample space", "vi": "không gian mẫu", "pos": "n" },
+    { "term": "random variable", "vi": "biến ngẫu nhiên", "pos": "n" },
+    { "term": "discrete", "vi": "rời rạc (nhận các giá trị đếm được)", "ipa": "/dɪˈskriːt/", "pos": "adj" },
+    { "term": "continuous", "vi": "liên tục (nhận mọi giá trị trong một khoảng)", "ipa": "/kənˈtɪnjuəs/", "pos": "adj" },
+    { "term": "expected value", "vi": "giá trị kỳ vọng", "pos": "n" },
+    { "term": "expectation", "vi": "kỳ vọng toán học", "ipa": "/ˌekspekˈteɪʃən/", "pos": "n" },
+    { "term": "weighted average", "vi": "trung bình có trọng số", "pos": "n" },
+    { "term": "variance", "vi": "phương sai (đo độ phân tán)", "ipa": "/ˈveriəns/", "pos": "n" },
+    { "term": "standard deviation", "vi": "độ lệch chuẩn", "ipa": "/ˈstændərd ˌdiːviˈeɪʃən/", "pos": "n" }
+  ],
+  "questions": [
+    {
+      "q": "A fair six-sided die has an expected value of 3.5. What does this number mean?",
+      "options": [
+        "3.5 is the most likely result of a single roll",
+        "The average of many independent rolls approaches 3.5",
+        "Half of all rolls are below 3.5 and half equal 3.5",
+        "You must roll at least 3.5 times to see a 6"
+      ],
+      "answer": 1,
+      "explainVi": "Kỳ vọng là giá trị trung bình dài hạn khi lặp lại phép thử rất nhiều lần; nó không nhất thiết là một giá trị có thể xuất hiện ở một lần gieo đơn lẻ."
+    },
+    {
+      "q": "Which of the following is a continuous random variable?",
+      "options": [
+        "The number of students present in a classroom",
+        "The number of heads in ten coin flips",
+        "The exact waiting time in seconds until a web request finishes"
+      ],
+      "answer": 2,
+      "explainVi": "Thời gian chờ chính xác có thể nhận bất kỳ giá trị thực nào trong một khoảng nên là biến liên tục; số sinh viên và số mặt ngửa đều đếm được nên là biến rời rạc."
+    },
+    {
+      "q": "Two investments have the same expected return, but Investment B has a much larger variance than Investment A. What does that tell you?",
+      "options": [
+        "Investment B's outcomes are more spread out and riskier",
+        "Investment B always earns more money",
+        "Investment A has an expected return of zero",
+        "Investment B has a smaller standard deviation"
+      ],
+      "answer": 0,
+      "explainVi": "Phương sai (variance) đo mức độ phân tán của các giá trị quanh kỳ vọng; phương sai càng lớn thì biến động và rủi ro càng cao."
+    }
+  ]
+}

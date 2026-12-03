@@ -1,0 +1,81 @@
+{
+  "id": "network-layers-tcp-ip",
+  "title": "How the TCP/IP network layers work together",
+  "titleVi": "Các tầng mạng TCP/IP phối hợp với nhau như thế nào?",
+  "subject": "network",
+  "level": "B1",
+  "emoji": "📡",
+  "minutes": 3,
+  "order": 1,
+  "summaryVi": "Internet hoạt động nhờ chia bài toán truyền dữ liệu thành 4 tầng độc lập trong mô hình TCP/IP. Bài này giải thích nhiệm vụ của từng tầng (Ứng dụng, Giao vận, Internet, Liên kết) và cơ chế đóng gói (encapsulation).",
+  "paragraphs": [
+    {
+      "en": "Sending a web page from a server in Singapore to a phone in Vietnam involves dozens of challenges: radio signals over Wi-Fi, fiber cables under the ocean, lost packets, and web formatting. Handling all of that in one giant program would be unmanageable. Instead, the Internet uses a layered architecture called the TCP/IP model, which splits networking into four focused layers.",
+      "vi": "Gửi một trang web từ máy chủ ở Singapore tới điện thoại ở Việt Nam liên quan đến hàng chục thách thức: sóng vô tuyến Wi-Fi, cáp quang biển, gói tin bị mất và định dạng trang web. Xử lý tất cả trong một chương trình khổng lồ sẽ bất khả thi. Thay vào đó, Internet dùng kiến trúc phân tầng gọi là mô hình TCP/IP (TCP/IP model), chia bài toán mạng thành bốn tầng chuyên biệt."
+    },
+    {
+      "en": "At the top sits the application layer, where user software lives. Protocols like HTTP for the web, DNS for domain names, and SMTP for email define the format of messages that programs exchange. Directly beneath it is the transport layer (mainly TCP and UDP), which delivers data to the right application using port numbers and, in TCP's case, guarantees reliable, ordered delivery.",
+      "vi": "Ở trên cùng là tầng ứng dụng (application layer), nơi phần mềm người dùng hoạt động. Các giao thức (protocols) như HTTP cho web, DNS cho tên miền và SMTP cho email quy định định dạng thông điệp mà chương trình trao đổi. Ngay bên dưới là tầng giao vận (transport layer, chủ yếu là TCP và UDP), chuyển dữ liệu tới đúng ứng dụng nhờ số cổng (port numbers) và — với TCP — đảm bảo truyền tin cậy, đúng thứ tự."
+    },
+    {
+      "en": "Below transport is the Internet layer, built around the Internet Protocol (IP). Its job is routing: guiding each packet across many intermediate routers from the sender's IP address to the destination IP address. Finally, the link layer (such as Ethernet or Wi-Fi) handles moving bits across a single physical hop, using hardware MAC addresses to talk to the very next router or switch.",
+      "vi": "Bên dưới tầng giao vận là tầng Internet (Internet layer), xây dựng quanh Giao thức Internet (IP). Nhiệm vụ của nó là định tuyến (routing): dẫn đường mỗi gói tin (packet) qua nhiều bộ định tuyến trung gian từ địa chỉ IP nguồn tới địa chỉ IP đích. Cuối cùng, tầng liên kết (link layer, như Ethernet hay Wi-Fi) lo việc truyền bit qua một chặng vật lý duy nhất, dùng địa chỉ phần cứng MAC để nói chuyện với router hoặc switch kế cận."
+    },
+    {
+      "en": "When your browser sends a request, the data travels down the stack in a process called encapsulation. Each layer wraps the payload from the layer above with its own header — like putting a letter inside several nested envelopes. An HTTP message becomes a TCP segment, then an IP packet, and finally an Ethernet or Wi-Fi frame.",
+      "vi": "Khi trình duyệt gửi một yêu cầu, dữ liệu đi xuống ngăn xếp theo quá trình gọi là đóng gói (encapsulation). Mỗi tầng bọc phần tải (payload) nhận từ tầng trên bằng phần đầu (header) riêng của nó — giống như lồng một lá thư qua nhiều phong bì. Thông điệp HTTP trở thành phân đoạn TCP (segment), rồi thành gói tin IP (packet), và cuối cùng là khung (frame) Ethernet hoặc Wi-Fi."
+    },
+    {
+      "en": "When the frame reaches the server, the layers reverse the process through decapsulation: each layer reads and strips its own header before passing the remaining payload upward. The huge payoff of layering is modularity. You can switch your laptop from Wi-Fi to an Ethernet cable — changing only the link layer — and your web browser, TCP, and IP keep working without a single line of code changing.",
+      "vi": "Khi khung tin tới máy chủ, các tầng đảo ngược quy trình bằng việc giải đóng gói (decapsulation): mỗi tầng đọc và bóc phần đầu của mình rồi chuyển phần tải còn lại lên tầng trên. Lợi ích khổng lồ của phân tầng là tính mô-đun (modularity). Bạn có thể chuyển laptop từ Wi-Fi sang dây mạng Ethernet — chỉ thay đổi tầng liên kết — mà trình duyệt web, TCP và IP vẫn chạy bình thường không cần sửa một dòng code nào."
+    }
+  ],
+  "terms": [
+    { "term": "protocols", "vi": "các giao thức truyền thông", "ipa": "/ˈproʊtəkɑːlz/", "pos": "n" },
+    { "term": "application layer", "vi": "tầng ứng dụng (HTTP, DNS, SMTP)", "pos": "n" },
+    { "term": "transport layer", "vi": "tầng giao vận (TCP, UDP)", "pos": "n" },
+    { "term": "port numbers", "vi": "số cổng (định danh ứng dụng trên máy)", "pos": "n" },
+    { "term": "Internet layer", "vi": "tầng Internet / tầng mạng (IP)", "pos": "n" },
+    { "term": "routing", "vi": "định tuyến (tìm đường qua các router)", "ipa": "/ˈruːtɪŋ/", "pos": "n" },
+    { "term": "link layer", "vi": "tầng liên kết (Ethernet, Wi-Fi)", "pos": "n" },
+    { "term": "encapsulation", "vi": "đóng gói (gắn thêm header qua mỗi tầng)", "ipa": "/ɪnˌkæpsəˈleɪʃən/", "pos": "n" },
+    { "term": "payload", "vi": "phần dữ liệu tải (nội dung được bọc bên trong)", "ipa": "/ˈpeɪloʊd/", "pos": "n" },
+    { "term": "header", "vi": "phần tiêu đề (chứa địa chỉ, cổng, thông tin điều khiển)", "ipa": "/ˈhedər/", "pos": "n" },
+    { "term": "decapsulation", "vi": "giải đóng gói (bóc header khi nhận)", "ipa": "/diːˌkæpsəˈleɪʃən/", "pos": "n" },
+    { "term": "modularity", "vi": "tính mô-đun (thay đổi một tầng không ảnh hưởng tầng khác)", "ipa": "/ˌmɑːdʒəˈlærəti/", "pos": "n" }
+  ],
+  "questions": [
+    {
+      "q": "Which layer of the TCP/IP model is responsible for routing packets across networks using IP addresses?",
+      "options": [
+        "Application layer",
+        "Transport layer",
+        "Internet layer",
+        "Link layer"
+      ],
+      "answer": 2,
+      "explainVi": "Tầng Internet (Internet layer) dùng giao thức IP để định tuyến gói tin xuyên qua nhiều mạng trung gian tới địa chỉ IP đích."
+    },
+    {
+      "q": "What happens during encapsulation as data moves down the TCP/IP stack?",
+      "options": [
+        "Each layer adds its own header around the payload from the layer above",
+        "Each layer deletes the previous layer's data to save bandwidth",
+        "The application layer converts bytes directly into Wi-Fi radio waves",
+        "All port numbers are replaced by MAC addresses"
+      ],
+      "answer": 0,
+      "explainVi": "Trong quá trình đóng gói (encapsulation), dữ liệu đi từ trên xuống và mỗi tầng bọc thêm header riêng của tầng đó quanh phần tải nhận từ tầng trên."
+    },
+    {
+      "q": "Why does switching from Wi-Fi to an Ethernet cable not break your web browser?",
+      "options": [
+        "Because HTTP does not use the link layer",
+        "Because layering provides modularity: changing the link layer does not affect upper layers",
+        "Because Wi-Fi and Ethernet use the exact same radio frequency"
+      ],
+      "answer": 1,
+      "explainVi": "Nhờ tính mô-đun của kiến trúc phân tầng, Wi-Fi và Ethernet chỉ khác nhau ở tầng liên kết, còn các tầng trên (IP, TCP, HTTP) giữ nguyên cách hoạt động."
+    }
+  ]
+}
