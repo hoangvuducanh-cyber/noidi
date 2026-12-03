@@ -1,0 +1,105 @@
+{
+  "situationId": "professor-office-hours",
+  "words": [
+    {
+      "id": "w-office-hours",
+      "word": "office hours",
+      "ipa": "/ˈɔːfɪs ˈaʊərz/",
+      "pos": "n",
+      "vi": "giờ giảng viên tiếp sinh viên hỏi bài",
+      "emoji": "🚪",
+      "example": "I dropped by office hours to ask about homework three.",
+      "exampleVi": "Mình ghé giờ office hours để hỏi về bài tập số ba."
+    },
+    {
+      "id": "w-assignment",
+      "word": "assignment",
+      "ipa": "/əˈsaɪnmənt/",
+      "pos": "n",
+      "vi": "bài tập lớn / bài tập được giao",
+      "emoji": "📑",
+      "example": "I'm stuck on the last test case of this assignment.",
+      "exampleVi": "Em bị kẹt ở test case cuối cùng của bài tập này."
+    },
+    {
+      "id": "w-grade",
+      "word": "grade",
+      "ipa": "/ɡreɪd/",
+      "pos": "n",
+      "vi": "điểm số",
+      "emoji": "💯",
+      "example": "I have a quick question about my midterm grade.",
+      "exampleVi": "Em có câu hỏi nhanh về điểm giữa kỳ của em ạ."
+    },
+    {
+      "id": "w-partial-credit",
+      "word": "partial credit",
+      "ipa": "/ˈpɑːrʃəl ˈkrɛdɪt/",
+      "pos": "n",
+      "vi": "điểm thành phần (khi làm đúng một phần)",
+      "emoji": "➗",
+      "example": "Is there any chance I could get partial credit here?",
+      "exampleVi": "Chỗ này em có cơ hội được điểm thành phần không ạ?"
+    },
+    {
+      "id": "w-concept",
+      "word": "concept",
+      "ipa": "/ˈkɑːnsɛpt/",
+      "pos": "n",
+      "vi": "khái niệm, nguyên lý",
+      "emoji": "🧠",
+      "example": "Could you walk me through this concept one more time?",
+      "exampleVi": "Thầy giảng lại giúp em khái niệm này thêm một lần nữa được không?"
+    },
+    {
+      "id": "w-approach",
+      "word": "approach",
+      "ipa": "/əˈproʊtʃ/",
+      "pos": "n",
+      "vi": "hướng giải, cách tiếp cận",
+      "emoji": "🧭",
+      "example": "Am I on the right track with this approach?",
+      "exampleVi": "Em đi theo hướng tiếp cận này có đúng hướng không ạ?"
+    },
+    {
+      "id": "w-syllabus",
+      "word": "syllabus",
+      "ipa": "/ˈsɪləbəs/",
+      "pos": "n",
+      "vi": "đề cương môn học",
+      "emoji": "📋",
+      "example": "I checked the syllabus, and the grading weights weren't listed.",
+      "exampleVi": "Em xem đề cương môn học mà chưa thấy ghi trọng số điểm."
+    },
+    {
+      "id": "w-ta",
+      "word": "TA",
+      "ipa": "/ˌtiːˈeɪ/",
+      "pos": "n",
+      "vi": "trợ giảng (Teaching Assistant)",
+      "emoji": "🧑‍🎓",
+      "example": "The TA helped me debug my memory leak yesterday.",
+      "exampleVi": "Hôm qua anh trợ giảng giúp mình debug lỗi tràn bộ nhớ."
+    },
+    {
+      "id": "w-clear-up",
+      "word": "clear up",
+      "ipa": "/klɪr ʌp/",
+      "pos": "phr",
+      "vi": "làm sáng tỏ, giải tỏa thắc mắc",
+      "emoji": "✨",
+      "example": "Thanks, that really helped clear up my confusion!",
+      "exampleVi": "Cảm ơn thầy, giải thích vậy giúp em hết rối hẳn luôn!"
+    },
+    {
+      "id": "w-regrade",
+      "word": "regrade",
+      "ipa": "/ˌriːˈɡreɪd/",
+      "pos": "n",
+      "vi": "phúc khảo, chấm lại bài",
+      "emoji": "🔄",
+      "example": "Where should I submit a regrade request?",
+      "exampleVi": "Em nên nộp yêu cầu chấm lại bài ở đâu ạ?"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "id": "talking-tech-and-games",
+  "title": "Talking tech, gadgets & games",
+  "titleVi": "Tám chuyện công nghệ, đồ chơi tech và game",
+  "emoji": "🎮",
+  "level": "A2",
+  "category": "it-friends",
+  "order": 2,
+  "roleplay": {
+    "aiRole": "a fellow CS student from abroad who loves gaming, laptops, and tinkering with side projects",
+    "userRole": "a Vietnamese IT student geeking out over tech and games",
+    "goal": "Talk about what laptop/OS you use, share a game or favorite app, and mention a side project you're building",
+    "opener": "Nice mechanical keyboard! Are you into gaming, or is that mostly for coding?"
+  },
+  "phrases": [
+    {
+      "id": "talking-tech-and-games-1",
+      "en": "What games have you been playing lately?",
+      "vi": "Dạo này bạn đang cày game gì thế?",
+      "chunks": [
+        { "text": "playing lately", "vi": "chơi dạo gần đây" }
+      ],
+      "alt": ["Are you playing any good games right now?"]
+    },
+    {
+      "id": "talking-tech-and-games-2",
+      "en": "Are you on Mac, Windows, or Linux?",
+      "vi": "Bạn đang dùng Mac, Windows hay Linux?",
+      "chunks": [
+        { "text": "Are you on", "vi": "bạn đang dùng (hệ điều hành/máy)..." }
+      ],
+      "slots": [
+        { "pattern": "Are you on ___?", "options": ["Mac or Windows", "iPhone or Android", "VS Code or Neovim"] }
+      ],
+      "alt": ["What OS do you run on your laptop?"]
+    },
+    {
+      "id": "talking-tech-and-games-3",
+      "en": "What's your favorite app on your phone right now?",
+      "vi": "Hiện tại app yêu thích nhất trên điện thoại bạn là gì?",
+      "chunks": [
+        { "text": "favorite app", "vi": "ứng dụng yêu thích" }
+      ],
+      "slots": [
+        { "pattern": "What's your favorite ___ right now?", "options": ["app on your phone", "coding tool", "game on Steam"] }
+      ],
+      "alt": ["What's one app you can't live without?"]
+    },
+    {
+      "id": "talking-tech-and-games-4",
+      "en": "I'm building a small side project in my free time.",
+      "vi": "Lúc rảnh mình đang tự code một side project nho nhỏ.",
+      "chunks": [
+        { "text": "side project", "vi": "dự án cá nhân làm thêm lúc rảnh" },
+        { "text": "in my free time", "vi": "trong thời gian rảnh" }
+      ],
+      "slots": [
+        { "pattern": "I'm building a ___ in my free time.", "options": ["small side project", "Discord bot", "study tracker web app"] }
+      ],
+      "alt": ["I've been tinkering with a little web app on weekends."]
+    },
+    {
+      "id": "talking-tech-and-games-5",
+      "en": "Want to play a few matches tonight?",
+      "vi": "Tối nay làm vài ván game không?",
+      "chunks": [
+        { "text": "a few matches", "vi": "vài trận / vài ván" }
+      ],
+      "slots": [
+        { "pattern": "Want to hop on ___ tonight?", "options": ["Valorant", "League", "a few co-op matches"] }
+      ],
+      "alt": ["Down to queue a couple games tonight?"]
+    },
+    {
+      "id": "talking-tech-and-games-6",
+      "en": "How's the battery life on that laptop?",
+      "vi": "Pin con laptop đó trâu không bạn?",
+      "chunks": [
+        { "text": "battery life", "vi": "thời lượng pin" }
+      ],
+      "slots": [
+        { "pattern": "How's the ___ on that phone?", "options": ["battery life", "camera", "screen"] }
+      ],
+      "alt": ["Does that laptop actually last all day without a charger?"]
+    },
+    {
+      "id": "talking-tech-and-games-7",
+      "en": "Have you tried any AI coding tools yet?",
+      "vi": "Bạn đã dùng thử mấy công cụ AI hỗ trợ code chưa?",
+      "chunks": [
+        { "text": "AI coding tools", "vi": "công cụ AI hỗ trợ lập trình" }
+      ],
+      "alt": ["Do you use Copilot or Cursor when you code?"]
+    },
+    {
+      "id": "talking-tech-and-games-8",
+      "en": "I'm totally hooked on this indie game right now.",
+      "vi": "Dạo này mình đang nghiện cứng con game indie này luôn.",
+      "chunks": [
+        { "text": "totally hooked on", "vi": "mê tít / nghiện luôn..." },
+        { "text": "indie game", "vi": "game độc lập (indie)" }
+      ],
+      "alt": ["I've been obsessed with this indie game all week."]
+    },
+    {
+      "id": "talking-tech-and-games-9",
+      "en": "Add me on Steam — here's my username.",
+      "vi": "Kết bạn Steam với mình đi — đây là tên tài khoản của mình.",
+      "chunks": [
+        { "text": "Add me on", "vi": "kết bạn với mình trên..." },
+        { "text": "username", "vi": "tên tài khoản / nick" }
+      ],
+      "alt": ["Here's my Steam ID — add me whenever!"]
+    },
+    {
+      "id": "talking-tech-and-games-10",
+      "en": "I'm thinking of upgrading my setup soon.",
+      "vi": "Sắp tới mình đang tính nâng cấp dàn máy / góc làm việc.",
+      "chunks": [
+        { "text": "thinking of upgrading", "vi": "đang tính nâng cấp" },
+        { "text": "my setup", "vi": "góc máy tính / bộ gear của mình" }
+      ],
+      "alt": ["I might upgrade my laptop once the new chips drop."]
+    }
+  ]
+}

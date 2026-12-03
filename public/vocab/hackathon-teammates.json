@@ -1,0 +1,105 @@
+{
+  "situationId": "hackathon-teammates",
+  "words": [
+    {
+      "id": "w-hackathon",
+      "word": "hackathon",
+      "ipa": "/ˈhækəθɑːn/",
+      "pos": "n",
+      "vi": "cuộc thi lập trình tạo sản phẩm trong thời gian ngắn",
+      "emoji": "⚡",
+      "example": "This is my first 24-hour hackathon, and the energy is awesome!",
+      "exampleVi": "Đây là cuộc thi hackathon 24 tiếng đầu tiên của mình, không khí cháy cực!"
+    },
+    {
+      "id": "w-mvp",
+      "word": "MVP",
+      "ipa": "/ˌɛmˌviːˈpiː/",
+      "pos": "n",
+      "vi": "sản phẩm khả dụng tối thiểu (Minimum Viable Product)",
+      "emoji": "🚀",
+      "example": "Let's ship a clean MVP instead of half-built features.",
+      "exampleVi": "Tụi mình cứ làm một bản MVP gọn mượt thay vì nhiều tính năng dang dở."
+    },
+    {
+      "id": "w-brainstorm",
+      "word": "brainstorm",
+      "ipa": "/ˈbreɪnstɔːrm/",
+      "pos": "v",
+      "vi": "cùng nhau lên ý tưởng (brainstorm)",
+      "emoji": "🧠",
+      "example": "Let's brainstorm three ideas before we pick our track.",
+      "exampleVi": "Tụi mình brainstorm 3 ý tưởng trước khi chọn bảng thi nhé."
+    },
+    {
+      "id": "w-pitch",
+      "word": "pitch",
+      "ipa": "/pɪtʃ/",
+      "pos": "v",
+      "vi": "thuyết trình ngắn giới thiệu sản phẩm trước giám khảo",
+      "emoji": "🎤",
+      "example": "We only get three minutes to pitch to the judges.",
+      "exampleVi": "Nhóm mình chỉ có 3 phút để pitch trước ban giám khảo thôi."
+    },
+    {
+      "id": "w-prototype",
+      "word": "prototype",
+      "ipa": "/ˈproʊtətaɪp/",
+      "pos": "n",
+      "vi": "bản mẫu thử nghiệm đầu tiên",
+      "emoji": "🧩",
+      "example": "Our working prototype already beats static slides.",
+      "exampleVi": "Bản mẫu chạy được của tụi mình ăn đứt mấy slide tĩnh rồi."
+    },
+    {
+      "id": "w-mock",
+      "word": "mock",
+      "ipa": "/mɑːk/",
+      "pos": "v",
+      "vi": "giả lập dữ liệu / API để dev song song",
+      "emoji": "🎭",
+      "example": "Let's mock the API response while backend sets up the server.",
+      "exampleVi": "Cứ giả lập dữ liệu API trước trong lúc backend dựng server nhé."
+    },
+    {
+      "id": "w-end-to-end",
+      "word": "end-to-end",
+      "ipa": "/ˌɛnd tuː ˈɛnd/",
+      "pos": "adv",
+      "vi": "từ đầu tới cuối trọn vẹn một luồng",
+      "emoji": "🔗",
+      "example": "Make sure the sign-up flow works end-to-end before judging.",
+      "exampleVi": "Nhớ kiểm tra luồng đăng ký chạy thông suốt từ đầu tới cuối trước giờ chấm nhé."
+    },
+    {
+      "id": "w-judge",
+      "word": "judge",
+      "ipa": "/dʒʌdʒ/",
+      "pos": "n",
+      "vi": "giám khảo cuộc thi",
+      "emoji": "⚖️",
+      "example": "One judge asked how our app handles offline users.",
+      "exampleVi": "Một vị giám khảo hỏi app tụi mình xử lý lúc mất mạng thế nào."
+    },
+    {
+      "id": "w-all-nighter",
+      "word": "all-nighter",
+      "ipa": "/ˌɔːlˈnaɪtər/",
+      "pos": "n",
+      "vi": "buổi thức trắng đêm cày việc/code",
+      "emoji": "🌙",
+      "example": "I pulled an all-nighter at my last hackathon.",
+      "exampleVi": "Hồi hackathon trước mình thức trắng nguyên đêm luôn."
+    },
+    {
+      "id": "w-submission",
+      "word": "submission",
+      "ipa": "/səbˈmɪʃən/",
+      "pos": "n",
+      "vi": "bài nộp dự thi",
+      "emoji": "📬",
+      "example": "The submission deadline is noon sharp — don't wait till 11:55!",
+      "exampleVi": "Hạn nộp bài là đúng 12 giờ trưa — đừng đợi tới 11:55 mới nộp nhé!"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "id": "asking-for-extension",
+  "title": "Asking for an assignment extension",
+  "titleVi": "Xin gia hạn nộp bài tập / đồ án",
+  "emoji": "⏳",
+  "level": "B1",
+  "category": "it-school",
+  "order": 4,
+  "roleplay": {
+    "aiRole": "a fair but structured CS professor reviewing a student's extension request",
+    "userRole": "an IT student who was sick and needs 48 extra hours for a programming lab",
+    "goal": "Ask politely for a short extension, give an honest reason, and offer a clear plan with a new submission date",
+    "opener": "Hi there — you mentioned you wanted to talk about Friday's lab deadline. What's going on?"
+  },
+  "phrases": [
+    {
+      "id": "asking-for-extension-1",
+      "en": "Would it be possible to get a short extension on the lab?",
+      "vi": "Thầy/cô cho em xin gia hạn thêm một chút cho bài lab này được không ạ?",
+      "chunks": [
+        { "text": "Would it be possible", "vi": "liệu có thể... được không" },
+        { "text": "short extension", "vi": "gia hạn ngắn" }
+      ],
+      "slots": [
+        { "pattern": "Would it be possible to get a ___ extension on the assignment?", "options": ["24-hour", "two-day", "short"] }
+      ],
+      "alt": ["Could I possibly get a two-day extension on this lab?"]
+    },
+    {
+      "id": "asking-for-extension-2",
+      "en": "I've already finished most of it, and I can submit by Friday.",
+      "vi": "Em đã làm xong gần hết rồi và chắc chắn nộp được trước thứ Sáu ạ.",
+      "chunks": [
+        { "text": "finished most of it", "vi": "làm xong phần lớn rồi" },
+        { "text": "submit by", "vi": "nộp bài trước hạn..." }
+      ],
+      "slots": [
+        { "pattern": "I've already finished most of it, and I can submit by ___.", "options": ["Friday evening", "Monday at noon", "tomorrow night"] }
+      ],
+      "alt": ["I'm about 70 percent done and can definitely turn it in by Friday."]
+    },
+    {
+      "id": "asking-for-extension-3",
+      "en": "I've been down with the flu all week.",
+      "vi": "Cả tuần nay em bị cúm nằm bẹp nên không làm kịp.",
+      "chunks": [
+        { "text": "down with the flu", "vi": "bị cúm nặng" }
+      ],
+      "slots": [
+        { "pattern": "I've been dealing with ___ this week.", "options": ["a bad flu", "a family emergency", "a laptop crash"] }
+      ],
+      "alt": ["I came down with a bad fever and fell behind this week."]
+    },
+    {
+      "id": "asking-for-extension-4",
+      "en": "I completely understand if there's a late penalty.",
+      "vi": "Nếu có trừ điểm nộp trễ thì em hoàn toàn hiểu và chấp nhận ạ.",
+      "chunks": [
+        { "text": "late penalty", "vi": "mức trừ điểm nộp trễ" }
+      ],
+      "alt": ["Of course, I understand if late deductions still apply."]
+    },
+    {
+      "id": "asking-for-extension-5",
+      "en": "How many extra days do you think you'll need?",
+      "vi": "Em nghĩ mình sẽ cần thêm mấy ngày nữa?",
+      "chunks": [
+        { "text": "extra days", "vi": "ngày gia hạn thêm" }
+      ],
+      "alt": ["When do you realistically think you can turn it in?"]
+    },
+    {
+      "id": "asking-for-extension-6",
+      "en": "I wanted to reach out early instead of waiting until the deadline.",
+      "vi": "Em muốn chủ động báo sớm chứ không đợi sát deadline mới xin ạ.",
+      "chunks": [
+        { "text": "reach out early", "vi": "chủ động liên hệ sớm" },
+        { "text": "waiting until the deadline", "vi": "đợi tới sát hạn chót" }
+      ],
+      "alt": ["I wanted to let you know ahead of time rather than at the last minute."]
+    },
+    {
+      "id": "asking-for-extension-7",
+      "en": "Could I use one of my late days for this assignment?",
+      "vi": "Em dùng một ngày nộp trễ được cấp cho bài tập này được không ạ?",
+      "chunks": [
+        { "text": "late days", "vi": "số ngày nộp trễ miễn phạt (trong quy định môn)" }
+      ],
+      "slots": [
+        { "pattern": "Could I use one of my late days for ___?", "options": ["this assignment", "lab four", "the project report"] }
+      ],
+      "alt": ["I'd like to apply one of my free late days to this lab."]
+    },
+    {
+      "id": "asking-for-extension-8",
+      "en": "I can share my current draft now to show my progress.",
+      "vi": "Em có thể gửi bản đang làm hiện tại để thầy xem tiến độ luôn ạ.",
+      "chunks": [
+        { "text": "current draft", "vi": "bản nháp / bản code hiện tại" },
+        { "text": "show my progress", "vi": "cho thấy tiến độ đã làm" }
+      ],
+      "slots": [
+        { "pattern": "I can send you ___ right now to show my progress.", "options": ["my current draft", "my GitHub repo", "what I have so far"] }
+      ],
+      "alt": ["Happy to show you what I've completed so far."]
+    },
+    {
+      "id": "asking-for-extension-9",
+      "en": "I have a doctor's note if you need documentation.",
+      "vi": "Em có giấy khám bác sĩ nếu thầy cần minh chứng ạ.",
+      "chunks": [
+        { "text": "doctor's note", "vi": "giấy xác nhận của bác sĩ" },
+        { "text": "documentation", "vi": "giấy tờ minh chứng" }
+      ],
+      "alt": ["I can attach my medical note if needed."]
+    },
+    {
+      "id": "asking-for-extension-10",
+      "en": "Thank you so much for being understanding — I won't miss Friday.",
+      "vi": "Cảm ơn thầy đã thông cảm — em chắc chắn không trễ hạn thứ Sáu đâu ạ.",
+      "chunks": [
+        { "text": "being understanding", "vi": "thông cảm" },
+        { "text": "won't miss", "vi": "sẽ không lỡ (hạn)" }
+      ],
+      "alt": ["Thanks a lot for the flexibility — I'll get it in before Friday."]
+    }
+  ]
+}

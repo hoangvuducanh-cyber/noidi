@@ -1,0 +1,105 @@
+{
+  "situationId": "reporting-progress-deadline",
+  "words": [
+    {
+      "id": "w-deadline",
+      "word": "deadline",
+      "ipa": "/ˈdɛdlaɪn/",
+      "pos": "n",
+      "vi": "hạn chót (deadline)",
+      "emoji": "⏰",
+      "example": "Could we push the deadline to Friday?",
+      "exampleVi": "Mình dời deadline sang thứ Sáu được không?"
+    },
+    {
+      "id": "w-slip",
+      "word": "slip",
+      "ipa": "/slɪp/",
+      "pos": "v",
+      "vi": "bị trễ hạn, trượt tiến độ",
+      "emoji": "📉",
+      "example": "Heads-up, this task might slip by a day.",
+      "exampleVi": "Báo trước là task này có thể bị trễ một ngày."
+    },
+    {
+      "id": "w-on-track",
+      "word": "on track",
+      "ipa": "/ɑːn træk/",
+      "pos": "phr",
+      "vi": "đúng tiến độ",
+      "emoji": "🚆",
+      "example": "We're still on track for Thursday's demo.",
+      "exampleVi": "Mình vẫn đang đúng tiến độ cho buổi demo thứ Năm."
+    },
+    {
+      "id": "w-ship",
+      "word": "ship",
+      "ipa": "/ʃɪp/",
+      "pos": "v",
+      "vi": "ra mắt, đưa tính năng lên sản phẩm",
+      "emoji": "🚀",
+      "example": "If we cut the animation, I can ship the rest today.",
+      "exampleVi": "Nếu cắt phần hiệu ứng thì hôm nay em ship phần còn lại được."
+    },
+    {
+      "id": "w-release",
+      "word": "release",
+      "ipa": "/rɪˈliːs/",
+      "pos": "n",
+      "vi": "đợt phát hành phiên bản mới (release)",
+      "emoji": "📦",
+      "example": "Do you think we can still make the release?",
+      "exampleVi": "Em nghĩ mình có kịp đợt release này không?"
+    },
+    {
+      "id": "w-staging",
+      "word": "staging",
+      "ipa": "/ˈsteɪdʒɪŋ/",
+      "pos": "n",
+      "vi": "môi trường chạy thử giống bản thật",
+      "emoji": "🧪",
+      "example": "I'll send you a staging link by the end of the day.",
+      "exampleVi": "Cuối ngày em sẽ gửi anh link staging."
+    },
+    {
+      "id": "w-deploy",
+      "word": "deploy",
+      "ipa": "/dɪˈplɔɪ/",
+      "pos": "v",
+      "vi": "triển khai code lên server (deploy)",
+      "emoji": "🌐",
+      "example": "Everything's tested and ready to deploy.",
+      "exampleVi": "Mọi thứ test xong và sẵn sàng deploy rồi."
+    },
+    {
+      "id": "w-merge",
+      "word": "merge",
+      "ipa": "/mɜːrdʒ/",
+      "pos": "v",
+      "vi": "gộp nhánh code vào nhánh chính",
+      "emoji": "🔀",
+      "example": "My code is merged and waiting for QA.",
+      "exampleVi": "Code của em đã merge và đang chờ bên QA."
+    },
+    {
+      "id": "w-heads-up",
+      "word": "heads-up",
+      "ipa": "/ˈhɛdz ʌp/",
+      "pos": "n",
+      "vi": "lời báo trước",
+      "emoji": "📣",
+      "example": "Just a quick heads-up — the API changed today.",
+      "exampleVi": "Em báo trước một chút là hôm nay API vừa đổi."
+    },
+    {
+      "id": "w-eod",
+      "word": "EOD",
+      "ipa": "/ˌiːˌoʊˈdiː/",
+      "pos": "n",
+      "vi": "cuối ngày làm việc (end of day)",
+      "emoji": "🌇",
+      "example": "I'll have the PR ready by EOD.",
+      "exampleVi": "Trước cuối ngày em sẽ có sẵn PR."
+    }
+  ]
+}

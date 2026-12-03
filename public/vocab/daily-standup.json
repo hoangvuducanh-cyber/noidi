@@ -1,0 +1,105 @@
+{
+  "situationId": "daily-standup",
+  "words": [
+    {
+      "id": "w-stand-up",
+      "word": "stand-up",
+      "ipa": "/ˈstændʌp/",
+      "pos": "n",
+      "vi": "buổi họp cập nhật nhanh hằng ngày",
+      "emoji": "📋",
+      "example": "Can we talk about that right after stand-up?",
+      "exampleVi": "Mình bàn chuyện đó ngay sau buổi stand-up được không?"
+    },
+    {
+      "id": "w-blocker",
+      "word": "blocker",
+      "ipa": "/ˈblɑːkər/",
+      "pos": "n",
+      "vi": "vướng mắc làm nghẽn tiến độ (blocker)",
+      "emoji": "🚧",
+      "example": "No blockers on my end today.",
+      "exampleVi": "Hôm nay bên em không có blocker nào."
+    },
+    {
+      "id": "w-blocked-on",
+      "word": "blocked on",
+      "ipa": "/blɑːkt ɑːn/",
+      "pos": "phr",
+      "vi": "đang bị kẹt vì phải chờ (ai/cái gì)",
+      "emoji": "⛔",
+      "example": "I'm blocked on the API key from backend.",
+      "exampleVi": "Em đang bị block ở chỗ API key từ bên backend."
+    },
+    {
+      "id": "w-ticket",
+      "word": "ticket",
+      "ipa": "/ˈtɪkɪt/",
+      "pos": "n",
+      "vi": "đầu việc / task trên Jira, Linear",
+      "emoji": "🎫",
+      "example": "I'm still wrapping up yesterday's ticket.",
+      "exampleVi": "Em vẫn đang làm nốt ticket hôm qua."
+    },
+    {
+      "id": "w-pick-up",
+      "word": "pick up",
+      "ipa": "/pɪk ʌp/",
+      "pos": "phr",
+      "vi": "nhận làm (một task/ticket)",
+      "emoji": "✋",
+      "example": "I can pick up the next bug ticket this afternoon.",
+      "exampleVi": "Chiều nay em có thể nhận làm bug ticket tiếp theo."
+    },
+    {
+      "id": "w-pr",
+      "word": "PR",
+      "ipa": "/ˌpiːˈɑːr/",
+      "pos": "n",
+      "vi": "Pull Request (yêu cầu gộp code để review)",
+      "emoji": "🔀",
+      "example": "My PR is up for review whenever you have time.",
+      "exampleVi": "PR của em mở chờ review rồi, lúc nào rảnh anh xem nhé."
+    },
+    {
+      "id": "w-take-it-offline",
+      "word": "take it offline",
+      "ipa": "/teɪk ɪt ˌɔːfˈlaɪn/",
+      "pos": "phr",
+      "vi": "để bàn riêng sau cuộc họp",
+      "emoji": "💬",
+      "example": "Let's take it offline so we don't hold up the team.",
+      "exampleVi": "Mình bàn riêng chuyện này sau để khỏi kéo dài buổi họp của team nhé."
+    },
+    {
+      "id": "w-sync",
+      "word": "sync",
+      "ipa": "/sɪŋk/",
+      "pos": "v",
+      "vi": "trao đổi nhanh để khớp thông tin",
+      "emoji": "🔄",
+      "example": "Let's sync for five minutes right after this.",
+      "exampleVi": "Họp xong mình sync nhanh 5 phút nhé."
+    },
+    {
+      "id": "w-wrap-up",
+      "word": "wrap up",
+      "ipa": "/ræp ʌp/",
+      "pos": "phr",
+      "vi": "hoàn tất nốt, chốt lại",
+      "emoji": "✅",
+      "example": "I should wrap up the tests before lunch.",
+      "exampleVi": "Chắc trước trưa em sẽ hoàn tất xong phần test."
+    },
+    {
+      "id": "w-on-my-end",
+      "word": "on my end",
+      "ipa": "/ɑːn maɪ ɛnd/",
+      "pos": "phr",
+      "vi": "về phía mình / bên mình",
+      "emoji": "🙋",
+      "example": "Everything looks good on my end.",
+      "exampleVi": "Bên em mọi thứ đều ổn cả rồi ạ."
+    }
+  ]
+}

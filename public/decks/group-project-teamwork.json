@@ -1,0 +1,126 @@
+{
+  "id": "group-project-teamwork",
+  "title": "Group project teamwork",
+  "titleVi": "Làm việc nhóm đồ án môn học",
+  "emoji": "🤝",
+  "level": "B1",
+  "category": "it-school",
+  "order": 3,
+  "roleplay": {
+    "aiRole": "a friendly classmate in your software engineering course group project",
+    "userRole": "an IT student coordinating tasks before next week's demo",
+    "goal": "Split the remaining tasks, gently follow up on your teammate's unfinished part, and agree on a deadline to merge code",
+    "opener": "Hey! Sorry I've been swamped with exams this week — where are we at with the web app project?"
+  },
+  "phrases": [
+    {
+      "id": "group-project-teamwork-1",
+      "en": "How should we split up the tasks?",
+      "vi": "Tụi mình chia task kiểu nào cho hợp lý nhỉ?",
+      "chunks": [
+        { "text": "split up", "vi": "chia nhỏ / phân chia ra" },
+        { "text": "the tasks", "vi": "các đầu việc" }
+      ],
+      "alt": ["How do you guys want to divide up the work?"]
+    },
+    {
+      "id": "group-project-teamwork-2",
+      "en": "I can take the backend — who wants the frontend?",
+      "vi": "Mình nhận phần backend nhé — ai nhận frontend?",
+      "chunks": [
+        { "text": "I can take", "vi": "mình có thể nhận làm..." }
+      ],
+      "slots": [
+        { "pattern": "I can take ___ — who wants the rest?", "options": ["the backend", "the database setup", "the slide deck"] }
+      ],
+      "alt": ["I don't mind handling the backend if someone grabs frontend."]
+    },
+    {
+      "id": "group-project-teamwork-3",
+      "en": "Hey, just checking in — how's your part coming along?",
+      "vi": "Ê, hỏi thăm nhẹ xíu — phần của bạn làm tới đâu rồi?",
+      "chunks": [
+        { "text": "just checking in", "vi": "hỏi thăm tiến độ nhẹ nhàng" },
+        { "text": "coming along", "vi": "tiến triển tới đâu rồi" }
+      ],
+      "slots": [
+        { "pattern": "Hey, just checking in — how's ___ coming along?", "options": ["your part", "the login page", "the report draft"] }
+      ],
+      "alt": ["Hey! Quick check-in — how are things going with your section?"]
+    },
+    {
+      "id": "group-project-teamwork-4",
+      "en": "Let's merge everything into main by Thursday night.",
+      "vi": "Tối thứ Năm tụi mình merge hết vào nhánh main nhé.",
+      "chunks": [
+        { "text": "merge everything into main", "vi": "gộp toàn bộ code vào nhánh chính" }
+      ],
+      "slots": [
+        { "pattern": "Let's merge everything into main by ___.", "options": ["Thursday night", "tomorrow afternoon", "Sunday at 8"] }
+      ],
+      "alt": ["Can we aim to have all branches merged by Thursday?"]
+    },
+    {
+      "id": "group-project-teamwork-5",
+      "en": "I hit a merge conflict — can we fix it together?",
+      "vi": "Mình bị merge conflict rồi — hai đứa ngồi sửa chung được không?",
+      "chunks": [
+        { "text": "hit a merge conflict", "vi": "gặp xung đột khi gộp code" },
+        { "text": "fix it together", "vi": "sửa cùng nhau" }
+      ],
+      "alt": ["There's a merge conflict in app.ts — mind hopping on a call to resolve it?"]
+    },
+    {
+      "id": "group-project-teamwork-6",
+      "en": "Let's do a quick run-through before the demo tomorrow.",
+      "vi": "Tụi mình chạy nháp nhanh một lượt trước buổi demo ngày mai nhé.",
+      "chunks": [
+        { "text": "quick run-through", "vi": "buổi chạy thử / diễn tập nhanh" }
+      ],
+      "slots": [
+        { "pattern": "Let's do a quick run-through before ___.", "options": ["the demo tomorrow", "we submit", "class starts"] }
+      ],
+      "alt": ["Should we rehearse the demo once tonight?"]
+    },
+    {
+      "id": "group-project-teamwork-7",
+      "en": "Do you need any help finishing your section?",
+      "vi": "Bạn có cần mình phụ làm nốt phần của bạn không?",
+      "chunks": [
+        { "text": "finishing your section", "vi": "hoàn thành phần của bạn" }
+      ],
+      "alt": ["Let me know if you're swamped — I can help out with your part."]
+    },
+    {
+      "id": "group-project-teamwork-8",
+      "en": "Can you push your latest code so I can test it?",
+      "vi": "Bạn push bản code mới nhất lên để mình pull về test với nhé?",
+      "chunks": [
+        { "text": "push your latest code", "vi": "đẩy code mới nhất lên Git" }
+      ],
+      "slots": [
+        { "pattern": "Can you push ___ so I can test it?", "options": ["your latest code", "the API changes", "your branch"] }
+      ],
+      "alt": ["Mind pushing your branch when you get a second?"]
+    },
+    {
+      "id": "group-project-teamwork-9",
+      "en": "When is everyone free for a quick call?",
+      "vi": "Mọi người rảnh giờ nào để call nhanh một chút nhỉ?",
+      "chunks": [
+        { "text": "free for a quick call", "vi": "rảnh để gọi trao đổi nhanh" }
+      ],
+      "alt": ["What time works for everyone to hop on Discord?"]
+    },
+    {
+      "id": "group-project-teamwork-10",
+      "en": "Let's make a shared doc so we don't duplicate work.",
+      "vi": "Mình tạo một file doc chung để khỏi làm trùng phần của nhau nhé.",
+      "chunks": [
+        { "text": "shared doc", "vi": "tài liệu dùng chung (Google Docs/Notion)" },
+        { "text": "duplicate work", "vi": "làm trùng việc" }
+      ],
+      "alt": ["Let's track tasks in Notion so we don't step on each other's toes."]
+    }
+  ]
+}

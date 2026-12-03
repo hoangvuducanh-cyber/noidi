@@ -1,0 +1,105 @@
+{
+  "situationId": "asking-questions-in-class",
+  "words": [
+    {
+      "id": "w-lecture",
+      "word": "lecture",
+      "ipa": "/ˈlɛktʃər/",
+      "pos": "n",
+      "vi": "bài giảng trên giảng đường",
+      "emoji": "🎓",
+      "example": "Are the lecture slides uploaded online yet?",
+      "exampleVi": "Slide bài giảng đã được đăng lên mạng chưa ạ?"
+    },
+    {
+      "id": "w-slide",
+      "word": "slide",
+      "ipa": "/slaɪd/",
+      "pos": "n",
+      "vi": "trang trình chiếu (slide)",
+      "emoji": "🖥️",
+      "example": "Could you go back to the previous slide?",
+      "exampleVi": "Thầy/cô quay lại slide trước giúp em được không ạ?"
+    },
+    {
+      "id": "w-follow",
+      "word": "follow",
+      "ipa": "/ˈfɑːloʊ/",
+      "pos": "v",
+      "vi": "theo kịp, hiểu bài đang giảng",
+      "emoji": "👀",
+      "example": "Does everyone follow so far?",
+      "exampleVi": "Tới đây cả lớp có theo kịp hết không?"
+    },
+    {
+      "id": "w-catch",
+      "word": "catch",
+      "ipa": "/kætʃ/",
+      "pos": "v",
+      "vi": "nghe kịp, nắm bắt được",
+      "emoji": "👂",
+      "example": "Sorry, I didn't quite catch that last part.",
+      "exampleVi": "Xin lỗi, em nghe chưa kịp đoạn cuối vừa rồi."
+    },
+    {
+      "id": "w-example",
+      "word": "example",
+      "ipa": "/ɪɡˈzæmpəl/",
+      "pos": "n",
+      "vi": "ví dụ minh họa",
+      "emoji": "💡",
+      "example": "Could you give an example of how that works?",
+      "exampleVi": "Thầy cho em xin một ví dụ xem nó chạy ra sao được không ạ?"
+    },
+    {
+      "id": "w-midterm",
+      "word": "midterm",
+      "ipa": "/ˈmɪdtɜːrm/",
+      "pos": "n",
+      "vi": "kỳ thi giữa kỳ",
+      "emoji": "📝",
+      "example": "Will this topic be on the midterm exam?",
+      "exampleVi": "Phần này có ra trong bài thi giữa kỳ không ạ?"
+    },
+    {
+      "id": "w-quiz",
+      "word": "quiz",
+      "ipa": "/kwɪz/",
+      "pos": "n",
+      "vi": "bài kiểm tra ngắn",
+      "emoji": "✏️",
+      "example": "We have a short quiz at the start of lab.",
+      "exampleVi": "Đầu giờ thực hành tụi mình có một bài quiz ngắn."
+    },
+    {
+      "id": "w-interrupt",
+      "word": "interrupt",
+      "ipa": "/ˌɪntəˈrʌpt/",
+      "pos": "v",
+      "vi": "ngắt lời, xin phép chen vào hỏi",
+      "emoji": "✋",
+      "example": "Sorry to interrupt, but I have a quick question.",
+      "exampleVi": "Xin lỗi đã ngắt lời, nhưng em có một câu hỏi nhanh ạ."
+    },
+    {
+      "id": "w-go-over",
+      "word": "go over",
+      "ipa": "/ɡoʊ ˈoʊvər/",
+      "pos": "phr",
+      "vi": "xem lại, giảng lại một lượt",
+      "emoji": "🔄",
+      "example": "Could we go over step two one more time?",
+      "exampleVi": "Mình giảng lại bước hai thêm một lần nữa được không ạ?"
+    },
+    {
+      "id": "w-got-it",
+      "word": "got it",
+      "ipa": "/ɡɑːt ɪt/",
+      "pos": "phr",
+      "vi": "hiểu rồi, nắm được rồi",
+      "emoji": "👌",
+      "example": "Oh, got it — that example made it super clear!",
+      "exampleVi": "À em hiểu rồi — ví dụ đó làm rõ hẳn ra luôn!"
+    }
+  ]
+}

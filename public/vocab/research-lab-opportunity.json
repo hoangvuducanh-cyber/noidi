@@ -1,0 +1,105 @@
+{
+  "situationId": "research-lab-opportunity",
+  "words": [
+    {
+      "id": "w-research-lab",
+      "word": "research lab",
+      "ipa": "/rɪˈsɜːrtʃ læb/",
+      "pos": "n",
+      "vi": "phòng thí nghiệm nghiên cứu",
+      "emoji": "🔬",
+      "example": "I'm hoping to join a machine learning research lab this fall.",
+      "exampleVi": "Mình đang hy vọng kỳ thu này vào được một lab nghiên cứu ML."
+    },
+    {
+      "id": "w-recommendation-letter",
+      "word": "recommendation letter",
+      "ipa": "/ˌrɛkəmɛnˈdeɪʃən ˈlɛtər/",
+      "pos": "n",
+      "vi": "thư giới thiệu (LOR)",
+      "emoji": "✉️",
+      "example": "Would you be willing to write me a recommendation letter?",
+      "exampleVi": "Thầy có thể viết giúp em một lá thư giới thiệu được không ạ?"
+    },
+    {
+      "id": "w-paper",
+      "word": "paper",
+      "ipa": "/ˈpeɪpər/",
+      "pos": "n",
+      "vi": "bài báo khoa học (research paper)",
+      "emoji": "📰",
+      "example": "I read your recent paper on speech recognition.",
+      "exampleVi": "Em vừa đọc bài báo khoa học gần đây của thầy về nhận dạng giọng nói."
+    },
+    {
+      "id": "w-undergraduate",
+      "word": "undergraduate",
+      "ipa": "/ˌʌndərˈɡrædʒuət/",
+      "pos": "n",
+      "vi": "sinh viên bậc đại học (undergrad)",
+      "emoji": "🎓",
+      "example": "Are you taking any undergraduate researchers this semester?",
+      "exampleVi": "Học kỳ này thầy có nhận sinh viên đại học làm nghiên cứu không ạ?"
+    },
+    {
+      "id": "w-transcript",
+      "word": "transcript",
+      "ipa": "/ˈtrænskrɪpt/",
+      "pos": "n",
+      "vi": "bảng điểm học tập",
+      "emoji": "📊",
+      "example": "Please attach your CV and unofficial transcript.",
+      "exampleVi": "Em đính kèm CV và bảng điểm tạm thời giúp thầy nhé."
+    },
+    {
+      "id": "w-commit",
+      "word": "commit",
+      "ipa": "/kəˈmɪt/",
+      "pos": "v",
+      "vi": "cam kết dành thời gian/công sức",
+      "emoji": "🤝",
+      "example": "I can commit ten hours a week to lab projects.",
+      "exampleVi": "Em có thể cam kết dành 10 tiếng mỗi tuần cho dự án của lab."
+    },
+    {
+      "id": "w-experiment",
+      "word": "experiment",
+      "ipa": "/ɪkˈspɛrɪmənt/",
+      "pos": "n",
+      "vi": "thí nghiệm, thử nghiệm",
+      "emoji": "🧪",
+      "example": "I'd love to help run experiments and log the metrics.",
+      "exampleVi": "Em rất muốn phụ chạy thử nghiệm và ghi lại các chỉ số."
+    },
+    {
+      "id": "w-scholarship",
+      "word": "scholarship",
+      "ipa": "/ˈskɑːlərʃɪp/",
+      "pos": "n",
+      "vi": "học bổng",
+      "emoji": "🏅",
+      "example": "I'm applying for an exchange scholarship in Japan.",
+      "exampleVi": "Em đang nộp hồ sơ xin học bổng trao đổi ở Nhật ạ."
+    },
+    {
+      "id": "w-grad-school",
+      "word": "grad school",
+      "ipa": "/ɡræd skuːl/",
+      "pos": "n",
+      "vi": "chương trình sau đại học (thạc sĩ/tiến sĩ)",
+      "emoji": "🏫",
+      "example": "Working in a lab really helps if you apply to grad school.",
+      "exampleVi": "Làm ở lab giúp ích rất nhiều nếu bạn nộp đơn học thạc sĩ/tiến sĩ."
+    },
+    {
+      "id": "w-mentor",
+      "word": "mentor",
+      "ipa": "/ˈmɛntɔːr/",
+      "pos": "n",
+      "vi": "người hướng dẫn, cố vấn",
+      "emoji": "🧭",
+      "example": "A PhD student in the lab will mentor me on my first task.",
+      "exampleVi": "Một anh nghiên cứu sinh trong lab sẽ hướng dẫn em ở task đầu tiên."
+    }
+  ]
+}

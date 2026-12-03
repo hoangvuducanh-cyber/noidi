@@ -1,0 +1,105 @@
+{
+  "situationId": "meeting-exchange-students",
+  "words": [
+    {
+      "id": "w-exchange-student",
+      "word": "exchange student",
+      "ipa": "/ɪksˈtʃeɪndʒ ˈstuːdənt/",
+      "pos": "n",
+      "vi": "sinh viên trao đổi quốc tế",
+      "emoji": "🌍",
+      "example": "I met an exchange student from France in my algorithms class.",
+      "exampleVi": "Mình mới quen một bạn sinh viên trao đổi người Pháp ở lớp Giải thuật."
+    },
+    {
+      "id": "w-major",
+      "word": "major",
+      "ipa": "/ˈmeɪdʒər/",
+      "pos": "n",
+      "vi": "chuyên ngành đại học",
+      "emoji": "🎓",
+      "example": "What's your major? Mine is Computer Science.",
+      "exampleVi": "Bạn học ngành gì? Ngành mình là Khoa học Máy tính."
+    },
+    {
+      "id": "w-semester",
+      "word": "semester",
+      "ipa": "/səˈmɛstər/",
+      "pos": "n",
+      "vi": "học kỳ",
+      "emoji": "📅",
+      "example": "Which courses are you taking this semester?",
+      "exampleVi": "Học kỳ này bạn đang học những môn nào?"
+    },
+    {
+      "id": "w-campus",
+      "word": "campus",
+      "ipa": "/ˈkæmpəs/",
+      "pos": "n",
+      "vi": "khuôn viên trường đại học",
+      "emoji": "🏫",
+      "example": "Do you live in the dorm on campus or nearby?",
+      "exampleVi": "Bạn ở ký túc xá trong khuôn viên trường hay ở trọ gần đây?"
+    },
+    {
+      "id": "w-junior",
+      "word": "junior",
+      "ipa": "/ˈdʒuːnjər/",
+      "pos": "n",
+      "vi": "sinh viên năm 3",
+      "emoji": "🎒",
+      "example": "I'm a junior studying software engineering.",
+      "exampleVi": "Mình là sinh viên năm 3 ngành Kỹ thuật Phần mềm."
+    },
+    {
+      "id": "w-elective",
+      "word": "elective",
+      "ipa": "/ɪˈlɛktɪv/",
+      "pos": "n",
+      "vi": "môn học tự chọn",
+      "emoji": "📚",
+      "example": "I'm taking a fun UI design elective this term.",
+      "exampleVi": "Kỳ này mình đăng ký một môn tự chọn thiết kế UI khá vui."
+    },
+    {
+      "id": "w-swap",
+      "word": "swap",
+      "ipa": "/swɑːp/",
+      "pos": "v",
+      "vi": "trao đổi (liên lạc, đồ đạc)",
+      "emoji": "🔁",
+      "example": "Let's swap Instagrams before class starts!",
+      "exampleVi": "Tụi mình trao đổi Instagram trước khi vào lớp đi!"
+    },
+    {
+      "id": "w-local-tips",
+      "word": "local tips",
+      "ipa": "/ˈloʊkəl tɪps/",
+      "pos": "n",
+      "vi": "mẹo / gợi ý của dân bản địa",
+      "emoji": "🗺️",
+      "example": "Text me anytime if you want local tips for good street food.",
+      "exampleVi": "Nhắn mình bất cứ lúc nào nếu bạn cần gợi ý quán ăn vặt ngon nhé."
+    },
+    {
+      "id": "w-dorm",
+      "word": "dorm",
+      "ipa": "/dɔːrm/",
+      "pos": "n",
+      "vi": "ký túc xá sinh viên",
+      "emoji": "🛏️",
+      "example": "The international dorm is only ten minutes away by bus.",
+      "exampleVi": "Ký túc xá quốc tế chỉ cách đây 10 phút đi xe buýt thôi."
+    },
+    {
+      "id": "w-so-far",
+      "word": "so far",
+      "ipa": "/soʊ fɑːr/",
+      "pos": "phr",
+      "vi": "cho đến hiện tại",
+      "emoji": "✨",
+      "example": "How are you liking the weather here so far?",
+      "exampleVi": "Từ lúc qua đây bạn thấy thời tiết ở đây thế nào?"
+    }
+  ]
+}

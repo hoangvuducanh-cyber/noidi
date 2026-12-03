@@ -1,0 +1,105 @@
+{
+  "situationId": "talking-career-plans",
+  "words": [
+    {
+      "id": "w-internship",
+      "word": "internship",
+      "ipa": "/ˈɪntɜːrnʃɪp/",
+      "pos": "n",
+      "vi": "kỳ thực tập",
+      "emoji": "💼",
+      "example": "Are you applying for software internships this summer?",
+      "exampleVi": "Hè này bạn có đang nộp đơn thực tập phần mềm không?"
+    },
+    {
+      "id": "w-resume",
+      "word": "resume",
+      "ipa": "/ˈrɛzəmeɪ/",
+      "pos": "n",
+      "vi": "sơ yếu lý lịch xin việc (CV/resume)",
+      "emoji": "📄",
+      "example": "I'm polishing my resume before the campus career fair.",
+      "exampleVi": "Mình đang trau chuốt lại CV trước ngày hội việc làm ở trường."
+    },
+    {
+      "id": "w-referral",
+      "word": "referral",
+      "ipa": "/rɪˈfɜːrəl/",
+      "pos": "n",
+      "vi": "sự giới thiệu ứng viên nội bộ (referral)",
+      "emoji": "🤝",
+      "example": "Getting a referral really helps your resume get noticed.",
+      "exampleVi": "Có người referral giúp CV của bạn dễ lọt vào mắt nhà tuyển dụng hơn hẳn."
+    },
+    {
+      "id": "w-startup",
+      "word": "startup",
+      "ipa": "/ˈstɑːrtʌp/",
+      "pos": "n",
+      "vi": "công ty khởi nghiệp",
+      "emoji": "🚀",
+      "example": "Working at a small startup lets you wear many hats.",
+      "exampleVi": "Làm ở startup nhỏ giúp bạn được va chạm đủ mọi vai trò."
+    },
+    {
+      "id": "w-big-tech",
+      "word": "big tech",
+      "ipa": "/bɪɡ tɛk/",
+      "pos": "n",
+      "vi": "các tập đoàn công nghệ lớn",
+      "emoji": "🏢",
+      "example": "A lot of seniors aim for big tech after graduation.",
+      "exampleVi": "Nhiều anh chị năm cuối nhắm vào các công ty big tech sau khi ra trường."
+    },
+    {
+      "id": "w-study-abroad",
+      "word": "study abroad",
+      "ipa": "/ˈstʌdi əˈbrɔːd/",
+      "pos": "phr",
+      "vi": "đi du học nước ngoài",
+      "emoji": "✈️",
+      "example": "Have you thought about going to study abroad in Europe?",
+      "exampleVi": "Bạn đã từng nghĩ tới chuyện đi du học ở châu Âu chưa?"
+    },
+    {
+      "id": "w-mock-interview",
+      "word": "mock interview",
+      "ipa": "/mɑːk ˈɪntərvjuː/",
+      "pos": "n",
+      "vi": "buổi phỏng vấn thử / tập dượt",
+      "emoji": "🎙️",
+      "example": "Doing a mock interview with a friend really calms your nerves.",
+      "exampleVi": "Tập mock interview với bạn giúp đỡ run hẳn lúc đi phỏng vấn thật."
+    },
+    {
+      "id": "w-land",
+      "word": "land",
+      "ipa": "/lænd/",
+      "pos": "v",
+      "vi": "giành được, đậu (một công việc/suất thực tập)",
+      "emoji": "🎯",
+      "example": "Congrats! How did you land that backend internship?",
+      "exampleVi": "Chúc mừng nha! Sao bạn đậu được suất thực tập backend đó hay vậy?"
+    },
+    {
+      "id": "w-portfolio",
+      "word": "portfolio",
+      "ipa": "/pɔːrtˈfoʊlioʊ/",
+      "pos": "n",
+      "vi": "bộ sưu tập dự án cá nhân để trình bày năng lực",
+      "emoji": "🗂️",
+      "example": "Putting two live projects in my portfolio got me three interviews.",
+      "exampleVi": "Đưa 2 dự án chạy thật vào portfolio giúp mình có được 3 buổi phỏng vấn."
+    },
+    {
+      "id": "w-job-market",
+      "word": "job market",
+      "ipa": "/dʒɑːb ˈmɑːrkɪt/",
+      "pos": "n",
+      "vi": "thị trường việc làm",
+      "emoji": "📊",
+      "example": "The tech job market is pretty competitive for fresh grads.",
+      "exampleVi": "Thị trường việc làm IT đang khá cạnh tranh với sinh viên mới ra trường."
+    }
+  ]
+}

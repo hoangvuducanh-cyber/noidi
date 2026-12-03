@@ -1,0 +1,130 @@
+{
+  "id": "reporting-progress-deadline",
+  "title": "Reporting progress & deadlines",
+  "titleVi": "Báo tiến độ và thương lượng deadline",
+  "emoji": "⏱️",
+  "level": "B1",
+  "category": "it-work",
+  "order": 4,
+  "roleplay": {
+    "aiRole": "an engineering manager checking in before Friday's release",
+    "userRole": "a developer whose feature hit an unexpected API change",
+    "goal": "Give a clear status update, flag a delay early with the reason, and propose a realistic new deadline or reduced scope",
+    "opener": "Hey! Quick check-in on the payment integration — how's it looking for our Thursday code freeze?"
+  },
+  "phrases": [
+    {
+      "id": "reporting-progress-deadline-1",
+      "en": "Quick update: I'm about 80 percent done and still on track.",
+      "vi": "Cập nhật nhanh: em làm xong khoảng 80% và vẫn đúng tiến độ ạ.",
+      "chunks": [
+        { "text": "Quick update", "vi": "cập nhật nhanh" },
+        { "text": "on track", "vi": "đúng tiến độ" }
+      ],
+      "slots": [
+        { "pattern": "Quick update: I'm about ___ done and still on track.", "options": ["halfway", "80 percent", "90 percent"] }
+      ],
+      "alt": ["Just a quick status update — mostly done and on schedule."]
+    },
+    {
+      "id": "reporting-progress-deadline-2",
+      "en": "Heads-up — this might slip by a day or two.",
+      "vi": "Em báo trước một chút: task này có thể bị trễ 1-2 ngày ạ.",
+      "chunks": [
+        { "text": "Heads-up", "vi": "báo trước một chút" },
+        { "text": "slip by", "vi": "bị trễ khoảng..." }
+      ],
+      "slots": [
+        { "pattern": "Heads-up — ___ might slip by a day.", "options": ["the release", "the API integration", "the QA pass"] }
+      ],
+      "alt": ["Flagging early that we might be a day behind on this."]
+    },
+    {
+      "id": "reporting-progress-deadline-3",
+      "en": "The core feature works; I just need to finish testing.",
+      "vi": "Tính năng chính chạy ổn rồi, em chỉ cần test nốt thôi.",
+      "chunks": [
+        { "text": "core feature", "vi": "tính năng cốt lõi" },
+        { "text": "finish testing", "vi": "hoàn tất việc test" }
+      ],
+      "alt": ["The main logic is done — just wrapping up tests now."]
+    },
+    {
+      "id": "reporting-progress-deadline-4",
+      "en": "Could we push the deadline to Friday so I can test it properly?",
+      "vi": "Mình dời deadline sang thứ Sáu để em test kỹ hơn được không ạ?",
+      "chunks": [
+        { "text": "push the deadline", "vi": "dời deadline" },
+        { "text": "test it properly", "vi": "test cho kỹ lưỡng" }
+      ],
+      "slots": [
+        { "pattern": "Could we push the deadline to ___?", "options": ["Monday morning", "end of day Friday", "next sprint"] }
+      ],
+      "alt": ["Would it be okay to move the due date to Friday?"]
+    },
+    {
+      "id": "reporting-progress-deadline-5",
+      "en": "Do you think we can still make the release?",
+      "vi": "Em nghĩ mình có kịp đợt release này không?",
+      "chunks": [
+        { "text": "make the release", "vi": "kịp đợt phát hành (release)" }
+      ],
+      "alt": ["Are we still good for Thursday's release?"]
+    },
+    {
+      "id": "reporting-progress-deadline-6",
+      "en": "It took longer than expected because the API changed.",
+      "vi": "Task này mất thời gian hơn dự kiến vì API bị thay đổi.",
+      "chunks": [
+        { "text": "longer than expected", "vi": "lâu hơn dự kiến" }
+      ],
+      "slots": [
+        { "pattern": "It took longer than expected because ___.", "options": ["the API changed", "the staging server was down", "we found a legacy bug"] }
+      ],
+      "alt": ["The API change slowed me down more than I thought."]
+    },
+    {
+      "id": "reporting-progress-deadline-7",
+      "en": "If we cut the animation, I can ship the rest today.",
+      "vi": "Nếu bỏ phần animation thì phần còn lại hôm nay em ship kịp luôn.",
+      "chunks": [
+        { "text": "cut the animation", "vi": "cắt bớt phần hiệu ứng" },
+        { "text": "ship the rest", "vi": "đưa phần còn lại lên / bàn giao" }
+      ],
+      "slots": [
+        { "pattern": "If we defer ___, I can ship the rest today.", "options": ["the nice-to-haves", "the export button", "the mobile polish"] }
+      ],
+      "alt": ["We can hit today's deadline if we leave the animation for later."]
+    },
+    {
+      "id": "reporting-progress-deadline-8",
+      "en": "I'll send a staging link by the end of the day.",
+      "vi": "Cuối ngày em sẽ gửi link staging để anh xem thử.",
+      "chunks": [
+        { "text": "staging link", "vi": "link môi trường thử nghiệm (staging)" },
+        { "text": "by the end of the day", "vi": "trước cuối ngày (EOD)" }
+      ],
+      "alt": ["You'll have a staging build to check out by EOD."]
+    },
+    {
+      "id": "reporting-progress-deadline-9",
+      "en": "I'll keep you posted if anything else comes up.",
+      "vi": "Nếu có phát sinh gì thêm em sẽ báo ngay nhé.",
+      "chunks": [
+        { "text": "keep you posted", "vi": "cập nhật liên tục cho bạn" },
+        { "text": "comes up", "vi": "phát sinh" }
+      ],
+      "alt": ["I'll let you know right away if anything changes."]
+    },
+    {
+      "id": "reporting-progress-deadline-10",
+      "en": "Everything's merged and ready to deploy whenever you say go.",
+      "vi": "Code merge hết rồi, anh bật đèn xanh lúc nào là em deploy lúc đó.",
+      "chunks": [
+        { "text": "merged", "vi": "đã gộp code (merge)" },
+        { "text": "ready to deploy", "vi": "sẵn sàng deploy" }
+      ],
+      "alt": ["It's all merged — just waiting on your green light to deploy."]
+    }
+  ]
+}

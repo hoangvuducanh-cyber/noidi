@@ -1,0 +1,105 @@
+{
+  "situationId": "reporting-a-bug-incident",
+  "words": [
+    {
+      "id": "w-production",
+      "word": "production",
+      "ipa": "/prəˈdʌkʃən/",
+      "pos": "n",
+      "vi": "môi trường chạy thật cho người dùng (prod)",
+      "emoji": "🏭",
+      "example": "We have a serious bug in production right now.",
+      "exampleVi": "Hiện tại mình đang có một bug nghiêm trọng trên production."
+    },
+    {
+      "id": "w-reproduce",
+      "word": "reproduce",
+      "ipa": "/ˌriːprəˈduːs/",
+      "pos": "v",
+      "vi": "tái hiện lại lỗi",
+      "emoji": "🔁",
+      "example": "Can you share the steps to reproduce this crash?",
+      "exampleVi": "Bạn chia sẻ giúp mình các bước tái hiện lỗi crash này được không?"
+    },
+    {
+      "id": "w-outage",
+      "word": "outage",
+      "ipa": "/ˈaʊtɪdʒ/",
+      "pos": "n",
+      "vi": "sự cố sập hệ thống / gián đoạn dịch vụ",
+      "emoji": "🔌",
+      "example": "The database outage lasted about fifteen minutes.",
+      "exampleVi": "Sự cố sập database kéo dài khoảng 15 phút."
+    },
+    {
+      "id": "w-rollback",
+      "word": "rollback",
+      "ipa": "/ˈroʊlbæk/",
+      "pos": "n",
+      "vi": "việc quay lại phiên bản ổn định trước đó",
+      "emoji": "⏪",
+      "example": "The rollback fixed the error spike right away.",
+      "exampleVi": "Việc rollback đã chặn được đợt lỗi tăng vọt ngay lập tức."
+    },
+    {
+      "id": "w-hotfix",
+      "word": "hotfix",
+      "ipa": "/ˈhɑːtfɪks/",
+      "pos": "n",
+      "vi": "bản vá lỗi khẩn cấp đẩy thẳng lên prod",
+      "emoji": "🩹",
+      "example": "I'm pushing a hotfix for the login issue now.",
+      "exampleVi": "Em đang đẩy bản hotfix cho lỗi đăng nhập đây."
+    },
+    {
+      "id": "w-root-cause",
+      "word": "root cause",
+      "ipa": "/ruːt kɔːz/",
+      "pos": "n",
+      "vi": "nguyên nhân gốc rễ",
+      "emoji": "🌱",
+      "example": "We found the root cause in the auth middleware.",
+      "exampleVi": "Mình đã tìm ra nguyên nhân gốc ở đoạn auth middleware."
+    },
+    {
+      "id": "w-post-mortem",
+      "word": "post-mortem",
+      "ipa": "/ˌpoʊstˈmɔːrtəm/",
+      "pos": "n",
+      "vi": "báo cáo phân tích sự cố để rút kinh nghiệm",
+      "emoji": "📝",
+      "example": "Let's write a blameless post-mortem tomorrow morning.",
+      "exampleVi": "Sáng mai mình viết bản post-mortem khách quan để rút kinh nghiệm nhé."
+    },
+    {
+      "id": "w-incident",
+      "word": "incident",
+      "ipa": "/ˈɪnsɪdənt/",
+      "pos": "n",
+      "vi": "sự cố hệ thống nghiêm trọng",
+      "emoji": "🚨",
+      "example": "Thanks everyone for jumping on the incident so fast.",
+      "exampleVi": "Cảm ơn mọi người đã vào xử lý sự cố nhanh như vậy."
+    },
+    {
+      "id": "w-alert",
+      "word": "alert",
+      "ipa": "/əˈlɜːrt/",
+      "pos": "n",
+      "vi": "cảnh báo tự động từ hệ thống giám sát",
+      "emoji": "🔔",
+      "example": "An alert fired when error rates jumped above five percent.",
+      "exampleVi": "Hệ thống bắn cảnh báo khi tỷ lệ lỗi vượt quá 5%."
+    },
+    {
+      "id": "w-stable",
+      "word": "stable",
+      "ipa": "/ˈsteɪbəl/",
+      "pos": "adj",
+      "vi": "ổn định, chạy mượt không lỗi",
+      "emoji": "💚",
+      "example": "The hotfix is live and metrics look stable.",
+      "exampleVi": "Bản hotfix đã lên live và các chỉ số trông ổn định rồi."
+    }
+  ]
+}

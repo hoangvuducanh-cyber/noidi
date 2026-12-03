@@ -1,0 +1,130 @@
+{
+  "id": "research-lab-opportunity",
+  "title": "Joining a lab & recommendation letters",
+  "titleVi": "Xin vào lab nghiên cứu và xin thư giới thiệu",
+  "emoji": "🔬",
+  "level": "B2",
+  "category": "it-school",
+  "order": 6,
+  "roleplay": {
+    "aiRole": "a CS professor who leads a machine learning research lab",
+    "userRole": "an ambitious IT student applying to join the lab or requesting a recommendation letter",
+    "goal": "Express genuine interest in the lab's work, state how many hours you can commit, and ask about next steps or a recommendation letter",
+    "opener": "Hi! Thanks for stopping by after class — you mentioned you're interested in our lab's work?"
+  },
+  "phrases": [
+    {
+      "id": "research-lab-opportunity-1",
+      "en": "Hi Professor, I'm really interested in joining your AI lab.",
+      "vi": "Chào thầy, em rất mong muốn được tham gia vào lab AI của thầy ạ.",
+      "chunks": [
+        { "text": "really interested in", "vi": "rất quan tâm / hứng thú với..." },
+        { "text": "joining your AI lab", "vi": "tham gia vào lab AI của thầy" }
+      ],
+      "slots": [
+        { "pattern": "Hi Professor, I'm really interested in joining your ___ lab.", "options": ["AI", "cybersecurity", "systems"] }
+      ],
+      "alt": ["I'd love the chance to get involved in your research lab."]
+    },
+    {
+      "id": "research-lab-opportunity-2",
+      "en": "Would you be willing to write me a recommendation letter?",
+      "vi": "Thầy có thể viết giúp em một lá thư giới thiệu được không ạ?",
+      "chunks": [
+        { "text": "Would you be willing to", "vi": "thầy có sẵn lòng... không ạ" },
+        { "text": "recommendation letter", "vi": "thư giới thiệu (LOR)" }
+      ],
+      "slots": [
+        { "pattern": "Would you be willing to write me a recommendation letter for ___?", "options": ["a summer internship", "grad school", "this scholarship"] }
+      ],
+      "alt": ["Would you feel comfortable writing a strong letter of recommendation for me?"]
+    },
+    {
+      "id": "research-lab-opportunity-3",
+      "en": "I read your recent paper and really liked the approach.",
+      "vi": "Em đã đọc bài báo gần đây của thầy và rất thích hướng tiếp cận đó.",
+      "chunks": [
+        { "text": "recent paper", "vi": "bài báo khoa học gần đây" },
+        { "text": "liked the approach", "vi": "thích cách tiếp cận đó" }
+      ],
+      "alt": ["Your latest paper on vision models really caught my eye."]
+    },
+    {
+      "id": "research-lab-opportunity-4",
+      "en": "I can commit about ten hours a week this semester.",
+      "vi": "Học kỳ này em có thể dành khoảng 10 tiếng mỗi tuần cho lab ạ.",
+      "chunks": [
+        { "text": "commit", "vi": "cam kết dành thời gian" },
+        { "text": "ten hours a week", "vi": "10 tiếng một tuần" }
+      ],
+      "slots": [
+        { "pattern": "I can commit about ___ a week this semester.", "options": ["eight hours", "ten hours", "fifteen hours"] }
+      ],
+      "alt": ["I have around ten hours a week I can dedicate to research."]
+    },
+    {
+      "id": "research-lab-opportunity-5",
+      "en": "Are you taking any undergraduate researchers right now?",
+      "vi": "Hiện tại thầy có đang nhận thêm sinh viên đại học làm nghiên cứu không ạ?",
+      "chunks": [
+        { "text": "taking any", "vi": "có đang nhận thêm... không" },
+        { "text": "undergraduate researchers", "vi": "sinh viên đại học nghiên cứu" }
+      ],
+      "alt": ["Do you have any open spots for undergrads in your lab this term?"]
+    },
+    {
+      "id": "research-lab-opportunity-6",
+      "en": "What background or coding skills do you look for in students?",
+      "vi": "Thầy thường tìm kiếm nền tảng hay kỹ năng code nào ở sinh viên ạ?",
+      "chunks": [
+        { "text": "coding skills", "vi": "kỹ năng lập trình" },
+        { "text": "look for in", "vi": "tìm kiếm ở..." }
+      ],
+      "alt": ["What skills should I brush up on to contribute well in your lab?"]
+    },
+    {
+      "id": "research-lab-opportunity-7",
+      "en": "Send me your CV and transcript, and let's chat next week.",
+      "vi": "Em gửi thầy CV với bảng điểm đi, rồi tuần sau mình trao đổi tiếp.",
+      "chunks": [
+        { "text": "CV and transcript", "vi": "hồ sơ CV và bảng điểm" }
+      ],
+      "alt": ["Email me your resume and GitHub, and we'll set up a quick chat."]
+    },
+    {
+      "id": "research-lab-opportunity-8",
+      "en": "I'd be happy to start with data cleaning or small experiments.",
+      "vi": "Em rất sẵn lòng bắt đầu từ việc làm sạch dữ liệu hoặc chạy các thử nghiệm nhỏ.",
+      "chunks": [
+        { "text": "happy to start with", "vi": "sẵn lòng bắt đầu từ..." },
+        { "text": "small experiments", "vi": "các thử nghiệm nhỏ" }
+      ],
+      "slots": [
+        { "pattern": "I'd be happy to start with ___.", "options": ["data cleaning", "running benchmarks", "helping a PhD student"] }
+      ],
+      "alt": ["Even helping a grad student run experiments would be great experience."]
+    },
+    {
+      "id": "research-lab-opportunity-9",
+      "en": "The application deadline is November 15 — I'll send all the details.",
+      "vi": "Hạn nộp hồ sơ là ngày 15/11 — em sẽ gửi đầy đủ thông tin qua email ạ.",
+      "chunks": [
+        { "text": "application deadline", "vi": "hạn nộp hồ sơ" },
+        { "text": "send all the details", "vi": "gửi đầy đủ chi tiết" }
+      ],
+      "slots": [
+        { "pattern": "The deadline is ___ — I'll email you my CV and details.", "options": ["November 15", "next Friday", "the end of the month"] }
+      ],
+      "alt": ["It's due November 15, and I'll share my CV and bullet points to make it easy."]
+    },
+    {
+      "id": "research-lab-opportunity-10",
+      "en": "Thank you so much — I really appreciate your support!",
+      "vi": "Em cảm ơn thầy rất nhiều — em thật sự trân trọng sự hỗ trợ của thầy ạ!",
+      "chunks": [
+        { "text": "appreciate your support", "vi": "trân trọng sự ủng hộ / giúp đỡ" }
+      ],
+      "alt": ["Thanks a ton, Professor — I'll email everything over tonight!"]
+    }
+  ]
+}

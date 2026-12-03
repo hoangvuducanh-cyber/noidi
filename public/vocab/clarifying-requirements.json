@@ -1,0 +1,105 @@
+{
+  "situationId": "clarifying-requirements",
+  "words": [
+    {
+      "id": "w-scope",
+      "word": "scope",
+      "ipa": "/skoʊp/",
+      "pos": "n",
+      "vi": "phạm vi công việc (scope)",
+      "emoji": "🎯",
+      "example": "Is dark mode in scope for this sprint?",
+      "exampleVi": "Chế độ tối có nằm trong scope của sprint này không?"
+    },
+    {
+      "id": "w-acceptance-criteria",
+      "word": "acceptance criteria",
+      "ipa": "/əkˈsɛptəns kraɪˈtɪriə/",
+      "pos": "n",
+      "vi": "tiêu chí nghiệm thu (AC)",
+      "emoji": "☑️",
+      "example": "Could you walk me through the acceptance criteria?",
+      "exampleVi": "Anh giải thích qua các tiêu chí nghiệm thu giúp em được không?"
+    },
+    {
+      "id": "w-edge-case",
+      "word": "edge case",
+      "ipa": "/ɛdʒ keɪs/",
+      "pos": "n",
+      "vi": "trường hợp biên / ngoại lệ",
+      "emoji": "⚠️",
+      "example": "Did we handle that empty-input edge case?",
+      "exampleVi": "Mình đã xử lý cái edge case nhập rỗng đó chưa?"
+    },
+    {
+      "id": "w-prioritize",
+      "word": "prioritize",
+      "ipa": "/praɪˈɔːrətaɪz/",
+      "pos": "v",
+      "vi": "sắp xếp ưu tiên",
+      "emoji": "📌",
+      "example": "Which task should I prioritize first?",
+      "exampleVi": "Em nên ưu tiên làm task nào trước ạ?"
+    },
+    {
+      "id": "w-sprint",
+      "word": "sprint",
+      "ipa": "/sprɪnt/",
+      "pos": "n",
+      "vi": "chu kỳ làm việc ngắn (thường 1-2 tuần)",
+      "emoji": "🏃",
+      "example": "We can move that feature to the next sprint.",
+      "exampleVi": "Mình có thể dời tính năng đó sang sprint sau."
+    },
+    {
+      "id": "w-spec",
+      "word": "spec",
+      "ipa": "/spɛk/",
+      "pos": "n",
+      "vi": "tài liệu đặc tả yêu cầu (specification)",
+      "emoji": "📄",
+      "example": "Did you get a chance to read the spec?",
+      "exampleVi": "Bạn đã kịp đọc tài liệu spec chưa?"
+    },
+    {
+      "id": "w-aligned",
+      "word": "aligned",
+      "ipa": "/əˈlaɪnd/",
+      "pos": "adj",
+      "vi": "thống nhất, khớp ý với nhau",
+      "emoji": "🤝",
+      "example": "I'll summarize this in the ticket so we're aligned.",
+      "exampleVi": "Em sẽ tóm tắt vào ticket để hai bên thống nhất nhau."
+    },
+    {
+      "id": "w-iterate",
+      "word": "iterate",
+      "ipa": "/ˈɪtəreɪt/",
+      "pos": "v",
+      "vi": "cải tiến dần qua từng vòng",
+      "emoji": "🔁",
+      "example": "Let's launch v1 simply and iterate later.",
+      "exampleVi": "Bản v1 cứ ra mắt gọn nhẹ rồi cải tiến dần sau."
+    },
+    {
+      "id": "w-walk-through",
+      "word": "walk through",
+      "ipa": "/wɔːk θruː/",
+      "pos": "phr",
+      "vi": "giải thích từng bước một",
+      "emoji": "🚶",
+      "example": "Let's walk through the user flow together.",
+      "exampleVi": "Mình cùng đi qua từng bước luồng người dùng nhé."
+    },
+    {
+      "id": "w-flow",
+      "word": "flow",
+      "ipa": "/floʊ/",
+      "pos": "n",
+      "vi": "luồng thao tác / luồng xử lý",
+      "emoji": "🌊",
+      "example": "Should we keep the old checkout flow?",
+      "exampleVi": "Mình có nên giữ luồng thanh toán cũ không?"
+    }
+  ]
+}

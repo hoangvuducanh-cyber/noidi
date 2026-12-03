@@ -1,0 +1,128 @@
+{
+  "id": "reporting-a-bug-incident",
+  "title": "Reporting a bug or incident",
+  "titleVi": "Báo cáo bug và xử lý sự cố (incident)",
+  "emoji": "🚨",
+  "level": "B1",
+  "category": "it-work",
+  "order": 6,
+  "roleplay": {
+    "aiRole": "an on-call senior engineer jumping into an incident channel",
+    "userRole": "a developer who spotted a production login outage",
+    "goal": "Report the bug with clear impact, give steps to reproduce, and propose a rollback or hotfix",
+    "opener": "Hey, I just saw the alert fire! What's breaking in production right now?"
+  },
+  "phrases": [
+    {
+      "id": "reporting-a-bug-incident-1",
+      "en": "Hey, we have a bug in production — users can't log in.",
+      "vi": "Mọi người ơi, production có bug — user không login được.",
+      "chunks": [
+        { "text": "in production", "vi": "trên môi trường thật (production)" },
+        { "text": "can't log in", "vi": "không đăng nhập được" }
+      ],
+      "slots": [
+        { "pattern": "Hey, we have a bug in production — ___.", "options": ["users can't log in", "checkout is returning 500s", "images aren't loading"] }
+      ],
+      "alt": ["Heads-up, login is broken in prod right now."]
+    },
+    {
+      "id": "reporting-a-bug-incident-2",
+      "en": "Here are the exact steps to reproduce it.",
+      "vi": "Đây là các bước chính xác để tái hiện lại bug đó.",
+      "chunks": [
+        { "text": "steps to reproduce", "vi": "các bước tái hiện lỗi" }
+      ],
+      "alt": ["Here's how you can reproduce the issue."]
+    },
+    {
+      "id": "reporting-a-bug-incident-3",
+      "en": "I'm looking into it right now.",
+      "vi": "Em đang kiểm tra ngay bây giờ đây.",
+      "chunks": [
+        { "text": "looking into it", "vi": "đang kiểm tra / điều tra lỗi" }
+      ],
+      "alt": ["I'm on it — checking the logs now."]
+    },
+    {
+      "id": "reporting-a-bug-incident-4",
+      "en": "Should we roll back the last deploy?",
+      "vi": "Mình có nên rollback bản deploy vừa rồi không?",
+      "chunks": [
+        { "text": "roll back", "vi": "quay lại phiên bản trước (rollback)" },
+        { "text": "last deploy", "vi": "lần deploy gần nhất" }
+      ],
+      "slots": [
+        { "pattern": "Should we ___ while we investigate?", "options": ["roll back the last deploy", "turn off the feature flag", "put up a status banner"] }
+      ],
+      "alt": ["Let's revert the last deploy to stop the bleeding."]
+    },
+    {
+      "id": "reporting-a-bug-incident-5",
+      "en": "It looks like it started right after this morning's release.",
+      "vi": "Có vẻ lỗi bắt đầu ngay sau đợt release sáng nay.",
+      "chunks": [
+        { "text": "started right after", "vi": "bắt đầu ngay sau khi" },
+        { "text": "this morning's release", "vi": "đợt phát hành sáng nay" }
+      ],
+      "alt": ["The error spike lines up with this morning's deploy."]
+    },
+    {
+      "id": "reporting-a-bug-incident-6",
+      "en": "I can't reproduce it locally, only on staging.",
+      "vi": "Em không tái hiện được ở máy local, chỉ bị trên staging thôi.",
+      "chunks": [
+        { "text": "reproduce it locally", "vi": "tái hiện lỗi trên máy cá nhân" },
+        { "text": "only on staging", "vi": "chỉ bị trên staging" }
+      ],
+      "slots": [
+        { "pattern": "I can't reproduce it locally, only on ___.", "options": ["staging", "Safari", "production"] }
+      ],
+      "alt": ["It works fine on my machine, but fails in staging."]
+    },
+    {
+      "id": "reporting-a-bug-incident-7",
+      "en": "Is it affecting all users, or just a few?",
+      "vi": "Lỗi này ảnh hưởng toàn bộ user hay chỉ một nhóm nhỏ?",
+      "chunks": [
+        { "text": "affecting all users", "vi": "ảnh hưởng tất cả người dùng" }
+      ],
+      "alt": ["What's the blast radius — everyone or just some accounts?"]
+    },
+    {
+      "id": "reporting-a-bug-incident-8",
+      "en": "I found the root cause and I'm pushing a hotfix.",
+      "vi": "Em tìm ra nguyên nhân gốc rồi, đang push hotfix lên đây.",
+      "chunks": [
+        { "text": "root cause", "vi": "nguyên nhân gốc rễ" },
+        { "text": "pushing a hotfix", "vi": "đẩy bản vá nóng (hotfix)" }
+      ],
+      "slots": [
+        { "pattern": "I found the root cause — ___.", "options": ["an expired API token", "a missing null check", "a bad database index"] }
+      ],
+      "alt": ["Found what broke it; opening a hotfix PR now."]
+    },
+    {
+      "id": "reporting-a-bug-incident-9",
+      "en": "The fix is live — things look stable again.",
+      "vi": "Bản fix đã lên live rồi — hệ thống ổn định lại rồi ạ.",
+      "chunks": [
+        { "text": "is live", "vi": "đã chạy trên môi trường thật" },
+        { "text": "look stable", "vi": "có vẻ ổn định" }
+      ],
+      "alt": ["Hotfix is deployed and error rates are back to normal."]
+    },
+    {
+      "id": "reporting-a-bug-incident-10",
+      "en": "Let's write a short post-mortem so it doesn't happen again.",
+      "vi": "Mình viết một bản post-mortem ngắn để rút kinh nghiệm, tránh lặp lại nhé.",
+      "chunks": [
+        { "text": "post-mortem", "vi": "báo cáo tổng kết rút kinh nghiệm sau sự cố" }
+      ],
+      "slots": [
+        { "pattern": "Let's add ___ so this doesn't happen again.", "options": ["a regression test", "an automated alert", "a short post-mortem"] }
+      ],
+      "alt": ["I'll draft a quick post-mortem once everything settles down."]
+    }
+  ]
+}

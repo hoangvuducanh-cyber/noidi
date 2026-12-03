@@ -1,0 +1,129 @@
+{
+  "id": "hanging-out-after-class",
+  "title": "Hanging out after class",
+  "titleVi": "Rủ bạn đi chơi, ăn uống sau giờ học",
+  "emoji": "🧋",
+  "level": "A2",
+  "category": "it-friends",
+  "order": 3,
+  "roleplay": {
+    "aiRole": "a friendly international classmate packing up after a long afternoon lecture",
+    "userRole": "a Vietnamese IT student inviting them to hang out",
+    "goal": "Invite your friend out, suggest a place and time, and either confirm the plan or handle a rain check nicely",
+    "opener": "Phew, that three-hour lecture was intense! Are you heading straight home, or doing anything after this?"
+  },
+  "phrases": [
+    {
+      "id": "hanging-out-after-class-1",
+      "en": "Are you free after class today?",
+      "vi": "Hôm nay tan học xong bạn có rảnh không?",
+      "chunks": [
+        { "text": "free after class", "vi": "rảnh sau giờ học" }
+      ],
+      "slots": [
+        { "pattern": "Are you free ___?", "options": ["after class today", "this Friday evening", "for lunch tomorrow"] }
+      ],
+      "alt": ["Got any plans after class today?"]
+    },
+    {
+      "id": "hanging-out-after-class-2",
+      "en": "Want to grab some coffee or boba nearby?",
+      "vi": "Đi làm ly cà phê hay trà sữa gần đây không?",
+      "chunks": [
+        { "text": "grab some coffee", "vi": "ghé uống ly cà phê" },
+        { "text": "nearby", "vi": "gần đây" }
+      ],
+      "slots": [
+        { "pattern": "Want to grab ___ nearby?", "options": ["some coffee or boba", "a quick bite", "dinner together"] }
+      ],
+      "alt": ["Feel like grabbing boba right outside campus?"]
+    },
+    {
+      "id": "hanging-out-after-class-3",
+      "en": "Sounds good — what time works for you?",
+      "vi": "Nghe ổn đó — mấy giờ thì tiện cho bạn?",
+      "chunks": [
+        { "text": "Sounds good", "vi": "nghe hợp lý / chốt luôn" },
+        { "text": "what time works", "vi": "mấy giờ thì tiện" }
+      ],
+      "alt": ["I'm in — what time should we meet?"]
+    },
+    {
+      "id": "hanging-out-after-class-4",
+      "en": "I'm down! Let's meet outside the library.",
+      "vi": "Chơi luôn! Tụi mình hẹn ở ngoài thư viện nhé.",
+      "chunks": [
+        { "text": "I'm down", "vi": "mình tham gia luôn / ok luôn" },
+        { "text": "meet outside", "vi": "gặp nhau ở bên ngoài..." }
+      ],
+      "slots": [
+        { "pattern": "I'm down! Let's meet ___.", "options": ["outside the library", "at the main gate", "by the coffee shop"] }
+      ],
+      "alt": ["Count me in! See you outside the library."]
+    },
+    {
+      "id": "hanging-out-after-class-5",
+      "en": "Sorry, I can't make it today — maybe this weekend?",
+      "vi": "Tiếc quá hôm nay mình bận không đi được — để cuối tuần này nhé?",
+      "chunks": [
+        { "text": "can't make it", "vi": "không thể tham gia được" },
+        { "text": "maybe this weekend", "vi": "hay là cuối tuần này" }
+      ],
+      "slots": [
+        { "pattern": "Sorry, I can't make it today — ___?", "options": ["maybe this weekend", "rain check for Friday", "how about tomorrow"] }
+      ],
+      "alt": ["I'd love to, but I have a lab due tonight — rain check?"]
+    },
+    {
+      "id": "hanging-out-after-class-6",
+      "en": "I know a great cheap noodle spot right down the street.",
+      "vi": "Mình biết một quán mì ngon bổ rẻ ngay dưới phố này.",
+      "chunks": [
+        { "text": "noodle spot", "vi": "quán mì / bún / phở" },
+        { "text": "right down the street", "vi": "ngay gần dưới con đường này" }
+      ],
+      "alt": ["There's an awesome cheap street food place five minutes away."]
+    },
+    {
+      "id": "hanging-out-after-class-7",
+      "en": "Let's invite a few people from class too.",
+      "vi": "Rủ thêm vài bạn trong lớp đi chung cho vui đi.",
+      "chunks": [
+        { "text": "a few people from class", "vi": "vài bạn cùng lớp" }
+      ],
+      "alt": ["Should we ask if anyone else from lab wants to join?"]
+    },
+    {
+      "id": "hanging-out-after-class-8",
+      "en": "I'm running five minutes late — save me a seat!",
+      "vi": "Mình tới trễ khoảng 5 phút — giữ chỗ giúp mình nhé!",
+      "chunks": [
+        { "text": "running five minutes late", "vi": "bị trễ khoảng 5 phút" },
+        { "text": "save me a seat", "vi": "giữ chỗ cho mình" }
+      ],
+      "slots": [
+        { "pattern": "I'm running ___ late — be right there!", "options": ["five minutes", "ten minutes", "a tiny bit"] }
+      ],
+      "alt": ["On my way, just five minutes behind — save me a spot!"]
+    },
+    {
+      "id": "hanging-out-after-class-9",
+      "en": "Should we split the bill?",
+      "vi": "Tụi mình chia đều hóa đơn nhé?",
+      "chunks": [
+        { "text": "split the bill", "vi": "chia tiền hóa đơn" }
+      ],
+      "alt": ["Want to just split it evenly?"]
+    },
+    {
+      "id": "hanging-out-after-class-10",
+      "en": "That was super fun — let's do this again soon!",
+      "vi": "Hôm nay vui quá trời — bữa nào tụi mình đi tiếp nhé!",
+      "chunks": [
+        { "text": "super fun", "vi": "cực kỳ vui" },
+        { "text": "do this again soon", "vi": "hẹn gặp lại sớm" }
+      ],
+      "alt": ["Had a blast today — we should definitely hang out again soon!"]
+    }
+  ]
+}

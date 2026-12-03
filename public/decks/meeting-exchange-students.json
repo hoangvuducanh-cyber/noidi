@@ -1,0 +1,126 @@
+{
+  "id": "meeting-exchange-students",
+  "title": "Meeting exchange students",
+  "titleVi": "Làm quen với sinh viên trao đổi quốc tế",
+  "emoji": "🌍",
+  "level": "A2",
+  "category": "it-friends",
+  "order": 1,
+  "roleplay": {
+    "aiRole": "a friendly exchange student from Germany who just arrived on campus this week",
+    "userRole": "a Vietnamese IT student chatting before a computer science lecture",
+    "goal": "Ask where they are from, talk about majors and courses, ask how they like Vietnam, and exchange socials",
+    "opener": "Hey! Is this seat taken? I'm Jonas — it's actually my first week here on exchange!"
+  },
+  "phrases": [
+    {
+      "id": "meeting-exchange-students-1",
+      "en": "Hey! Where are you from?",
+      "vi": "Chào bạn! Bạn đến từ nước nào vậy?",
+      "chunks": [
+        { "text": "Where are you from", "vi": "bạn đến từ đâu" }
+      ],
+      "alt": ["Hi! Whereabouts are you from?"]
+    },
+    {
+      "id": "meeting-exchange-students-2",
+      "en": "What's your major?",
+      "vi": "Bạn học chuyên ngành gì thế?",
+      "chunks": [
+        { "text": "your major", "vi": "chuyên ngành của bạn" }
+      ],
+      "alt": ["What are you studying back home?"]
+    },
+    {
+      "id": "meeting-exchange-students-3",
+      "en": "How are you liking Vietnam so far?",
+      "vi": "Từ lúc sang đây bạn thấy Việt Nam thế nào?",
+      "chunks": [
+        { "text": "How are you liking", "vi": "bạn thấy thích... thế nào" },
+        { "text": "so far", "vi": "cho tới lúc này" }
+      ],
+      "slots": [
+        { "pattern": "How are you liking ___ so far?", "options": ["Vietnam", "campus life", "the food here"] }
+      ],
+      "alt": ["How do you like it here so far?"]
+    },
+    {
+      "id": "meeting-exchange-students-4",
+      "en": "I'm a junior majoring in Computer Science.",
+      "vi": "Mình là sinh viên năm 3, học ngành Khoa học Máy tính.",
+      "chunks": [
+        { "text": "a junior", "vi": "sinh viên năm 3" },
+        { "text": "majoring in", "vi": "học chuyên ngành..." }
+      ],
+      "slots": [
+        { "pattern": "I'm a ___ majoring in Computer Science.", "options": ["sophomore", "junior", "senior"] }
+      ],
+      "alt": ["I'm in my third year studying CS."]
+    },
+    {
+      "id": "meeting-exchange-students-5",
+      "en": "Which courses are you taking this semester?",
+      "vi": "Học kỳ này bạn đăng ký học những môn nào?",
+      "chunks": [
+        { "text": "taking", "vi": "đang học / đăng ký (môn học)" },
+        { "text": "this semester", "vi": "học kỳ này" }
+      ],
+      "slots": [
+        { "pattern": "Which ___ are you taking this semester?", "options": ["courses", "CS classes", "electives"] }
+      ],
+      "alt": ["What classes are you taking this term?"]
+    },
+    {
+      "id": "meeting-exchange-students-6",
+      "en": "How long are you staying here?",
+      "vi": "Bạn ở lại đây trao đổi trong bao lâu?",
+      "chunks": [
+        { "text": "How long", "vi": "bao lâu" },
+        { "text": "staying here", "vi": "ở lại đây" }
+      ],
+      "alt": ["Are you here for one semester or the whole year?"]
+    },
+    {
+      "id": "meeting-exchange-students-7",
+      "en": "Is this your first time in Southeast Asia?",
+      "vi": "Đây có phải lần đầu bạn tới Đông Nam Á không?",
+      "chunks": [
+        { "text": "first time in", "vi": "lần đầu tiên tới..." }
+      ],
+      "slots": [
+        { "pattern": "Is this your first time in ___?", "options": ["Vietnam", "Ho Chi Minh City", "Southeast Asia"] }
+      ],
+      "alt": ["Have you ever been to Vietnam before?"]
+    },
+    {
+      "id": "meeting-exchange-students-8",
+      "en": "Have you tried Vietnamese iced coffee yet?",
+      "vi": "Bạn đã thử cà phê sữa đá Việt Nam chưa?",
+      "chunks": [
+        { "text": "Have you tried", "vi": "bạn đã thử... chưa" }
+      ],
+      "slots": [
+        { "pattern": "Have you tried ___ yet?", "options": ["Vietnamese iced coffee", "bánh mì", "phở"] }
+      ],
+      "alt": ["Did you get to try cà phê sữa đá yet?"]
+    },
+    {
+      "id": "meeting-exchange-students-9",
+      "en": "Let's swap Instagrams or Discord!",
+      "vi": "Mình trao đổi Instagram hoặc Discord đi!",
+      "chunks": [
+        { "text": "swap", "vi": "trao đổi cho nhau" }
+      ],
+      "alt": ["Can I grab your Instagram or Discord?"]
+    },
+    {
+      "id": "meeting-exchange-students-10",
+      "en": "Let me know if you need any local tips!",
+      "vi": "Cần gợi ý chỗ ăn chơi hay mẹo sống ở đây thì cứ nhắn mình nhé!",
+      "chunks": [
+        { "text": "local tips", "vi": "mẹo / gợi ý của người bản địa" }
+      ],
+      "alt": ["Hit me up anytime if you need food recs or help getting around!"]
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "id": "asking-for-help-stuck",
+  "title": "Asking a senior for help when stuck",
+  "titleVi": "Nhờ senior gỡ rối khi bị kẹt code",
+  "emoji": "🆘",
+  "level": "B1",
+  "category": "it-work",
+  "order": 2,
+  "roleplay": {
+    "aiRole": "a helpful senior engineer on your team who expects you to show what you already tried",
+    "userRole": "a junior developer stuck on a build or API bug",
+    "goal": "Explain what is broken, share two things you already tried, and ask for a quick pointer or screen share",
+    "opener": "Hey! What's up? I saw your Slack message — what's giving you trouble?"
+  },
+  "phrases": [
+    {
+      "id": "asking-for-help-stuck-1",
+      "en": "Hey, do you have a minute? I'm stuck on a bug.",
+      "vi": "Anh ơi, anh rảnh một phút không? Em đang bị kẹt một cái bug.",
+      "chunks": [
+        { "text": "do you have a minute", "vi": "có rảnh một chút không" },
+        { "text": "stuck on", "vi": "bị kẹt ở chỗ..." }
+      ],
+      "slots": [
+        { "pattern": "Hey, do you have a minute? I'm stuck on ___.", "options": ["a weird test failure", "the Docker setup", "an auth error"] }
+      ],
+      "alt": ["Got a quick sec? I've hit a wall on this bug."]
+    },
+    {
+      "id": "asking-for-help-stuck-2",
+      "en": "I already checked the logs and tried restarting the server.",
+      "vi": "Em đã kiểm tra log với thử restart server rồi.",
+      "chunks": [
+        { "text": "checked the logs", "vi": "xem log" },
+        { "text": "tried restarting", "vi": "đã thử khởi động lại" }
+      ],
+      "slots": [
+        { "pattern": "I already checked the logs and tried ___.", "options": ["clearing the cache", "reinstalling the packages", "checking the env file"] }
+      ],
+      "alt": ["So far I've looked through the logs and bounced the server."]
+    },
+    {
+      "id": "asking-for-help-stuck-3",
+      "en": "Could you point me in the right direction?",
+      "vi": "Anh gợi ý giúp em hướng xử lý với được không?",
+      "chunks": [
+        { "text": "point me in the right direction", "vi": "chỉ giúp em đúng hướng" }
+      ],
+      "alt": ["Any idea where I should look next?"]
+    },
+    {
+      "id": "asking-for-help-stuck-4",
+      "en": "I'm getting a weird error when I run the build.",
+      "vi": "Em gặp một lỗi khá lạ khi chạy build.",
+      "chunks": [
+        { "text": "getting a weird error", "vi": "gặp lỗi lạ" },
+        { "text": "run the build", "vi": "chạy build" }
+      ],
+      "slots": [
+        { "pattern": "I'm getting a weird error when I ___.", "options": ["run the tests", "hit that endpoint", "deploy to staging"] }
+      ],
+      "alt": ["The build keeps throwing an error I haven't seen before."]
+    },
+    {
+      "id": "asking-for-help-stuck-5",
+      "en": "Have you seen this error before?",
+      "vi": "Anh đã từng gặp lỗi này bao giờ chưa?",
+      "chunks": [
+        { "text": "seen this error before", "vi": "từng gặp lỗi này chưa" }
+      ],
+      "alt": ["Does this stack trace look familiar to you?"]
+    },
+    {
+      "id": "asking-for-help-stuck-6",
+      "en": "Can I share my screen for two minutes?",
+      "vi": "Em share màn hình khoảng 2 phút được không?",
+      "chunks": [
+        { "text": "share my screen", "vi": "chia sẻ màn hình" }
+      ],
+      "slots": [
+        { "pattern": "Can I share my screen to show you ___?", "options": ["the stack trace", "what's happening", "the network tab"] }
+      ],
+      "alt": ["Mind if I hop on a huddle and share my screen?"]
+    },
+    {
+      "id": "asking-for-help-stuck-7",
+      "en": "What have you tried so far?",
+      "vi": "Nãy giờ em đã thử những cách nào rồi?",
+      "chunks": [
+        { "text": "tried so far", "vi": "đã thử từ nãy tới giờ" }
+      ],
+      "alt": ["Walk me through what you've already checked."]
+    },
+    {
+      "id": "asking-for-help-stuck-8",
+      "en": "I read the docs, but I'm still not sure why it fails.",
+      "vi": "Em đọc docs rồi mà vẫn chưa hiểu sao nó fail.",
+      "chunks": [
+        { "text": "read the docs", "vi": "đọc tài liệu kỹ thuật" },
+        { "text": "not sure why it fails", "vi": "chưa rõ sao nó lỗi" }
+      ],
+      "alt": ["I went through the docs, and it still fails on my machine."]
+    },
+    {
+      "id": "asking-for-help-stuck-9",
+      "en": "Oh, that makes way more sense — thanks for unblocking me!",
+      "vi": "À, giờ em hiểu rõ hơn hẳn — cảm ơn anh đã gỡ rối giúp em!",
+      "chunks": [
+        { "text": "makes way more sense", "vi": "dễ hiểu hơn hẳn" },
+        { "text": "unblocking me", "vi": "gỡ rối giúp em" }
+      ],
+      "alt": ["Aha, got it now! Thanks a ton for saving me hours."]
+    },
+    {
+      "id": "asking-for-help-stuck-10",
+      "en": "Let me dig a bit more and ping you if I'm still stuck.",
+      "vi": "Để em tìm hiểu thêm chút, nếu vẫn kẹt thì em nhắn anh nhé.",
+      "chunks": [
+        { "text": "dig a bit more", "vi": "đào sâu / kiểm tra thêm chút" },
+        { "text": "ping you", "vi": "nhắn tin cho bạn" }
+      ],
+      "slots": [
+        { "pattern": "Let me ___ and ping you if I'm still stuck.", "options": ["check the config", "test that locally", "trace the request"] }
+      ],
+      "alt": ["I'll try that first and message you if it still breaks."]
+    }
+  ]
+}

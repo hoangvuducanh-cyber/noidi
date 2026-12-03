@@ -1,0 +1,129 @@
+{
+  "id": "one-on-one-with-manager",
+  "title": "1-on-1 with your manager",
+  "titleVi": "Họp 1-on-1 với quản lý",
+  "emoji": "💬",
+  "level": "B2",
+  "category": "it-work",
+  "order": 7,
+  "roleplay": {
+    "aiRole": "a supportive engineering manager running a bi-weekly 1-on-1",
+    "userRole": "a junior software engineer discussing progress, workload, and growth",
+    "goal": "Ask for honest feedback on your work, flag one workload concern, and ask what it takes to grow to the next level",
+    "opener": "Hey, good to catch up! Before we jump into projects, how are you feeling about work this week?"
+  },
+  "phrases": [
+    {
+      "id": "one-on-one-with-manager-1",
+      "en": "How do you think I'm doing so far?",
+      "vi": "Anh thấy dạo này em làm việc ổn không ạ?",
+      "chunks": [
+        { "text": "How do you think", "vi": "anh/bạn thấy sao về..." },
+        { "text": "so far", "vi": "cho tới hiện tại" }
+      ],
+      "alt": ["How's my performance looking from your side?"]
+    },
+    {
+      "id": "one-on-one-with-manager-2",
+      "en": "Is there anything I should focus on improving this quarter?",
+      "vi": "Quý này có điểm nào anh nghĩ em nên tập trung cải thiện không?",
+      "chunks": [
+        { "text": "focus on improving", "vi": "tập trung cải thiện" },
+        { "text": "this quarter", "vi": "quý này" }
+      ],
+      "slots": [
+        { "pattern": "Is there anything I should focus on ___?", "options": ["improving this quarter", "learning next", "doing differently"] }
+      ],
+      "alt": ["What's one area where you'd like to see me grow next?"]
+    },
+    {
+      "id": "one-on-one-with-manager-3",
+      "en": "My plate's pretty full this week — can we reprioritize?",
+      "vi": "Tuần này việc của em hơi quá tải — mình sắp xếp lại thứ tự ưu tiên được không ạ?",
+      "chunks": [
+        { "text": "plate's pretty full", "vi": "công việc khá đầy / nhiều việc" },
+        { "text": "reprioritize", "vi": "sắp xếp lại ưu tiên" }
+      ],
+      "slots": [
+        { "pattern": "My plate's pretty full with ___ — can we reprioritize?", "options": ["the release bugs", "on-call tickets", "two overlapping projects"] }
+      ],
+      "alt": ["I'm a bit stretched thin this week; could we look at priorities?"]
+    },
+    {
+      "id": "one-on-one-with-manager-4",
+      "en": "I'd love to take on more backend work next sprint.",
+      "vi": "Sprint tới em muốn nhận thêm việc bên backend ạ.",
+      "chunks": [
+        { "text": "take on", "vi": "đảm nhận thêm" }
+      ],
+      "slots": [
+        { "pattern": "I'd love to take on more ___ next sprint.", "options": ["backend work", "system design tasks", "ownership of this service"] }
+      ],
+      "alt": ["I'm really interested in getting more exposure to backend work."]
+    },
+    {
+      "id": "one-on-one-with-manager-5",
+      "en": "What would it take to reach the next level?",
+      "vi": "Em cần đạt những tiêu chí nào để lên level tiếp theo ạ?",
+      "chunks": [
+        { "text": "What would it take", "vi": "cần những gì để..." },
+        { "text": "reach the next level", "vi": "lên bậc / thăng chức tiếp theo" }
+      ],
+      "alt": ["What milestones should I hit to be ready for a promotion?"]
+    },
+    {
+      "id": "one-on-one-with-manager-6",
+      "en": "How's your workload feeling lately?",
+      "vi": "Dạo này khối lượng công việc của em có vừa sức không?",
+      "chunks": [
+        { "text": "workload", "vi": "khối lượng công việc" }
+      ],
+      "alt": ["Are you feeling good about your pace, or is it too much?"]
+    },
+    {
+      "id": "one-on-one-with-manager-7",
+      "en": "Could we revisit my compensation at our next review?",
+      "vi": "Đợt đánh giá tới mình có thể trao đổi lại về mức lương của em không ạ?",
+      "chunks": [
+        { "text": "revisit my compensation", "vi": "xem xét lại mức lương / đãi ngộ" },
+        { "text": "next review", "vi": "đợt đánh giá tới" }
+      ],
+      "slots": [
+        { "pattern": "Could we talk about ___ at our next review?", "options": ["my compensation", "a possible promotion", "my career path"] }
+      ],
+      "alt": ["I'd like to discuss a salary adjustment in the upcoming review cycle."]
+    },
+    {
+      "id": "one-on-one-with-manager-8",
+      "en": "I really appreciated your feedback on my last project.",
+      "vi": "Em rất trân trọng mấy góp ý của anh ở dự án vừa rồi.",
+      "chunks": [
+        { "text": "really appreciated", "vi": "rất trân trọng / cảm kích" }
+      ],
+      "alt": ["Your advice on the last release really helped me out."]
+    },
+    {
+      "id": "one-on-one-with-manager-9",
+      "en": "I want to make sure my work aligns with team goals.",
+      "vi": "Em muốn chắc chắn việc em làm khớp với mục tiêu chung của team.",
+      "chunks": [
+        { "text": "aligns with", "vi": "khớp với / hướng theo" },
+        { "text": "team goals", "vi": "mục tiêu của nhóm" }
+      ],
+      "alt": ["Am I spending my time on the highest-impact work for the team?"]
+    },
+    {
+      "id": "one-on-one-with-manager-10",
+      "en": "Thanks for the honest feedback — I'll start working on that.",
+      "vi": "Cảm ơn anh góp ý thẳng thắn — em sẽ bắt đầu cải thiện liền.",
+      "chunks": [
+        { "text": "honest feedback", "vi": "góp ý thẳng thắn" },
+        { "text": "working on that", "vi": "tập trung cải thiện điều đó" }
+      ],
+      "slots": [
+        { "pattern": "Thanks for the feedback — I'll start ___.", "options": ["writing clearer PR descriptions", "speaking up earlier in meetings", "working on that right away"] }
+      ],
+      "alt": ["I appreciate the candid feedback — I'll put that into practice."]
+    }
+  ]
+}
