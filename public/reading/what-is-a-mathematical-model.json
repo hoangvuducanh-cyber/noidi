@@ -1,0 +1,79 @@
+{
+  "id": "what-is-a-mathematical-model",
+  "title": "What is a mathematical model?",
+  "titleVi": "Mô hình toán học là gì?",
+  "subject": "math-model",
+  "level": "B1",
+  "emoji": "📐",
+  "minutes": 3,
+  "order": 1,
+  "summaryVi": "Mô hình toán học dùng các phương trình để mô tả đơn giản hóa một hệ thống thực tế nhằm dự đoán và ra quyết định. Bài này dùng ví dụ ly cà phê nguội dần để phân biệt giả thiết, biến số, tham số và bước kiểm định.",
+  "paragraphs": [
+    {
+      "en": "A mathematical model is a simplified description of a real-world system written in the language of mathematics. Engineers and scientists build models to understand how a system behaves, predict future outcomes, or compare design choices without running expensive experiments. Just as a city map leaves out individual trees to stay useful, a good model keeps the key features and ignores minor details.",
+      "vi": "Mô hình toán học (mathematical model) là một cách mô tả đơn giản hóa về một hệ thống trong thế giới thực bằng ngôn ngữ toán học. Kỹ sư và nhà khoa học xây dựng mô hình để hiểu hệ thống vận hành ra sao, dự đoán kết quả tương lai hoặc so sánh các phương án thiết kế mà không cần làm thí nghiệm tốn kém. Cũng như bản đồ thành phố lược bỏ từng cái cây để dễ nhìn, một mô hình tốt giữ lại các đặc điểm cốt lõi và bỏ qua chi tiết phụ."
+    },
+    {
+      "en": "Consider a simple example: predicting the temperature of a hot cup of coffee sitting on your desk. To build a model, you first make clear assumptions. You might assume that the room temperature stays constant at 25 degrees Celsius, that the coffee has the same temperature everywhere inside the cup, and that nobody stirs or drinks it. Without stated assumptions, it is impossible to know when a model applies.",
+      "vi": "Hãy xét một ví dụ đơn giản: dự đoán nhiệt độ của một ly cà phê nóng đặt trên bàn. Để dựng mô hình, trước tiên bạn đặt ra các giả thiết (assumptions) rõ ràng. Bạn có thể giả sử nhiệt độ phòng giữ nguyên ở 25 độ C, nhiệt độ cà phê đồng đều khắp ly và không ai khuấy hay uống nó. Nếu không nêu rõ giả thiết, ta sẽ không biết mô hình áp dụng được trong hoàn cảnh nào."
+    },
+    {
+      "en": "Next, you separate variables from parameters. Variables are quantities that change during the process: here, time t and coffee temperature T. Parameters are fixed numbers that describe a particular setup, such as the room temperature of 25 degrees and a cooling constant k that depends on the material of the cup. A paper cup has a larger k than a metal thermos because it loses heat faster.",
+      "vi": "Tiếp theo, bạn phân biệt biến số (variables) và tham số (parameters). Biến số là những đại lượng thay đổi trong quá trình khảo sát: ở đây là thời gian t và nhiệt độ cà phê T. Tham số là những hằng số cố định mô tả một cấu hình cụ thể, như nhiệt độ phòng 25 độ và hằng số làm nguội k phụ thuộc vào chất liệu ly. Ly giấy có k lớn hơn bình giữ nhiệt kim loại vì nó tỏa nhiệt nhanh hơn."
+    },
+    {
+      "en": "With these pieces in place, you write an equation that links them. Newton's law of cooling states that the cooling rate is proportional to the temperature difference between the coffee and the room. Solving this equation gives a formula that predicts the coffee's temperature at any minute.",
+      "vi": "Khi đã có đủ các thành phần này, bạn viết phương trình liên kết chúng. Định luật làm nguội Newton phát biểu rằng tốc độ nguội tỉ lệ thuận với độ chênh lệch nhiệt độ giữa ly cà phê và phòng. Giải phương trình này sẽ cho ra công thức dự đoán nhiệt độ cà phê ở bất kỳ phút nào."
+    },
+    {
+      "en": "The final step is validation: checking the model against real data. You measure the coffee every five minutes with a thermometer and compare the readings with your formula. If the prediction error is small, the model is useful. If the error is large, you refine your assumptions or estimate better parameters. Modeling is always an iterative cycle of building, testing, and improving.",
+      "vi": "Bước cuối cùng là kiểm định (validation): đối chiếu mô hình với dữ liệu thực tế. Bạn dùng nhiệt kế đo ly cà phê mỗi năm phút rồi so sánh số đo với công thức của mình. Nếu sai số dự đoán nhỏ, mô hình có ích. Nếu sai số lớn, bạn điều chỉnh lại giả thiết hoặc ước lượng lại tham số chính xác hơn. Mô hình hóa luôn là một chu trình lặp gồm xây dựng, kiểm thử và cải tiến."
+    }
+  ],
+  "terms": [
+    { "term": "mathematical model", "vi": "mô hình toán học", "pos": "n" },
+    { "term": "assumptions", "vi": "các giả thiết (điều kiện đơn giản hóa)", "ipa": "/əˈsʌmpʃənz/", "pos": "n" },
+    { "term": "variables", "vi": "biến số (đại lượng thay đổi)", "ipa": "/ˈveriəbəlz/", "pos": "n" },
+    { "term": "parameters", "vi": "tham số (hằng số đặc trưng của hệ)", "ipa": "/pəˈræmɪtərz/", "pos": "n" },
+    { "term": "equation", "vi": "phương trình", "ipa": "/ɪˈkweɪʒən/", "pos": "n" },
+    { "term": "proportional", "vi": "tỉ lệ thuận", "ipa": "/prəˈpɔːrʃənəl/", "pos": "adj" },
+    { "term": "validation", "vi": "kiểm định (đối chiếu với thực tế)", "ipa": "/ˌvælɪˈdeɪʃən/", "pos": "n" },
+    { "term": "prediction error", "vi": "sai số dự đoán", "pos": "n" },
+    { "term": "estimate", "vi": "ước lượng", "ipa": "/ˈestɪmeɪt/", "pos": "v" },
+    { "term": "iterative", "vi": "mang tính lặp đi lặp lại để cải tiến", "ipa": "/ˈɪtərətɪv/", "pos": "adj" }
+  ],
+  "questions": [
+    {
+      "q": "In the cooling coffee model, which of the following is a parameter rather than a variable?",
+      "options": [
+        "The time t elapsed since pouring the coffee",
+        "The coffee's current temperature T",
+        "The cup's cooling constant k",
+        "The thermometer reading after 10 minutes"
+      ],
+      "answer": 2,
+      "explainVi": "Thời gian t và nhiệt độ T thay đổi theo quá trình nên là biến số; hằng số làm nguội k cố định với từng loại ly nên là tham số."
+    },
+    {
+      "q": "What is the purpose of validation in mathematical modeling?",
+      "options": [
+        "To compare model predictions with real-world measurements",
+        "To remove all assumptions from the model",
+        "To guarantee the model has zero error forever",
+        "To replace equations with a city map"
+      ],
+      "answer": 0,
+      "explainVi": "Kiểm định (validation) là so sánh kết quả dự đoán của mô hình với số liệu đo thực tế để xem mô hình có đủ chính xác hay cần chỉnh sửa."
+    },
+    {
+      "q": "Why does a useful mathematical model intentionally leave out minor details?",
+      "options": [
+        "Because mathematics cannot handle more than two numbers",
+        "To keep the system simple enough to analyze while capturing key behavior",
+        "Because real-world measurements are never available"
+      ],
+      "answer": 1,
+      "explainVi": "Mô hình cần lược bỏ chi tiết phụ để đủ gọn cho việc phân tích và tính toán, nhưng vẫn giữ được bản chất chính của hệ thống."
+    }
+  ]
+}

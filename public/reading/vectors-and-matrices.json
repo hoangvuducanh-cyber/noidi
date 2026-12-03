@@ -1,0 +1,80 @@
+{
+  "id": "vectors-and-matrices",
+  "title": "Vectors, dot products, and matrices",
+  "titleVi": "Vector, tích vô hướng và ma trận",
+  "subject": "linear-algebra",
+  "level": "B1",
+  "emoji": "🧮",
+  "minutes": 3,
+  "order": 1,
+  "summaryVi": "Vector biểu diễn vừa là mũi tên hình học vừa là danh sách đặc trưng dữ liệu, còn ma trận là bảng số kết hợp các vector. Bài này giới thiệu tổ hợp tuyến tính, tích vô hướng, tính trực giao và phép nhân ma trận với vector.",
+  "paragraphs": [
+    {
+      "en": "Linear algebra starts with two simple objects: vectors and matrices. To a physicist, a vector is an arrow with a length (magnitude) and a direction. To a computer scientist, a vector is an ordered list of numbers, such as v = [3, 4]. Both views are the same: in 2D space, [3, 4] points 3 units right and 4 units up, with length sqrt(3^2 + 4^2) = 5. In machine learning, a vector with 100 entries might describe one user's features.",
+      "vi": "Đại số tuyến tính bắt đầu từ hai đối tượng đơn giản: vector và ma trận (matrices). Với nhà vật lý, vector là một mũi tên có độ lớn (magnitude) và hướng. Với nhà khoa học máy tính, vector là một danh sách số có thứ tự, như v = [3, 4]. Cả hai cách nhìn đều như nhau: trong mặt phẳng 2D, [3, 4] đi sang phải 3 đơn vị và lên trên 4 đơn vị, có độ dài căn(3^2 + 4^2) = 5. Trong học máy, một vector 100 phần tử có thể mô tả các đặc trưng của một người dùng."
+    },
+    {
+      "en": "The two fundamental vector operations are addition (adding matching entries) and scalar multiplication (multiplying every entry by a single number, called a scalar, which stretches or flips the arrow). Combining both operations gives a linear combination, written a*u + b*v. Almost every algorithm in linear algebra is built from linear combinations.",
+      "vi": "Hai phép toán cơ bản của vector là phép cộng (cộng từng tọa độ tương ứng) và phép nhân vô hướng (scalar multiplication — nhân mọi phần tử với một số đơn lẻ gọi là vô hướng/scalar, giúp kéo giãn hoặc đảo chiều mũi tên). Kết hợp hai phép toán này ta được tổ hợp tuyến tính (linear combination), viết là a*u + b*v. Hầu như mọi thuật toán đại số tuyến tính đều được xây từ tổ hợp tuyến tính."
+    },
+    {
+      "en": "Another essential operation is the dot product (or inner product) of two vectors of the same length: multiply matching entries and sum them. For u = [3, 4] and w = [-4, 3], the dot product is 3*(-4) + 4*3 = 0. Geometrically, u dot w equals ||u|| * ||w|| * cos(theta), where theta is the angle between them. Whenever the dot product of two nonzero vectors is zero, they are orthogonal — perpendicular at a 90-degree angle.",
+      "vi": "Một phép toán thiết yếu khác là tích vô hướng (dot product) của hai vector cùng chiều dài: nhân từng cặp tọa độ tương ứng rồi cộng lại. Với u = [3, 4] và w = [-4, 3], tích vô hướng là 3*(-4) + 4*3 = 0. Về mặt hình học, u . w bằng ||u|| * ||w|| * cos(theta), với theta là góc giữa hai vector. Bất cứ khi nào tích vô hướng của hai vector khác 0 bằng 0, chúng trực giao (orthogonal) — tức vuông góc 90 độ với nhau."
+    },
+    {
+      "en": "A matrix is a rectangular grid of numbers with m rows and n columns, called an m-by-n matrix. You can store a whole dataset, a system of linear equations, or the pixel brightness of a grayscale image inside a single matrix. The transpose of a matrix, written A^T, flips it across its main diagonal so rows become columns.",
+      "vi": "Ma trận (matrix) là một bảng chữ nhật gồm các con số với m hàng và n cột, gọi là ma trận cỡ m x n. Bạn có thể lưu cả một bộ dữ liệu, một hệ phương trình tuyến tính hay độ sáng điểm ảnh của ảnh xám trong một ma trận duy nhất. Ma trận chuyển vị (transpose), ký hiệu A^T, lật ma trận qua đường chéo chính để biến hàng thành cột."
+    },
+    {
+      "en": "When you multiply an m-by-n matrix A by an n-dimensional column vector x, you get an m-dimensional vector Ax. There are two helpful ways to read Ax: row by row, each entry is the dot product of one row of A with x; column by column, Ax is a linear combination of the columns of A weighted by the entries of x. Keeping both views in mind makes matrix formulas far easier to understand.",
+      "vi": "Khi bạn nhân ma trận A cỡ m x n với vector cột x có n chiều, kết quả là vector Ax có m chiều. Có hai cách đọc Ax rất hữu ích: theo từng hàng, mỗi phần tử là tích vô hướng giữa một hàng của A với x; theo từng cột, Ax chính là tổ hợp tuyến tính các cột của A với trọng số là các phần tử của x. Nắm vững cả hai góc nhìn sẽ giúp các công thức ma trận trở nên dễ hiểu hơn rất nhiều."
+    }
+  ],
+  "terms": [
+    { "term": "vector", "vi": "véc-tơ (danh sách số có thứ tự / mũi tên có hướng)", "ipa": "/ˈvektər/", "pos": "n" },
+    { "term": "magnitude", "vi": "độ lớn (chiều dài của vector)", "ipa": "/ˈmæɡnɪtuːd/", "pos": "n" },
+    { "term": "scalar", "vi": "đại lượng vô hướng (một con số đơn lẻ)", "ipa": "/ˈskeɪlər/", "pos": "n" },
+    { "term": "linear combination", "vi": "tổ hợp tuyến tính (a*u + b*v)", "pos": "n" },
+    { "term": "dot product", "vi": "tích vô hướng của hai vector", "pos": "n" },
+    { "term": "orthogonal", "vi": "trực giao (vuông góc, tích vô hướng bằng 0)", "ipa": "/ɔːrˈθɑːɡənəl/", "pos": "adj" },
+    { "term": "matrix", "vi": "ma trận (bảng số chữ nhật m hàng x n cột)", "ipa": "/ˈmeɪtrɪks/", "pos": "n" },
+    { "term": "transpose", "vi": "ma trận chuyển vị (đổi hàng thành cột)", "ipa": "/trænsˈpoʊz/", "pos": "n" },
+    { "term": "main diagonal", "vi": "đường chéo chính của ma trận", "ipa": "/meɪn daɪˈæɡənəl/", "pos": "n" },
+    { "term": "column vector", "vi": "vector cột (xếp các số theo chiều dọc)", "pos": "n" }
+  ],
+  "questions": [
+    {
+      "q": "Two nonzero vectors u and w have a dot product equal to 0. What does this tell you geometrically?",
+      "options": [
+        "They point in the exact same direction",
+        "They are orthogonal (perpendicular at a 90-degree angle)",
+        "Both vectors must have length 1",
+        "They cannot be added together"
+      ],
+      "answer": 1,
+      "explainVi": "Vì u . w = ||u|| * ||w|| * cos(theta) = 0 với hai vector khác 0, suy ra cos(theta) = 0 hay góc giữa chúng là 90 độ (trực giao)."
+    },
+    {
+      "q": "In the column view of matrix-vector multiplication Ax, what is the resulting vector?",
+      "options": [
+        "A linear combination of the columns of A weighted by the entries of x",
+        "The transpose of matrix A",
+        "A single scalar number",
+        "The sum of all entries of A divided by x"
+      ],
+      "answer": 0,
+      "explainVi": "Theo góc nhìn cột, Ax = x_1*(cột 1 của A) + x_2*(cột 2 của A) + ..., tức là tổ hợp tuyến tính các cột của A với hệ số lấy từ x."
+    },
+    {
+      "q": "If matrix A has 3 rows and 4 columns, what must the length of column vector x be so that Ax is defined?",
+      "options": [
+        "3",
+        "4",
+        "7",
+        "12"
+      ],
+      "answer": 1,
+      "explainVi": "Để nhân ma trận cỡ m x n với vector x, số phần tử của x phải bằng số cột n của A (ở đây là 4), và kết quả Ax sẽ có m = 3 phần tử."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "how-code-becomes-instructions",
+  "title": "How source code becomes machine instructions",
+  "titleVi": "Mã nguồn biến thành lệnh máy như thế nào?",
+  "subject": "comp-arch",
+  "level": "B1",
+  "emoji": "🔧",
+  "minutes": 3,
+  "order": 3,
+  "summaryVi": "CPU không đọc được C hay C++; nó chỉ hiểu các chuỗi bit 0 và 1. Bài này theo dõi hành trình một dòng code qua trình biên dịch, hợp ngữ, mã máy và vai trò của tập lệnh ISA.",
+  "paragraphs": [
+    {
+      "en": "When you write a line like c = a + b in C or C++, the CPU cannot understand it directly. A processor only understands machine code, which is a sequence of binary numbers made of zeros and ones. Every high-level program must pass through a chain of translation tools before the hardware can run it.",
+      "vi": "Khi bạn viết một dòng như c = a + b bằng C hoặc C++, CPU không thể hiểu trực tiếp được. Bộ xử lý chỉ hiểu mã máy (machine code), tức là một chuỗi các số nhị phân gồm các chữ số 0 và 1. Mọi chương trình bậc cao đều phải đi qua một chuỗi công cụ dịch trước khi phần cứng có thể chạy nó."
+    },
+    {
+      "en": "The first major tool is the compiler. It reads your source code, checks for syntax and type errors, and translates each high-level statement into assembly language. Assembly is a human-readable form of the CPU's own operations. For example, adding two variables might become a short instruction such as ADD R3, R1, R2, which adds the values in registers R1 and R2 and stores the result in R3.",
+      "vi": "Công cụ quan trọng đầu tiên là trình biên dịch (compiler). Nó đọc mã nguồn (source code), kiểm tra lỗi cú pháp và kiểu dữ liệu, rồi dịch từng câu lệnh bậc cao sang hợp ngữ (assembly language). Hợp ngữ là dạng con người đọc được của chính các thao tác mà CPU thực hiện. Ví dụ, cộng hai biến có thể trở thành lệnh ngắn như ADD R3, R1, R2, cộng giá trị trong hai thanh ghi R1 và R2 rồi lưu kết quả vào R3."
+    },
+    {
+      "en": "Next, a program called the assembler converts each assembly instruction into binary machine code. Every instruction follows a strict bit layout: some bits form the opcode, which tells the CPU which operation to perform, and other bits identify the registers or memory addresses involved. The assembler writes these binary instructions into an object file.",
+      "vi": "Tiếp theo, một chương trình gọi là trình hợp dịch (assembler) chuyển từng lệnh hợp ngữ thành mã máy nhị phân. Mỗi lệnh tuân theo một bố cục bit chặt chẽ: một số bit tạo thành mã thao tác (opcode) cho CPU biết phải làm phép gì, còn các bit khác chỉ định các thanh ghi hoặc địa chỉ bộ nhớ liên quan. Trình hợp dịch ghi các lệnh nhị phân này vào một tệp đối tượng (object file)."
+    },
+    {
+      "en": "Real programs are split across multiple files and depend on standard libraries, such as functions for printing text. A linker combines your object files with the required library code and resolves all function addresses into a single executable file. When you launch that executable, the operating system loads its instructions into memory so the CPU can fetch and run them.",
+      "vi": "Các chương trình thực tế thường chia thành nhiều tệp và dùng thêm thư viện chuẩn, chẳng hạn các hàm in chữ ra màn hình. Trình liên kết (linker) ghép các tệp đối tượng của bạn với mã thư viện cần thiết và khớp mọi địa chỉ hàm thành một tệp thực thi (executable) duy nhất. Khi bạn mở tệp thực thi đó, hệ điều hành nạp các lệnh vào bộ nhớ để CPU lấy ra và chạy."
+    },
+    {
+      "en": "All of these tools must agree on the processor's Instruction Set Architecture, or ISA. The ISA is the contract between software and hardware: it defines the allowed instructions, the available registers, and the exact binary encoding. Laptop chips commonly use the x86-64 ISA, while smartphones mostly use ARM. Because their ISAs differ, the same C++ source code compiles into completely different machine code for each device.",
+      "vi": "Tất cả các công cụ này phải thống nhất theo Kiến trúc Tập lệnh (Instruction Set Architecture, viết tắt là ISA) của bộ xử lý. ISA là bản hợp đồng giữa phần mềm và phần cứng: nó quy định các lệnh hợp lệ, các thanh ghi hiện có và cách mã hóa nhị phân chính xác. Chip laptop thường dùng ISA x86-64, còn điện thoại đa phần dùng ARM. Vì ISA khác nhau, cùng một mã nguồn C++ sẽ được biên dịch ra mã máy hoàn toàn khác nhau cho từng thiết bị."
+    }
+  ],
+  "terms": [
+    { "term": "machine code", "vi": "mã máy (dạng nhị phân 0 và 1)", "pos": "n" },
+    { "term": "binary", "vi": "nhị phân", "ipa": "/ˈbaɪnəri/", "pos": "adj" },
+    { "term": "compiler", "vi": "trình biên dịch", "ipa": "/kəmˈpaɪlər/", "pos": "n" },
+    { "term": "source code", "vi": "mã nguồn", "pos": "n" },
+    { "term": "assembly language", "vi": "hợp ngữ", "ipa": "/əˈsembli ˈlæŋɡwɪdʒ/", "pos": "n" },
+    { "term": "registers", "vi": "thanh ghi (vùng nhớ cực nhỏ bên trong CPU)", "ipa": "/ˈredʒɪstərz/", "pos": "n" },
+    { "term": "assembler", "vi": "trình hợp dịch (chuyển hợp ngữ sang mã máy)", "ipa": "/əˈsemblər/", "pos": "n" },
+    { "term": "opcode", "vi": "mã thao tác (phần bit chỉ định phép toán)", "ipa": "/ˈɑːpkoʊd/", "pos": "n" },
+    { "term": "object file", "vi": "tệp đối tượng (mã máy chưa liên kết)", "pos": "n" },
+    { "term": "linker", "vi": "trình liên kết", "ipa": "/ˈlɪŋkər/", "pos": "n" },
+    { "term": "executable", "vi": "tệp thực thi", "ipa": "/ɪɡˈzekjətəbəl/", "pos": "n" },
+    { "term": "Instruction Set Architecture", "vi": "kiến trúc tập lệnh (ISA)", "pos": "n" }
+  ],
+  "questions": [
+    {
+      "q": "What is the main job of the linker?",
+      "options": [
+        "Check C++ syntax errors before compilation",
+        "Combine object files and libraries into one executable",
+        "Translate binary instructions back into assembly",
+        "Execute instructions inside the CPU registers"
+      ],
+      "answer": 1,
+      "explainVi": "Linker ghép các tệp đối tượng (object files) với mã thư viện và giải quyết địa chỉ các hàm để tạo ra tệp thực thi hoàn chỉnh."
+    },
+    {
+      "q": "Why can a program compiled for an x86-64 laptop not run natively on an ARM phone?",
+      "options": [
+        "ARM phones do not use binary numbers",
+        "C++ source code only works on laptops",
+        "They have different Instruction Set Architectures (ISAs)",
+        "Phones do not have an operating system"
+      ],
+      "answer": 2,
+      "explainVi": "x86-64 và ARM có ISA khác nhau (tập lệnh, thanh ghi và cách mã hóa bit khác nhau), nên mã máy biên dịch cho cái này không chạy trực tiếp được trên cái kia."
+    },
+    {
+      "q": "In a binary machine instruction, what does the opcode specify?",
+      "options": [
+        "Which operation the CPU should perform",
+        "The size of the executable file",
+        "The programming language used by the author"
+      ],
+      "answer": 0,
+      "explainVi": "Opcode là phần bit trong lệnh máy cho CPU biết phải thực hiện phép toán nào (như cộng, trừ, nạp, lưu)."
+    }
+  ]
+}

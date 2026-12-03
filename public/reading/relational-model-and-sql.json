@@ -1,0 +1,79 @@
+{
+  "id": "relational-model-and-sql",
+  "title": "The relational model and declarative SQL",
+  "titleVi": "Mô hình quan hệ và ngôn ngữ truy vấn SQL",
+  "subject": "database",
+  "level": "B1",
+  "emoji": "🗃️",
+  "minutes": 3,
+  "order": 1,
+  "summaryVi": "Cơ sở dữ liệu quan hệ tổ chức dữ liệu thành các bảng liên kết bằng khóa chính và khóa ngoại để giữ dữ liệu nhất quán. Bài này giới thiệu cấu trúc bảng, toàn vẹn tham chiếu và bản chất khai báo của SQL.",
+  "paragraphs": [
+    {
+      "en": "Before the 1970s, storing business data meant writing fragile code tied directly to file layouts on disk. Edgar Codd changed databases forever with the relational model: represent all data as simple two-dimensional tables, formally called relations. Each table has columns (attributes) with fixed data types and rows (records) representing individual items. The structure of all tables and columns together is called the schema.",
+      "vi": "Trước thập niên 1970, lưu trữ dữ liệu doanh nghiệp đồng nghĩa với việc viết code dễ gãy gắn chặt vào bố cục tệp trên đĩa. Edgar Codd đã thay đổi hoàn toàn ngành cơ sở dữ liệu bằng mô hình quan hệ (relational model): biểu diễn mọi dữ liệu dưới dạng các bảng hai chiều đơn giản, gọi chính thức là quan hệ (relations). Mỗi bảng gồm các cột (thuộc tính) có kiểu dữ liệu cố định và các hàng (bản ghi) đại diện cho từng đối tượng. Toàn bộ cấu trúc bảng và cột tạo thành lược đồ (schema)."
+    },
+    {
+      "en": "Consider a university database with two tables: Students(student_id, name, major) and Enrollments(student_id, course_code, grade). Rather than repeating a student's name and major on every course record, we store student details once and connect the tables using keys. Every row in Students has a unique primary key, student_id, which never repeats and cannot be null.",
+      "vi": "Hãy xét cơ sở dữ liệu đại học gồm hai bảng: Students(student_id, name, major) và Enrollments(student_id, course_code, grade). Thay vì lặp lại tên và ngành học của sinh viên ở mọi dòng điểm môn học, ta lưu thông tin sinh viên một lần duy nhất rồi nối hai bảng bằng các khóa. Mỗi hàng trong bảng Students có một khóa chính (primary key) duy nhất là student_id, không bao giờ trùng và không được rỗng (null)."
+    },
+    {
+      "en": "In the Enrollments table, student_id acts as a foreign key that points back to Students. The database enforces referential integrity: it refuses to insert a grade for a student_id that does not exist in Students, and prevents deleting a student while dangling enrollment records still point to them. This keeps data clean without relying on every application programmer to remember the check.",
+      "vi": "Trong bảng Enrollments, cột student_id đóng vai trò khóa ngoại (foreign key) trỏ ngược về bảng Students. Hệ quản trị cơ sở dữ liệu tự động bảo đảm tính toàn vẹn tham chiếu (referential integrity): nó từ chối thêm điểm cho một student_id chưa tồn tại trong Students, và ngăn xóa sinh viên khi vẫn còn bản ghi đăng ký học trỏ tới họ. Nhờ đó dữ liệu luôn sạch mà không phải trông chờ từng lập trình viên tự kiểm tra."
+    },
+    {
+      "en": "To read or change this data, engineers use SQL, or Structured Query Language. A typical query combines tables with a JOIN and filters rows with WHERE: SELECT s.name, e.grade FROM Students s JOIN Enrollments e ON s.student_id = e.student_id WHERE e.course_code = 'CO2003'. In one concise statement, the database matches related rows across both tables and returns only the requested columns.",
+      "vi": "Để đọc hoặc sửa dữ liệu này, kỹ sư dùng SQL (Ngôn ngữ Truy vấn Có cấu trúc). Một câu truy vấn (query) điển hình kết hợp hai bảng bằng JOIN và lọc hàng bằng WHERE: SELECT s.name, e.grade FROM Students s JOIN Enrollments e ON s.student_id = e.student_id WHERE e.course_code = 'CO2003'. Chỉ với một câu lệnh ngắn gọn, cơ sở dữ liệu tự ghép các hàng liên quan giữa hai bảng và trả về đúng các cột được yêu cầu."
+    },
+    {
+      "en": "The superpower of SQL is that it is declarative. Unlike C++ or Python, where you write loops telling the computer how to search, SQL only asks you to describe what result you want. Behind the scenes, the database's query optimizer analyzes table sizes and indexes to choose the fastest execution plan automatically.",
+      "vi": "Sức mạnh lớn nhất của SQL là tính khai báo (declarative). Khác với C++ hay Python — nơi bạn phải viết vòng lặp chỉ cho máy biết cách tìm — SQL chỉ yêu cầu bạn mô tả kết quả mình muốn. Ở hậu trường, bộ tối ưu truy vấn (query optimizer) của cơ sở dữ liệu tự phân tích kích thước bảng và chỉ mục để chọn kế hoạch thực thi nhanh nhất."
+    }
+  ],
+  "terms": [
+    { "term": "relational model", "vi": "mô hình dữ liệu quan hệ (dạng bảng)", "pos": "n" },
+    { "term": "attributes", "vi": "các thuộc tính (cột của bảng)", "ipa": "/ˈætrɪbjuːts/", "pos": "n" },
+    { "term": "schema", "vi": "lược đồ cơ sở dữ liệu (cấu trúc bảng, cột, kiểu)", "ipa": "/ˈskiːmə/", "pos": "n" },
+    { "term": "primary key", "vi": "khóa chính (định danh duy nhất mỗi hàng)", "pos": "n" },
+    { "term": "foreign key", "vi": "khóa ngoại (cột tham chiếu sang khóa chính bảng khác)", "pos": "n" },
+    { "term": "referential integrity", "vi": "toàn vẹn tham chiếu (không để khóa ngoại trỏ tới bản ghi không tồn tại)", "ipa": "/ˌrefəˈrenʃəl ɪnˈteɡrəti/", "pos": "n" },
+    { "term": "query", "vi": "câu truy vấn dữ liệu", "ipa": "/ˈkwɪri/", "pos": "n" },
+    { "term": "JOIN", "vi": "phép kết nối dữ liệu từ nhiều bảng theo điều kiện khớp", "ipa": "/dʒɔɪn/", "pos": "n" },
+    { "term": "declarative", "vi": "mang tính khai báo (nêu cái cần lấy, không viết cách chạy)", "ipa": "/dɪˈklærətɪv/", "pos": "adj" },
+    { "term": "query optimizer", "vi": "bộ tối ưu hóa truy vấn", "pos": "n" }
+  ],
+  "questions": [
+    {
+      "q": "What does referential integrity prevent in a relational database?",
+      "options": [
+        "Sorting query results alphabetically",
+        "Inserting a foreign key that points to a nonexistent row in the parent table",
+        "Having more than two tables in a single schema",
+        "Using WHERE clauses inside a SELECT statement"
+      ],
+      "answer": 1,
+      "explainVi": "Toàn vẹn tham chiếu (referential integrity) đảm bảo mọi giá trị khóa ngoại đều phải khớp với một khóa chính có thật ở bảng được tham chiếu, tránh bản ghi mồ côi."
+    },
+    {
+      "q": "What does it mean to say that SQL is a declarative language?",
+      "options": [
+        "You must declare the memory address of every row",
+        "You write nested loops to specify how to scan each table",
+        "You describe what data you want, and the query optimizer decides how to fetch it",
+        "SQL can only read data and never modify it"
+      ],
+      "answer": 2,
+      "explainVi": "Ngôn ngữ khai báo (declarative) chỉ yêu cầu bạn mô tả kết quả cần lấy (WHAT), còn cách duyệt bảng hay dùng chỉ mục (HOW) do bộ tối ưu truy vấn tự quyết định."
+    },
+    {
+      "q": "Why do relational databases split student profiles and course grades into two linked tables instead of one giant table?",
+      "options": [
+        "To avoid repeating student details on every enrollment row and keep updates consistent",
+        "Because SQL tables cannot have more than three columns",
+        "Because primary keys only work on two-column tables"
+      ],
+      "answer": 0,
+      "explainVi": "Tách bảng và liên kết bằng khóa chính–khóa ngoại tránh trùng lặp dữ liệu (ví dụ đổi ngành học chỉ sửa 1 dòng thay vì hàng chục dòng điểm) và hạn chế dữ liệu mâu thuẫn."
+    }
+  ]
+}

@@ -9,6 +9,236 @@
    "emoji": "⚡",
    "minutes": 4,
    "order": 1
+  },
+  {
+   "id": "instruction-pipelining",
+   "title": "How instruction pipelining speeds up a CPU",
+   "titleVi": "Kỹ thuật đường ống lệnh (pipelining) tăng tốc CPU thế nào?",
+   "subject": "comp-arch",
+   "level": "B2",
+   "emoji": "⚙️",
+   "minutes": 3,
+   "order": 2
+  },
+  {
+   "id": "how-code-becomes-instructions",
+   "title": "How source code becomes machine instructions",
+   "titleVi": "Mã nguồn biến thành lệnh máy như thế nào?",
+   "subject": "comp-arch",
+   "level": "B1",
+   "emoji": "🔧",
+   "minutes": 3,
+   "order": 3
+  },
+  {
+   "id": "what-is-a-mathematical-model",
+   "title": "What is a mathematical model?",
+   "titleVi": "Mô hình toán học là gì?",
+   "subject": "math-model",
+   "level": "B1",
+   "emoji": "📐",
+   "minutes": 3,
+   "order": 1
+  },
+  {
+   "id": "population-growth-models",
+   "title": "Exponential vs. logistic population growth",
+   "titleVi": "Tăng trưởng dân số theo hàm mũ và hàm logistic",
+   "subject": "math-model",
+   "level": "B2",
+   "emoji": "🌱",
+   "minutes": 3,
+   "order": 2
+  },
+  {
+   "id": "linear-programming-basics",
+   "title": "Linear programming: optimizing under constraints",
+   "titleVi": "Quy hoạch tuyến tính: tối ưu hóa dưới các ràng buộc",
+   "subject": "math-model",
+   "level": "B2",
+   "emoji": "📊",
+   "minutes": 3,
+   "order": 3
+  },
+  {
+   "id": "random-variables-and-expectation",
+   "title": "Random variables and expected value",
+   "titleVi": "Biến ngẫu nhiên và kỳ vọng toán học",
+   "subject": "prob-stat",
+   "level": "B1",
+   "emoji": "🎲",
+   "minutes": 3,
+   "order": 1
+  },
+  {
+   "id": "normal-distribution-and-clt",
+   "title": "The normal distribution and the Central Limit Theorem",
+   "titleVi": "Phân phối chuẩn và Định lý Giới hạn Trung tâm",
+   "subject": "prob-stat",
+   "level": "B2",
+   "emoji": "🔔",
+   "minutes": 3,
+   "order": 2
+  },
+  {
+   "id": "hypothesis-testing-p-values",
+   "title": "Hypothesis testing and what p-values really mean",
+   "titleVi": "Kiểm định giả thuyết và ý nghĩa thật sự của p-value",
+   "subject": "prob-stat",
+   "level": "B2",
+   "emoji": "🧪",
+   "minutes": 3,
+   "order": 3
+  },
+  {
+   "id": "big-o-notation",
+   "title": "Big-O notation: measuring how algorithms scale",
+   "titleVi": "Ký pháp Big-O: đo tốc độ tăng trưởng của thuật toán",
+   "subject": "dsa",
+   "level": "B1",
+   "emoji": "📈",
+   "minutes": 3,
+   "order": 1
+  },
+  {
+   "id": "hash-tables",
+   "title": "How hash tables achieve O(1) lookup",
+   "titleVi": "Bảng băm (hash table) tra cứu O(1) như thế nào?",
+   "subject": "dsa",
+   "level": "B1",
+   "emoji": "🗂️",
+   "minutes": 3,
+   "order": 2
+  },
+  {
+   "id": "graphs-bfs-dijkstra",
+   "title": "Shortest paths in graphs: BFS and Dijkstra",
+   "titleVi": "Tìm đường đi ngắn nhất trên đồ thị: BFS và Dijkstra",
+   "subject": "dsa",
+   "level": "B2",
+   "emoji": "🗺️",
+   "minutes": 3,
+   "order": 3
+  },
+  {
+   "id": "processes-and-threads",
+   "title": "Processes and threads: how an OS runs tasks",
+   "titleVi": "Tiến trình và luồng: hệ điều hành chạy tác vụ ra sao?",
+   "subject": "os",
+   "level": "B1",
+   "emoji": "🧵",
+   "minutes": 3,
+   "order": 1
+  },
+  {
+   "id": "virtual-memory-paging",
+   "title": "Virtual memory and how paging works",
+   "titleVi": "Bộ nhớ ảo và cơ chế phân trang (paging)",
+   "subject": "os",
+   "level": "B2",
+   "emoji": "📄",
+   "minutes": 3,
+   "order": 2
+  },
+  {
+   "id": "deadlock",
+   "title": "Deadlock: when processes wait forever",
+   "titleVi": "Tắc nghẽn (deadlock): khi các tiến trình chờ nhau vô hạn",
+   "subject": "os",
+   "level": "B2",
+   "emoji": "🔒",
+   "minutes": 3,
+   "order": 3
+  },
+  {
+   "id": "network-layers-tcp-ip",
+   "title": "How the TCP/IP network layers work together",
+   "titleVi": "Các tầng mạng TCP/IP phối hợp với nhau như thế nào?",
+   "subject": "network",
+   "level": "B1",
+   "emoji": "📡",
+   "minutes": 3,
+   "order": 1
+  },
+  {
+   "id": "what-happens-when-you-open-a-url",
+   "title": "What happens when you open a URL?",
+   "titleVi": "Chuyện gì xảy ra khi bạn mở một đường dẫn URL?",
+   "subject": "network",
+   "level": "B1",
+   "emoji": "🌐",
+   "minutes": 3,
+   "order": 2
+  },
+  {
+   "id": "tcp-vs-udp",
+   "title": "TCP vs. UDP: reliability or speed?",
+   "titleVi": "TCP và UDP: chọn độ tin cậy hay tốc độ?",
+   "subject": "network",
+   "level": "B1",
+   "emoji": "📦",
+   "minutes": 3,
+   "order": 3
+  },
+  {
+   "id": "relational-model-and-sql",
+   "title": "The relational model and declarative SQL",
+   "titleVi": "Mô hình quan hệ và ngôn ngữ truy vấn SQL",
+   "subject": "database",
+   "level": "B1",
+   "emoji": "🗃️",
+   "minutes": 3,
+   "order": 1
+  },
+  {
+   "id": "database-indexes",
+   "title": "How database indexes speed up queries",
+   "titleVi": "Chỉ mục cơ sở dữ liệu (index) tăng tốc truy vấn thế nào?",
+   "subject": "database",
+   "level": "B2",
+   "emoji": "🔍",
+   "minutes": 3,
+   "order": 2
+  },
+  {
+   "id": "transactions-and-acid",
+   "title": "Database transactions and the ACID properties",
+   "titleVi": "Giao dịch cơ sở dữ liệu và bốn tính chất ACID",
+   "subject": "database",
+   "level": "B2",
+   "emoji": "🏦",
+   "minutes": 3,
+   "order": 3
+  },
+  {
+   "id": "vectors-and-matrices",
+   "title": "Vectors, dot products, and matrices",
+   "titleVi": "Vector, tích vô hướng và ma trận",
+   "subject": "linear-algebra",
+   "level": "B1",
+   "emoji": "🧮",
+   "minutes": 3,
+   "order": 1
+  },
+  {
+   "id": "matrices-as-transformations",
+   "title": "Matrices as linear transformations of space",
+   "titleVi": "Hiểu ma trận như phép biến đổi tuyến tính không gian",
+   "subject": "linear-algebra",
+   "level": "B2",
+   "emoji": "🔄",
+   "minutes": 3,
+   "order": 2
+  },
+  {
+   "id": "eigenvalues-intuition",
+   "title": "Intuition behind eigenvalues and eigenvectors",
+   "titleVi": "Trực giác về trị riêng và vector riêng",
+   "subject": "linear-algebra",
+   "level": "C1",
+   "emoji": "🧭",
+   "minutes": 3,
+   "order": 3
   }
  ]
 }

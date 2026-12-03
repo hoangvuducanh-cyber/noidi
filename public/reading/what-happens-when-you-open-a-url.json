@@ -1,0 +1,79 @@
+{
+  "id": "what-happens-when-you-open-a-url",
+  "title": "What happens when you open a URL?",
+  "titleVi": "Chuyện gì xảy ra khi bạn mở một đường dẫn URL?",
+  "subject": "network",
+  "level": "B1",
+  "emoji": "🌐",
+  "minutes": 3,
+  "order": 2,
+  "summaryVi": "Từ lúc bạn gõ https://example.com rồi nhấn Enter đến khi trang web hiện lên màn hình chỉ mất vài trăm mili giây, nhưng đi qua đủ 5 chặng: phân giải DNS, bắt tay TCP, mã hóa TLS, trao đổi HTTP và dựng giao diện (rendering).",
+  "paragraphs": [
+    {
+      "en": "You type https://example.com into your browser and press Enter. Less than half a second later, a styled web page appears. Behind that simple action, your computer completes a carefully choreographed sequence of network and browser steps.",
+      "vi": "Bạn gõ https://example.com vào trình duyệt rồi nhấn Enter. Chưa đầy nửa giây sau, một trang web hoàn chỉnh hiện ra. Đằng sau thao tác đơn giản đó, máy tính của bạn đã hoàn thành một chuỗi các bước mạng và trình duyệt được phối hợp nhịp nhàng."
+    },
+    {
+      "en": "First, the browser needs the server's numerical IP address, because routers do not route by human names like example.com. It checks its local cache; if the address is missing, it asks a DNS resolver to look up the domain name. The Domain Name System works like the Internet's phonebook and returns an IP address such as 93.184.216.34.",
+      "vi": "Đầu tiên, trình duyệt cần địa chỉ IP dạng số của máy chủ, vì các bộ định tuyến không dẫn đường theo tên đọc của người như example.com. Nó kiểm tra bộ nhớ đệm cục bộ; nếu chưa có, nó hỏi trình phân giải DNS (DNS resolver) để tra cứu tên miền (domain name). Hệ thống Tên miền hoạt động như danh bạ điện thoại của Internet và trả về một địa chỉ IP như 93.184.216.34."
+    },
+    {
+      "en": "Second, your computer opens a reliable connection to port 443 on that server using a TCP three-way handshake. Your browser sends a SYN packet, the server replies with SYN-ACK, and your browser responds with ACK. Once those three messages finish, both sides are ready to exchange bytes reliably.",
+      "vi": "Thứ hai, máy tính mở một kết nối tin cậy tới cổng 443 trên máy chủ đó thông qua bắt tay ba bước TCP (three-way handshake). Trình duyệt gửi gói SYN, máy chủ trả lời SYN-ACK, và trình duyệt đáp lại ACK. Khi ba thông điệp này xong, cả hai bên sẵn sàng trao đổi dữ liệu ổn định."
+    },
+    {
+      "en": "Third, because the URL starts with https, the browser and server perform a TLS handshake. The server presents a digital certificate proving it really owns example.com, and the two sides agree on shared encryption keys. From this point onward, nobody sniffing your Wi-Fi can read the pages or passwords you send.",
+      "vi": "Thứ ba, vì URL bắt đầu bằng https, trình duyệt và máy chủ thực hiện bắt tay TLS (TLS handshake). Máy chủ xuất trình chứng chỉ số (digital certificate) chứng minh nó thật sự sở hữu example.com, và hai bên thỏa thuận khóa mã hóa (encryption keys) dùng chung. Từ thời điểm này trở đi, không ai nghe lén mạng Wi-Fi có thể đọc được trang web hay mật khẩu bạn gửi."
+    },
+    {
+      "en": "Fourth, the browser sends an encrypted HTTP GET request asking for the page. The server processes it and sends back an HTTP response containing a status code — such as 200 OK — followed by the HTML document. Finally, during rendering, the browser parses the HTML into a DOM tree, fetches any linked CSS, JavaScript, and images, computes layout, and paints the pixels onto your screen.",
+      "vi": "Thứ tư, trình duyệt gửi yêu cầu HTTP GET đã mã hóa để xin trang web. Máy chủ xử lý và trả về phản hồi HTTP gồm một mã trạng thái (status code) — như 200 OK — kèm theo tài liệu HTML. Cuối cùng, trong giai đoạn dựng trang (rendering), trình duyệt phân tích (parses) HTML thành cây DOM, tải thêm các tệp CSS, JavaScript và hình ảnh liên kết, tính toán bố cục rồi vẽ từng điểm ảnh lên màn hình."
+    }
+  ],
+  "terms": [
+    { "term": "IP address", "vi": "địa chỉ IP (định danh số của máy trên mạng)", "pos": "n" },
+    { "term": "DNS resolver", "vi": "trình phân giải DNS (đổi tên miền ra địa chỉ IP)", "pos": "n" },
+    { "term": "domain name", "vi": "tên miền (ví dụ example.com)", "pos": "n" },
+    { "term": "three-way handshake", "vi": "bắt tay ba bước (SYN → SYN-ACK → ACK)", "pos": "n" },
+    { "term": "TLS handshake", "vi": "bắt tay bảo mật TLS (xác thực & thiết lập mã hóa HTTPS)", "pos": "n" },
+    { "term": "digital certificate", "vi": "chứng chỉ số (chứng minh danh tính máy chủ)", "ipa": "/ˈdɪdʒɪtəl sərˈtɪfɪkət/", "pos": "n" },
+    { "term": "encryption", "vi": "sự mã hóa dữ liệu", "ipa": "/ɪnˈkrɪpʃən/", "pos": "n" },
+    { "term": "status code", "vi": "mã trạng thái HTTP (200 OK, 404 Not Found...)", "pos": "n" },
+    { "term": "rendering", "vi": "quá trình dựng và vẽ trang web lên màn hình", "ipa": "/ˈrendərɪŋ/", "pos": "n" },
+    { "term": "parses", "vi": "phân tích cú pháp (chuyển văn bản HTML thành cấu trúc cây)", "ipa": "/ˈpɑːrsɪz/", "pos": "v" }
+  ],
+  "questions": [
+    {
+      "q": "In what order do these steps happen when you open an HTTPS URL for the first time?",
+      "options": [
+        "HTTP GET → DNS lookup → TCP handshake → TLS handshake",
+        "DNS lookup → TCP handshake → TLS handshake → HTTP GET",
+        "TLS handshake → HTTP GET → DNS lookup → TCP handshake",
+        "TCP handshake → DNS lookup → HTTP GET → TLS handshake"
+      ],
+      "answer": 1,
+      "explainVi": "Trước hết phải tra DNS để có IP, rồi bắt tay TCP để mở kết nối, tiếp theo bắt tay TLS để thiết lập kênh mã hóa, sau đó mới gửi yêu cầu HTTP GET bên trong kênh mã hóa."
+    },
+    {
+      "q": "What is the role of the server's digital certificate during the TLS handshake?",
+      "options": [
+        "It proves the server genuinely owns the domain name before encrypting traffic",
+        "It translates the domain name into an IP address",
+        "It compresses HTML and CSS files to load faster",
+        "It replaces the TCP three-way handshake"
+      ],
+      "answer": 0,
+      "explainVi": "Chứng chỉ số giúp trình duyệt xác minh đúng máy chủ chủ sở hữu tên miền, tránh kẻ giả mạo xen giữa trước khi trao đổi khóa mã hóa."
+    },
+    {
+      "q": "Why does the browser perform a DNS lookup before opening a TCP connection?",
+      "options": [
+        "Because HTML files are stored on DNS servers",
+        "Because routers need a numerical IP address, not a domain name, to forward packets",
+        "Because TCP only works with port 80"
+      ],
+      "answer": 1,
+      "explainVi": "Các router trên Internet chỉ định tuyến theo địa chỉ IP dạng số, nên trình duyệt phải nhờ DNS đổi tên miền sang IP trước khi mở kết nối TCP."
+    }
+  ]
+}

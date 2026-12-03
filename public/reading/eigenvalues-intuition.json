@@ -1,0 +1,79 @@
+{
+  "id": "eigenvalues-intuition",
+  "title": "Intuition behind eigenvalues and eigenvectors",
+  "titleVi": "Trực giác về trị riêng và vector riêng",
+  "subject": "linear-algebra",
+  "level": "C1",
+  "emoji": "🧭",
+  "minutes": 3,
+  "order": 3,
+  "summaryVi": "Khi một ma trận biến đổi không gian, đa số vector bị xoay lệch hướng, ngoại trừ các hướng đặc biệt gọi là vector riêng — chúng chỉ co giãn dọc theo đúng trục của mình theo hệ số là trị riêng. Bài này giải thích Av = λv, phương trình đặc trưng và ứng dụng thực tế.",
+  "paragraphs": [
+    {
+      "en": "When a square matrix A transforms space, most vectors are knocked off their original line and point in a brand-new direction. Yet for many matrices, certain special nonzero vectors keep their exact direction — they are only stretched, shrunk, or flipped along their own span. Each such invariant direction is an eigenvector, and the scaling factor applied to it is its eigenvalue, written lambda.",
+      "vi": "Khi một ma trận vuông A biến đổi không gian, hầu hết các vector bị đẩy lệch khỏi đường thẳng ban đầu và chỉ sang hướng hoàn toàn mới. Tuy nhiên, với nhiều ma trận, có những vector khác 0 đặc biệt vẫn giữ nguyên phương của mình — chúng chỉ bị kéo giãn, thu nhỏ hoặc đảo ngược dọc theo đúng đường sinh (span) của chính nó. Mỗi hướng bất biến (invariant) như vậy gọi là vector riêng (eigenvector), còn hệ số co giãn áp lên nó gọi là trị riêng (eigenvalue), ký hiệu lambda."
+    },
+    {
+      "en": "This geometric picture translates directly into one famous equation: A*v = lambda*v, where v is not the zero vector. Consider the scaling matrix A = [[3, 0], [0, 1]], which stretches space by 3 along the x-axis and leaves the y-axis untouched. Any vector along the x-axis, such as [1, 0], lands on [3, 0] = 3*[1, 0], making it an eigenvector with eigenvalue 3. Any vector along the y-axis has eigenvalue 1, whereas [1, 1] moves to [3, 1], changing direction, so it is not an eigenvector.",
+      "vi": "Hình ảnh hình học này chuyển thẳng thành phương trình nổi tiếng: A*v = lambda*v, với v khác vector 0. Xét ma trận co giãn A = [[3, 0], [0, 1]], kéo giãn không gian gấp 3 dọc trục x và giữ nguyên trục y. Mọi vector nằm trên trục x, như [1, 0], biến thành [3, 0] = 3*[1, 0], nên là vector riêng với trị riêng 3. Mọi vector trên trục y có trị riêng 1, trong khi [1, 1] bị đẩy sang [3, 1], đổi hướng nên không phải vector riêng."
+    },
+    {
+      "en": "How do we find eigenvalues for a general matrix? Rewrite A*v = lambda*v as (A - lambda*I)*v = 0, where I is the identity matrix. For a nonzero vector v to be mapped to zero, the matrix (A - lambda*I) must collapse space onto a lower dimension, which happens precisely when its determinant equals zero: det(A - lambda*I) = 0. Solving this characteristic equation yields the eigenvalues, and substituting each lambda back reveals its eigenvectors.",
+      "vi": "Làm sao tìm trị riêng cho một ma trận tổng quát? Ta viết lại A*v = lambda*v thành (A - lambda*I)*v = 0, với I là ma trận đơn vị (identity matrix). Để một vector v khác 0 bị ánh xạ về 0, ma trận (A - lambda*I) phải ép không gian xuống số chiều thấp hơn, điều xảy ra chính xác khi định thức của nó bằng 0: det(A - lambda*I) = 0. Giải phương trình đặc trưng (characteristic equation) này cho ta các trị riêng, rồi thay ngược từng lambda vào để tìm vector riêng tương ứng."
+    },
+    {
+      "en": "Why do engineers care so deeply about these special axes? Suppose a matrix has enough independent eigenvectors to form a new coordinate basis — a property called diagonalization. In that eigenbasis, the complicated matrix A acts like a simple diagonal matrix that merely scales each axis by its eigenvalue. Computing A^100, which would normally take massive matrix multiplications, reduces to raising each scalar eigenvalue to the 100th power.",
+      "vi": "Vì sao giới kỹ thuật lại quan tâm sâu sắc đến những trục đặc biệt này? Giả sử ma trận có đủ các vector riêng độc lập để lập thành một hệ trục tọa độ mới — tính chất gọi là chéo hóa (diagonalization). Trong cơ sở vector riêng đó, ma trận A phức tạp hành xử như một ma trận đường chéo (diagonal matrix) đơn giản chỉ co giãn từng trục theo trị riêng tương ứng. Việc tính A^100 vốn tốn rất nhiều phép nhân ma trận nay rút gọn thành nâng từng trị riêng vô hướng lên lũy thừa 100."
+    },
+    {
+      "en": "This simplification powers modern computing. In machine learning, Principal Component Analysis (PCA) uses the top eigenvectors of a covariance matrix to uncover the directions of greatest variance and compress high-dimensional data. In web search, Google's PageRank algorithm finds the dominant eigenvector of the link graph to rank web pages. In physics and control engineering, eigenvalues reveal whether a bridge vibration or feedback system stays stable or spirals out of control.",
+      "vi": "Sự đơn giản hóa này là nền tảng của tính toán hiện đại. Trong học máy, Phân tích Thành phần Chính (PCA) dùng các vector riêng hàng đầu của ma trận hiệp phương sai (covariance matrix) để tìm những hướng có phương sai lớn nhất và nén dữ liệu nhiều chiều. Trong tìm kiếm web, thuật toán PageRank của Google tìm vector riêng trội của đồ thị liên kết để xếp hạng trang web. Trong vật lý và điều khiển tự động, trị riêng cho biết dao động của cây cầu hay hệ thống hồi tiếp sẽ ổn định hay mất kiểm soát."
+    }
+  ],
+  "terms": [
+    { "term": "span", "vi": "không gian sinh (đường thẳng đi qua gốc chứa vector)", "ipa": "/spæn/", "pos": "n" },
+    { "term": "invariant", "vi": "bất biến (không đổi hướng sau phép biến đổi)", "ipa": "/ɪnˈveriənt/", "pos": "adj" },
+    { "term": "eigenvector", "vi": "vector riêng (giữ nguyên phương dưới phép biến đổi A)", "ipa": "/ˈaɪɡənˌvektər/", "pos": "n" },
+    { "term": "eigenvalue", "vi": "trị riêng (hệ số co giãn lambda tương ứng với vector riêng)", "ipa": "/ˈaɪɡənˌvæljuː/", "pos": "n" },
+    { "term": "identity matrix", "vi": "ma trận đơn vị (I, đường chéo chính toàn số 1)", "pos": "n" },
+    { "term": "characteristic equation", "vi": "phương trình đặc trưng det(A - λI) = 0", "ipa": "/ˌkærəktəˈrɪstɪk ɪˈkweɪʒən/", "pos": "n" },
+    { "term": "diagonalization", "vi": "phép chéo hóa ma trận", "ipa": "/daɪˌæɡənəlaɪˈzeɪʃən/", "pos": "n" },
+    { "term": "diagonal matrix", "vi": "ma trận đường chéo (chỉ có phần tử khác 0 trên đường chéo chính)", "pos": "n" },
+    { "term": "Principal Component Analysis", "vi": "phân tích thành phần chính (PCA)", "pos": "n" },
+    { "term": "covariance matrix", "vi": "ma trận hiệp phương sai", "ipa": "/koʊˈveriəns ˈmeɪtrɪks/", "pos": "n" }
+  ],
+  "questions": [
+    {
+      "q": "For the scaling matrix A = [[3, 0], [0, 1]], why is [1, 1] NOT an eigenvector?",
+      "options": [
+        "Because it has zero length",
+        "Because A transforms [1, 1] into [3, 1], which does not lie on the same line as [1, 1]",
+        "Because the determinant of A is zero",
+        "Because eigenvalues must always be negative"
+      ],
+      "answer": 1,
+      "explainVi": "Vector riêng phải giữ nguyên phương (Av = λv). Ma trận A biến [1, 1] thành [3, 1], không thể viết dưới dạng λ[1, 1], nên [1, 1] bị đổi hướng và không phải vector riêng."
+    },
+    {
+      "q": "Why must we set det(A - lambda*I) = 0 to find the eigenvalues of matrix A?",
+      "options": [
+        "So that (A - lambda*I) collapses space and admits a nonzero solution v to (A - lambda*I)v = 0",
+        "Because every matrix A has det(A) = 0",
+        "To guarantee that all eigenvectors are perpendicular to the x-axis",
+        "To convert A into a 1-by-1 scalar"
+      ],
+      "answer": 0,
+      "explainVi": "Nếu det(A - λI) ≠ 0 thì ma trận khả nghịch và phương trình (A - λI)v = 0 chỉ có nghiệm tầm thường v = 0. Phải có det(A - λI) = 0 mới tồn tại vector riêng v ≠ 0."
+    },
+    {
+      "q": "How does diagonalizing a matrix using its eigenvectors simplify computing A^100?",
+      "options": [
+        "It replaces all eigenvalues with zero",
+        "It lets you add the matrix 100 times instead of multiplying",
+        "In the eigenbasis, A acts as simple scalar scaling along each axis, so you just compute lambda^100 for each eigenvalue"
+      ],
+      "answer": 2,
+      "explainVi": "Trong cơ sở vector riêng (A = P D P^-1), ma trận D là đường chéo chứa các trị riêng, nên A^100 = P D^100 P^-1 chỉ cần nâng từng trị riêng lên lũy thừa 100."
+    }
+  ]
+}

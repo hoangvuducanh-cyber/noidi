@@ -1,0 +1,80 @@
+{
+  "id": "big-o-notation",
+  "title": "Big-O notation: measuring how algorithms scale",
+  "titleVi": "Ký pháp Big-O: đo tốc độ tăng trưởng của thuật toán",
+  "subject": "dsa",
+  "level": "B1",
+  "emoji": "📈",
+  "minutes": 3,
+  "order": 1,
+  "summaryVi": "Thay vì bấm giờ bằng giây vốn phụ thuộc vào máy tính, ký pháp Big-O đo số thao tác tăng nhanh cỡ nào khi kích thước dữ liệu n lớn lên. Bài này so sánh O(1), O(log n), O(n), O(n log n) và O(n^2) qua ví dụ 1 triệu phần tử.",
+  "paragraphs": [
+    {
+      "en": "Suppose two students write different programs to search a list of names. Timing them in seconds on a laptop is not a fair test, because a faster CPU or a different compiler can change the clock time. Computer scientists use Big-O notation instead: it describes how the number of basic operations grows as the input size n becomes large.",
+      "vi": "Giả sử hai sinh viên viết hai chương trình khác nhau để tìm tên trong một danh sách. Bấm giờ bằng giây trên laptop không phải phép đo công bằng, vì CPU mạnh hơn hay trình biên dịch khác sẽ làm đổi thời gian chạy. Các nhà khoa học máy tính dùng ký pháp Big-O (Big-O notation): nó mô tả số thao tác cơ bản tăng nhanh cỡ nào khi kích thước đầu vào (input size) n lớn lên."
+    },
+    {
+      "en": "Big-O usually expresses worst-case time complexity, an upper bound on how slow an algorithm can get. When writing Big-O, we drop constant factors and lower-order terms. For example, an algorithm that runs 3n^2 + 10n + 5 operations is written simply as O(n^2). When n reaches one million, the n^2 term completely dominates the smaller terms and the constant 3.",
+      "vi": "Big-O thường biểu diễn độ phức tạp thời gian trường hợp xấu nhất (worst-case time complexity), tức cận trên (upper bound) cho độ chậm của thuật toán. Khi viết Big-O, ta bỏ các hằng số nhân và số hạng bậc thấp. Ví dụ, thuật toán chạy 3n^2 + 10n + 5 phép toán được viết gọn là O(n^2). Khi n đạt một triệu, số hạng n^2 hoàn toàn áp đảo các số hạng nhỏ hơn và hằng số 3."
+    },
+    {
+      "en": "To feel the difference between growth rates, imagine a sorted array of n = 1,000,000 numbers. Reading arr[500] takes constant time, O(1): just one step regardless of n. Binary search cuts the remaining array in half on every check, so it runs in logarithmic time, O(log n), taking at most 20 steps for one million items. Scanning every element from start to end takes linear time, O(n), up to 1,000,000 steps.",
+      "vi": "Để cảm nhận sự khác biệt giữa các tốc độ tăng trưởng, hãy tưởng tượng một mảng đã sắp xếp gồm n = 1.000.000 số. Đọc arr[500] tốn thời gian hằng số, O(1): chỉ một bước bất kể n lớn cỡ nào. Tìm kiếm nhị phân (binary search) chia đôi mảng sau mỗi lần so sánh nên chạy trong thời gian logarit, O(log n), tối đa chỉ khoảng 20 bước cho một triệu phần tử. Duyệt từng phần tử từ đầu đến cuối mất thời gian tuyến tính, O(n), tối đa 1.000.000 bước."
+    },
+    {
+      "en": "Sorting shows an even sharper contrast. Fast algorithms like merge sort run in O(n log n) time, needing roughly 20 million steps for one million numbers — a fraction of a second on a modern laptop. Simple nested-loop algorithms like bubble sort run in quadratic time, O(n^2), needing roughly one trillion steps, which could take minutes or hours.",
+      "vi": "Bài toán sắp xếp cho thấy sự chênh lệch còn rõ hơn. Các thuật toán nhanh như merge sort chạy trong thời gian O(n log n), cần khoảng 20 triệu bước cho một triệu số — chỉ mất chưa tới một giây trên laptop hiện đại. Các thuật toán vòng lặp lồng nhau đơn giản như bubble sort chạy trong thời gian bậc hai (quadratic), O(n^2), cần khoảng một nghìn tỷ bước, có thể tốn hàng phút hoặc hàng giờ."
+    },
+    {
+      "en": "The same notation measures space complexity, which counts how much extra memory an algorithm needs as n grows. Sometimes there is a trade-off: storing extra data can cut time from O(n^2) to O(n). Learning to read Big-O lets you predict whether your code will still run smoothly when real users give it ten thousand times more data than your small test case.",
+      "vi": "Cùng ký pháp đó còn dùng để đo độ phức tạp không gian (space complexity), tức lượng bộ nhớ phụ thuật toán cần thêm khi n tăng. Đôi khi có sự đánh đổi: lưu thêm dữ liệu giúp giảm thời gian từ O(n^2) xuống O(n). Biết đọc Big-O giúp bạn dự đoán trước code của mình có còn chạy mượt khi người dùng thật đưa vào dữ liệu lớn gấp vạn lần bộ test nhỏ hay không."
+    }
+  ],
+  "terms": [
+    { "term": "Big-O notation", "vi": "ký pháp Big-O (đo độ phức tạp tiệm cận)", "pos": "n" },
+    { "term": "input size", "vi": "kích thước đầu vào (n)", "pos": "n" },
+    { "term": "worst-case", "vi": "trường hợp xấu nhất", "pos": "adj" },
+    { "term": "time complexity", "vi": "độ phức tạp thời gian", "ipa": "/taɪm kəmˈpleksəti/", "pos": "n" },
+    { "term": "upper bound", "vi": "cận trên", "pos": "n" },
+    { "term": "constant time", "vi": "thời gian hằng số O(1)", "pos": "n" },
+    { "term": "binary search", "vi": "tìm kiếm nhị phân", "pos": "n" },
+    { "term": "logarithmic", "vi": "theo hàm logarit O(log n)", "ipa": "/ˌlɔːɡəˈrɪðmɪk/", "pos": "adj" },
+    { "term": "linear time", "vi": "thời gian tuyến tính O(n)", "pos": "n" },
+    { "term": "quadratic", "vi": "bậc hai O(n^2)", "ipa": "/kwɑːˈdrætɪk/", "pos": "adj" },
+    { "term": "space complexity", "vi": "độ phức tạp không gian (bộ nhớ)", "pos": "n" }
+  ],
+  "questions": [
+    {
+      "q": "An algorithm performs 5n^2 + 40n + 100 basic operations. How is this written in Big-O notation?",
+      "options": [
+        "O(5n^2)",
+        "O(n^2 + n)",
+        "O(n^2)",
+        "O(n)"
+      ],
+      "answer": 2,
+      "explainVi": "Trong Big-O, ta bỏ hệ số hằng (5) và các số hạng bậc thấp hơn (40n + 100), chỉ giữ lại số hạng tăng nhanh nhất là n^2."
+    },
+    {
+      "q": "Why does binary search on 1,000,000 sorted items take at most about 20 comparisons?",
+      "options": [
+        "Each step halves the remaining search space, giving O(log n)",
+        "It jumps directly to the answer in O(1) time",
+        "It only inspects the first 20 items of the array",
+        "It sorts the array while searching"
+      ],
+      "answer": 0,
+      "explainVi": "Mỗi bước tìm kiếm nhị phân loại bỏ một nửa số phần tử còn lại; vì 2^20 = 1.048.576 > 1.000.000, nên chỉ cần tối đa 20 lần so sánh."
+    },
+    {
+      "q": "Why do computer scientists prefer Big-O over measuring runtime in seconds?",
+      "options": [
+        "Big-O gives the exact millisecond runtime on every laptop",
+        "Big-O captures how runtime scales with input size independently of hardware",
+        "Modern CPUs cannot measure seconds accurately"
+      ],
+      "answer": 1,
+      "explainVi": "Thời gian chạy tính bằng giây phụ thuộc vào CPU và trình biên dịch, còn Big-O phản ánh quy luật tăng trưởng theo n độc lập với phần cứng."
+    }
+  ]
+}

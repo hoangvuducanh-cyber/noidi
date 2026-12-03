@@ -1,0 +1,80 @@
+{
+  "id": "graphs-bfs-dijkstra",
+  "title": "Shortest paths in graphs: BFS and Dijkstra",
+  "titleVi": "Tìm đường đi ngắn nhất trên đồ thị: BFS và Dijkstra",
+  "subject": "dsa",
+  "level": "B2",
+  "emoji": "🗺️",
+  "minutes": 3,
+  "order": 3,
+  "summaryVi": "Đồ thị mô hình hóa các mạng lưới kết nối gồm đỉnh và cạnh. Bài này phân biệt tìm kiếm theo chiều rộng (BFS) cho đồ thị không trọng số với thuật toán Dijkstra dùng hàng đợi ưu tiên cho đồ thị có trọng số không âm.",
+  "paragraphs": [
+    {
+      "en": "A graph models connections between objects using vertices (also called nodes) linked by edges. Road maps, social networks, and computer networks are all graphs. A fundamental question on any graph is finding the shortest path from a starting vertex to a destination. Which algorithm you choose depends on whether the edges carry weights.",
+      "vi": "Đồ thị (graph) mô hình hóa các kết nối giữa các đối tượng bằng các đỉnh (vertices, còn gọi là nút) nối với nhau bởi các cạnh (edges). Bản đồ đường đi, mạng xã hội và mạng máy tính đều là đồ thị. Một câu hỏi cơ bản trên mọi đồ thị là tìm đường đi ngắn nhất (shortest path) từ đỉnh xuất phát tới đích. Chọn thuật toán nào phụ thuộc vào việc các cạnh có mang trọng số (weights) hay không."
+    },
+    {
+      "en": "When all edges have equal cost — an unweighted graph — Breadth-First Search, or BFS, finds the path with the fewest edges. BFS uses a queue to explore outward in layers, like ripples in a pond. First it visits every neighbor one edge away from the start, then every unvisited vertex two edges away, and so on. Because it checks vertices in order of distance, the first time BFS reaches the target is guaranteed to be shortest, in O(V + E) time.",
+      "vi": "Khi mọi cạnh có chi phí như nhau — tức đồ thị không trọng số (unweighted) — Tìm kiếm theo chiều rộng (Breadth-First Search, viết tắt BFS) sẽ tìm ra đường đi ít cạnh nhất. BFS dùng một hàng đợi (queue) để loang dần theo từng lớp như gợn sóng trên mặt nước: đầu tiên thăm mọi đỉnh kề cách 1 cạnh, rồi mọi đỉnh chưa thăm cách 2 cạnh, cứ thế tiếp tục. Vì duyệt theo thứ tự khoảng cách tăng dần, lần đầu tiên BFS chạm đích chắc chắn là đường ngắn nhất, với thời gian O(V + E)."
+    },
+    {
+      "en": "Real road networks are weighted graphs, where each edge stores a travel time or distance. Here BFS fails: a direct road taking 20 minutes has only one edge, while two shorter roads taking 4 minutes each have two edges but cost only 8 minutes total. We need an algorithm that minimizes total edge weight, not edge count.",
+      "vi": "Mạng lưới giao thông thực tế là đồ thị có trọng số (weighted), trong đó mỗi cạnh lưu thời gian di chuyển hoặc quãng đường. Ở đây BFS thất bại: một tuyến đường thẳng tốn 20 phút chỉ có một cạnh, trong khi hai đoạn đường ngắn mỗi đoạn 4 phút có hai cạnh nhưng tổng cộng chỉ tốn 8 phút. Ta cần thuật toán tối thiểu hóa tổng trọng số cạnh, chứ không phải số lượng cạnh."
+    },
+    {
+      "en": "Dijkstra's algorithm solves this for graphs with non-negative edge weights. It keeps a tentative distance for every vertex, starting at 0 for the source and infinity for all others. Using a priority queue, Dijkstra repeatedly picks the unvisited vertex u with the smallest known distance and finalizes it. Then it checks each outgoing edge (u, v): if going through u gives a shorter path to v, it updates v's distance — a step called edge relaxation.",
+      "vi": "Thuật toán Dijkstra giải quyết bài toán này cho đồ thị có trọng số cạnh không âm (non-negative). Nó giữ một khoảng cách tạm cho mỗi đỉnh, khởi tạo là 0 tại đỉnh nguồn và vô cực cho các đỉnh còn lại. Nhờ hàng đợi ưu tiên (priority queue), Dijkstra liên tục chọn đỉnh chưa chốt u có khoảng cách nhỏ nhất hiện biết và cố định nó. Sau đó nó kiểm tra từng cạnh đi ra (u, v): nếu đi qua u cho đường tới v ngắn hơn, nó cập nhật khoảng cách của v — bước này gọi là thả lỏng cạnh (edge relaxation)."
+    },
+    {
+      "en": "With a binary heap as its priority queue, Dijkstra runs in O((V + E) log V) time. However, it breaks if the graph contains negative edge weights, because a negative edge encountered later could still improve a vertex that Dijkstra already finalized. When negative weights can appear, engineers use the Bellman-Ford algorithm instead.",
+      "vi": "Khi dùng heap nhị phân làm hàng đợi ưu tiên, Dijkstra chạy trong thời gian O((V + E) log V). Tuy nhiên, nó sẽ sai nếu đồ thị có cạnh trọng số âm, vì một cạnh âm gặp ở bước sau vẫn có thể rút ngắn đường đi tới đỉnh mà Dijkstra đã chốt trước đó. Khi có thể xuất hiện trọng số âm, kỹ sư sẽ dùng thuật toán Bellman-Ford để thay thế."
+    }
+  ],
+  "terms": [
+    { "term": "vertices", "vi": "các đỉnh của đồ thị", "ipa": "/ˈvɜːrtɪsiːz/", "pos": "n" },
+    { "term": "edges", "vi": "các cạnh nối giữa hai đỉnh", "ipa": "/ˈedʒɪz/", "pos": "n" },
+    { "term": "shortest path", "vi": "đường đi ngắn nhất", "pos": "n" },
+    { "term": "unweighted", "vi": "không có trọng số", "ipa": "/ʌnˈweɪtɪd/", "pos": "adj" },
+    { "term": "Breadth-First Search", "vi": "tìm kiếm theo chiều rộng (BFS)", "pos": "n" },
+    { "term": "queue", "vi": "hàng đợi (vào trước ra trước — FIFO)", "ipa": "/kjuː/", "pos": "n" },
+    { "term": "weighted", "vi": "có trọng số", "ipa": "/ˈweɪtɪd/", "pos": "adj" },
+    { "term": "non-negative", "vi": "không âm (>= 0)", "pos": "adj" },
+    { "term": "priority queue", "vi": "hàng đợi ưu tiên (luôn lấy phần tử nhỏ nhất/lớn nhất trước)", "pos": "n" },
+    { "term": "edge relaxation", "vi": "thao tác cập nhật (thả lỏng) khoảng cách qua một cạnh", "ipa": "/edʒ ˌriːlækˈseɪʃən/", "pos": "n" },
+    { "term": "binary heap", "vi": "cây đống nhị phân", "pos": "n" }
+  ],
+  "questions": [
+    {
+      "q": "Why does Breadth-First Search (BFS) fail to guarantee the fastest route on a weighted road map?",
+      "options": [
+        "BFS minimizes the number of edges, not the sum of edge weights",
+        "BFS can only run on trees without cycles",
+        "BFS visits vertices in random order",
+        "BFS requires negative weights to work"
+      ],
+      "answer": 0,
+      "explainVi": "BFS chỉ tìm đường đi ít cạnh nhất; một đường 2 cạnh tổng 8 phút nhanh hơn đường 1 cạnh tốn 20 phút, nhưng BFS lại chọn đường 1 cạnh."
+    },
+    {
+      "q": "What is edge relaxation in Dijkstra's algorithm?",
+      "options": [
+        "Deleting an edge from the graph after visiting it",
+        "Checking if going through the current vertex gives a shorter path to a neighbor and updating its distance",
+        "Converting weighted edges into unweighted edges",
+        "Sorting all vertices alphabetically before starting"
+      ],
+      "answer": 1,
+      "explainVi": "Thả lỏng cạnh (edge relaxation) là kiểm tra xem dist[u] + w(u, v) < dist[v] hay không; nếu nhỏ hơn thì cập nhật lại dist[v]."
+    },
+    {
+      "q": "When should you NOT use Dijkstra's algorithm?",
+      "options": [
+        "When the graph has cycles",
+        "When the graph is directed",
+        "When the graph contains negative edge weights"
+      ],
+      "answer": 2,
+      "explainVi": "Dijkstra giả định khi một đỉnh được chốt với khoảng cách nhỏ nhất thì không thể đi vòng qua đỉnh khác để ngắn hơn nữa; giả định này bị phá vỡ khi có cạnh trọng số âm."
+    }
+  ]
+}

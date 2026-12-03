@@ -1,0 +1,80 @@
+{
+  "id": "hash-tables",
+  "title": "How hash tables achieve O(1) lookup",
+  "titleVi": "Bảng băm (hash table) tra cứu O(1) như thế nào?",
+  "subject": "dsa",
+  "level": "B1",
+  "emoji": "🗂️",
+  "minutes": 3,
+  "order": 2,
+  "summaryVi": "Bảng băm lưu cặp khóa–giá trị và dùng hàm băm biến khóa thành chỉ số mảng để tra cứu trung bình trong O(1). Bài này giải thích xử lý đụng độ (collision), hệ số tải và quá trình băm lại (rehashing).",
+  "paragraphs": [
+    {
+      "en": "Imagine storing grades for 50,000 students and looking up a student's score by their ID. In an unsorted array, you might scan every entry in O(n) time. A hash table — also called a hash map or dictionary — solves this by turning each key directly into an array index, giving O(1) average time for lookup, insertion, and deletion.",
+      "vi": "Hãy tưởng tượng bạn lưu điểm của 50.000 sinh viên và cần tra cứu điểm theo mã số sinh viên. Trong mảng chưa sắp xếp, bạn có thể phải duyệt hết từng mục với thời gian O(n). Bảng băm (hash table) — còn gọi là hash map hay dictionary — giải quyết việc này bằng cách biến trực tiếp mỗi khóa (key) thành một chỉ số mảng, cho thời gian trung bình O(1) cho tra cứu, chèn và xóa."
+    },
+    {
+      "en": "The core component is a hash function. It takes a key, such as the string \"SV2026\", and deterministically computes an integer. The table then uses the remainder operator, index = hash(key) % table_size, to pick a slot, often called a bucket, inside an underlying array. A good hash function is fast to compute and spreads keys evenly across all buckets.",
+      "vi": "Thành phần cốt lõi là hàm băm (hash function). Nó nhận vào một khóa, chẳng hạn chuỗi \"SV2026\", và tính ra một số nguyên một cách tất định (cùng khóa luôn ra cùng số). Sau đó bảng dùng phép chia lấy dư, index = hash(key) % table_size, để chọn một ô gọi là ngăn (bucket) trong mảng nền. Một hàm băm tốt phải tính nhanh và phân bố khóa đều khắp các ngăn."
+    },
+    {
+      "en": "Because there are far more possible keys than buckets, two different keys will eventually map to the same index. This event is called a collision, and every real hash table must handle it. Two classic strategies exist: separate chaining and open addressing.",
+      "vi": "Vì số lượng khóa có thể có lớn hơn rất nhiều so với số ngăn, sớm muộn hai khóa khác nhau cũng sẽ ánh xạ vào cùng một chỉ số. Hiện tượng này gọi là đụng độ (collision), và mọi bảng băm thực tế đều phải xử lý nó. Có hai chiến lược kinh điển: nối chuỗi riêng (separate chaining) và định địa chỉ mở (open addressing)."
+    },
+    {
+      "en": "With separate chaining, each bucket holds a short linked list (or small dynamic array) of all entries that hashed to that index. To look up a key, you jump to its bucket and walk that short list. With open addressing, every entry lives directly inside the array; if the target slot is taken, the table probes nearby slots in a fixed sequence until it finds an empty one.",
+      "vi": "Với nối chuỗi riêng, mỗi ngăn giữ một danh sách liên kết ngắn (hoặc mảng động nhỏ) chứa mọi mục bị băm vào chỉ số đó. Khi tra cứu, ta nhảy tới ngăn rồi duyệt danh sách ngắn đó. Với định địa chỉ mở, mọi mục nằm trực tiếp trong mảng; nếu ô đích đã bị chiếm, bảng sẽ dò (probe) các ô lân cận theo một thứ tự cố định cho đến khi gặp ô trống."
+    },
+    {
+      "en": "Performance depends heavily on the load factor, defined as the number of stored entries divided by the number of buckets. If the table gets too crowded, collisions pile up and lookup degrades toward O(n) in the worst case. To prevent this, once the load factor passes a threshold such as 0.75, the table allocates a larger array — usually double the size — and performs rehashing to move every key into its new bucket.",
+      "vi": "Hiệu năng phụ thuộc rất mạnh vào hệ số tải (load factor), được định nghĩa là số mục đang lưu chia cho tổng số ngăn. Nếu bảng quá chật, đụng độ chồng chất khiến thời gian tra cứu tụt xuống O(n) ở trường hợp xấu nhất. Để tránh điều này, khi hệ số tải vượt ngưỡng như 0,75, bảng cấp phát một mảng lớn hơn — thường gấp đôi kích thước — rồi băm lại (rehashing) để chuyển mọi khóa sang ngăn mới."
+    }
+  ],
+  "terms": [
+    { "term": "hash table", "vi": "bảng băm", "pos": "n" },
+    { "term": "key", "vi": "khóa (định danh để tra cứu)", "ipa": "/kiː/", "pos": "n" },
+    { "term": "hash function", "vi": "hàm băm", "pos": "n" },
+    { "term": "deterministically", "vi": "một cách tất định (cùng đầu vào luôn cho cùng đầu ra)", "ipa": "/dɪˌtɜːrmɪˈnɪstɪkli/", "pos": "adv" },
+    { "term": "bucket", "vi": "ngăn lưu trữ trong bảng băm", "ipa": "/ˈbʌkɪt/", "pos": "n" },
+    { "term": "collision", "vi": "sự đụng độ (hai khóa khác nhau cho cùng chỉ số)", "ipa": "/kəˈlɪʒən/", "pos": "n" },
+    { "term": "separate chaining", "vi": "xử lý đụng độ bằng nối chuỗi (danh sách tại mỗi ngăn)", "pos": "n" },
+    { "term": "open addressing", "vi": "định địa chỉ mở (dò tìm ô trống ngay trong mảng)", "pos": "n" },
+    { "term": "probes", "vi": "dò tìm các ô kế tiếp", "ipa": "/proʊbz/", "pos": "v" },
+    { "term": "load factor", "vi": "hệ số tải (số phần tử / số ngăn)", "pos": "n" },
+    { "term": "rehashing", "vi": "băm lại toàn bộ khóa sang bảng kích thước mới", "ipa": "/riːˈhæʃɪŋ/", "pos": "n" }
+  ],
+  "questions": [
+    {
+      "q": "What is a collision in a hash table?",
+      "options": [
+        "Two different keys map to the same bucket index",
+        "The array runs out of memory during startup",
+        "A key is deleted twice in a row",
+        "The hash function returns a negative integer"
+      ],
+      "answer": 0,
+      "explainVi": "Đụng độ (collision) xảy ra khi hai khóa khác nhau qua hàm băm và phép chia lấy dư lại rơi vào cùng một chỉ số ngăn."
+    },
+    {
+      "q": "Why does a hash table double its array size and rehash when the load factor exceeds 0.75?",
+      "options": [
+        "Because hash functions only work on even table sizes",
+        "To keep collisions rare so lookups stay O(1) on average instead of degrading to O(n)",
+        "To sort all keys in alphabetical order",
+        "Because open addressing cannot store more than 75 entries"
+      ],
+      "answer": 1,
+      "explainVi": "Khi hệ số tải quá cao, đụng độ tăng mạnh khiến độ phức tạp trượt về O(n); mở rộng mảng và băm lại giúp giảm hệ số tải để duy trì O(1) trung bình."
+    },
+    {
+      "q": "How does separate chaining differ from open addressing?",
+      "options": [
+        "Separate chaining stores colliding entries in a list per bucket, while open addressing probes for another empty slot inside the array",
+        "Separate chaining prevents collisions from ever happening",
+        "Open addressing requires sorting the keys first"
+      ],
+      "answer": 0,
+      "explainVi": "Separate chaining gom các phần tử đụng độ vào danh sách tại ngăn đó, còn open addressing tìm một ô trống khác ngay trong chính mảng của bảng băm."
+    }
+  ]
+}

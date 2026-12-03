@@ -1,0 +1,79 @@
+{
+  "id": "population-growth-models",
+  "title": "Exponential vs. logistic population growth",
+  "titleVi": "Tăng trưởng dân số theo hàm mũ và hàm logistic",
+  "subject": "math-model",
+  "level": "B2",
+  "emoji": "🌱",
+  "minutes": 3,
+  "order": 2,
+  "summaryVi": "Dùng phương trình vi phân để mô tả sự tăng trưởng: mô hình hàm mũ giả định tài nguyên vô hạn, còn mô hình logistic thêm sức chứa môi trường K tạo thành đường cong chữ S sát thực tế hơn.",
+  "paragraphs": [
+    {
+      "en": "How fast does a population of bacteria, fish, or social media users grow? Mathematicians describe this kind of change with differential equations, which relate a quantity to its rate of change. Let P(t) denote the population size at time t. The derivative dP/dt tells us how many individuals are added per unit of time.",
+      "vi": "Một quần thể vi khuẩn, cá hay người dùng mạng xã hội tăng trưởng nhanh cỡ nào? Các nhà toán học mô tả kiểu biến thiên này bằng phương trình vi phân (differential equations), liên kết một đại lượng với tốc độ thay đổi của nó. Gọi P(t) là kích thước quần thể tại thời điểm t. Đạo hàm (derivative) dP/dt cho biết có bao nhiêu cá thể được thêm vào trong mỗi đơn vị thời gian."
+    },
+    {
+      "en": "The simplest model assumes unlimited food and space, so the growth rate is proportional to the current population: dP/dt = rP. Here r is the intrinsic growth rate. Its solution is exponential growth, P(t) = P0 * e^(rt). Suppose 1,000 bacteria double every hour. After ten hours, the colony reaches 1,024,000 cells, and after twenty hours it passes one billion. Clearly, no real environment can sustain that forever.",
+      "vi": "Mô hình đơn giản nhất giả sử thức ăn và không gian là vô hạn, nên tốc độ tăng trưởng tỉ lệ thuận với dân số hiện tại: dP/dt = rP, trong đó r là tốc độ tăng trưởng nội tại. Nghiệm của nó là tăng trưởng theo hàm mũ (exponential growth), P(t) = P0 * e^(rt). Giả sử 1.000 vi khuẩn nhân đôi mỗi giờ: sau 10 giờ đàn đạt 1.024.000 tế bào, và sau 20 giờ vượt một tỷ. Rõ ràng không môi trường thực nào nuôi nổi tốc độ đó mãi."
+    },
+    {
+      "en": "To make the model realistic, Pierre Verhulst introduced the logistic model in 1838. It adds a carrying capacity K, which is the maximum population the environment can support. The new differential equation is dP/dt = rP(1 - P/K). The extra factor (1 - P/K) acts as a brake that slows growth as resources become scarce.",
+      "vi": "Để mô hình sát thực tế hơn, Pierre Verhulst đề xuất mô hình logistic (logistic model) vào năm 1838. Mô hình này bổ sung sức chứa môi trường (carrying capacity) K, tức dân số tối đa mà môi trường có thể nuôi sống. Phương trình vi phân mới là dP/dt = rP(1 - P/K). Nhân tử (1 - P/K) đóng vai trò như một chiếc phanh làm chậm quá trình tăng trưởng khi tài nguyên dần cạn."
+    },
+    {
+      "en": "Look at how this brake behaves in two regions. When P is much smaller than K, the ratio P/K is close to zero, so the factor (1 - P/K) is near one and growth looks almost exponential. As P approaches K, however, (1 - P/K) shrinks toward zero, and dP/dt flattens out. Plotting P(t) against time produces a classic S-shaped curve, also called a sigmoid.",
+      "vi": "Hãy xem chiếc phanh này hoạt động ở hai miền. Khi P nhỏ hơn K rất nhiều, tỉ số P/K gần bằng 0 nên nhân tử (1 - P/K) gần bằng 1 và tốc độ tăng trưởng trông gần giống hàm mũ. Tuy nhiên, khi P tiến gần đến K, (1 - P/K) co về 0 và dP/dt phẳng dần. Vẽ đồ thị P(t) theo thời gian sẽ cho ra đường cong hình chữ S kinh điển, còn gọi là đường sigmoid."
+    },
+    {
+      "en": "The logistic equation has two equilibrium points where dP/dt = 0: P = 0 and P = K. Small perturbations away from zero grow toward K, so P = K is a stable equilibrium. If a population starts above K, then (1 - P/K) becomes negative, causing the population to shrink back down to K. The same logistic curve appears in epidemiology, machine learning, and technology adoption.",
+      "vi": "Phương trình logistic có hai điểm cân bằng (equilibrium points) ứng với dP/dt = 0 là P = 0 và P = K. Một dao động nhỏ khỏi 0 sẽ lớn dần về phía K, nên P = K là cân bằng ổn định (stable equilibrium). Nếu dân số ban đầu vượt quá K, (1 - P/K) trở thành số âm, khiến quần thể suy giảm trở lại mức K. Chính đường cong logistic này còn xuất hiện trong dịch tễ học, học máy và mức độ phổ biến của công nghệ mới."
+    }
+  ],
+  "terms": [
+    { "term": "differential equations", "vi": "phương trình vi phân", "ipa": "/ˌdɪfəˈrenʃəl ɪˈkweɪʒənz/", "pos": "n" },
+    { "term": "rate of change", "vi": "tốc độ biến thiên", "pos": "n" },
+    { "term": "derivative", "vi": "đạo hàm", "ipa": "/dɪˈrɪvətɪv/", "pos": "n" },
+    { "term": "exponential growth", "vi": "tăng trưởng theo hàm mũ", "ipa": "/ˌekspəˈnenʃəl ɡroʊθ/", "pos": "n" },
+    { "term": "logistic model", "vi": "mô hình logistic", "ipa": "/ləˈdʒɪstɪk ˈmɑːdəl/", "pos": "n" },
+    { "term": "carrying capacity", "vi": "sức chứa môi trường (ngưỡng tối đa K)", "pos": "n" },
+    { "term": "scarce", "vi": "khan hiếm", "ipa": "/skers/", "pos": "adj" },
+    { "term": "sigmoid", "vi": "đường cong hình chữ S", "ipa": "/ˈsɪɡmɔɪd/", "pos": "n" },
+    { "term": "equilibrium points", "vi": "các điểm cân bằng (nơi dP/dt = 0)", "ipa": "/ˌiːkwəˈlɪbriəm pɔɪnts/", "pos": "n" },
+    { "term": "stable equilibrium", "vi": "điểm cân bằng ổn định", "pos": "n" }
+  ],
+  "questions": [
+    {
+      "q": "In the logistic equation dP/dt = rP(1 - P/K), what happens when P is much smaller than K?",
+      "options": [
+        "The population immediately drops to zero",
+        "Growth is nearly exponential because (1 - P/K) is close to 1",
+        "The carrying capacity K doubles every hour",
+        "The derivative dP/dt becomes negative"
+      ],
+      "answer": 1,
+      "explainVi": "Khi P << K thì P/K ≈ 0, nên (1 - P/K) ≈ 1 và phương trình gần giống dP/dt = rP (tăng trưởng hàm mũ)."
+    },
+    {
+      "q": "What does the logistic model predict if the starting population P0 is greater than the carrying capacity K?",
+      "options": [
+        "The population shrinks back down toward K",
+        "The population grows forever without bound",
+        "The population stays frozen at P0"
+      ],
+      "answer": 0,
+      "explainVi": "Khi P > K thì (1 - P/K) < 0 nên đạo hàm dP/dt âm, làm dân số giảm dần về mức cân bằng ổn định K."
+    },
+    {
+      "q": "Why does the exponential model fail over long periods in real environments?",
+      "options": [
+        "It cannot represent doubling times",
+        "It uses a sigmoid curve instead of a line",
+        "It assumes unlimited resources and space",
+        "It requires knowing the exact carrying capacity K"
+      ],
+      "answer": 2,
+      "explainVi": "Mô hình hàm mũ dP/dt = rP giả định tài nguyên và không gian vô hạn, điều không tồn tại trong tự nhiên."
+    }
+  ]
+}
