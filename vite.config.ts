@@ -10,7 +10,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'favicon.ico', 'apple-touch-icon-180x180.png'],
+      includeAssets: ['pwa-64x64.png', 'favicon.ico', 'apple-touch-icon-180x180.png'],
       manifest: {
         name: 'Nói Đi — Học nói tiếng Anh',
         short_name: 'Nói Đi',
@@ -20,8 +20,8 @@ export default defineConfig({
         scope: '.',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#eef9fe',
-        theme_color: '#eef9fe',
+        background_color: '#f7f2e7',
+        theme_color: '#f7f2e7',
         icons: [
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
           { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
