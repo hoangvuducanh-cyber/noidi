@@ -13,10 +13,11 @@ export interface NoteEvent { beat: number; midi: number; dur: number; inst: Inst
 
 /** Yu-mode pentatonic on A, from A2 up to A5. */
 export const SCALE = [45, 48, 50, 52, 55, 57, 60, 62, 64, 67, 69, 72, 74, 76, 79, 81]
-const MEL_LO = SCALE.indexOf(57), MEL_HI = SCALE.indexOf(81)
+const MEL_LO = SCALE.indexOf(57), MEL_HI = SCALE.indexOf(79) // top of the lead stays below A5: high plucks get piercing over time
 /** Chord roots per 2-bar block (A, G, C, D, E minor-ish colours), several progressions to vary sections. */
 const PROGRESSIONS = [[45, 43, 48, 50], [45, 50, 52, 45], [45, 48, 43, 45], [50, 48, 45, 45]]
-const RHYTHMS = [[1, 1, 2], [1.5, 0.5, 2], [0.5, 0.5, 1, 2], [2, 1, 1], [3, 1], [1, 0.5, 0.5, 2], [2, 2], [1, 1, 1, 1]]
+// Sparse on purpose: long notes and room to breathe so it can play for an hour without tiring the ear.
+const RHYTHMS = [[2, 2], [3, 1], [4], [1, 3], [2, 1, 1], [1.5, 0.5, 2]]
 export const BEATS_PER_BAR = 4
 export const BARS_PER_SECTION = 8
 
@@ -45,9 +46,9 @@ export function composeSection(r: Rng, section: number): NoteEvent[] {
   const xiaoLead = section % 2 === 1
   let idx = MEL_LO + 3 + Math.floor(r() * 3) // melody position in SCALE
   // Signature guzheng glissando opening every other section.
-  if (section % 2 === 0) {
+  if (section % 4 === 0) {
     const start = MEL_LO - 2 + Math.floor(r() * 3)
-    for (let i = 0; i < 9; i++) ev.push({ beat: i * 0.09, midi: SCALE[Math.min(start + i, SCALE.length - 1)], dur: 2, inst: 'zheng', vel: 0.35 + i * 0.04 })
+    for (let i = 0; i < 9; i++) ev.push({ beat: i * 0.09, midi: SCALE[Math.min(start + i, SCALE.length - 1)], dur: 2, inst: 'zheng', vel: 0.18 + i * 0.025 })
   }
   for (let bar = 0; bar < BARS_PER_SECTION; bar++) {
     const b0 = bar * BEATS_PER_BAR
@@ -56,16 +57,18 @@ export function composeSection(r: Rng, section: number): NoteEvent[] {
     if (bar % 2 === 0) ev.push({ beat: b0, midi: root, dur: 8, inst: 'pad', vel: 0.5 })
     // Left hand: gentle broken chord (root, fifth/octave, tenth) on eighths, thinner under the xiao.
     const arp = [root, inScale(root + 7) ? root + 7 : root + 12, root + 12, inScale(root + 15) ? root + 15 : root + 16].filter(inScale)
-    const steps = xiaoLead ? [0, 1.5, 2, 3] : [0, 0.5, 1, 2, 2.5, 3]
-    steps.forEach((s, i) => ev.push({ beat: b0 + s, midi: arp[i % arp.length], dur: 1.5, inst: 'bass', vel: i === 0 ? 0.55 : 0.32 + r() * 0.1 }))
+    const steps = xiaoLead ? [0, 2] : [0, 1.5, 2.5]
+    steps.forEach((s, i) => ev.push({ beat: b0 + s, midi: arp[i % arp.length], dur: 2, inst: 'bass', vel: i === 0 ? 0.42 : 0.24 + r() * 0.08 }))
     // Lead
     const phraseEnd = bar % 2 === 1
     const rhythm = xiaoLead ? pick(r, [[4], [2, 2], [3, 1], [1, 3]]) : pick(r, RHYTHMS)
+    // Every fourth bar the lead rests completely: silence is part of cổ phong.
+    if (bar % 4 === 2 && r() < 0.6) continue
     let t = 0
     rhythm.forEach((d, i) => {
       const last = i === rhythm.length - 1
-      if (!xiaoLead && !last && r() < 0.12) { t += d; return } // breathing rest
-      idx = Math.max(MEL_LO, Math.min(MEL_HI - 1, idx + pick(r, [-2, -1, -1, 1, 1, 2, 0])))
+      if (!xiaoLead && !last && r() < 0.25) { t += d; return } // breathing rest
+      idx = Math.max(MEL_LO, Math.min(MEL_HI - 1, idx + pick(r, [-1, -1, 1, 1, 0, 0, -2, 2])))
       // Strong beats and phrase ends settle on chord tones.
       if ((t === 0 || (phraseEnd && last))) {
         for (let k = 0; k < 3 && !tones.includes(SCALE[idx] % 12); k++) idx += r() < 0.5 ? 1 : -1
@@ -74,24 +77,24 @@ export function composeSection(r: Rng, section: number): NoteEvent[] {
       const midi = SCALE[idx]
       const beat = b0 + t
       if (xiaoLead) {
-        ev.push({ beat, midi, dur: d * 0.95, inst: 'xiao', vel: 0.5 + r() * 0.2 })
-      } else if (d >= 2 && r() < 0.3) {
+        ev.push({ beat, midi, dur: d * 0.95, inst: 'xiao', vel: 0.42 + r() * 0.15 })
+      } else if (d >= 3 && r() < 0.12) {
         // Tremolo (lún chỉ) on long notes: fast repeated plucks that swell then fade.
         const n = Math.floor(d / 0.125)
-        for (let j = 0; j < n; j++) ev.push({ beat: beat + j * 0.125, midi, dur: 0.4, inst: 'zheng', vel: 0.25 + 0.3 * Math.sin((j / n) * Math.PI) })
+        for (let j = 0; j < n; j++) ev.push({ beat: beat + j * 0.125, midi, dur: 0.4, inst: 'zheng', vel: 0.15 + 0.2 * Math.sin((j / n) * Math.PI) })
       } else {
-        ev.push({ beat, midi, dur: d, inst: 'zheng', vel: 0.55 + r() * 0.3, bend: d >= 1.5 && r() < 0.35 })
+        ev.push({ beat, midi, dur: d, inst: 'zheng', vel: 0.4 + r() * 0.2, bend: d >= 2 && r() < 0.25 })
       }
       t += d
     })
-    if (r() < 0.18) ev.push({ beat: b0 + pick(r, [1, 2.5, 3]), midi: SCALE[MEL_HI - pick(r, [0, 1, 2])] + 12, dur: 3, inst: 'bell', vel: 0.25 })
+    if (r() < 0.06) ev.push({ beat: b0 + pick(r, [1, 2.5, 3]), midi: SCALE[MEL_HI - pick(r, [0, 1, 2])], dur: 3, inst: 'bell', vel: 0.18 })
   }
   return ev
 }
 
 // ---------- rendering (Web Audio) ----------
 
-const TEMPO = 64 // bpm, calm
+const TEMPO = 56 // bpm, slow and calm
 const SPB = 60 / TEMPO
 const hz = (m: number) => 440 * 2 ** ((m - 69) / 12)
 
@@ -103,7 +106,7 @@ function ksBuffer(ctx: BaseAudioContext, midi: number): { buf: AudioBuffer; rate
   const y = buf.getChannelData(0)
   // Excitation: soft (low-passed) noise burst = a finger pluck rather than a pick.
   let prev = 0
-  for (let i = 0; i < N; i++) { const n = Math.random() * 2 - 1; prev = prev * 0.55 + n * 0.45; y[i] = prev }
+  for (let i = 0; i < N; i++) { const n = Math.random() * 2 - 1; prev = prev * 0.75 + n * 0.25; y[i] = prev }
   const decay = midi < 55 ? 0.9985 : midi < 67 ? 0.9978 : 0.9965
   for (let i = N; i < len; i++) y[i] = decay * 0.5 * (y[i - N] + y[i - N - 1 < 0 ? 0 : i - N - 1])
   let peak = 0
@@ -136,9 +139,9 @@ export class MusicEngine {
     const comp = ctx.createDynamicsCompressor()
     comp.threshold.value = -18; comp.ratio.value = 3
     this.out.connect(comp).connect(dest)
-    this.dry = ctx.createGain(); this.dry.gain.value = 0.8; this.dry.connect(this.out)
+    this.dry = ctx.createGain(); this.dry.gain.value = 0.7; this.dry.connect(this.out)
     const verb = ctx.createConvolver(); verb.buffer = impulse(ctx)
-    this.wet = ctx.createGain(); this.wet.gain.value = 0.5
+    this.wet = ctx.createGain(); this.wet.gain.value = 0.6
     this.wet.connect(verb).connect(this.out)
     this.noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate)
     const n = this.noise.getChannelData(0)
@@ -164,7 +167,7 @@ export class MusicEngine {
     const end = at + Math.max(0.5, e.dur * SPB) + 1.2
     g.gain.setValueAtTime(gain * e.vel, at)
     g.gain.setTargetAtTime(0, at + e.dur * SPB, 0.5)
-    const lp = this.ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = e.inst === 'bass' ? 1800 : 4200
+    const lp = this.ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = e.inst === 'bass' ? 1100 : 2400
     src.connect(lp).connect(g).connect(this.bus(pan))
     src.start(at); src.stop(end)
   }
@@ -174,18 +177,18 @@ export class MusicEngine {
     const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f
     const o2 = ctx.createOscillator(); o2.type = 'triangle'; o2.frequency.value = f
     const vib = ctx.createOscillator(); vib.frequency.value = 5.2
-    const vg = ctx.createGain(); vg.gain.setValueAtTime(0, at); vg.gain.linearRampToValueAtTime(f * 0.006, at + Math.min(0.6, len * 0.5))
+    const vg = ctx.createGain(); vg.gain.setValueAtTime(0, at); vg.gain.linearRampToValueAtTime(f * 0.004, at + Math.min(0.6, len * 0.5))
     vib.connect(vg); vg.connect(o.frequency); vg.connect(o2.frequency)
     const m2 = ctx.createGain(); m2.gain.value = 0.18
     const g = ctx.createGain()
-    const peak = 0.2 * e.vel
-    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(peak, at + 0.14)
+    const peak = 0.16 * e.vel
+    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(peak, at + 0.3)
     g.gain.setValueAtTime(peak * 0.85, at + Math.max(0.15, len - 0.25)); g.gain.linearRampToValueAtTime(0, at + len + 0.2)
     // Breath: band-passed noise riding the same envelope.
     const br = ctx.createBufferSource(); br.buffer = this.noise; br.loop = true
     const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f * 2; bp.Q.value = 1.2
-    const bg = ctx.createGain(); bg.gain.value = 0.12
-    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600
+    const bg = ctx.createGain(); bg.gain.value = 0.07
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1900
     const bus = this.bus(-0.15, 0.55)
     o.connect(g); o2.connect(m2).connect(g); br.connect(bp).connect(bg).connect(g)
     g.connect(lp).connect(bus)
@@ -237,7 +240,7 @@ export class MusicEngine {
 // ---------- app-level player ----------
 
 const KEY = 'music'
-const VOLUME = 1.3
+const VOLUME = 1.1
 let ac: AudioContext | undefined
 let engine: MusicEngine | undefined
 let timer: ReturnType<typeof setInterval> | undefined
