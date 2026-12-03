@@ -1,0 +1,130 @@
+{
+  "id": "code-review-feedback",
+  "title": "Code review & PR feedback",
+  "titleVi": "Review code và phản hồi comment trên PR",
+  "emoji": "🔍",
+  "level": "B1",
+  "category": "it-work",
+  "order": 5,
+  "roleplay": {
+    "aiRole": "a senior teammate reviewing your pull request in a quick huddle",
+    "userRole": "a developer responding to PR comments and asking one clarifying question",
+    "goal": "Acknowledge a bug catch, discuss one suggested refactor politely, and ask for a re-review",
+    "opener": "Hey! I just left a few comments on your PR — overall looks super clean, just had one question on the error handling."
+  },
+  "phrases": [
+    {
+      "id": "code-review-feedback-1",
+      "en": "Thanks for the review — I just pushed the fixes.",
+      "vi": "Cảm ơn anh đã review — em vừa push bản sửa rồi ạ.",
+      "chunks": [
+        { "text": "Thanks for the review", "vi": "cảm ơn đã review" },
+        { "text": "pushed the fixes", "vi": "push phần sửa lỗi lên rồi" }
+      ],
+      "slots": [
+        { "pattern": "Thanks for the review — I just pushed ___.", "options": ["the fixes", "the updated tests", "that small cleanup"] }
+      ],
+      "alt": ["Appreciate the review! Just pushed a commit to address your comments."]
+    },
+    {
+      "id": "code-review-feedback-2",
+      "en": "Good catch! I'll update that right away.",
+      "vi": "Bắt lỗi hay quá! Để em sửa lại liền.",
+      "chunks": [
+        { "text": "Good catch", "vi": "bắt lỗi chuẩn / tinh mắt quá" },
+        { "text": "right away", "vi": "ngay lập tức" }
+      ],
+      "alt": ["Nice catch! Fixing that now."]
+    },
+    {
+      "id": "code-review-feedback-3",
+      "en": "Looks good to me — just one small nit.",
+      "vi": "Mình thấy ổn rồi (LGTM) — chỉ có một góp ý nhỏ thôi.",
+      "chunks": [
+        { "text": "Looks good to me", "vi": "nhìn ổn rồi (LGTM)" },
+        { "text": "one small nit", "vi": "một góp ý nhỏ về chi tiết" }
+      ],
+      "slots": [
+        { "pattern": "Looks good to me — just ___.", "options": ["one small nit", "a quick question", "a tiny typo"] }
+      ],
+      "alt": ["LGTM overall, just left one minor nit."]
+    },
+    {
+      "id": "code-review-feedback-4",
+      "en": "Could we extract this into a helper function?",
+      "vi": "Mình tách đoạn này ra thành một hàm helper được không?",
+      "chunks": [
+        { "text": "extract this into", "vi": "tách đoạn này ra thành..." },
+        { "text": "helper function", "vi": "hàm phụ trợ (helper)" }
+      ],
+      "slots": [
+        { "pattern": "Could we ___ so it's easier to read?", "options": ["extract a helper function", "split this component", "add a quick comment"] }
+      ],
+      "alt": ["What do you think about pulling this out into a helper?"]
+    },
+    {
+      "id": "code-review-feedback-5",
+      "en": "Mind taking another look when you get a chance?",
+      "vi": "Lúc nào rảnh anh xem lại giúp em một lượt nữa nhé?",
+      "chunks": [
+        { "text": "taking another look", "vi": "xem lại một lần nữa" },
+        { "text": "when you get a chance", "vi": "lúc nào bạn rảnh" }
+      ],
+      "alt": ["Ready for another pass whenever you have a minute!"]
+    },
+    {
+      "id": "code-review-feedback-6",
+      "en": "I left a few comments on your PR.",
+      "vi": "Mình vừa để lại vài comment trên PR của bạn rồi đó.",
+      "chunks": [
+        { "text": "left a few comments", "vi": "để lại vài bình luận" }
+      ],
+      "alt": ["Just finished reviewing your PR and added a few notes."]
+    },
+    {
+      "id": "code-review-feedback-7",
+      "en": "Could you explain why we did it this way?",
+      "vi": "Bạn giải thích giúp mình sao chỗ này làm theo cách này được không?",
+      "chunks": [
+        { "text": "why we did it this way", "vi": "vì sao làm theo cách này" }
+      ],
+      "alt": ["Curious what the context is behind this approach?"]
+    },
+    {
+      "id": "code-review-feedback-8",
+      "en": "This is non-blocking — feel free to merge after.",
+      "vi": "Góp ý này không chặn merge đâu — sửa xong cứ tự merge nhé.",
+      "chunks": [
+        { "text": "non-blocking", "vi": "không chặn tiến độ / không bắt buộc chờ duyệt lại" },
+        { "text": "feel free to merge", "vi": "cứ tự nhiên merge" }
+      ],
+      "alt": ["Approving now — just a small suggestion, non-blocking."]
+    },
+    {
+      "id": "code-review-feedback-9",
+      "en": "I'd suggest renaming this variable so it's clearer.",
+      "vi": "Mình gợi ý đổi tên biến này cho dễ hiểu hơn.",
+      "chunks": [
+        { "text": "I'd suggest", "vi": "mình gợi ý nên..." },
+        { "text": "so it's clearer", "vi": "để rõ nghĩa hơn" }
+      ],
+      "slots": [
+        { "pattern": "I'd suggest ___ so it's clearer.", "options": ["renaming this variable", "adding a null check", "simplifying this loop"] }
+      ],
+      "alt": ["Maybe we could give this variable a clearer name?"]
+    },
+    {
+      "id": "code-review-feedback-10",
+      "en": "Let's handle that refactor in a follow-up PR.",
+      "vi": "Phần refactor đó để mình tách sang một PR tiếp theo nhé.",
+      "chunks": [
+        { "text": "refactor", "vi": "tái cấu trúc code" },
+        { "text": "follow-up PR", "vi": "PR làm tiếp sau" }
+      ],
+      "slots": [
+        { "pattern": "Let's handle ___ in a follow-up PR.", "options": ["that cleanup", "the performance tweak", "that refactor"] }
+      ],
+      "alt": ["Good idea — let's keep this PR focused and do that next."]
+    }
+  ]
+}

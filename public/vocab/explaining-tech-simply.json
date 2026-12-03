@@ -1,0 +1,105 @@
+{
+  "situationId": "explaining-tech-simply",
+  "words": [
+    {
+      "id": "w-trade-off",
+      "word": "trade-off",
+      "ipa": "/ˈtreɪd ɔːf/",
+      "pos": "n",
+      "vi": "sự đánh đổi giữa được và mất",
+      "emoji": "⚖️",
+      "example": "Every architecture choice comes with a trade-off.",
+      "exampleVi": "Mọi lựa chọn kiến trúc đều đi kèm một sự đánh đổi."
+    },
+    {
+      "id": "w-jargon",
+      "word": "jargon",
+      "ipa": "/ˈdʒɑːrɡən/",
+      "pos": "n",
+      "vi": "thuật ngữ chuyên ngành khó hiểu",
+      "emoji": "🗣️",
+      "example": "Let me skip the jargon and explain the user impact.",
+      "exampleVi": "Để em bỏ qua thuật ngữ chuyên ngành rồi nói thẳng tác động tới user."
+    },
+    {
+      "id": "w-tech-debt",
+      "word": "tech debt",
+      "ipa": "/tɛk dɛt/",
+      "pos": "n",
+      "vi": "nợ kỹ thuật (code cũ làm vội cần dọn lại)",
+      "emoji": "🧹",
+      "example": "Paying down tech debt now saves us weeks later.",
+      "exampleVi": "Dọn tech debt ngay bây giờ sẽ tiết kiệm cho mình cả tuần về sau."
+    },
+    {
+      "id": "w-in-simple-terms",
+      "word": "in simple terms",
+      "ipa": "/ɪn ˈsɪmpəl tɜːrmz/",
+      "pos": "phr",
+      "vi": "nói một cách đơn giản",
+      "emoji": "💡",
+      "example": "In simple terms, caching stops the server from doing repeat work.",
+      "exampleVi": "Nói đơn giản thì cache giúp server đỡ phải tính đi tính lại cùng một việc."
+    },
+    {
+      "id": "w-maintain",
+      "word": "maintain",
+      "ipa": "/meɪnˈteɪn/",
+      "pos": "v",
+      "vi": "bảo trì, duy trì hệ thống",
+      "emoji": "🔧",
+      "example": "Option B takes longer now, but it's much easier to maintain.",
+      "exampleVi": "Phương án B tốn công hơn bây giờ nhưng sau này dễ bảo trì hơn nhiều."
+    },
+    {
+      "id": "w-scale",
+      "word": "scale",
+      "ipa": "/skeɪl/",
+      "pos": "v",
+      "vi": "mở rộng quy mô khi lượng người dùng tăng",
+      "emoji": "📈",
+      "example": "This setup won't scale once we hit ten thousand users.",
+      "exampleVi": "Cách thiết lập này sẽ không mở rộng nổi khi mình đạt 10 nghìn user."
+    },
+    {
+      "id": "w-quick-fix",
+      "word": "quick fix",
+      "ipa": "/kwɪk fɪks/",
+      "pos": "n",
+      "vi": "giải pháp vá tạm nhanh",
+      "emoji": "🩹",
+      "example": "That's a quick fix, not a permanent solution.",
+      "exampleVi": "Đó chỉ là cách vá tạm thôi chứ không phải giải pháp lâu dài."
+    },
+    {
+      "id": "w-reliability",
+      "word": "reliability",
+      "ipa": "/rɪˌlaɪəˈbɪləti/",
+      "pos": "n",
+      "vi": "độ tin cậy, tính ổn định",
+      "emoji": "🛡️",
+      "example": "This upgrade is all about reliability during peak traffic.",
+      "exampleVi": "Đợt nâng cấp này chủ yếu để đảm bảo độ ổn định lúc cao điểm."
+    },
+    {
+      "id": "w-analogy",
+      "word": "analogy",
+      "ipa": "/əˈnælədʒi/",
+      "pos": "n",
+      "vi": "phép ví von, so sánh dễ hiểu",
+      "emoji": "🌉",
+      "example": "Let me use a quick analogy to explain how an API works.",
+      "exampleVi": "Để em dùng một ví dụ ví von nhanh để giải thích API hoạt động ra sao."
+    },
+    {
+      "id": "w-long-term",
+      "word": "long-term",
+      "ipa": "/ˌlɔːŋˈtɜːrm/",
+      "pos": "adj",
+      "vi": "dài hạn, về lâu dài",
+      "emoji": "🔭",
+      "example": "Option B lowers our maintenance cost long-term.",
+      "exampleVi": "Phương án B giúp giảm chi phí bảo trì về lâu dài."
+    }
+  ]
+}

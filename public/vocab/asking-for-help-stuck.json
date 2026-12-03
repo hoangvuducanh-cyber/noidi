@@ -1,0 +1,105 @@
+{
+  "situationId": "asking-for-help-stuck",
+  "words": [
+    {
+      "id": "w-stuck",
+      "word": "stuck",
+      "ipa": "/stʌk/",
+      "pos": "adj",
+      "vi": "bị kẹt, bí hướng giải quyết",
+      "emoji": "🧱",
+      "example": "I've been stuck on this CORS error for an hour.",
+      "exampleVi": "Em bị kẹt cái lỗi CORS này cả tiếng rồi."
+    },
+    {
+      "id": "w-logs",
+      "word": "logs",
+      "ipa": "/lɔːɡz/",
+      "pos": "n",
+      "vi": "nhật ký hệ thống (logs)",
+      "emoji": "📜",
+      "example": "I already checked the logs, and nothing obvious popped up.",
+      "exampleVi": "Em kiểm tra logs rồi nhưng không thấy lỗi nào rõ ràng cả."
+    },
+    {
+      "id": "w-stack-trace",
+      "word": "stack trace",
+      "ipa": "/stæk treɪs/",
+      "pos": "n",
+      "vi": "dấu vết ngăn xếp lỗi (stack trace)",
+      "emoji": "🪵",
+      "example": "Can you paste the stack trace in Slack?",
+      "exampleVi": "Em dán cái stack trace lên Slack giúp anh được không?"
+    },
+    {
+      "id": "w-docs",
+      "word": "docs",
+      "ipa": "/dɑːks/",
+      "pos": "n",
+      "vi": "tài liệu kỹ thuật (documentation)",
+      "emoji": "📘",
+      "example": "I checked the docs, but the example seems outdated.",
+      "exampleVi": "Em xem docs rồi mà ví dụ có vẻ hơi cũ."
+    },
+    {
+      "id": "w-unblock",
+      "word": "unblock",
+      "ipa": "/ʌnˈblɑːk/",
+      "pos": "v",
+      "vi": "gỡ rối, giúp thoát chỗ kẹt",
+      "emoji": "🔓",
+      "example": "Thanks for taking five minutes to unblock me!",
+      "exampleVi": "Cảm ơn anh dành 5 phút gỡ rối giúp em nhé!"
+    },
+    {
+      "id": "w-ping",
+      "word": "ping",
+      "ipa": "/pɪŋ/",
+      "pos": "v",
+      "vi": "nhắn tin nhanh (trên Slack/Teams)",
+      "emoji": "📩",
+      "example": "Ping me if the build fails again.",
+      "exampleVi": "Nếu build lỗi tiếp thì cứ nhắn anh nhé."
+    },
+    {
+      "id": "w-share-my-screen",
+      "word": "share my screen",
+      "ipa": "/ʃɛr maɪ skriːn/",
+      "pos": "phr",
+      "vi": "chia sẻ màn hình của mình",
+      "emoji": "🖥️",
+      "example": "Can I share my screen for two minutes?",
+      "exampleVi": "Em share màn hình 2 phút được không?"
+    },
+    {
+      "id": "w-debug",
+      "word": "debug",
+      "ipa": "/ˌdiːˈbʌɡ/",
+      "pos": "v",
+      "vi": "gỡ lỗi, tìm nguyên nhân bug",
+      "emoji": "🐛",
+      "example": "Let's debug this together in the browser console.",
+      "exampleVi": "Mình cùng debug lỗi này trong console trình duyệt nhé."
+    },
+    {
+      "id": "w-build",
+      "word": "build",
+      "ipa": "/bɪld/",
+      "pos": "n",
+      "vi": "bản dựng / quá trình biên dịch",
+      "emoji": "🏗️",
+      "example": "The build broke right after I pulled main.",
+      "exampleVi": "Bản build bị lỗi ngay sau khi em pull nhánh main."
+    },
+    {
+      "id": "w-dig-into",
+      "word": "dig into",
+      "ipa": "/dɪɡ ˈɪntuː/",
+      "pos": "phr",
+      "vi": "đào sâu tìm hiểu kỹ",
+      "emoji": "🔎",
+      "example": "Let me dig into the config file first.",
+      "exampleVi": "Để em kiểm tra kỹ file config trước đã."
+    }
+  ]
+}

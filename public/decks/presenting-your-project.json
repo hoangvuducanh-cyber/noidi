@@ -1,0 +1,131 @@
+{
+  "id": "presenting-your-project",
+  "title": "Presenting your project & Q&A",
+  "titleVi": "Thuyết trình demo đồ án và trả lời Q&A",
+  "emoji": "🎤",
+  "level": "B1",
+  "category": "it-school",
+  "order": 5,
+  "roleplay": {
+    "aiRole": "a professor attending your final capstone demo and asking sharp Q&A questions",
+    "userRole": "an IT student presenting a web or mobile project live",
+    "goal": "Open your presentation, walk through one key feature of your demo, and handle a tough Q&A question smoothly",
+    "opener": "Alright, next team up! Whenever your screen is ready, go ahead and kick off your presentation."
+  },
+  "phrases": [
+    {
+      "id": "presenting-your-project-1",
+      "en": "Hi everyone, today we're presenting our study planner app.",
+      "vi": "Chào mọi người, hôm nay nhóm mình sẽ trình bày app lập kế hoạch học tập.",
+      "chunks": [
+        { "text": "today we're presenting", "vi": "hôm nay nhóm em trình bày về..." }
+      ],
+      "slots": [
+        { "pattern": "Hi everyone, today we're presenting our ___.", "options": ["study planner app", "campus map tool", "AI code reviewer"] }
+      ],
+      "alt": ["Hey everyone! Today I'll be showing you our study planner app."]
+    },
+    {
+      "id": "presenting-your-project-2",
+      "en": "That's a great question — let me explain how we handled it.",
+      "vi": "Câu hỏi hay quá — để em giải thích cách nhóm em xử lý chỗ đó nhé.",
+      "chunks": [
+        { "text": "That's a great question", "vi": "câu hỏi rất hay (câu đệm kéo thời gian nghĩ)" },
+        { "text": "how we handled it", "vi": "cách tụi mình xử lý" }
+      ],
+      "alt": ["Great question! Here's how we approached that."]
+    },
+    {
+      "id": "presenting-your-project-3",
+      "en": "Let me walk you through a quick live demo.",
+      "vi": "Để em chạy một phần demo trực tiếp nhanh cho mọi người xem nhé.",
+      "chunks": [
+        { "text": "walk you through", "vi": "dẫn mọi người đi qua từng bước" },
+        { "text": "live demo", "vi": "chạy demo trực tiếp" }
+      ],
+      "slots": [
+        { "pattern": "Let me walk you through ___.", "options": ["a quick live demo", "our system architecture", "the main user flow"] }
+      ],
+      "alt": ["Now I'll jump into a live demo to show how it works."]
+    },
+    {
+      "id": "presenting-your-project-4",
+      "en": "Here's the main problem we set out to solve.",
+      "vi": "Đây là vấn đề chính mà tụi mình đặt mục tiêu giải quyết.",
+      "chunks": [
+        { "text": "main problem", "vi": "vấn đề cốt lõi" },
+        { "text": "set out to solve", "vi": "đặt mục tiêu giải quyết" }
+      ],
+      "alt": ["First, let's look at the problem we wanted to fix."]
+    },
+    {
+      "id": "presenting-your-project-5",
+      "en": "To sum up, our app cuts study prep time in half.",
+      "vi": "Tóm lại, app của nhóm giúp giảm một nửa thời gian chuẩn bị bài.",
+      "chunks": [
+        { "text": "To sum up", "vi": "tóm lại là" },
+        { "text": "in half", "vi": "giảm đi một nửa" }
+      ],
+      "slots": [
+        { "pattern": "To sum up, our tool ___.", "options": ["cuts prep time in half", "automates daily reports", "works completely offline"] }
+      ],
+      "alt": ["So in short, we built a faster way for students to plan study sessions."]
+    },
+    {
+      "id": "presenting-your-project-6",
+      "en": "Thanks for listening — does anyone have any questions?",
+      "vi": "Cảm ơn mọi người đã lắng nghe — có ai có câu hỏi nào không ạ?",
+      "chunks": [
+        { "text": "Thanks for listening", "vi": "cảm ơn đã lắng nghe" },
+        { "text": "have any questions", "vi": "có câu hỏi nào không" }
+      ],
+      "alt": ["That wraps up our demo — happy to take any questions!"]
+    },
+    {
+      "id": "presenting-your-project-7",
+      "en": "Now I'll hand it over to Nam to cover the backend.",
+      "vi": "Bây giờ em xin chuyển phần tiếp theo cho Nam nói về backend ạ.",
+      "chunks": [
+        { "text": "hand it over to", "vi": "chuyển mic / chuyển phần trình bày cho..." },
+        { "text": "cover the backend", "vi": "trình bày phần backend" }
+      ],
+      "slots": [
+        { "pattern": "Now I'll hand it over to my teammate to cover ___.", "options": ["the backend", "our test results", "the UI design"] }
+      ],
+      "alt": ["Next, Nam will walk you through how our backend works."]
+    },
+    {
+      "id": "presenting-your-project-8",
+      "en": "Good question — I'm not 100 percent sure, so I'll check after.",
+      "vi": "Câu hỏi hay quá — em chưa chắc 100%, để lát em kiểm tra lại rồi báo sau ạ.",
+      "chunks": [
+        { "text": "not 100 percent sure", "vi": "chưa chắc chắn hoàn toàn" },
+        { "text": "check after", "vi": "kiểm tra lại sau" }
+      ],
+      "alt": ["Honestly, we haven't tested that yet — I'd love to look into it."]
+    },
+    {
+      "id": "presenting-your-project-9",
+      "en": "How did you decide on that tech stack?",
+      "vi": "Sao nhóm em lại chọn bộ tech stack đó?",
+      "chunks": [
+        { "text": "decide on", "vi": "chọn lựa" },
+        { "text": "tech stack", "vi": "bộ công nghệ sử dụng (tech stack)" }
+      ],
+      "alt": ["What made you pick React and Postgres over other options?"]
+    },
+    {
+      "id": "presenting-your-project-10",
+      "en": "Sorry, the live demo froze — let me play our backup video.",
+      "vi": "Xin lỗi mọi người, bản demo live bị đứng — để em mở video quay sẵn dự phòng nhé.",
+      "chunks": [
+        { "text": "froze", "vi": "bị đơ / đứng hình" },
+        { "text": "backup video", "vi": "video dự phòng" }
+      ],
+      "slots": [
+        { "pattern": "Sorry, ___ froze — let me switch to our backup.", "options": ["the live demo", "the Wi-Fi", "the test server"] }
+      ],
+      "alt": ["Looks like Wi-Fi dropped — good thing we recorded a backup demo!"]
+    }
+  ]
+}

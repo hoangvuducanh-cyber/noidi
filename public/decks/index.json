@@ -1,6 +1,206 @@
 {
  "situations": [
   {
+   "id": "asking-questions-in-class",
+   "title": "Asking questions in class",
+   "titleVi": "Hỏi bài và theo kịp bài giảng trên lớp",
+   "emoji": "🙋",
+   "level": "A2",
+   "category": "it-school",
+   "order": 1,
+   "count": 10
+  },
+  {
+   "id": "daily-standup",
+   "title": "Daily stand-up update",
+   "titleVi": "Họp daily stand-up cùng team",
+   "emoji": "📋",
+   "level": "B1",
+   "category": "it-work",
+   "order": 1,
+   "count": 10
+  },
+  {
+   "id": "meeting-exchange-students",
+   "title": "Meeting exchange students",
+   "titleVi": "Làm quen với sinh viên trao đổi quốc tế",
+   "emoji": "🌍",
+   "level": "A2",
+   "category": "it-friends",
+   "order": 1,
+   "count": 10
+  },
+  {
+   "id": "asking-for-help-stuck",
+   "title": "Asking a senior for help when stuck",
+   "titleVi": "Nhờ senior gỡ rối khi bị kẹt code",
+   "emoji": "🆘",
+   "level": "B1",
+   "category": "it-work",
+   "order": 2,
+   "count": 10
+  },
+  {
+   "id": "professor-office-hours",
+   "title": "Visiting professor office hours",
+   "titleVi": "Gặp giảng viên ngoài giờ (office hours)",
+   "emoji": "🧑‍🏫",
+   "level": "B1",
+   "category": "it-school",
+   "order": 2,
+   "count": 10
+  },
+  {
+   "id": "talking-tech-and-games",
+   "title": "Talking tech, gadgets & games",
+   "titleVi": "Tám chuyện công nghệ, đồ chơi tech và game",
+   "emoji": "🎮",
+   "level": "A2",
+   "category": "it-friends",
+   "order": 2,
+   "count": 10
+  },
+  {
+   "id": "clarifying-requirements",
+   "title": "Clarifying requirements & scope",
+   "titleVi": "Hỏi rõ yêu cầu và phạm vi công việc",
+   "emoji": "🎯",
+   "level": "B1",
+   "category": "it-work",
+   "order": 3,
+   "count": 10
+  },
+  {
+   "id": "group-project-teamwork",
+   "title": "Group project teamwork",
+   "titleVi": "Làm việc nhóm đồ án môn học",
+   "emoji": "🤝",
+   "level": "B1",
+   "category": "it-school",
+   "order": 3,
+   "count": 10
+  },
+  {
+   "id": "hanging-out-after-class",
+   "title": "Hanging out after class",
+   "titleVi": "Rủ bạn đi chơi, ăn uống sau giờ học",
+   "emoji": "🧋",
+   "level": "A2",
+   "category": "it-friends",
+   "order": 3,
+   "count": 10
+  },
+  {
+   "id": "asking-for-extension",
+   "title": "Asking for an assignment extension",
+   "titleVi": "Xin gia hạn nộp bài tập / đồ án",
+   "emoji": "⏳",
+   "level": "B1",
+   "category": "it-school",
+   "order": 4,
+   "count": 10
+  },
+  {
+   "id": "hackathon-teammates",
+   "title": "Teaming up at a hackathon",
+   "titleVi": "Lập đội, brainstorm và pitch ở hackathon",
+   "emoji": "⚡",
+   "level": "B1",
+   "category": "it-friends",
+   "order": 4,
+   "count": 10
+  },
+  {
+   "id": "reporting-progress-deadline",
+   "title": "Reporting progress & deadlines",
+   "titleVi": "Báo tiến độ và thương lượng deadline",
+   "emoji": "⏱️",
+   "level": "B1",
+   "category": "it-work",
+   "order": 4,
+   "count": 10
+  },
+  {
+   "id": "code-review-feedback",
+   "title": "Code review & PR feedback",
+   "titleVi": "Review code và phản hồi comment trên PR",
+   "emoji": "🔍",
+   "level": "B1",
+   "category": "it-work",
+   "order": 5,
+   "count": 10
+  },
+  {
+   "id": "online-collab-discord-github",
+   "title": "Online collab on Discord & GitHub",
+   "titleVi": "Cộng tác online qua Discord và GitHub",
+   "emoji": "🎧",
+   "level": "B1",
+   "category": "it-friends",
+   "order": 5,
+   "count": 10
+  },
+  {
+   "id": "presenting-your-project",
+   "title": "Presenting your project & Q&A",
+   "titleVi": "Thuyết trình demo đồ án và trả lời Q&A",
+   "emoji": "🎤",
+   "level": "B1",
+   "category": "it-school",
+   "order": 5,
+   "count": 10
+  },
+  {
+   "id": "reporting-a-bug-incident",
+   "title": "Reporting a bug or incident",
+   "titleVi": "Báo cáo bug và xử lý sự cố (incident)",
+   "emoji": "🚨",
+   "level": "B1",
+   "category": "it-work",
+   "order": 6,
+   "count": 10
+  },
+  {
+   "id": "research-lab-opportunity",
+   "title": "Joining a lab & recommendation letters",
+   "titleVi": "Xin vào lab nghiên cứu và xin thư giới thiệu",
+   "emoji": "🔬",
+   "level": "B2",
+   "category": "it-school",
+   "order": 6,
+   "count": 10
+  },
+  {
+   "id": "talking-career-plans",
+   "title": "Talking internships & career plans",
+   "titleVi": "Tâm sự chuyện thực tập, nghề nghiệp và du học",
+   "emoji": "🚀",
+   "level": "B1",
+   "category": "it-friends",
+   "order": 6,
+   "count": 10
+  },
+  {
+   "id": "one-on-one-with-manager",
+   "title": "1-on-1 with your manager",
+   "titleVi": "Họp 1-on-1 với quản lý",
+   "emoji": "💬",
+   "level": "B2",
+   "category": "it-work",
+   "order": 7,
+   "count": 10
+  },
+  {
+   "id": "explaining-tech-simply",
+   "title": "Explaining tech to non-tech folks",
+   "titleVi": "Giải thích kỹ thuật đơn giản cho người ngoài ngành",
+   "emoji": "💡",
+   "level": "B2",
+   "category": "it-work",
+   "order": 8,
+   "count": 10
+  },
+  {
    "id": "agreeing-disagreeing",
    "title": "Agreeing and disagreeing politely",
    "titleVi": "Đồng tình và phản biện khéo léo",

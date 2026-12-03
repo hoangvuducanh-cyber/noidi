@@ -1,0 +1,105 @@
+{
+  "situationId": "online-collab-discord-github",
+  "words": [
+    {
+      "id": "w-open-source",
+      "word": "open-source",
+      "ipa": "/ˌoʊpənˈsɔːrs/",
+      "pos": "adj",
+      "vi": "mã nguồn mở",
+      "emoji": "🌐",
+      "example": "Contributing to open-source projects is great for your GitHub.",
+      "exampleVi": "Đóng góp cho các dự án mã nguồn mở rất tốt cho trang GitHub của bạn."
+    },
+    {
+      "id": "w-issue",
+      "word": "issue",
+      "ipa": "/ˈɪʃuː/",
+      "pos": "n",
+      "vi": "mục báo lỗi / đề xuất việc trên GitHub",
+      "emoji": "🐛",
+      "example": "Is this good-first-issue still open for contributors?",
+      "exampleVi": "Cái issue cho người mới này còn mở để mọi người nhận làm không?"
+    },
+    {
+      "id": "w-maintainer",
+      "word": "maintainer",
+      "ipa": "/meɪnˈteɪnər/",
+      "pos": "n",
+      "vi": "người quản trị và duy trì dự án mã nguồn mở",
+      "emoji": "🛡️",
+      "example": "The maintainer merged my pull request within an hour!",
+      "exampleVi": "Anh maintainer duyệt và merge PR của mình chỉ sau một tiếng!"
+    },
+    {
+      "id": "w-contribute",
+      "word": "contribute",
+      "ipa": "/kənˈtrɪbjuːt/",
+      "pos": "v",
+      "vi": "đóng góp (code, tài liệu)",
+      "emoji": "🤝",
+      "example": "I'd love to contribute a fix for the Windows build.",
+      "exampleVi": "Mình rất muốn đóng góp bản sửa lỗi build trên Windows."
+    },
+    {
+      "id": "w-time-zone",
+      "word": "time zone",
+      "ipa": "/taɪm zoʊn/",
+      "pos": "n",
+      "vi": "múi giờ",
+      "emoji": "🕒",
+      "example": "What time zone are you in? I'm in UTC+7.",
+      "exampleVi": "Bạn ở múi giờ nào? Mình ở múi giờ UTC+7."
+    },
+    {
+      "id": "w-muted",
+      "word": "muted",
+      "ipa": "/ˈmjuːtɪd/",
+      "pos": "adj",
+      "vi": "đang bị tắt tiếng mic",
+      "emoji": "🔇",
+      "example": "Oops, sorry — my mic was muted that whole time!",
+      "exampleVi": "Úi xin lỗi — nãy giờ mic mình bị tắt tiếng!"
+    },
+    {
+      "id": "w-cut-out",
+      "word": "cut out",
+      "ipa": "/kʌt aʊt/",
+      "pos": "phr",
+      "vi": "bị mất tiếng / ngắt quãng âm thanh",
+      "emoji": "📡",
+      "example": "You cut out for a second — what did you say about the API?",
+      "exampleVi": "Nãy tiếng bạn bị giật mất một chút — bạn vừa nói gì về API cơ?"
+    },
+    {
+      "id": "w-voice-channel",
+      "word": "voice channel",
+      "ipa": "/vɔɪs ˈtʃænəl/",
+      "pos": "n",
+      "vi": "kênh thoại (trên Discord)",
+      "emoji": "🎧",
+      "example": "Jump into the voice channel whenever you're ready to pair.",
+      "exampleVi": "Lúc nào sẵn sàng pair code thì vào kênh thoại nhé."
+    },
+    {
+      "id": "w-assign",
+      "word": "assign",
+      "ipa": "/əˈsaɪn/",
+      "pos": "v",
+      "vi": "gán việc cho ai đó (assign issue)",
+      "emoji": "📌",
+      "example": "Could you assign issue #42 to me?",
+      "exampleVi": "Bạn assign issue #42 cho mình được không?"
+    },
+    {
+      "id": "w-async",
+      "word": "async",
+      "ipa": "/ˈeɪsɪŋk/",
+      "pos": "adj",
+      "vi": "làm việc không đồng bộ (không cần online cùng giờ)",
+      "emoji": "💬",
+      "example": "Since we're twelve hours apart, let's keep most updates async.",
+      "exampleVi": "Vì mình lệch nhau 12 tiếng nên cứ trao đổi chủ yếu kiểu async nhé."
+    }
+  ]
+}

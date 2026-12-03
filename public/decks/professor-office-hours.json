@@ -1,0 +1,130 @@
+{
+  "id": "professor-office-hours",
+  "title": "Visiting professor office hours",
+  "titleVi": "Gặp giảng viên ngoài giờ (office hours)",
+  "emoji": "🧑‍🏫",
+  "level": "B1",
+  "category": "it-school",
+  "order": 2,
+  "roleplay": {
+    "aiRole": "an approachable CS professor during weekly office hours",
+    "userRole": "an IT student asking about a homework problem and midterm grading",
+    "goal": "Ask for help on a concept you tried yourself, ask politely about a grade deduction, and thank the professor",
+    "opener": "Hey, come on in! Take a seat — what brings you to office hours today?"
+  },
+  "phrases": [
+    {
+      "id": "professor-office-hours-1",
+      "en": "Hi Professor, do you have a minute for a quick question?",
+      "vi": "Chào thầy/cô, thầy/cô có rảnh một chút cho em hỏi nhanh không ạ?",
+      "chunks": [
+        { "text": "Hi Professor", "vi": "chào giáo sư / thầy / cô" },
+        { "text": "quick question", "vi": "câu hỏi nhanh" }
+      ],
+      "alt": ["Hi Professor, are you free for a quick question?"]
+    },
+    {
+      "id": "professor-office-hours-2",
+      "en": "I'm still confused about how pointers work in problem three.",
+      "vi": "Em vẫn hơi rối chỗ con trỏ hoạt động sao ở bài số ba ạ.",
+      "chunks": [
+        { "text": "still confused about", "vi": "vẫn còn rối / chưa rõ về..." }
+      ],
+      "slots": [
+        { "pattern": "I'm still confused about ___.", "options": ["dynamic programming", "how pointers work", "the proof in lecture five"] }
+      ],
+      "alt": ["I'm having trouble wrapping my head around problem three."]
+    },
+    {
+      "id": "professor-office-hours-3",
+      "en": "Could you explain why I lost points on question four?",
+      "vi": "Thầy giải thích giúp em vì sao câu bốn em bị trừ điểm được không ạ?",
+      "chunks": [
+        { "text": "lost points on", "vi": "bị trừ điểm ở câu..." }
+      ],
+      "slots": [
+        { "pattern": "Could you explain why I lost points on ___?", "options": ["question four", "the lab report", "my code style"] }
+      ],
+      "alt": ["I wanted to understand what I missed on question four."]
+    },
+    {
+      "id": "professor-office-hours-4",
+      "en": "Here's what I tried for the homework, but it keeps failing.",
+      "vi": "Đây là cách em thử cho bài tập về nhà, nhưng nó cứ bị fail mãi.",
+      "chunks": [
+        { "text": "what I tried", "vi": "những gì em đã thử" },
+        { "text": "keeps failing", "vi": "cứ bị lỗi / trượt test mãi" }
+      ],
+      "slots": [
+        { "pattern": "Here's what I tried, but ___.", "options": ["it keeps timing out", "the test case fails", "I get a wrong answer"] }
+      ],
+      "alt": ["I wrote this solution for the assignment, but it fails test three."]
+    },
+    {
+      "id": "professor-office-hours-5",
+      "en": "Am I on the right track with this approach?",
+      "vi": "Em đi theo hướng giải này là đúng hướng rồi chứ ạ?",
+      "chunks": [
+        { "text": "on the right track", "vi": "đi đúng hướng" },
+        { "text": "this approach", "vi": "hướng tiếp cận này" }
+      ],
+      "alt": ["Does this look like the right direction for problem two?"]
+    },
+    {
+      "id": "professor-office-hours-6",
+      "en": "Come on in — what brings you to office hours today?",
+      "vi": "Vào đi em — hôm nay em tới giờ tiếp sinh viên có việc gì nào?",
+      "chunks": [
+        { "text": "what brings you", "vi": "có việc gì đưa em tới đây" },
+        { "text": "office hours", "vi": "giờ tiếp sinh viên của giảng viên" }
+      ],
+      "alt": ["Hey, come in! What can I help you with today?"]
+    },
+    {
+      "id": "professor-office-hours-7",
+      "en": "Would you mind checking if my solution makes sense?",
+      "vi": "Thầy xem giúp em lời giải này có hợp lý không với ạ?",
+      "chunks": [
+        { "text": "Would you mind checking", "vi": "thầy/cô xem giúp được không" },
+        { "text": "makes sense", "vi": "hợp lý / đúng ý" }
+      ],
+      "alt": ["Could you glance at my logic to see if it holds up?"]
+    },
+    {
+      "id": "professor-office-hours-8",
+      "en": "Could you recommend any extra practice for the final?",
+      "vi": "Thầy có thể gợi ý thêm bài luyện tập nào cho kỳ thi cuối kỳ không ạ?",
+      "chunks": [
+        { "text": "extra practice", "vi": "bài tập luyện thêm" },
+        { "text": "the final", "vi": "bài thi cuối kỳ" }
+      ],
+      "slots": [
+        { "pattern": "Could you recommend any extra practice for ___?", "options": ["the final", "graph algorithms", "SQL queries"] }
+      ],
+      "alt": ["Are there past exams or practice sets I should work through?"]
+    },
+    {
+      "id": "professor-office-hours-9",
+      "en": "Is there any chance I could get partial credit for this?",
+      "vi": "Không biết phần này em có cơ hội được tính điểm thành phần không ạ?",
+      "chunks": [
+        { "text": "any chance", "vi": "có cơ hội / khả năng nào không" },
+        { "text": "partial credit", "vi": "điểm thành phần (đúng một phần)" }
+      ],
+      "slots": [
+        { "pattern": "Is there any chance I could ___?", "options": ["get partial credit", "submit a regrade request", "redo the bonus part"] }
+      ],
+      "alt": ["Since my logic was right, would this qualify for partial credit?"]
+    },
+    {
+      "id": "professor-office-hours-10",
+      "en": "That cleared everything up — thanks so much for your time!",
+      "vi": "Giờ em thông suốt hết rồi — cảm ơn thầy đã dành thời gian ạ!",
+      "chunks": [
+        { "text": "cleared everything up", "vi": "làm sáng tỏ hết mọi thắc mắc" },
+        { "text": "for your time", "vi": "vì đã dành thời gian" }
+      ],
+      "alt": ["Everything clicks now — thank you so much, Professor!"]
+    }
+  ]
+}

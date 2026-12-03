@@ -1,0 +1,128 @@
+{
+  "id": "online-collab-discord-github",
+  "title": "Online collab on Discord & GitHub",
+  "titleVi": "Cộng tác online qua Discord và GitHub",
+  "emoji": "🎧",
+  "level": "B1",
+  "category": "it-friends",
+  "order": 5,
+  "roleplay": {
+    "aiRole": "an open-source maintainer in Europe hopping on a Discord voice call with a new contributor",
+    "userRole": "a Vietnamese IT student contributing to an open-source repo on GitHub",
+    "goal": "Check mic/audio on Discord, ask to take a GitHub issue, discuss your PR, and coordinate across time zones",
+    "opener": "Hey! Welcome to the server — thanks for jumping in! Can you hear me alright on your end?"
+  },
+  "phrases": [
+    {
+      "id": "online-collab-discord-github-1",
+      "en": "Can you hear me okay? My mic was muted.",
+      "vi": "Bạn nghe mình nói rõ không? Nãy mic mình bị tắt tiếng.",
+      "chunks": [
+        { "text": "Can you hear me okay", "vi": "bạn nghe mình rõ không" },
+        { "text": "was muted", "vi": "đang bị tắt mic" }
+      ],
+      "alt": ["Oops, I was on mute — can you hear me now?"]
+    },
+    {
+      "id": "online-collab-discord-github-2",
+      "en": "Is this issue still open? I'd love to work on it!",
+      "vi": "Issue này còn mở không? Mình rất muốn nhận làm!",
+      "chunks": [
+        { "text": "still open", "vi": "vẫn đang mở (chưa ai nhận)" },
+        { "text": "work on it", "vi": "nhận làm phần này" }
+      ],
+      "slots": [
+        { "pattern": "Is ___ still open? I'd love to take a crack at it!", "options": ["this issue", "the docs bug", "issue #42"] }
+      ],
+      "alt": ["Hey, is anyone working on this issue yet? I'd love to pick it up."]
+    },
+    {
+      "id": "online-collab-discord-github-3",
+      "en": "What time zone are you in?",
+      "vi": "Bạn đang ở múi giờ nào thế?",
+      "chunks": [
+        { "text": "time zone", "vi": "múi giờ" }
+      ],
+      "alt": ["Which time zone are you based in?"]
+    },
+    {
+      "id": "online-collab-discord-github-4",
+      "en": "I just opened a PR for issue #42 — happy to make changes!",
+      "vi": "Mình vừa mở PR cho issue #42 rồi — cần chỉnh gì bạn cứ bảo nhé!",
+      "chunks": [
+        { "text": "opened a PR", "vi": "tạo một Pull Request" },
+        { "text": "happy to make changes", "vi": "sẵn sàng chỉnh sửa thêm" }
+      ],
+      "slots": [
+        { "pattern": "I just opened a PR for ___ — feedback welcome!", "options": ["issue #42", "the dark mode fix", "the README update"] }
+      ],
+      "alt": ["PR is up for #42 — let me know if you want anything tweaked!"]
+    },
+    {
+      "id": "online-collab-discord-github-5",
+      "en": "Sorry, you cut out for a second — could you repeat that?",
+      "vi": "Xin lỗi, nãy tiếng bạn bị giật mất một giây — bạn nói lại giúp mình với?",
+      "chunks": [
+        { "text": "cut out", "vi": "bị mất tiếng / ngắt quãng" },
+        { "text": "for a second", "vi": "một giây / một lát" }
+      ],
+      "alt": ["You broke up a bit there — mind repeating that last line?"]
+    },
+    {
+      "id": "online-collab-discord-github-6",
+      "en": "Let's hop into the voice channel whenever you're ready.",
+      "vi": "Lúc nào sẵn sàng thì tụi mình nhảy vào kênh voice nhé.",
+      "chunks": [
+        { "text": "hop into", "vi": "vào nhanh (phòng/kênh)" },
+        { "text": "voice channel", "vi": "kênh thoại (trên Discord)" }
+      ],
+      "slots": [
+        { "pattern": "Let's hop into ___ whenever you're ready.", "options": ["the voice channel", "a quick call", "the dev room"] }
+      ],
+      "alt": ["Ping me when you're free to jump on Discord voice."]
+    },
+    {
+      "id": "online-collab-discord-github-7",
+      "en": "Could you drop the link in the chat?",
+      "vi": "Bạn gửi link vào khung chat giúp mình được không?",
+      "chunks": [
+        { "text": "drop the link", "vi": "thả / gửi đường link" }
+      ],
+      "slots": [
+        { "pattern": "Could you drop ___ in the chat?", "options": ["the repo link", "the error log", "the Figma URL"] }
+      ],
+      "alt": ["Mind pasting that link in the text channel?"]
+    },
+    {
+      "id": "online-collab-discord-github-8",
+      "en": "I'm in GMT+7 — how does 9 PM my time work?",
+      "vi": "Mình ở múi giờ GMT+7 — 9 giờ tối giờ mình có tiện cho bạn không?",
+      "chunks": [
+        { "text": "my time", "vi": "theo giờ của mình" }
+      ],
+      "slots": [
+        { "pattern": "I'm in GMT+7 — does ___ my time work for you?", "options": ["9 PM", "8 AM", "Saturday afternoon"] }
+      ],
+      "alt": ["I'm in Vietnam (UTC+7), so 9 PM here is 3 PM for you — works?"]
+    },
+    {
+      "id": "online-collab-discord-github-9",
+      "en": "Could you assign this issue to me?",
+      "vi": "Bạn gán (assign) issue này cho mình được không?",
+      "chunks": [
+        { "text": "assign this issue", "vi": "gán issue này cho ai đó" }
+      ],
+      "alt": ["Feel free to assign this one to me — I'll start tonight."]
+    },
+    {
+      "id": "online-collab-discord-github-10",
+      "en": "Thanks for maintaining this repo — super fun to contribute!",
+      "vi": "Cảm ơn bạn đã duy trì repo này — đóng góp vào đây vui lắm luôn!",
+      "chunks": [
+        { "text": "maintaining this repo", "vi": "duy trì kho code này" },
+        { "text": "contribute", "vi": "đóng góp (mã nguồn mở)" }
+      ],
+      "alt": ["Appreciate the quick review — love contributing to this project!"]
+    }
+  ]
+}

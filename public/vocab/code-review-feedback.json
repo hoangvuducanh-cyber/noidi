@@ -1,0 +1,105 @@
+{
+  "situationId": "code-review-feedback",
+  "words": [
+    {
+      "id": "w-nit",
+      "word": "nit",
+      "ipa": "/nɪt/",
+      "pos": "n",
+      "vi": "góp ý nhỏ không quá nghiêm trọng (nitpick)",
+      "emoji": "🔎",
+      "example": "Looks great — just one tiny nit on naming.",
+      "exampleVi": "Nhìn ổn lắm — chỉ có một góp ý nhỏ về đặt tên thôi."
+    },
+    {
+      "id": "w-lgtm",
+      "word": "LGTM",
+      "ipa": "/ˌɛlˌdʒiːˌtiːˈɛm/",
+      "pos": "phr",
+      "vi": "nhìn ổn rồi (Looks Good To Me)",
+      "emoji": "👍",
+      "example": "LGTM, feel free to merge when CI passes.",
+      "exampleVi": "Mình thấy ổn rồi, CI xanh thì cứ merge nhé."
+    },
+    {
+      "id": "w-refactor",
+      "word": "refactor",
+      "ipa": "/riːˈfæktər/",
+      "pos": "v",
+      "vi": "viết lại code cho gọn sạch mà giữ nguyên hành vi",
+      "emoji": "🧹",
+      "example": "Let's refactor this file in a follow-up PR.",
+      "exampleVi": "Mình refactor file này ở một PR sau nhé."
+    },
+    {
+      "id": "w-non-blocking",
+      "word": "non-blocking",
+      "ipa": "/ˌnɑːnˈblɑːkɪŋ/",
+      "pos": "adj",
+      "vi": "không chặn merge, chỉ là góp ý tham khảo",
+      "emoji": "🟢",
+      "example": "This comment is non-blocking, so I approved the PR.",
+      "exampleVi": "Comment này không chặn merge đâu, mình approve PR rồi đó."
+    },
+    {
+      "id": "w-good-catch",
+      "word": "good catch",
+      "ipa": "/ɡʊd kætʃ/",
+      "pos": "phr",
+      "vi": "bắt lỗi chuẩn / tinh mắt quá",
+      "emoji": "🎯",
+      "example": "Good catch! I completely missed that null case.",
+      "exampleVi": "Bắt lỗi hay quá! Mình quên béng mất trường hợp null đó."
+    },
+    {
+      "id": "w-commit",
+      "word": "commit",
+      "ipa": "/kəˈmɪt/",
+      "pos": "n",
+      "vi": "bản lưu thay đổi code trong Git",
+      "emoji": "💾",
+      "example": "I just pushed a commit to fix the lint warning.",
+      "exampleVi": "Mình vừa push một commit sửa cảnh báo lint rồi."
+    },
+    {
+      "id": "w-approve",
+      "word": "approve",
+      "ipa": "/əˈpruːv/",
+      "pos": "v",
+      "vi": "duyệt đồng ý (approve PR)",
+      "emoji": "✅",
+      "example": "Could you approve the PR if everything looks good?",
+      "exampleVi": "Nếu mọi thứ ổn rồi anh approve PR giúp em nhé?"
+    },
+    {
+      "id": "w-follow-up",
+      "word": "follow-up",
+      "ipa": "/ˈfɑːloʊ ʌp/",
+      "pos": "adj",
+      "vi": "tiếp theo, nối tiếp sau đó",
+      "emoji": "➡️",
+      "example": "Let's keep this PR small and do a follow-up PR.",
+      "exampleVi": "Cứ giữ PR này gọn nhỏ rồi làm thêm PR nối tiếp sau."
+    },
+    {
+      "id": "w-helper-function",
+      "word": "helper function",
+      "ipa": "/ˈhɛlpər ˈfʌŋkʃən/",
+      "pos": "n",
+      "vi": "hàm phụ trợ dùng lại",
+      "emoji": "🛠️",
+      "example": "Could we extract that logic into a helper function?",
+      "exampleVi": "Mình tách đoạn logic đó thành một hàm helper được không?"
+    },
+    {
+      "id": "w-readable",
+      "word": "readable",
+      "ipa": "/ˈriːdəbəl/",
+      "pos": "adj",
+      "vi": "dễ đọc, rõ ràng (về code)",
+      "emoji": "📖",
+      "example": "Splitting this makes the code much more readable.",
+      "exampleVi": "Tách đoạn này ra làm code dễ đọc hơn hẳn."
+    }
+  ]
+}

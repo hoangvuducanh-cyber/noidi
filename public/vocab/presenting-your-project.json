@@ -1,0 +1,105 @@
+{
+  "situationId": "presenting-your-project",
+  "words": [
+    {
+      "id": "w-demo",
+      "word": "demo",
+      "ipa": "/ˈdɛmoʊ/",
+      "pos": "n",
+      "vi": "phần chạy thử giới thiệu sản phẩm",
+      "emoji": "💻",
+      "example": "Let me walk you through a quick live demo.",
+      "exampleVi": "Để em chạy một phần demo trực tiếp nhanh cho mọi người xem."
+    },
+    {
+      "id": "w-q-a",
+      "word": "Q&A",
+      "ipa": "/ˌkjuː ənd ˈeɪ/",
+      "pos": "n",
+      "vi": "phần hỏi đáp cuối buổi thuyết trình",
+      "emoji": "❓",
+      "example": "We saved five minutes at the end for Q&A.",
+      "exampleVi": "Nhóm em chừa lại 5 phút cuối cho phần hỏi đáp."
+    },
+    {
+      "id": "w-tech-stack",
+      "word": "tech stack",
+      "ipa": "/tɛk stæk/",
+      "pos": "n",
+      "vi": "bộ công nghệ dùng để xây dự án",
+      "emoji": "🧱",
+      "example": "We chose a lightweight tech stack so we could ship fast.",
+      "exampleVi": "Tụi mình chọn bộ tech stack gọn nhẹ để làm cho nhanh."
+    },
+    {
+      "id": "w-architecture",
+      "word": "architecture",
+      "ipa": "/ˈɑːrkɪtɛktʃər/",
+      "pos": "n",
+      "vi": "kiến trúc hệ thống",
+      "emoji": "🏛️",
+      "example": "This slide shows our high-level system architecture.",
+      "exampleVi": "Slide này thể hiện kiến trúc hệ thống tổng quan của nhóm."
+    },
+    {
+      "id": "w-hand-over",
+      "word": "hand over",
+      "ipa": "/hænd ˈoʊvər/",
+      "pos": "phr",
+      "vi": "chuyển phần trình bày cho người kế tiếp",
+      "emoji": "🎤",
+      "example": "Next, I'll hand over the mic to Linh for the backend.",
+      "exampleVi": "Tiếp theo mình xin chuyển mic cho Linh nói về phần backend."
+    },
+    {
+      "id": "w-sum-up",
+      "word": "sum up",
+      "ipa": "/sʌm ʌp/",
+      "pos": "phr",
+      "vi": "tóm tắt lại, chốt ý chính",
+      "emoji": "📌",
+      "example": "To sum up, our model runs offline on a regular laptop.",
+      "exampleVi": "Tóm lại, mô hình của tụi em chạy offline được trên laptop thường."
+    },
+    {
+      "id": "w-backup",
+      "word": "backup",
+      "ipa": "/ˈbækʌp/",
+      "pos": "n",
+      "vi": "phương án / bản dự phòng",
+      "emoji": "🎥",
+      "example": "Always record a backup video before a live demo.",
+      "exampleVi": "Lúc nào cũng nên quay sẵn video backup trước khi demo live."
+    },
+    {
+      "id": "w-feature",
+      "word": "feature",
+      "ipa": "/ˈfiːtʃər/",
+      "pos": "n",
+      "vi": "tính năng của sản phẩm",
+      "emoji": "✨",
+      "example": "Our key feature is instant flashcards from lecture PDFs.",
+      "exampleVi": "Tính năng chính của tụi em là tạo thẻ nhớ tức thì từ PDF bài giảng."
+    },
+    {
+      "id": "w-freeze",
+      "word": "freeze",
+      "ipa": "/friːz/",
+      "pos": "v",
+      "vi": "bị đơ, treo máy / đứng màn hình",
+      "emoji": "🥶",
+      "example": "Keep a backup video ready in case the live demo starts to freeze.",
+      "exampleVi": "Nhớ chuẩn bị sẵn video dự phòng phòng khi bản demo live bị đơ."
+    },
+    {
+      "id": "w-kick-off",
+      "word": "kick off",
+      "ipa": "/kɪk ɔːf/",
+      "pos": "phr",
+      "vi": "bắt đầu, mở màn",
+      "emoji": "🚀",
+      "example": "Let's kick off with the problem students face every exam season.",
+      "exampleVi": "Mình bắt đầu với vấn đề mà sinh viên gặp phải mỗi mùa thi nhé."
+    }
+  ]
+}

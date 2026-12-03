@@ -1,0 +1,123 @@
+{
+  "id": "hackathon-teammates",
+  "title": "Teaming up at a hackathon",
+  "titleVi": "Lập đội, brainstorm và pitch ở hackathon",
+  "emoji": "⚡",
+  "level": "B1",
+  "category": "it-friends",
+  "order": 4,
+  "roleplay": {
+    "aiRole": "an energetic international developer at a 24-hour weekend hackathon looking for teammates",
+    "userRole": "a Vietnamese IT student forming a team and scoping an MVP",
+    "goal": "Join forces as teammates, agree on a simple MVP idea, divide frontend/backend roles, and decide who pitches",
+    "opener": "Hey! Are you still looking for a team? I'm mostly a React and design person, looking for someone who likes backend or AI!"
+  },
+  "phrases": [
+    {
+      "id": "hackathon-teammates-1",
+      "en": "Hey, are you still looking for a teammate?",
+      "vi": "Ê, bạn vẫn đang tìm đồng đội lập team chứ?",
+      "chunks": [
+        { "text": "looking for a teammate", "vi": "đang tìm đồng đội" }
+      ],
+      "alt": ["Hey! Do you already have a full team, or still have a spot?"]
+    },
+    {
+      "id": "hackathon-teammates-2",
+      "en": "Let's keep the MVP super simple — we only have 24 hours.",
+      "vi": "Làm bản MVP thật gọn thôi — tụi mình chỉ có 24 tiếng thôi đó.",
+      "chunks": [
+        { "text": "keep the MVP super simple", "vi": "giữ bản mẫu tối thiểu (MVP) thật đơn giản" }
+      ],
+      "slots": [
+        { "pattern": "Let's keep the MVP super simple — we only have ___.", "options": ["24 hours", "until Sunday noon", "one weekend"] }
+      ],
+      "alt": ["Let's scope this way down so we actually finish an MVP in 24 hours."]
+    },
+    {
+      "id": "hackathon-teammates-3",
+      "en": "What stack are you comfortable with?",
+      "vi": "Bạn quen tay với bộ công nghệ (stack) nào nhất?",
+      "chunks": [
+        { "text": "What stack", "vi": "bộ công nghệ / ngôn ngữ nào" },
+        { "text": "comfortable with", "vi": "làm quen tay / tự tin với..." }
+      ],
+      "alt": ["What languages or frameworks do you usually build with?"]
+    },
+    {
+      "id": "hackathon-teammates-4",
+      "en": "What if we build an AI study buddy for students?",
+      "vi": "Hay tụi mình làm một app AI bạn đồng hành học tập cho sinh viên đi?",
+      "chunks": [
+        { "text": "What if we build", "vi": "hay tụi mình làm thử..." }
+      ],
+      "slots": [
+        { "pattern": "What if we build ___?", "options": ["an AI study buddy", "a campus food finder", "a live code translator"] }
+      ],
+      "alt": ["I've got an idea — how about an AI study buddy?"]
+    },
+    {
+      "id": "hackathon-teammates-5",
+      "en": "Let's divide the work: I'll do backend, you take frontend.",
+      "vi": "Mình chia việc nhé: mình làm backend, bạn lo frontend.",
+      "chunks": [
+        { "text": "divide the work", "vi": "chia việc ra" },
+        { "text": "take frontend", "vi": "phụ trách phần frontend" }
+      ],
+      "slots": [
+        { "pattern": "I'll handle ___, and you can take the rest.", "options": ["the API and database", "the UI and slides", "the AI prompt logic"] }
+      ],
+      "alt": ["How about I build the backend API while you wire up the UI?"]
+    },
+    {
+      "id": "hackathon-teammates-6",
+      "en": "Let's mock the data first so we aren't blocked.",
+      "vi": "Cứ dùng dữ liệu giả trước đi để hai đứa không phải chờ nhau.",
+      "chunks": [
+        { "text": "mock the data", "vi": "tạo dữ liệu giả để test trước" },
+        { "text": "aren't blocked", "vi": "không bị kẹt chờ nhau" }
+      ],
+      "alt": ["Use dummy JSON for now so you don't have to wait on my API."]
+    },
+    {
+      "id": "hackathon-teammates-7",
+      "en": "Only two hours left — let's freeze features and test.",
+      "vi": "Còn đúng 2 tiếng nữa thôi — dừng thêm tính năng lại rồi test đi.",
+      "chunks": [
+        { "text": "freeze features", "vi": "đóng băng tính năng (không thêm mới nữa)" }
+      ],
+      "slots": [
+        { "pattern": "Only ___ left — let's freeze features and prep the pitch.", "options": ["two hours", "an hour", "thirty minutes"] }
+      ],
+      "alt": ["Let's stop adding features now and focus on making the demo solid."]
+    },
+    {
+      "id": "hackathon-teammates-8",
+      "en": "Who wants to pitch to the judges?",
+      "vi": "Ai muốn đứng lên thuyết trình (pitch) trước ban giám khảo?",
+      "chunks": [
+        { "text": "pitch to the judges", "vi": "thuyết trình ý tưởng trước giám khảo" }
+      ],
+      "alt": ["How should we split the three-minute pitch?"]
+    },
+    {
+      "id": "hackathon-teammates-9",
+      "en": "Let's make sure the demo works end-to-end before submitting.",
+      "vi": "Kiểm tra kỹ xem bản demo chạy thông suốt từ đầu tới cuối trước khi nộp nhé.",
+      "chunks": [
+        { "text": "works end-to-end", "vi": "chạy thông suốt từ đầu tới cuối" }
+      ],
+      "alt": ["Let's test the full user flow once before we submit on Devpost."]
+    },
+    {
+      "id": "hackathon-teammates-10",
+      "en": "Let's take a quick break and grab some snacks!",
+      "vi": "Nghỉ giải lao nhanh một chút rồi đi kiếm đồ ăn vặt nạp năng lượng đi!",
+      "chunks": [
+        { "text": "take a quick break", "vi": "nghỉ xả hơi một chút" },
+        { "text": "grab some snacks", "vi": "lấy chút đồ ăn vặt" }
+      ],
+      "alt": ["My brain is fried — let's grab coffee and stretch for ten minutes!"]
+    }
+  ]
+}

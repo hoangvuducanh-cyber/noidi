@@ -1,0 +1,105 @@
+{
+  "situationId": "hanging-out-after-class",
+  "words": [
+    {
+      "id": "w-hang-out",
+      "word": "hang out",
+      "ipa": "/hæŋ aʊt/",
+      "pos": "phr",
+      "vi": "đi chơi, tụ tập cùng bạn bè",
+      "emoji": "🎉",
+      "example": "Do you want to hang out after our afternoon lab?",
+      "exampleVi": "Chiều nay học lab xong bạn có muốn đi chơi không?"
+    },
+    {
+      "id": "w-i-m-down",
+      "word": "I'm down",
+      "ipa": "/aɪm daʊn/",
+      "pos": "phr",
+      "vi": "mình chơi luôn, đồng ý liền",
+      "emoji": "🙌",
+      "example": "Boba after class? Yeah, I'm down!",
+      "exampleVi": "Trà sữa sau giờ học hả? Ừ, đi luôn!"
+    },
+    {
+      "id": "w-grab-a-bite",
+      "word": "grab a bite",
+      "ipa": "/ɡræb ə baɪt/",
+      "pos": "phr",
+      "vi": "đi ăn nhẹ / kiếm gì ăn nhanh",
+      "emoji": "🍜",
+      "example": "Let's grab a bite before our evening club meeting.",
+      "exampleVi": "Tụi mình kiếm gì ăn nhanh trước buổi họp câu lạc bộ tối nhé."
+    },
+    {
+      "id": "w-rain-check",
+      "word": "rain check",
+      "ipa": "/reɪn tʃɛk/",
+      "pos": "n",
+      "vi": "hẹn lại dịp khác (khi từ chối khéo)",
+      "emoji": "🌧️",
+      "example": "I have an exam tomorrow — can I take a rain check?",
+      "exampleVi": "Mai mình có bài thi — cho mình hẹn lại bữa khác được không?"
+    },
+    {
+      "id": "w-spot",
+      "word": "spot",
+      "ipa": "/spɑːt/",
+      "pos": "n",
+      "vi": "quán / địa điểm quen (văn nói)",
+      "emoji": "📍",
+      "example": "I know a quiet study spot with fast Wi-Fi.",
+      "exampleVi": "Mình biết một quán học bài yên tĩnh mà Wi-Fi nhanh lắm."
+    },
+    {
+      "id": "w-running-late",
+      "word": "running late",
+      "ipa": "/ˈrʌnɪŋ leɪt/",
+      "pos": "phr",
+      "vi": "đang bị trễ giờ",
+      "emoji": "🏃",
+      "example": "Sorry, I'm running late because of traffic!",
+      "exampleVi": "Xin lỗi, mình bị kẹt xe nên đang tới trễ!"
+    },
+    {
+      "id": "w-split-the-bill",
+      "word": "split the bill",
+      "ipa": "/splɪt ðə bɪl/",
+      "pos": "phr",
+      "vi": "chia tiền hóa đơn",
+      "emoji": "🧾",
+      "example": "Let's just split the bill evenly.",
+      "exampleVi": "Tụi mình cứ chia đều hóa đơn ra nhé."
+    },
+    {
+      "id": "w-can-t-make-it",
+      "word": "can't make it",
+      "ipa": "/kænt meɪk ɪt/",
+      "pos": "phr",
+      "vi": "không thể tham gia / tới được",
+      "emoji": "😅",
+      "example": "Sorry, I can't make it tonight — I have a deadline.",
+      "exampleVi": "Tiếc quá tối nay mình không đi được — mình kẹt deadline."
+    },
+    {
+      "id": "w-count-me-in",
+      "word": "count me in",
+      "ipa": "/kaʊnt miː ɪn/",
+      "pos": "phr",
+      "vi": "cho mình tham gia với / tính cả mình nhé",
+      "emoji": "✋",
+      "example": "Board games on Saturday? Count me in!",
+      "exampleVi": "Thứ Bảy chơi board game hả? Cho mình một suất với!"
+    },
+    {
+      "id": "w-nearby",
+      "word": "nearby",
+      "ipa": "/ˌnɪrˈbaɪ/",
+      "pos": "adv",
+      "vi": "ở ngay gần đây",
+      "emoji": "🚶",
+      "example": "There's a great coffee shop right nearby.",
+      "exampleVi": "Ngay gần đây có một quán cà phê cực ổn."
+    }
+  ]
+}

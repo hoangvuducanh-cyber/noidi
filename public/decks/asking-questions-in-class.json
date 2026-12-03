@@ -1,0 +1,126 @@
+{
+  "id": "asking-questions-in-class",
+  "title": "Asking questions in class",
+  "titleVi": "Hỏi bài và theo kịp bài giảng trên lớp",
+  "emoji": "🙋",
+  "level": "A2",
+  "category": "it-school",
+  "order": 1,
+  "roleplay": {
+    "aiRole": "a friendly computer science lecturer explaining recursion to an undergraduate class",
+    "userRole": "an IT student listening in class",
+    "goal": "Ask the lecturer to repeat a point, ask for a concrete example, and check your understanding",
+    "opener": "Alright, so every recursive call pushes a new frame onto the call stack until we hit the base case. Does everyone follow so far?"
+  },
+  "phrases": [
+    {
+      "id": "asking-questions-in-class-1",
+      "en": "Sorry, could you say that again, please?",
+      "vi": "Xin lỗi thầy/cô, thầy/cô nói lại chỗ đó giúp em được không ạ?",
+      "chunks": [
+        { "text": "could you say that again", "vi": "bạn/thầy nói lại lần nữa được không" }
+      ],
+      "alt": ["Sorry, could you repeat that last sentence?"]
+    },
+    {
+      "id": "asking-questions-in-class-2",
+      "en": "Could you give an example of that?",
+      "vi": "Thầy/cô cho em xin một ví dụ về phần đó được không ạ?",
+      "chunks": [
+        { "text": "give an example", "vi": "cho một ví dụ" }
+      ],
+      "slots": [
+        { "pattern": "Could you give an example of ___?", "options": ["that algorithm", "how this works in code", "a real-world use case"] }
+      ],
+      "alt": ["Could we see a quick example of how that works?"]
+    },
+    {
+      "id": "asking-questions-in-class-3",
+      "en": "Sorry, I didn't quite catch that last part.",
+      "vi": "Xin lỗi, em nghe chưa kịp đoạn cuối vừa rồi.",
+      "chunks": [
+        { "text": "didn't quite catch", "vi": "nghe chưa rõ / chưa bắt kịp" },
+        { "text": "last part", "vi": "đoạn cuối" }
+      ],
+      "alt": ["I missed the last part — could you go over it once more?"]
+    },
+    {
+      "id": "asking-questions-in-class-4",
+      "en": "So does that mean it runs in linear time?",
+      "vi": "Vậy nghĩa là nó chạy trong thời gian tuyến tính đúng không ạ?",
+      "chunks": [
+        { "text": "does that mean", "vi": "vậy có nghĩa là..." },
+        { "text": "linear time", "vi": "thời gian tuyến tính O(n)" }
+      ],
+      "slots": [
+        { "pattern": "So does that mean ___?", "options": ["we don't need a loop", "it always returns true", "this is faster than sorting"] }
+      ],
+      "alt": ["Just checking — so the time complexity is O(n)?"]
+    },
+    {
+      "id": "asking-questions-in-class-5",
+      "en": "Could you speak a bit slower, please?",
+      "vi": "Thầy/cô nói chậm lại một chút giúp em được không ạ?",
+      "chunks": [
+        { "text": "a bit slower", "vi": "chậm hơn một chút" }
+      ],
+      "alt": ["Would you mind slowing down just a little?"]
+    },
+    {
+      "id": "asking-questions-in-class-6",
+      "en": "Does everyone follow so far?",
+      "vi": "Tới đây cả lớp đều theo kịp chứ?",
+      "chunks": [
+        { "text": "follow so far", "vi": "theo kịp từ đầu tới giờ" }
+      ],
+      "alt": ["Is everyone with me so far?", "Any questions before I move on?"]
+    },
+    {
+      "id": "asking-questions-in-class-7",
+      "en": "Could you go back to the previous slide?",
+      "vi": "Thầy/cô quay lại slide trước một chút được không ạ?",
+      "chunks": [
+        { "text": "go back to", "vi": "quay lại" },
+        { "text": "previous slide", "vi": "slide trước đó" }
+      ],
+      "slots": [
+        { "pattern": "Could you go back to ___ for a second?", "options": ["the previous slide", "that diagram", "the code on line five"] }
+      ],
+      "alt": ["Can we look at the last slide for one more second?"]
+    },
+    {
+      "id": "asking-questions-in-class-8",
+      "en": "Will this be on the midterm exam?",
+      "vi": "Phần này có ra trong bài thi giữa kỳ không ạ?",
+      "chunks": [
+        { "text": "be on the", "vi": "có xuất hiện trong (đề thi)" },
+        { "text": "midterm exam", "vi": "kỳ thi giữa kỳ" }
+      ],
+      "slots": [
+        { "pattern": "Will this be on ___?", "options": ["the midterm exam", "Friday's quiz", "the final project"] }
+      ],
+      "alt": ["Do we need to know this for the midterm?"]
+    },
+    {
+      "id": "asking-questions-in-class-9",
+      "en": "Excuse me, I have a quick question about step two.",
+      "vi": "Thưa thầy/cô, em có một câu hỏi nhanh về bước hai ạ.",
+      "chunks": [
+        { "text": "a quick question about", "vi": "một câu hỏi nhanh về..." }
+      ],
+      "slots": [
+        { "pattern": "Excuse me, I have a quick question about ___.", "options": ["step two", "this formula", "the lab assignment"] }
+      ],
+      "alt": ["Sorry to interrupt, quick question about step two."]
+    },
+    {
+      "id": "asking-questions-in-class-10",
+      "en": "Oh, got it — thank you!",
+      "vi": "À, em hiểu rồi — cảm ơn thầy/cô ạ!",
+      "chunks": [
+        { "text": "got it", "vi": "hiểu rồi / nắm được rồi" }
+      ],
+      "alt": ["That makes sense now, thanks!"]
+    }
+  ]
+}

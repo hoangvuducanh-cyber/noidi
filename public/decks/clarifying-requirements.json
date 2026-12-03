@@ -1,0 +1,130 @@
+{
+  "id": "clarifying-requirements",
+  "title": "Clarifying requirements & scope",
+  "titleVi": "Hỏi rõ yêu cầu và phạm vi công việc",
+  "emoji": "🎯",
+  "level": "B1",
+  "category": "it-work",
+  "order": 3,
+  "roleplay": {
+    "aiRole": "a product manager explaining a new feature ticket",
+    "userRole": "a developer clarifying scope before coding",
+    "goal": "Confirm what is in scope for this sprint, ask about one edge case, and check priority",
+    "opener": "Hey, thanks for picking up the search filter ticket! Did you get a chance to read the spec? Any questions before you dive in?"
+  },
+  "phrases": [
+    {
+      "id": "clarifying-requirements-1",
+      "en": "Just to make sure I got this right, should it work on mobile too?",
+      "vi": "Để chắc chắn em hiểu đúng, tính năng này có cần chạy trên mobile luôn không?",
+      "chunks": [
+        { "text": "Just to make sure", "vi": "để chắc chắn là" },
+        { "text": "got this right", "vi": "hiểu đúng ý" }
+      ],
+      "slots": [
+        { "pattern": "Just to make sure I got this right, should we ___?", "options": ["support dark mode too", "save it automatically", "allow guest users"] }
+      ],
+      "alt": ["To double-check my understanding, do we need mobile support too?"]
+    },
+    {
+      "id": "clarifying-requirements-2",
+      "en": "Is that in scope for this sprint, or later?",
+      "vi": "Phần đó có nằm trong scope của sprint này không, hay để sau?",
+      "chunks": [
+        { "text": "in scope", "vi": "nằm trong phạm vi làm" },
+        { "text": "this sprint", "vi": "sprint này" }
+      ],
+      "slots": [
+        { "pattern": "Is ___ in scope for this sprint, or later?", "options": ["exporting to CSV", "email notifications", "role permissions"] }
+      ],
+      "alt": ["Are we shipping that in this sprint, or pushing it to v2?"]
+    },
+    {
+      "id": "clarifying-requirements-3",
+      "en": "Which one should I prioritize first?",
+      "vi": "Em nên ưu tiên làm cái nào trước ạ?",
+      "chunks": [
+        { "text": "prioritize", "vi": "ưu tiên" }
+      ],
+      "alt": ["If I can only finish one today, which is higher priority?"]
+    },
+    {
+      "id": "clarifying-requirements-4",
+      "en": "What should happen if the user leaves it blank?",
+      "vi": "Nếu người dùng để trống ô này thì hệ thống nên xử lý sao ạ?",
+      "chunks": [
+        { "text": "What should happen if", "vi": "nên xử lý sao nếu..." },
+        { "text": "leaves it blank", "vi": "để trống" }
+      ],
+      "slots": [
+        { "pattern": "What should happen if the user ___?", "options": ["enters invalid text", "loses internet", "clicks twice"] }
+      ],
+      "alt": ["How should we handle an empty input here?"]
+    },
+    {
+      "id": "clarifying-requirements-5",
+      "en": "Could you walk me through the acceptance criteria?",
+      "vi": "Anh nói qua giúp em các tiêu chí nghiệm thu được không?",
+      "chunks": [
+        { "text": "walk me through", "vi": "giải thích từng bước cho em" },
+        { "text": "acceptance criteria", "vi": "tiêu chí nghiệm thu (AC)" }
+      ],
+      "alt": ["What does 'done' look like for this ticket?"]
+    },
+    {
+      "id": "clarifying-requirements-6",
+      "en": "Do we have a Figma design for this screen?",
+      "vi": "Màn hình này mình đã có thiết kế Figma chưa ạ?",
+      "chunks": [
+        { "text": "Figma design", "vi": "thiết kế trên Figma" }
+      ],
+      "slots": [
+        { "pattern": "Do we have a ___ for this feature?", "options": ["Figma link", "spec doc", "sample payload"] }
+      ],
+      "alt": ["Is there a mockup I should follow for this page?"]
+    },
+    {
+      "id": "clarifying-requirements-7",
+      "en": "Let's keep it simple for v1 and iterate later.",
+      "vi": "Bản v1 cứ làm đơn giản trước rồi cải tiến sau nhé.",
+      "chunks": [
+        { "text": "keep it simple", "vi": "làm gọn nhẹ, đơn giản" },
+        { "text": "iterate later", "vi": "cải tiến ở vòng sau" }
+      ],
+      "alt": ["Let's ship the MVP first and refine it later."]
+    },
+    {
+      "id": "clarifying-requirements-8",
+      "en": "Should we keep the old flow, or replace it completely?",
+      "vi": "Mình giữ lại luồng cũ hay thay thế hoàn toàn luôn ạ?",
+      "chunks": [
+        { "text": "keep the old flow", "vi": "giữ luồng cũ" },
+        { "text": "replace it completely", "vi": "thay thế hoàn toàn" }
+      ],
+      "alt": ["Are we deprecating the old flow or keeping both?"]
+    },
+    {
+      "id": "clarifying-requirements-9",
+      "en": "I'll drop a quick summary in the ticket so we're aligned.",
+      "vi": "Em sẽ ghi tóm tắt nhanh vào ticket để cả hai bên khớp ý nhau nhé.",
+      "chunks": [
+        { "text": "drop a quick summary", "vi": "ghi nhanh bản tóm tắt" },
+        { "text": "so we're aligned", "vi": "để thống nhất với nhau" }
+      ],
+      "slots": [
+        { "pattern": "I'll note that in ___ so we're aligned.", "options": ["the ticket", "the Slack thread", "the spec doc"] }
+      ],
+      "alt": ["Let me put those notes in Jira so we're on the same page."]
+    },
+    {
+      "id": "clarifying-requirements-10",
+      "en": "Are there any edge cases I should watch out for?",
+      "vi": "Có edge case nào em cần đặc biệt lưu ý không ạ?",
+      "chunks": [
+        { "text": "edge cases", "vi": "trường hợp biên / ngoại lệ" },
+        { "text": "watch out for", "vi": "lưu ý, coi chừng" }
+      ],
+      "alt": ["Any tricky edge cases I should keep in mind?"]
+    }
+  ]
+}

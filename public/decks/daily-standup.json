@@ -1,0 +1,130 @@
+{
+  "id": "daily-standup",
+  "title": "Daily stand-up update",
+  "titleVi": "Họp daily stand-up cùng team",
+  "emoji": "📋",
+  "level": "B1",
+  "category": "it-work",
+  "order": 1,
+  "roleplay": {
+    "aiRole": "a friendly tech lead running a 10-minute morning stand-up",
+    "userRole": "a junior software engineer on the team",
+    "goal": "Give your yesterday/today update, mention one blocker, and offer to pick up a task or sync after stand-up",
+    "opener": "Morning everyone! Alright, you're up next — what did you work on yesterday, and anything blocking you today?"
+  },
+  "phrases": [
+    {
+      "id": "daily-standup-1",
+      "en": "Yesterday I worked on the login bug; today I'm writing tests.",
+      "vi": "Hôm qua em làm bug login, hôm nay em viết test.",
+      "chunks": [
+        { "text": "worked on", "vi": "đã làm phần..." },
+        { "text": "writing tests", "vi": "viết test" }
+      ],
+      "slots": [
+        { "pattern": "Yesterday I worked on ___; today I'm finishing it up.", "options": ["the checkout API", "the search filter", "the dark mode fix"] }
+      ],
+      "alt": ["Yesterday I finished the login fix, and today I'll add unit tests."]
+    },
+    {
+      "id": "daily-standup-2",
+      "en": "I'm blocked on the API key from the backend team.",
+      "vi": "Em đang bị block ở chỗ API key từ team backend.",
+      "chunks": [
+        { "text": "blocked on", "vi": "bị kẹt / phụ thuộc vào..." },
+        { "text": "backend team", "vi": "team backend" }
+      ],
+      "slots": [
+        { "pattern": "I'm blocked on ___.", "options": ["staging access", "design sign-off", "the database migration"] }
+      ],
+      "alt": ["I'm waiting on the backend team for the API key."]
+    },
+    {
+      "id": "daily-standup-3",
+      "en": "No blockers on my end.",
+      "vi": "Bên em không có blocker nào ạ.",
+      "chunks": [
+        { "text": "No blockers", "vi": "không có vướng mắc" },
+        { "text": "on my end", "vi": "về phía em / bên mình" }
+      ],
+      "alt": ["Nothing blocking me right now.", "All clear on my side."]
+    },
+    {
+      "id": "daily-standup-4",
+      "en": "I'll pick that up right after this call.",
+      "vi": "Họp xong em nhận task đó làm luôn nhé.",
+      "chunks": [
+        { "text": "pick that up", "vi": "nhận làm việc đó" },
+        { "text": "right after", "vi": "ngay sau khi" }
+      ],
+      "slots": [
+        { "pattern": "I'll pick up ___ right after this call.", "options": ["the bug ticket", "the code review", "that small UI fix"] }
+      ],
+      "alt": ["I can grab that ticket right after stand-up."]
+    },
+    {
+      "id": "daily-standup-5",
+      "en": "My PR is up for review whenever someone has time.",
+      "vi": "PR của em mở sẵn để review rồi, ai rảnh xem giúp em nhé.",
+      "chunks": [
+        { "text": "up for review", "vi": "đã mở chờ review" },
+        { "text": "whenever someone has time", "vi": "lúc nào mọi người rảnh" }
+      ],
+      "slots": [
+        { "pattern": "My ___ is up for review whenever you get a chance.", "options": ["PR", "fix", "draft PR"] }
+      ],
+      "alt": ["I just opened a PR if anyone can take a look."]
+    },
+    {
+      "id": "daily-standup-6",
+      "en": "Can we take this offline after stand-up?",
+      "vi": "Mình bàn riêng chuyện này sau buổi stand-up được không?",
+      "chunks": [
+        { "text": "take this offline", "vi": "bàn riêng ngoài cuộc họp" }
+      ],
+      "alt": ["Let's park this and chat right after stand-up."]
+    },
+    {
+      "id": "daily-standup-7",
+      "en": "Any blockers or anything you need help with?",
+      "vi": "Có blocker hay chỗ nào cần mọi người phụ không?",
+      "chunks": [
+        { "text": "Any blockers", "vi": "có vướng mắc gì không" },
+        { "text": "need help with", "vi": "cần hỗ trợ về..." }
+      ],
+      "alt": ["Is anything slowing you down today?"]
+    },
+    {
+      "id": "daily-standup-8",
+      "en": "I'm still wrapping up yesterday's ticket — almost done.",
+      "vi": "Em vẫn đang làm nốt ticket hôm qua, sắp xong rồi ạ.",
+      "chunks": [
+        { "text": "wrapping up", "vi": "hoàn tất nốt" },
+        { "text": "almost done", "vi": "sắp xong rồi" }
+      ],
+      "slots": [
+        { "pattern": "I'm still wrapping up ___ — should be done by noon.", "options": ["the refactor", "the unit tests", "yesterday's ticket"] }
+      ],
+      "alt": ["Still finishing up the ticket from yesterday, nearly there."]
+    },
+    {
+      "id": "daily-standup-9",
+      "en": "That's it from me — over to you, Alex.",
+      "vi": "Bên em chỉ có vậy thôi — tới lượt Alex nhé.",
+      "chunks": [
+        { "text": "That's it from me", "vi": "bên mình hết rồi" },
+        { "text": "over to you", "vi": "chuyển lượt sang bạn" }
+      ],
+      "alt": ["That's all for my update. Pass it to Alex."]
+    },
+    {
+      "id": "daily-standup-10",
+      "en": "Let's sync for five minutes right after this.",
+      "vi": "Xong buổi này mình sync nhanh 5 phút nhé.",
+      "chunks": [
+        { "text": "Let's sync", "vi": "mình trao đổi nhanh nhé" }
+      ],
+      "alt": ["Can we hop on a quick huddle after stand-up?"]
+    }
+  ]
+}

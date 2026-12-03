@@ -1,0 +1,129 @@
+{
+  "id": "talking-career-plans",
+  "title": "Talking internships & career plans",
+  "titleVi": "Tâm sự chuyện thực tập, nghề nghiệp và du học",
+  "emoji": "🚀",
+  "level": "B1",
+  "category": "it-friends",
+  "order": 6,
+  "roleplay": {
+    "aiRole": "a foreign CS friend over coffee who just finished a summer software internship",
+    "userRole": "a Vietnamese IT student sharing internship goals, dream roles, and study-abroad thoughts",
+    "goal": "Ask about their internship experience, share what role you're aiming for, and suggest doing a resume review or mock interview together",
+    "opener": "Man, graduation is coming up fast! Are you applying for summer internships right now, or thinking about grad school?"
+  },
+  "phrases": [
+    {
+      "id": "talking-career-plans-1",
+      "en": "Are you applying for internships this summer?",
+      "vi": "Hè này bạn có đang rải CV xin thực tập không?",
+      "chunks": [
+        { "text": "applying for", "vi": "đang nộp đơn xin..." },
+        { "text": "internships", "vi": "vị trí thực tập" }
+      ],
+      "slots": [
+        { "pattern": "Are you applying for ___ this summer?", "options": ["internships", "research programs", "new-grad roles"] }
+      ],
+      "alt": ["Have you started sending out internship applications for summer?"]
+    },
+    {
+      "id": "talking-career-plans-2",
+      "en": "What kind of role are you aiming for after graduation?",
+      "vi": "Ra trường bạn đang nhắm tới vị trí nào thế?",
+      "chunks": [
+        { "text": "aiming for", "vi": "đang nhắm tới / hướng đến" },
+        { "text": "after graduation", "vi": "sau khi tốt nghiệp" }
+      ],
+      "slots": [
+        { "pattern": "What kind of ___ are you aiming for?", "options": ["role", "company", "tech team"] }
+      ],
+      "alt": ["What kind of engineering role do you want to land after school?"]
+    },
+    {
+      "id": "talking-career-plans-3",
+      "en": "I'm grinding LeetCode and polishing my resume right now.",
+      "vi": "Dạo này mình đang cày LeetCode với chuốt lại CV.",
+      "chunks": [
+        { "text": "grinding LeetCode", "vi": "cày thuật toán trên LeetCode" },
+        { "text": "polishing my resume", "vi": "trau chuốt lại CV" }
+      ],
+      "slots": [
+        { "pattern": "I'm ___ and polishing my resume right now.", "options": ["grinding LeetCode", "building portfolio projects", "prepping system design"] }
+      ],
+      "alt": ["Right now I'm deep into interview prep and updating my CV."]
+    },
+    {
+      "id": "talking-career-plans-4",
+      "en": "Have you thought about studying abroad for a master's?",
+      "vi": "Bạn có từng nghĩ tới chuyện đi du học thạc sĩ chưa?",
+      "chunks": [
+        { "text": "studying abroad", "vi": "đi du học nước ngoài" },
+        { "text": "for a master's", "vi": "để lấy bằng thạc sĩ" }
+      ],
+      "slots": [
+        { "pattern": "Have you thought about ___ after undergrad?", "options": ["studying abroad", "working remotely", "doing a master's in Europe"] }
+      ],
+      "alt": ["Are you considering going abroad for grad school?"]
+    },
+    {
+      "id": "talking-career-plans-5",
+      "en": "My dream is to work on real-world AI or backend systems.",
+      "vi": "Ước mơ của mình là được làm về AI ứng dụng thực tế hoặc hệ thống backend.",
+      "chunks": [
+        { "text": "My dream is to", "vi": "ước mơ của mình là..." },
+        { "text": "real-world", "vi": "thực tế (ứng dụng ngoài đời)" }
+      ],
+      "alt": ["Long-term, I'd love to build scalable backend or AI products."]
+    },
+    {
+      "id": "talking-career-plans-6",
+      "en": "How did you land your last internship?",
+      "vi": "Đợt trước làm sao bạn đậu được suất thực tập đó hay vậy?",
+      "chunks": [
+        { "text": "land", "vi": "đậu / giành được (job, internship)" }
+      ],
+      "alt": ["How did you get into that company — cold apply or referral?"]
+    },
+    {
+      "id": "talking-career-plans-7",
+      "en": "I'd rather join a small startup first to learn fast.",
+      "vi": "Mình thích vào startup nhỏ trước để học được nhiều và nhanh hơn.",
+      "chunks": [
+        { "text": "I'd rather", "vi": "mình thích ... hơn" },
+        { "text": "learn fast", "vi": "học hỏi nhanh" }
+      ],
+      "slots": [
+        { "pattern": "I'd rather join ___ first.", "options": ["a small startup", "a big tech company", "a product team"] }
+      ],
+      "alt": ["I think starting at an early-stage startup teaches you a ton."]
+    },
+    {
+      "id": "talking-career-plans-8",
+      "en": "Would you mind reviewing my resume sometime?",
+      "vi": "Bữa nào rảnh bạn xem góp ý CV giúp mình được không?",
+      "chunks": [
+        { "text": "reviewing my resume", "vi": "xem và góp ý CV" }
+      ],
+      "alt": ["Could you give me quick feedback on my CV when you have time?"]
+    },
+    {
+      "id": "talking-career-plans-9",
+      "en": "The tech job market feels tough right now, doesn't it?",
+      "vi": "Thị trường việc làm IT dạo này căng thật, đúng không?",
+      "chunks": [
+        { "text": "job market", "vi": "thị trường việc làm" },
+        { "text": "feels tough", "vi": "cảm thấy khá khó khăn / cạnh tranh" }
+      ],
+      "alt": ["Hiring for juniors is super competitive this year, right?"]
+    },
+    {
+      "id": "talking-career-plans-10",
+      "en": "Let's do a mock interview together this weekend!",
+      "vi": "Cuối tuần này hai đứa tập phỏng vấn thử (mock interview) cùng nhau đi!",
+      "chunks": [
+        { "text": "mock interview", "vi": "buổi phỏng vấn giả lập / tập dượt" }
+      ],
+      "alt": ["Want to practice coding interviews together on Saturday?"]
+    }
+  ]
+}

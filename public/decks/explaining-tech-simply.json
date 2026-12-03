@@ -1,0 +1,130 @@
+{
+  "id": "explaining-tech-simply",
+  "title": "Explaining tech to non-tech folks",
+  "titleVi": "Giải thích kỹ thuật đơn giản cho người ngoài ngành",
+  "emoji": "💡",
+  "level": "B2",
+  "category": "it-work",
+  "order": 8,
+  "roleplay": {
+    "aiRole": "a non-technical operations director asking why a database migration takes a whole week",
+    "userRole": "an engineer explaining the technical trade-offs in plain English",
+    "goal": "Explain the technical decision without jargon, use a simple analogy, and clearly state the trade-off and recommendation",
+    "opener": "Hey, I saw on the roadmap that we're spending a full week on caching and refactoring — why can't we just build the new dashboard right away?"
+  },
+  "phrases": [
+    {
+      "id": "explaining-tech-simply-1",
+      "en": "In simple terms, it makes the app load twice as fast.",
+      "vi": "Nói đơn giản thì nó giúp app tải nhanh gấp đôi.",
+      "chunks": [
+        { "text": "In simple terms", "vi": "nói một cách đơn giản" },
+        { "text": "twice as fast", "vi": "nhanh gấp đôi" }
+      ],
+      "slots": [
+        { "pattern": "In simple terms, it ___.", "options": ["makes the app load faster", "keeps customer data safer", "prevents the site from crashing"] }
+      ],
+      "alt": ["Basically, users will see pages load in half the time."]
+    },
+    {
+      "id": "explaining-tech-simply-2",
+      "en": "Think of it like a shortcut so we don't redo the work.",
+      "vi": "Cứ hình dung nó như đường tắt để hệ thống đỡ phải làm lại từ đầu.",
+      "chunks": [
+        { "text": "Think of it like", "vi": "cứ hình dung nó giống như..." },
+        { "text": "a shortcut", "vi": "một đường tắt" }
+      ],
+      "slots": [
+        { "pattern": "Think of it like ___.", "options": ["a shortcut for repeat requests", "a safety net for bad data", "a translator between two apps"] }
+      ],
+      "alt": ["It's kind of like keeping your favorite book on your desk instead of the library."]
+    },
+    {
+      "id": "explaining-tech-simply-3",
+      "en": "The short answer is yes, but there's a small trade-off.",
+      "vi": "Trả lời ngắn gọn là được, nhưng có một chút đánh đổi.",
+      "chunks": [
+        { "text": "The short answer is", "vi": "nói ngắn gọn là" },
+        { "text": "trade-off", "vi": "sự đánh đổi" }
+      ],
+      "alt": ["Short version: we can do it, with one catch."]
+    },
+    {
+      "id": "explaining-tech-simply-4",
+      "en": "That's the quick fix, though it'll cost us more time later.",
+      "vi": "Cách đó nhanh trước mắt, nhưng sau này sẽ tốn công sửa hơn nhiều.",
+      "chunks": [
+        { "text": "quick fix", "vi": "cách vá nhanh tạm thời" },
+        { "text": "cost us more time later", "vi": "tốn thêm thời gian về sau" }
+      ],
+      "alt": ["We can patch it fast today, but we'll pay for it down the road."]
+    },
+    {
+      "id": "explaining-tech-simply-5",
+      "en": "What does that mean for our users?",
+      "vi": "Nói vậy thì điều đó ảnh hưởng gì tới người dùng của mình?",
+      "chunks": [
+        { "text": "What does that mean for", "vi": "điều đó có ý nghĩa gì đối với..." }
+      ],
+      "alt": ["How will customers actually notice this change?"]
+    },
+    {
+      "id": "explaining-tech-simply-6",
+      "en": "Right now we're paying down tech debt so future features go faster.",
+      "vi": "Hiện tại tụi em đang dọn tech debt để mấy tính năng sau làm nhanh hơn.",
+      "chunks": [
+        { "text": "paying down tech debt", "vi": "dọn nợ kỹ thuật (tech debt)" },
+        { "text": "go faster", "vi": "triển khai nhanh hơn" }
+      ],
+      "alt": ["We're cleaning up old code now so we can ship faster next month."]
+    },
+    {
+      "id": "explaining-tech-simply-7",
+      "en": "We have two options: faster now, or easier to maintain later.",
+      "vi": "Mình có 2 lựa chọn: xong nhanh bây giờ, hoặc dễ bảo trì về sau.",
+      "chunks": [
+        { "text": "two options", "vi": "hai phương án" },
+        { "text": "easier to maintain", "vi": "dễ bảo trì hơn" }
+      ],
+      "slots": [
+        { "pattern": "We have two options: faster now, or ___.", "options": ["easier to maintain later", "safer for scaling", "cheaper in the long run"] }
+      ],
+      "alt": ["It comes down to speed now versus reliability later."]
+    },
+    {
+      "id": "explaining-tech-simply-8",
+      "en": "Let me skip the jargon and show you what changes.",
+      "vi": "Để em bỏ qua thuật ngữ chuyên ngành rồi chỉ luôn phần thay đổi nhé.",
+      "chunks": [
+        { "text": "skip the jargon", "vi": "bỏ qua thuật ngữ khó hiểu" }
+      ],
+      "alt": ["Without getting too technical, here's what actually changes."]
+    },
+    {
+      "id": "explaining-tech-simply-9",
+      "en": "Does that make sense, or should I give a quick example?",
+      "vi": "Em giải thích vậy dễ hình dung chưa, hay để em lấy ví dụ nhanh nhé?",
+      "chunks": [
+        { "text": "make sense", "vi": "dễ hiểu / hợp lý" },
+        { "text": "quick example", "vi": "ví dụ nhanh" }
+      ],
+      "slots": [
+        { "pattern": "Does that make sense, or should I ___?", "options": ["give a quick example", "draw it out", "show a quick demo"] }
+      ],
+      "alt": ["Am I explaining that clearly, or would an example help?"]
+    },
+    {
+      "id": "explaining-tech-simply-10",
+      "en": "I'd recommend option B because it lowers our risk long-term.",
+      "vi": "Em đề xuất phương án B vì về lâu dài nó giảm rủi ro hơn.",
+      "chunks": [
+        { "text": "I'd recommend", "vi": "em đề xuất / khuyên dùng" },
+        { "text": "lowers our risk", "vi": "giảm rủi ro cho mình" }
+      ],
+      "slots": [
+        { "pattern": "I'd recommend option B because ___.", "options": ["it lowers our risk", "it saves money long-term", "it won't break existing users"] }
+      ],
+      "alt": ["If it were up to me, I'd go with option B for less risk."]
+    }
+  ]
+}

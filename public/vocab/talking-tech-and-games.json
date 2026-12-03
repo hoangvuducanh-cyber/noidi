@@ -1,0 +1,105 @@
+{
+  "situationId": "talking-tech-and-games",
+  "words": [
+    {
+      "id": "w-side-project",
+      "word": "side project",
+      "ipa": "/saɪd ˈprɑːdʒɛkt/",
+      "pos": "n",
+      "vi": "dự án cá nhân làm ngoài giờ học/làm",
+      "emoji": "🛠️",
+      "example": "I'm building an English learning app as a side project.",
+      "exampleVi": "Mình đang làm một app học tiếng Anh làm side project."
+    },
+    {
+      "id": "w-setup",
+      "word": "setup",
+      "ipa": "/ˈsɛtʌp/",
+      "pos": "n",
+      "vi": "góc máy tính, bộ thiết bị làm việc/chơi game",
+      "emoji": "🖥️",
+      "example": "Your desk setup with two monitors looks so clean!",
+      "exampleVi": "Góc máy hai màn hình của bạn nhìn gọn đẹp ghê!"
+    },
+    {
+      "id": "w-battery-life",
+      "word": "battery life",
+      "ipa": "/ˈbætəri laɪf/",
+      "pos": "n",
+      "vi": "thời lượng pin",
+      "emoji": "🔋",
+      "example": "The battery life on this laptop easily lasts ten hours.",
+      "exampleVi": "Pin con laptop này dư sức trụ 10 tiếng."
+    },
+    {
+      "id": "w-upgrade",
+      "word": "upgrade",
+      "ipa": "/ˌʌpˈɡreɪd/",
+      "pos": "v",
+      "vi": "nâng cấp (máy, RAM, linh kiện)",
+      "emoji": "⬆️",
+      "example": "I want to upgrade my RAM before running local AI models.",
+      "exampleVi": "Mình muốn nâng cấp RAM trước khi chạy mô hình AI trên máy."
+    },
+    {
+      "id": "w-indie-game",
+      "word": "indie game",
+      "ipa": "/ˈɪndi ɡeɪm/",
+      "pos": "n",
+      "vi": "game do studio độc lập/nhỏ phát triển",
+      "emoji": "🕹️",
+      "example": "I've been playing a super chill indie game all weekend.",
+      "exampleVi": "Cuối tuần rồi mình chơi một con game indie siêu chill."
+    },
+    {
+      "id": "w-co-op",
+      "word": "co-op",
+      "ipa": "/ˈkoʊ ɑːp/",
+      "pos": "adj",
+      "vi": "chơi phối hợp đồng đội (cooperative)",
+      "emoji": "🎮",
+      "example": "Do you like competitive shooters or co-op games more?",
+      "exampleVi": "Bạn thích game bắn súng đối kháng hay game co-op hơn?"
+    },
+    {
+      "id": "w-hooked",
+      "word": "hooked",
+      "ipa": "/hʊkt/",
+      "pos": "adj",
+      "vi": "nghiện, mê tít",
+      "emoji": "🪝",
+      "example": "I tried that puzzle game once and got totally hooked.",
+      "exampleVi": "Mình chơi thử con game giải đố đó một lần mà nghiện luôn."
+    },
+    {
+      "id": "w-os",
+      "word": "OS",
+      "ipa": "/ˌoʊˈɛs/",
+      "pos": "n",
+      "vi": "hệ điều hành (Operating System)",
+      "emoji": "💻",
+      "example": "Which OS do you prefer for C++ development?",
+      "exampleVi": "Bạn thích dùng hệ điều hành nào hơn để code C++?"
+    },
+    {
+      "id": "w-lag",
+      "word": "lag",
+      "ipa": "/læɡ/",
+      "pos": "n",
+      "vi": "độ trễ mạng, giật lag",
+      "emoji": "📶",
+      "example": "The dorm Wi-Fi has crazy lag at night.",
+      "exampleVi": "Wi-Fi ký túc xá buổi tối lag khủng khiếp."
+    },
+    {
+      "id": "w-tinker",
+      "word": "tinker",
+      "ipa": "/ˈtɪŋkər/",
+      "pos": "v",
+      "vi": "vọc vạch, mày mò chỉnh sửa",
+      "emoji": "🔧",
+      "example": "I love tinkering with Linux configs on Sunday afternoons.",
+      "exampleVi": "Chiều Chủ nhật mình rất thích vọc vạch cấu hình Linux."
+    }
+  ]
+}

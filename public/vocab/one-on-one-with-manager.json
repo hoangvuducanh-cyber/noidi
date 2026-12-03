@@ -1,0 +1,105 @@
+{
+  "situationId": "one-on-one-with-manager",
+  "words": [
+    {
+      "id": "w-one-on-one",
+      "word": "one-on-one",
+      "ipa": "/ˌwʌn ɑːn ˈwʌn/",
+      "pos": "n",
+      "vi": "buổi trao đổi riêng 1-1 với quản lý",
+      "emoji": "🗣️",
+      "example": "Let's save that career topic for our one-on-one.",
+      "exampleVi": "Chuyện định hướng nghề nghiệp để mình bàn trong buổi one-on-one nhé."
+    },
+    {
+      "id": "w-workload",
+      "word": "workload",
+      "ipa": "/ˈwɜːrkloʊd/",
+      "pos": "n",
+      "vi": "khối lượng công việc",
+      "emoji": "⚖️",
+      "example": "How's your workload feeling this sprint?",
+      "exampleVi": "Sprint này khối lượng công việc của em thấy sao?"
+    },
+    {
+      "id": "w-feedback",
+      "word": "feedback",
+      "ipa": "/ˈfiːdbæk/",
+      "pos": "n",
+      "vi": "nhận xét, góp ý (feedback)",
+      "emoji": "💡",
+      "example": "Thanks for the honest feedback on my design doc.",
+      "exampleVi": "Cảm ơn anh góp ý thẳng thắn cho tài liệu thiết kế của em."
+    },
+    {
+      "id": "w-promotion",
+      "word": "promotion",
+      "ipa": "/prəˈmoʊʃən/",
+      "pos": "n",
+      "vi": "sự thăng chức, lên level",
+      "emoji": "📈",
+      "example": "What skills do I need to be ready for a promotion?",
+      "exampleVi": "Em cần rèn thêm kỹ năng gì để sẵn sàng cho đợt thăng chức ạ?"
+    },
+    {
+      "id": "w-compensation",
+      "word": "compensation",
+      "ipa": "/ˌkɑːmpənˈseɪʃən/",
+      "pos": "n",
+      "vi": "lương thưởng và đãi ngộ",
+      "emoji": "💰",
+      "example": "Could we revisit my compensation during the next review?",
+      "exampleVi": "Đợt đánh giá tới mình xem xét lại mức lương thưởng của em được không?"
+    },
+    {
+      "id": "w-take-on",
+      "word": "take on",
+      "ipa": "/teɪk ɑːn/",
+      "pos": "phr",
+      "vi": "đảm nhận thêm trách nhiệm/việc mới",
+      "emoji": "💪",
+      "example": "I'd like to take on more ownership of the API.",
+      "exampleVi": "Em muốn đảm nhận trách nhiệm chính nhiều hơn cho phần API."
+    },
+    {
+      "id": "w-reprioritize",
+      "word": "reprioritize",
+      "ipa": "/ˌriːpraɪˈɔːrətaɪz/",
+      "pos": "v",
+      "vi": "sắp xếp lại thứ tự ưu tiên",
+      "emoji": "🔀",
+      "example": "My plate is full — can we reprioritize these three tickets?",
+      "exampleVi": "Em hơi nhiều việc — mình sắp xếp lại ưu tiên 3 ticket này được không?"
+    },
+    {
+      "id": "w-milestone",
+      "word": "milestone",
+      "ipa": "/ˈmaɪlstoʊn/",
+      "pos": "n",
+      "vi": "cột mốc mục tiêu quan trọng",
+      "emoji": "🏁",
+      "example": "Shipping the v2 launch was a huge milestone for me.",
+      "exampleVi": "Ra mắt bản v2 là một cột mốc rất lớn đối với em."
+    },
+    {
+      "id": "w-quarter",
+      "word": "quarter",
+      "ipa": "/ˈkwɔːrtər/",
+      "pos": "n",
+      "vi": "quý (3 tháng trong năm tài chính)",
+      "emoji": "📅",
+      "example": "What should I focus on improving this quarter?",
+      "exampleVi": "Quý này em nên tập trung cải thiện điều gì ạ?"
+    },
+    {
+      "id": "w-ownership",
+      "word": "ownership",
+      "ipa": "/ˈoʊnərʃɪp/",
+      "pos": "n",
+      "vi": "tinh thần làm chủ / chịu trách nhiệm trọn vẹn",
+      "emoji": "🔑",
+      "example": "Taking ownership of the search module helped me grow fast.",
+      "exampleVi": "Nhận làm chủ module tìm kiếm giúp em tiến bộ rất nhanh."
+    }
+  ]
+}

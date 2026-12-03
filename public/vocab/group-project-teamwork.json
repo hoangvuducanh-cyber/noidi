@@ -1,0 +1,105 @@
+{
+  "situationId": "group-project-teamwork",
+  "words": [
+    {
+      "id": "w-split-up",
+      "word": "split up",
+      "ipa": "/splɪt ʌp/",
+      "pos": "phr",
+      "vi": "chia nhỏ, phân công công việc",
+      "emoji": "✂️",
+      "example": "Let's split up the project into four clear parts.",
+      "exampleVi": "Mình chia đồ án ra thành 4 phần rõ ràng nhé."
+    },
+    {
+      "id": "w-merge-conflict",
+      "word": "merge conflict",
+      "ipa": "/mɜːrdʒ ˈkɑːnflɪkt/",
+      "pos": "n",
+      "vi": "xung đột code khi gộp nhánh Git",
+      "emoji": "💥",
+      "example": "I hit a merge conflict when I pulled your branch.",
+      "exampleVi": "Mình bị merge conflict khi pull nhánh của bạn về."
+    },
+    {
+      "id": "w-branch",
+      "word": "branch",
+      "ipa": "/bræntʃ/",
+      "pos": "n",
+      "vi": "nhánh code trong Git",
+      "emoji": "🌿",
+      "example": "Please push your feature branch before tonight.",
+      "exampleVi": "Tối nay bạn nhớ push nhánh tính năng của bạn lên nhé."
+    },
+    {
+      "id": "w-push",
+      "word": "push",
+      "ipa": "/pʊʃ/",
+      "pos": "v",
+      "vi": "đẩy code từ máy lên GitHub",
+      "emoji": "⬆️",
+      "example": "Can you push your latest changes so I can test them?",
+      "exampleVi": "Bạn push mấy thay đổi mới nhất lên để mình test với?"
+    },
+    {
+      "id": "w-check-in",
+      "word": "check in",
+      "ipa": "/tʃɛk ɪn/",
+      "pos": "phr",
+      "vi": "hỏi thăm tiến độ nhanh",
+      "emoji": "📲",
+      "example": "I'll check in tomorrow to see how the database schema is going.",
+      "exampleVi": "Mai mình sẽ hỏi thăm lại xem phần thiết kế database tới đâu rồi nhé."
+    },
+    {
+      "id": "w-run-through",
+      "word": "run-through",
+      "ipa": "/ˈrʌn θruː/",
+      "pos": "n",
+      "vi": "buổi chạy thử / diễn tập trước",
+      "emoji": "🎬",
+      "example": "Let's do a quick run-through before tomorrow's presentation.",
+      "exampleVi": "Tụi mình chạy nháp nhanh một lượt trước buổi thuyết trình ngày mai nhé."
+    },
+    {
+      "id": "w-teammate",
+      "word": "teammate",
+      "ipa": "/ˈtiːmmeɪt/",
+      "pos": "n",
+      "vi": "bạn cùng nhóm",
+      "emoji": "🧑‍🤝‍🧑",
+      "example": "One teammate is still working on the slides.",
+      "exampleVi": "Một bạn trong nhóm vẫn đang làm nốt phần slide."
+    },
+    {
+      "id": "w-swamped",
+      "word": "swamped",
+      "ipa": "/swɑːmpt/",
+      "pos": "adj",
+      "vi": "ngập đầu trong việc / bài tập",
+      "emoji": "🌊",
+      "example": "Sorry I'm late — I've been swamped with midterms.",
+      "exampleVi": "Xin lỗi mình trễ — tuần này ngập đầu với thi giữa kỳ."
+    },
+    {
+      "id": "w-duplicate",
+      "word": "duplicate",
+      "ipa": "/ˈduːplɪkeɪt/",
+      "pos": "v",
+      "vi": "làm trùng lặp",
+      "emoji": "👯",
+      "example": "Let's list who owns each page so we don't duplicate work.",
+      "exampleVi": "Ghi rõ ai làm trang nào để tụi mình khỏi làm trùng việc nhé."
+    },
+    {
+      "id": "w-repo",
+      "word": "repo",
+      "ipa": "/ˈriːpoʊ/",
+      "pos": "n",
+      "vi": "kho chứa mã nguồn (repository)",
+      "emoji": "📦",
+      "example": "I just invited everyone to our GitHub repo.",
+      "exampleVi": "Mình vừa mời mọi người vào repo GitHub của nhóm rồi."
+    }
+  ]
+}

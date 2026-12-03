@@ -1,0 +1,105 @@
+{
+  "situationId": "asking-for-extension",
+  "words": [
+    {
+      "id": "w-extension",
+      "word": "extension",
+      "ipa": "/ɪkˈstɛnʃən/",
+      "pos": "n",
+      "vi": "sự gia hạn thời gian nộp bài",
+      "emoji": "⏳",
+      "example": "Could I get a 48-hour extension on lab three?",
+      "exampleVi": "Em xin gia hạn thêm 48 tiếng cho bài lab ba được không ạ?"
+    },
+    {
+      "id": "w-submit",
+      "word": "submit",
+      "ipa": "/səbˈmɪt/",
+      "pos": "v",
+      "vi": "nộp bài",
+      "emoji": "📤",
+      "example": "I'll submit the final code before midnight Friday.",
+      "exampleVi": "Em sẽ nộp bản code hoàn chỉnh trước nửa đêm thứ Sáu."
+    },
+    {
+      "id": "w-late-penalty",
+      "word": "late penalty",
+      "ipa": "/leɪt ˈpɛnəlti/",
+      "pos": "n",
+      "vi": "mức trừ điểm do nộp trễ",
+      "emoji": "📉",
+      "example": "I understand if the usual late penalty still applies.",
+      "exampleVi": "Em hiểu nếu quy định trừ điểm nộp trễ vẫn áp dụng ạ."
+    },
+    {
+      "id": "w-turn-in",
+      "word": "turn in",
+      "ipa": "/tɜːrn ɪn/",
+      "pos": "phr",
+      "vi": "nộp bài (văn nói tự nhiên)",
+      "emoji": "📥",
+      "example": "When can you realistically turn in the report?",
+      "exampleVi": "Thực tế thì khi nào em nộp được bản báo cáo?"
+    },
+    {
+      "id": "w-reach-out",
+      "word": "reach out",
+      "ipa": "/riːtʃ aʊt/",
+      "pos": "phr",
+      "vi": "chủ động liên hệ",
+      "emoji": "✉️",
+      "example": "I wanted to reach out early instead of waiting until the deadline.",
+      "exampleVi": "Em muốn chủ động báo sớm chứ không đợi tới sát hạn chót."
+    },
+    {
+      "id": "w-fall-behind",
+      "word": "fall behind",
+      "ipa": "/fɔːl bɪˈhaɪnd/",
+      "pos": "phr",
+      "vi": "bị tụt lại, trễ tiến độ",
+      "emoji": "🐢",
+      "example": "I didn't want to fall behind on the labs this week.",
+      "exampleVi": "Em không muốn bị trễ tiến độ các bài lab tuần này."
+    },
+    {
+      "id": "w-documentation",
+      "word": "documentation",
+      "ipa": "/ˌdɑːkjəmɛnˈteɪʃən/",
+      "pos": "n",
+      "vi": "giấy tờ xác nhận / minh chứng",
+      "emoji": "📄",
+      "example": "I have a doctor's note if you need documentation.",
+      "exampleVi": "Em có giấy bác sĩ nếu thầy cần giấy tờ minh chứng ạ."
+    },
+    {
+      "id": "w-flexibility",
+      "word": "flexibility",
+      "ipa": "/ˌflɛksəˈbɪləti/",
+      "pos": "n",
+      "vi": "sự linh hoạt, tạo điều kiện",
+      "emoji": "🤸",
+      "example": "Thank you so much for your flexibility this week!",
+      "exampleVi": "Cảm ơn thầy rất nhiều vì đã linh hoạt tạo điều kiện tuần này!"
+    },
+    {
+      "id": "w-draft",
+      "word": "draft",
+      "ipa": "/dræft/",
+      "pos": "n",
+      "vi": "bản nháp / bản đang làm dở",
+      "emoji": "📝",
+      "example": "I can attach my current draft to show my progress.",
+      "exampleVi": "Em có thể đính kèm bản nháp hiện tại để chứng minh tiến độ."
+    },
+    {
+      "id": "w-due-date",
+      "word": "due date",
+      "ipa": "/duː deɪt/",
+      "pos": "n",
+      "vi": "ngày đến hạn nộp",
+      "emoji": "📅",
+      "example": "The original due date is Wednesday at 11:59 PM.",
+      "exampleVi": "Hạn nộp ban đầu là 11:59 tối thứ Tư."
+    }
+  ]
+}
