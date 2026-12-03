@@ -1,4 +1,4 @@
-/* Cosmopolitan Dusk styles for Vocab screens & flashcards — uses ONLY src/index.css tokens. */
+/* Bright Mochi Sticker styles for Vocab screens & flashcards — uses ONLY src/index.css tokens. */
 @import '../learn/dusk.css';
 
 /* === Shared SVG Ring, Combo, Dots, Animations === */
@@ -22,8 +22,8 @@
 }
 
 .mv-xp-num {
-  font-family: var(--font-display);
-  font-weight: 700;
+  font-family: var(--font);
+  font-weight: 900;
   font-variant-numeric: tabular-nums;
 }
 
@@ -31,13 +31,13 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  padding: 4px 10px;
+  padding: 5px 10px;
   border-radius: 999px;
   background: var(--t-gold);
   border: 1.5px solid var(--t-gold-edge);
   color: var(--t-gold-ink);
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 900;
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
   animation: mv-pop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
@@ -57,14 +57,16 @@
 
 .mv-dots i {
   display: block;
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: var(--border);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
 }
 
 .mv-dots i.on {
   background: var(--good);
+  border-color: var(--good);
 }
 
 .mv-flash-good {
@@ -91,11 +93,11 @@
 
 /* === Vocab Home (/vocab) === */
 .mv-vocab-count {
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: 21px;
-  font-weight: 700;
+  font-weight: 900;
   line-height: 1.18;
-  color: var(--accent-ink);
+  color: var(--text);
 }
 
 .mv-topic-grid {
@@ -108,30 +110,52 @@
   position: relative;
   text-align: left;
   width: 100%;
-  min-height: 144px;
-  padding: 14px;
+  min-height: 152px;
+  padding: 15px;
+  border-radius: var(--radius);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 10px;
-  transition: transform 0.12s ease-out;
+  transition: transform 0.14s ease-out;
 }
 
 .mv-topic-tile:active {
-  transform: translateY(1.5px);
+  transform: scale(0.98);
+}
+
+.mv-topic-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
 }
 
 .mv-topic-emoji {
   width: 50px;
   height: 50px;
-  border-radius: var(--radius-sm);
+  border-radius: 16px;
   background: var(--surface);
-  border: 1px solid var(--edge, var(--border));
+  border: 1.5px solid var(--edge, var(--border));
+  box-shadow: var(--shadow-sm);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
+  font-size: 27px;
   line-height: 1;
+}
+
+.mv-topic-it-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--sun-ink);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .mv-topic-crown {
@@ -142,25 +166,27 @@
   height: 28px;
   border-radius: 50%;
   background: var(--sun);
-  border: 1.5px solid var(--surface);
+  border: 2px solid var(--surface);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--sun-ink);
   box-shadow: 0 2px 0 var(--sun-shade);
 }
 
 .mv-topic-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 16px;
+  font-family: var(--font);
+  font-weight: 900;
+  font-size: 15.5px;
   line-height: 1.24;
   color: var(--tink, var(--text));
 }
 
 .mv-topic-bar {
-  height: 7px;
-  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  height: 8px;
+  background: rgb(255 255 255 / 0.8);
   border-radius: 99px;
   overflow: hidden;
 }
@@ -168,7 +194,7 @@
 .mv-topic-bar > i {
   display: block;
   height: 100%;
-  background: var(--ink);
+  background: var(--sun);
   border-radius: 99px;
   transition: width 0.3s ease-out;
 }
@@ -179,7 +205,7 @@
 
 .mv-topic-count {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   color: color-mix(in srgb, var(--tink, var(--text)) 80%, var(--muted));
   font-variant-numeric: tabular-nums;
 }
@@ -189,17 +215,17 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 12px 14px;
-  box-shadow: var(--shadow);
+  padding: 13px 14px;
+  box-shadow: var(--shadow-sm);
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
 .mv-word-emoji {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
   background: var(--fill, var(--t-sky));
   border: 1.5px solid var(--edge, var(--t-sky-edge));
   display: inline-flex;
@@ -211,6 +237,7 @@
 
 .mv-word-ipa {
   font-size: 13px;
+  font-weight: 600;
   color: var(--muted);
 }
 
@@ -223,7 +250,7 @@
 .mv-flip-card {
   position: relative;
   width: 100%;
-  min-height: 336px;
+  min-height: 356px;
   transform-style: preserve-3d;
   transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
@@ -238,60 +265,61 @@
   inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  border-radius: var(--radius-lg);
+  border-radius: 36px;
   border: 1px solid var(--border);
   background: var(--surface);
-  padding: 24px 20px;
+  padding: 26px 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 10px;
+  gap: 12px;
   box-shadow: var(--shadow);
 }
 
 .mv-flip-back {
-  border: 1.5px solid var(--t-gold-edge);
-  box-shadow: 0 2px 0 var(--t-gold-edge), var(--shadow);
+  border: 2px solid var(--sun);
+  box-shadow: 0 4px 0 var(--sun-shade), var(--shadow);
   transform: rotateY(180deg);
 }
 
 .mv-emoji-circle {
   width: 88px;
   height: 88px;
-  border-radius: 50%;
-  background: var(--fill, var(--t-sky));
-  border: 1.5px solid var(--edge, var(--t-sky-edge));
+  border-radius: 28px;
+  background: var(--fill, var(--sun-soft));
+  border: 1.5px solid var(--edge, var(--sun));
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 46px;
+  font-size: 44px;
   line-height: 1;
   flex-shrink: 0;
 }
 
 .mv-emoji-circle.sm {
-  width: 62px;
-  height: 62px;
-  font-size: 32px;
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  font-size: 30px;
 }
 
 .mv-flash-word {
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: 34px;
-  font-weight: 700;
+  font-weight: 900;
   line-height: 1.15;
   color: var(--text);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 .mv-example-box {
   width: 100%;
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 12px 14px;
+  border-radius: 20px;
+  padding: 13px 14px;
   text-align: left;
   display: flex;
   align-items: center;
@@ -313,59 +341,63 @@
   gap: 10px;
 }
 
+/* Chunky Mochi answer buttons: white with sage lip; green fill + pop; red outline + shake */
 .mv-choice-btn {
   width: 100%;
-  min-height: 52px;
-  padding: 12px 16px;
-  border-radius: var(--radius);
-  border: 1.5px solid var(--border);
+  min-height: 54px;
+  padding: 13px 16px;
+  border-radius: 20px;
+  border: 1.5px solid var(--sage);
   background: var(--surface);
-  box-shadow: 0 2px 0 var(--border);
+  color: var(--text);
+  box-shadow: 0 3px 0 var(--sage);
   text-align: left;
-  font-weight: 600;
+  font-weight: 800;
+  font-size: 15.5px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  transition: transform 0.1s ease-out;
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
 }
 
 .mv-choice-btn:active:not(:disabled) {
-  transform: translateY(1.5px);
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--sage);
 }
 
 .mv-choice-btn.correct {
-  background: var(--t-mint);
-  border-color: var(--t-mint-edge);
-  box-shadow: 0 2px 0 var(--t-mint-edge);
-  color: var(--t-mint-ink);
+  background: var(--good);
+  border-color: var(--good-shade);
+  box-shadow: 0 3px 0 var(--good-shade);
+  color: #ffffff;
 }
 
 .mv-choice-btn.wrong {
   background: var(--bad-soft);
   border-color: var(--bad);
-  box-shadow: 0 2px 0 var(--bad);
+  box-shadow: 0 3px 0 var(--bad);
   color: var(--bad);
 }
 
 .mv-letter-hint {
   font-family: var(--font);
   font-size: 16px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   color: var(--muted);
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .mv-blank-chip {
   display: inline-block;
-  min-width: 78px;
+  min-width: 80px;
   padding: 2px 10px;
-  border-radius: 8px;
-  background: var(--t-gold);
-  border-bottom: 2px solid var(--t-gold-edge);
-  color: var(--t-gold-ink);
+  border-radius: 10px;
+  background: var(--sun-soft);
+  border: 1.5px solid var(--sun);
+  color: var(--sun-ink);
   font-family: var(--font);
-  font-weight: 700;
+  font-weight: 900;
   text-align: center;
 }
 

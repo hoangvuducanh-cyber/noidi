@@ -16,6 +16,8 @@ import {
 import { getCafeBest, getSavedTopic, getStamps, saveTopic } from './storage'
 import './games.css'
 
+const iconSrc = (name: string) => `${import.meta.env.BASE_URL}icons/${name}.png`
+
 const FEATURED_FALLBACK_IDS = [
   'cafe-order',
   'restaurant-order',
@@ -131,20 +133,46 @@ function GamePicker() {
           ←
         </Link>
         <div className="grow">
+          <span className="label">ÔN TẬP PHẢN XẠ</span>
           <h1 style={{ margin: 0, fontSize: 22 }}>Phòng chơi từ vựng</h1>
-          <div className="caption">Vừa chơi vừa ôn · đúng từ đến hạn tự cộng Ôn vàng</div>
         </div>
       </header>
 
-      {/* Twilight Dusk Arcade Hero */}
-      <section className="gm-hero">
-        <div>
-          <h2 style={{ color: '#fff', margin: '0 0 4px', fontSize: 19 }}>Đêm phố lên đèn</h2>
-          <p>Chọn quán cà phê giờ cao điểm hay ra bến cảng câu đèn cùng Tiểu Vân &amp; Sư phụ Hạc.</p>
-        </div>
-        <div className="gm-hero-mascots" aria-hidden>
-          <img src={mascotSrc('cat')} width={48} height={48} alt="" draggable={false} />
-          <img src={mascotSrc('dog')} width={46} height={46} alt="" draggable={false} />
+      {/* Bright Daytime Arcade Hero */}
+      <section className="mc-hero" aria-label="Phòng chơi từ vựng">
+        <div className="mc-hero-blob" aria-hidden="true" />
+        <div className="mc-hero-top">
+          <div className="mc-hero-copy">
+            <span className="label">VỪA CHƠI VỪA ÔN VÀNG</span>
+            <h2 className="mc-hero-title">Luyện phản xạ cực cuốn</h2>
+            <p className="mc-hero-sub">
+              Mở quán cà phê nắng sớm hay ra bến cảng xanh câu chai chữ cùng Tiểu Vân &amp; Sư phụ Hạc.
+            </p>
+            <div className="mc-hero-pills">
+              <span className="mc-hero-pill">
+                <img src={iconSrc('game')} width={15} height={15} alt="" draggable={false} />
+                <span>Đúng từ đến hạn tự cộng Ôn vàng</span>
+              </span>
+            </div>
+          </div>
+          <div className="mc-hero-art" aria-hidden="true">
+            <img
+              className="sticker mc-hero-sticker"
+              src={mascotSrc('cat-full')}
+              width={94}
+              height={94}
+              alt=""
+              draggable={false}
+            />
+            <img
+              className="sticker mc-hero-sticker-sm"
+              src={mascotSrc('trophy')}
+              width={44}
+              height={44}
+              alt=""
+              draggable={false}
+            />
+          </div>
         </div>
       </section>
 
@@ -199,7 +227,7 @@ function GamePicker() {
         )}
       </section>
 
-      {/* Two Original Game Cards */}
+      {/* Two Original Daytime Game Cards */}
       <section className="gm-cards" aria-label="Danh sách trò chơi">
         <Link to={`cafe${topicQuery}`} className="tile tile-peach gm-card">
           <CafePickerArt />
@@ -228,7 +256,7 @@ function GamePicker() {
               <span className="tag">Nghe &amp; Nói</span>
             </div>
             <p className="gm-card-desc">
-              Nghe câu ví dụ lúc đêm xuống, chọn chai đèn đúng chỗ trống — giữ nút micro để câu Cá Vàng 2× điểm.
+              Nghe câu ví dụ bên bến cảng nắng xanh, chọn chai chữ đúng chỗ trống — giữ nút micro để câu Cá Vàng 2× điểm.
             </p>
             <div className="gm-card-foot">
               <span className="gm-pill-badge">

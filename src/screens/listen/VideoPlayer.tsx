@@ -248,49 +248,49 @@ function VideoPlayerSession({ id }: { id: string }) {
           <div className="grow" style={{ minWidth: 0 }}>
             <div className="player-title">{video.title}</div>
           </div>
-          <span className="tag">{video.level}</span>
+          <span className={`nd-level-badge lvl-${video.level}`}>{video.level}</span>
         </div>
 
-        <div className="yt-box">
-          <div ref={mountRef} className="yt-mount" />
-          {ytError && (
-            <div className="yt-fallback">
-              <strong className="small">{ytError}</strong>
-              <span className="small muted">Bấm 🔁 hoặc chạm câu bên dưới để nghe từng câu.</span>
-            </div>
-          )}
-        </div>
-
-        <div className="seg-wrap">
-          <div className="seg" role="tablist" aria-label="Chế độ học">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'view'}
-              className={mode === 'view' ? 'on' : ''}
-              onClick={() => { setMode('view'); window.scrollTo({ top: 0 }) }}
-            >
-              Xem
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'dictation'}
-              className={mode === 'dictation' ? 'on' : ''}
-              onClick={() => { setMode('dictation'); window.scrollTo({ top: 0 }) }}
-            >
-              Chép chính tả
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'shadow'}
-              className={mode === 'shadow' ? 'on' : ''}
-              onClick={() => { setMode('shadow'); window.scrollTo({ top: 0 }) }}
-            >
-              Nói theo
-            </button>
+        <div className="yt-frame">
+          <div className="yt-box">
+            <div ref={mountRef} className="yt-mount" />
+            {ytError && (
+              <div className="yt-fallback">
+                <strong className="small">{ytError}</strong>
+                <span className="small">Bấm 🔁 hoặc chạm câu bên dưới để nghe từng câu.</span>
+              </div>
+            )}
           </div>
+        </div>
+
+        <div className="seg" role="tablist" aria-label="Chế độ học">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === 'view'}
+            className={mode === 'view' ? 'on' : ''}
+            onClick={() => { setMode('view'); window.scrollTo({ top: 0 }) }}
+          >
+            Xem
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === 'dictation'}
+            className={mode === 'dictation' ? 'on' : ''}
+            onClick={() => { setMode('dictation'); window.scrollTo({ top: 0 }) }}
+          >
+            Chép chính tả
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === 'shadow'}
+            className={mode === 'shadow' ? 'on' : ''}
+            onClick={() => { setMode('shadow'); window.scrollTo({ top: 0 }) }}
+          >
+            Nói theo
+          </button>
         </div>
       </div>
 
@@ -400,9 +400,10 @@ function VideoPlayerSession({ id }: { id: string }) {
             type="button"
             className="dock-btn primary"
             aria-label="Nghe lại câu này"
+            style={{ fontSize: 21, fontWeight: 900 }}
             onClick={() => playLine(activeIndex)}
           >
-            🔁
+            ↻
           </button>
           <button
             type="button"

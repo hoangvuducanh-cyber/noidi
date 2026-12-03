@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { checkSpeech } from '../../core/ai'
 import { loadDeckIndex } from '../../core/content'
 import { Confetti, sfx } from '../../core/fx'
-import { Mascot } from '../../core/Mascot'
+import { Mascot, mascotSrc } from '../../core/Mascot'
 import { prefetchSpeech, speak, startRecording, type Recording } from '../../core/speech'
 import { BottleSprite, GoldenFishSprite, HarborBackdrop, PostcardStamp } from './Art'
 import {
@@ -442,13 +442,21 @@ export default function HarborGame() {
         </div>
 
         <section className="gm-end-hero">
+          <img
+            className="sticker"
+            src={mascotSrc(stars === 3 ? 'party' : 'cat-happy')}
+            width={88}
+            height={88}
+            alt=""
+            draggable={false}
+          />
           <div className="gm-stars-row" aria-label={`Đạt ${stars} trên 3 sao`}>
             {[1, 2, 3].map(s => (
               <span key={s} className={s <= stars ? '' : 'gm-star-off'}>⭐</span>
             ))}
           </div>
           <div className="gm-end-score">{score.toLocaleString('vi-VN')}</div>
-          <div className="small" style={{ color: '#cbd5e1' }}>
+          <div className="gm-end-sub">
             Đúng {correctCnt}/{TOTAL_ROUNDS} câu
             {goldenCnt > 0 ? ` · ✨ ${goldenCnt} Golden Catch` : ''}
           </div>
@@ -591,8 +599,8 @@ export default function HarborGame() {
         </section>
       )}
 
-      {/* Night Pier & Drifting Glowing Bottles Stage */}
-      <section className="gm-harbor-stage" ref={stageRef} aria-label="Bến cảng ban đêm">
+      {/* Daytime Pier & Drifting Bottles Stage */}
+      <section className="gm-harbor-stage" ref={stageRef} aria-label="Bến cảng nắng xanh">
         <HarborBackdrop rodTip={ROD_TIP} castTarget={castTarget} castState={castState} />
 
         {/* Golden Catch rising fish effect */}

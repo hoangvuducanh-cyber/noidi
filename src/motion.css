@@ -232,7 +232,6 @@
   .st-chip,
   .speed-chip,
   .dock-btn,
-  .dusk-glass-btn,
   .home-circle-btn,
   .home-avatar-btn,
   .home-mode-pill,
@@ -278,7 +277,6 @@
   .st-tab:active,
   .speed-chip:active,
   .dock-btn:not(:disabled):active,
-  button.dusk-glass-btn:active,
   button.home-circle-btn:active,
   button.home-avatar-btn:active,
   button.home-mode-pill:active,
@@ -533,12 +531,12 @@
 
   .home-hero-heading,
   .home-ob-hero h1,
-  .dusk-banner-title {
+  .mc-hero-title {
     animation: m-slide-in-x 380ms var(--m-ease-out) 70ms backwards;
   }
 
   .home-ob-hero p,
-  .dusk-banner-sub {
+  .mc-hero-sub {
     animation: m-slide-in-x 360ms var(--m-ease-out) 120ms backwards;
   }
 
@@ -790,7 +788,7 @@
   }
 
   .home-buddy-avatar img,
-  .dusk-muop-avatar img,
+  .mc-tip-avatar img,
   .nd-mascot-react img,
   .listen-mascot-row img {
     transform-origin: 50% 82%;
@@ -802,12 +800,12 @@
     animation: m-bubble-pop 360ms var(--m-spring) 110ms backwards;
   }
 
-  .dusk-finish .mascot-bubble {
+  .mc-finish .mascot-bubble {
     transform-origin: center top;
   }
 
   .home-glass-bubble,
-  .dusk-glass-bubble {
+  .mc-tip-bubble {
     transform-origin: left center;
     animation: m-bubble-pop 340ms var(--m-spring) 90ms backwards;
   }
@@ -932,7 +930,7 @@
     }
   }
 
-  .dusk-finish,
+  .mc-finish,
   .gm-end-hero {
     position: relative;
     overflow: hidden;
@@ -940,8 +938,8 @@
   }
 
   /* Pseudo-element sparkle burst on done/celebration heroes (GPU transform+opacity only) */
-  .dusk-finish-inner::before,
-  .dusk-finish-inner::after,
+  .mc-finish-inner::before,
+  .mc-finish-inner::after,
   .gm-end-hero::before,
   .gm-end-hero::after {
     content: '';
@@ -955,7 +953,7 @@
     opacity: 0;
   }
 
-  .dusk-finish-inner::before,
+  .mc-finish-inner::before,
   .gm-end-hero::before {
     background: transparent;
     box-shadow:
@@ -966,18 +964,18 @@
       -40px 44px 0 0 var(--sun),
       -62px 4px 0 0 var(--t-lav-edge),
       -44px -38px 0 0 var(--accent-2),
-      0 56px 0 0 #ffffff;
+      0 56px 0 0 var(--sun);
     animation: m-sparkle-burst 580ms var(--m-ease-out) 90ms;
   }
 
-  .dusk-finish-inner::after,
+  .mc-finish-inner::after,
   .gm-end-hero::after {
     width: 5px;
     height: 5px;
     border-radius: 1px;
     background: transparent;
     box-shadow:
-      26px -44px 0 0 #ffffff,
+      26px -44px 0 0 var(--sun-shade),
       50px -10px 0 0 var(--sun),
       32px 34px 0 0 var(--t-pink-edge),
       -26px 40px 0 0 var(--accent-2),
@@ -987,18 +985,18 @@
   }
 
   /* Finish stat chips, game end score & stars stagger in */
-  .dusk-finish-stats .dusk-stat-chip,
+  .mc-finish-stats .mc-stat-chip,
   .gm-stats-row .gm-stat-box {
     animation: m-stat-pop 420ms var(--m-spring) backwards;
   }
 
-  .dusk-finish-stats .dusk-stat-chip:nth-child(1),
+  .mc-finish-stats .mc-stat-chip:nth-child(1),
   .gm-stats-row .gm-stat-box:nth-child(1) { animation-delay: 140ms; }
 
-  .dusk-finish-stats .dusk-stat-chip:nth-child(2),
+  .mc-finish-stats .mc-stat-chip:nth-child(2),
   .gm-stats-row .gm-stat-box:nth-child(2) { animation-delay: 210ms; }
 
-  .dusk-finish-stats .dusk-stat-chip:nth-child(3),
+  .mc-finish-stats .mc-stat-chip:nth-child(3),
   .gm-stats-row .gm-stat-box:nth-child(3) { animation-delay: 280ms; }
 
   .gm-end-score {

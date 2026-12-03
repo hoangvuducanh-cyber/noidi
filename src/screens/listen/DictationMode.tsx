@@ -1,10 +1,9 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { bump } from '../../core/db'
 import { Confetti, sfx } from '../../core/fx'
-import { Mascot, mascotLine, mascotSrc } from '../../core/Mascot'
+import { mascotLine, mascotSrc } from '../../core/Mascot'
 import { diff, type WordMark } from '../../core/text'
 import type { VideoLine } from '../../core/types'
-import HeroScene from '../home/HeroScene'
 
 interface Props {
   lines: VideoLine[]
@@ -96,32 +95,38 @@ export default function DictationMode({
     return (
       <div className="stack" style={{ gap: 14 }}>
         <Confetti />
-        <div className="dusk-finish">
-          <HeroScene variant="market" />
-          <div className="dusk-finish-inner">
-            <span className="dusk-glass-pill">✍️ Hoàn thành chép chính tả</span>
-            <Mascot mood={isPerfect ? 'perfect' : 'done'} size={84} />
-            <h2 className="dusk-finish-title">
-              {isPerfect ? 'Tai nghe cực bén! 🎉' : 'Xong lượt chép chính tả!'}
+        <div className="mc-finish">
+          <div className="mc-finish-inner">
+            <img
+              className="sticker mc-finish-sticker"
+              src={mascotSrc(isPerfect ? 'party' : 'cat-happy')}
+              width={112}
+              height={112}
+              alt=""
+              draggable={false}
+            />
+            <span className="label">HOÀN THÀNH CHÉP CHÍNH TẢ</span>
+            <h2 className="mc-finish-title">
+              {isPerfect ? 'Tai nghe cực bén!' : 'Xong lượt chép chính tả!'}
             </h2>
-            <p className="dusk-finish-sub">
+            <p className="mc-finish-sub">
               Điểm trung bình qua {completedCount}/{lines.length} câu
             </p>
           </div>
         </div>
 
-        <div className="dusk-finish-stats">
-          <div className="tile tile-mint dusk-stat-chip">
-            <div className="dusk-stat-val">{avg}%</div>
-            <div className="dusk-stat-lbl">Chính xác</div>
+        <div className="mc-finish-stats">
+          <div className="tile tile-mint mc-stat-chip">
+            <div className="mc-stat-val">{avg}%</div>
+            <div className="mc-stat-lbl">Chính xác</div>
           </div>
-          <div className="tile tile-sky dusk-stat-chip">
-            <div className="dusk-stat-val">{completedCount}/{lines.length}</div>
-            <div className="dusk-stat-lbl">Số câu</div>
+          <div className="tile tile-sky mc-stat-chip">
+            <div className="mc-stat-val">{completedCount}/{lines.length}</div>
+            <div className="mc-stat-lbl">Số câu</div>
           </div>
-          <div className="tile tile-gold dusk-stat-chip">
-            <div className="dusk-stat-val">+{displayXp}</div>
-            <div className="dusk-stat-lbl">XP</div>
+          <div className="tile tile-gold mc-stat-chip">
+            <div className="mc-stat-val">+{displayXp}</div>
+            <div className="mc-stat-lbl">XP</div>
           </div>
         </div>
 
@@ -137,7 +142,7 @@ export default function DictationMode({
               onPlayLine(0)
             }}
           >
-            🔁 Chép lại từ đầu
+            Chép lại từ đầu
           </button>
           <button type="button" className="btn sun block" onClick={onBackToList}>
             Quay lại danh sách video
@@ -177,12 +182,12 @@ export default function DictationMode({
   return (
     <div className="stack">
       <div className="row" style={{ justifyContent: 'space-between' }}>
-        <span className="listen-mode-chip dictation">✍️ Chép chính tả</span>
+        <span className="listen-mode-chip dictation">Chép chính tả</span>
         <span className="tag">{completedCount}/{lines.length} xong</span>
       </div>
 
       <div className="row">
-        <span className="small muted" style={{ fontWeight: 700 }}>
+        <span className="small muted" style={{ fontWeight: 800 }}>
           Câu {activeIndex + 1}/{lines.length}
         </span>
         <div className="listen-progress grow"><i style={{ width: `${pct}%` }} /></div>
@@ -192,7 +197,7 @@ export default function DictationMode({
         <div className="row">
           <button
             type="button"
-            className="btn primary grow"
+            className="btn sun grow"
             onClick={() => onPlayLine(activeIndex)}
           >
             🔊 Nghe câu {activeIndex + 1}
@@ -225,13 +230,13 @@ export default function DictationMode({
           <div className="row">
             <button
               type="button"
-              className="btn sun"
+              className="btn"
               onClick={() => {
                 sfx.flip()
                 setHintFor(h => (h === activeIndex ? null : activeIndex))
               }}
             >
-              💡 {showHint ? 'Ẩn gợi ý' : 'Gợi ý'}
+              {showHint ? 'Ẩn gợi ý' : 'Gợi ý'}
             </button>
             <button
               type="submit"
@@ -249,16 +254,16 @@ export default function DictationMode({
           key={animKey}
           className={`listen-result-card ${currentResult.score >= 0.8 ? 'good' : 'bad'}`}
         >
-          <div className="row" style={{ justifyContent: 'space-between' }}>
+          <div className="row" style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <div className="listen-mascot-row grow">
               <img
                 src={mascotSrc(currentResult.score >= 0.8 ? 'cat-happy' : 'cat-weary')}
-                width={44}
-                height={44}
+                width={50}
+                height={50}
                 alt=""
                 draggable={false}
               />
-              <div className="listen-mascot-line">{currentResult.lineMsg}</div>
+              <div className="mascot-bubble">{currentResult.lineMsg}</div>
             </div>
             <span className={`tag ${currentResult.score >= 0.8 ? 'ok' : 'no'}`}>
               {Math.round(currentResult.score * 100)}%

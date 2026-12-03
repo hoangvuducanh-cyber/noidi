@@ -3,9 +3,13 @@ import { useNavigate } from 'react-router-dom'
 import { loadDeckIndex } from '../../core/content'
 import { Mascot, mascotSrc } from '../../core/Mascot'
 import type { SituationMeta } from '../../core/types'
-import HeroScene from '../home/HeroScene'
 import { categoryTile } from '../learn/categories'
 import { getTopicOfTheDay } from './topics'
+
+const base = import.meta.env.BASE_URL
+const iconSrc = (name: string) => `${base}icons/${name}.png`
+const stickerSrc = (name: string) => `${base}stickers/${name}.png`
+const IT_CATEGORIES = new Set(['it-work', 'it-school', 'it-friends'])
 
 export default function TalkHome() {
   const navigate = useNavigate()
@@ -33,43 +37,62 @@ export default function TalkHome() {
 
   return (
     <main className="page stack" style={{ gap: 18 }}>
-      <section className="dusk-banner">
-        <HeroScene variant="cafe" />
-        <div className="dusk-banner-content">
-          <div className="dusk-banner-top">
-            <div className="grow">
-              <h1 className="dusk-banner-title">Nói chuyện</h1>
-              <p className="dusk-banner-sub">
-                Nhập vai tình huống thật hoặc tán gẫu tự do với Mướp &amp; Cún.
-              </p>
+      <section className="mc-hero" aria-label="Nói chuyện thực chiến">
+        <div className="mc-hero-blob" aria-hidden="true" />
+        <div className="mc-hero-top">
+          <div className="mc-hero-copy">
+            <span className="label">HỘI THOẠI THỰC CHIẾN</span>
+            <h1 className="mc-hero-title">Nói chuyện</h1>
+            <p className="mc-hero-sub">
+              Nhập vai tình huống thật hoặc tán gẫu tự do cùng Sư phụ Hạc.
+            </p>
+            <div className="mc-hero-pills">
+              <span className="mc-hero-pill">
+                <img src={iconSrc('mic')} width={15} height={15} alt="" draggable={false} />
+                <span>AI Roleplay</span>
+              </span>
             </div>
-            <span className="dusk-glass-pill">🎙️ AI Roleplay</span>
           </div>
-          <div className="dusk-tip-row">
-            <span className="dusk-muop-avatar">
-              <img src={mascotSrc('cat')} alt="" draggable={false} />
-            </span>
-            <span className="dusk-glass-bubble">
-              Đừng ngại sai! Cứ nói tự nhiên, Mướp sửa cho như Tây 😼
-            </span>
+          <div className="mc-hero-art" aria-hidden="true">
+            <img
+              className="sticker mc-hero-sticker"
+              src={mascotSrc('dog-full')}
+              width={96}
+              height={96}
+              alt=""
+              draggable={false}
+            />
           </div>
+        </div>
+
+        <div className="mc-tip-row">
+          <span className="mc-tip-avatar">
+            <img src={stickerSrc('master-teach')} alt="" draggable={false} />
+          </span>
+          <span className="mc-tip-bubble">
+            Đừng ngại vấp! Cứ mở mic nói tự nhiên, Sư phụ Hạc sửa lại câu chuẩn bản xứ ngay!
+          </span>
         </div>
       </section>
 
       <section className="stack">
-        <div className="tile tile-lav free-topic-card">
+        <div className="tile tile-gold free-topic-card">
           <div className="row" style={{ justifyContent: 'space-between' }}>
-            <span className="talk-pill-tag">☀️ Chủ đề hôm nay</span>
+            <span className="talk-pill-tag">
+              <img src={iconSrc('sparkle')} width={14} height={14} alt="" draggable={false} />
+              <span>Chủ đề hôm nay</span>
+            </span>
             <span className="talk-pill-tag">+20 XP</span>
           </div>
           <div className="free-topic-title">{todayTopic.vi}</div>
           <p className="free-topic-goal">{todayTopic.goal}</p>
           <button
             type="button"
-            className="btn speak block"
+            className="btn primary block"
             onClick={() => navigate('/talk/free')}
           >
-            🎙️ Bắt đầu nói tự do
+            <img src={iconSrc('mic')} width={20} height={20} alt="" draggable={false} />
+            <span>Bắt đầu nói tự do →</span>
           </button>
         </div>
       </section>
@@ -91,6 +114,7 @@ export default function TalkHome() {
         <div className="stack" style={{ gap: 10 }}>
           {situations.map(s => {
             const tile = categoryTile(s.category)
+            const isIt = IT_CATEGORIES.has(s.category)
             return (
               <button
                 key={s.id}
@@ -102,12 +126,13 @@ export default function TalkHome() {
                 <div className="grow stack" style={{ gap: 2 }}>
                   <div className="situation-title">{s.titleVi}</div>
                   <div className="situation-sub">{s.title}</div>
-                  <div className="row" style={{ marginTop: 4, gap: 6 }}>
+                  <div className="row" style={{ marginTop: 4, gap: 6, flexWrap: 'wrap' }}>
+                    {isIt && <span className="talk-it-pill">IT</span>}
                     <span className={`talk-lvl lvl-${s.level}`}>{s.level}</span>
                     <span className="talk-pill-tag">{s.count} câu mẫu</span>
                   </div>
                 </div>
-                <span style={{ fontSize: 20, opacity: 0.65 }} aria-hidden>›</span>
+                <span style={{ fontSize: 20, opacity: 0.65, fontWeight: 900 }} aria-hidden>›</span>
               </button>
             )
           })}

@@ -8,7 +8,6 @@ import { speak } from '../../core/speech'
 import type { Card, SituationMeta, VocabSet, Word } from '../../core/types'
 import { markKnown, unmarkKnown } from '../../core/srs'
 import { sfx } from '../../core/fx'
-import HeroScene from '../home/HeroScene'
 import { categoryTile } from '../learn/categories'
 import { LevelDots } from './VocabWidgets'
 import { isWordCard, wordCard } from './vocabHelpers'
@@ -68,31 +67,30 @@ export default function VocabTopic() {
   }
 
   return (
-    <main className="page full stack" style={{ gap: 14 }}>
-      <header className="dusk-banner compact">
-        <HeroScene variant="bookshop" />
-        <div className="dusk-banner-content">
-          <div className="dusk-banner-top" style={{ alignItems: 'center' }}>
-            <button
-              type="button"
-              className="dusk-glass-btn"
-              aria-label="Quay lại danh sách từ vựng"
-              onClick={() => navigate('/vocab')}
-            >
-              ←
-            </button>
-            <div className="grow" style={{ minWidth: 0 }}>
-              <h1 className="dusk-banner-title" style={{ fontSize: 21 }}>
-                {meta ? `${meta.emoji} ${meta.titleVi}` : 'Từ vựng'}
-              </h1>
-              {status === 'ready' && (
-                <p className="dusk-banner-sub">
-                  Đã thuộc {learnedCount}/{words.length} từ
-                </p>
-              )}
-            </div>
-            {meta && <span className="dusk-glass-pill">{meta.level}</span>}
+    <main className="page full stack" style={{ gap: 16 }}>
+      <header className="mc-hero compact">
+        <div className="mc-hero-blob" aria-hidden="true" />
+        <div className="mc-hero-top">
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label="Quay lại danh sách từ vựng"
+            onClick={() => navigate('/vocab')}
+          >
+            ←
+          </button>
+          <div className="mc-hero-copy">
+            <span className="label">BỘ TỪ VỰNG</span>
+            <h1 className="mc-hero-title">
+              {meta ? `${meta.emoji} ${meta.titleVi}` : 'Từ vựng'}
+            </h1>
+            {status === 'ready' && (
+              <p className="mc-hero-sub">
+                Đã thuộc {learnedCount}/{words.length} từ
+              </p>
+            )}
           </div>
+          {meta && <span className={`nd-level-badge lvl-${meta.level}`}>{meta.level}</span>}
         </div>
       </header>
 
@@ -109,7 +107,7 @@ export default function VocabTopic() {
           <Mascot
             mood="empty"
             size={78}
-            line="Đang cập nhật từ vựng cho chủ đề này, quay lại sau xíu nha! 🐾"
+            line="Đang cập nhật từ vựng cho chủ đề này, quay lại sau xíu nha!"
           />
           <div className="stack" style={{ gap: 6 }}>
             <h2 style={{ margin: 0 }}>Đang cập nhật từ vựng</h2>
@@ -121,10 +119,10 @@ export default function VocabTopic() {
             {meta && (
               <button
                 type="button"
-                className="btn sun block"
+                className="btn primary block"
                 onClick={() => navigate(`/learn/${situationId}`)}
               >
-                💬 Học câu chủ đề này
+                Học câu chủ đề này →
               </button>
             )}
             <button
@@ -157,10 +155,10 @@ export default function VocabTopic() {
                       <span className="tag">{w.pos}</span>
                     </div>
                     <div className="mv-word-ipa">{w.ipa}</div>
-                    <div style={{ fontWeight: 600, fontSize: 14.5 }}>{w.vi}</div>
+                    <div style={{ fontWeight: 700, fontSize: 14.5 }}>{w.vi}</div>
                     <div className="row" style={{ marginTop: 2, gap: 8 }}>
                       <LevelDots level={lv} />
-                      {card?.known && <span className="tag">✅ Đã thuộc</span>}
+                      {card?.known && <span className="tag">Đã thuộc</span>}
                     </div>
                   </div>
                   {(lv === 0 || card?.known) && (
@@ -191,10 +189,10 @@ export default function VocabTopic() {
           <div className="sticky-bottom">
             <button
               type="button"
-              className="btn sun block"
+              className="btn primary block"
               onClick={() => navigate(`/vocab/${situationId}/learn`)}
             >
-              {newCount > 0 ? `✨ Học từ mới (${newCount} từ)` : '🔁 Luyện lại bộ từ này'}
+              {newCount > 0 ? `Học từ mới (${newCount} từ) →` : 'Luyện lại bộ từ này →'}
             </button>
           </div>
         </>

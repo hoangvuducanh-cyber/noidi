@@ -607,15 +607,16 @@ export default function CafeGame() {
 
         <section className="gm-end-hero">
           <img
-            src={mascotSrc(isNewBest ? 'trophy' : score >= 500 ? 'cat-happy' : 'cat')}
-            width={64}
-            height={64}
+            className="sticker"
+            src={mascotSrc(isNewBest ? 'party' : score >= 500 ? 'cat-happy' : 'cat')}
+            width={88}
+            height={88}
             alt=""
             draggable={false}
           />
           {isNewBest && <span className="tag" style={{ background: 'var(--t-gold)', color: 'var(--t-gold-ink)' }}>🏆 Kỷ lục mới!</span>}
           <div className="gm-end-score">{score.toLocaleString('vi-VN')}</div>
-          <div className="small" style={{ color: '#cbd5e1' }}>
+          <div className="gm-end-sub">
             Kỷ lục cao nhất: <strong>{bestScore.toLocaleString('vi-VN')}</strong>
           </div>
         </section>
@@ -715,7 +716,7 @@ export default function CafeGame() {
         </Link>
       </header>
 
-      {/* Dusk Café 3-lane Playfield */}
+      {/* Daytime Café 3-lane Playfield */}
       <section className="gm-cafe-stage" aria-label="Sân chơi quán cà phê">
         <CafeBackdrop />
         <span className="gm-speed-pill">Tốc độ Lv.{speedLevel}</span>
@@ -784,13 +785,13 @@ export default function CafeGame() {
             <img src={mascotSrc('cat')} width={58} height={58} alt="" draggable={false} />
             <h2>Quán tạm nghỉ tay</h2>
             <div className="gm-overlay-actions">
-              <button type="button" className="btn sun block" onClick={togglePause}>
+              <button type="button" className="btn primary block" onClick={togglePause}>
                 Tiếp tục phục vụ
               </button>
-              <button type="button" className="btn block" style={{ color: '#181d27' }} onClick={() => startFreshRun(pool)}>
+              <button type="button" className="btn sun block" onClick={() => startFreshRun(pool)}>
                 Chơi lại từ đầu
               </button>
-              <Link to="/review/game" className="btn ghost block" style={{ color: '#e2e8f0' }}>
+              <Link to="/review/game" className="btn block">
                 Về chọn trò chơi
               </Link>
             </div>

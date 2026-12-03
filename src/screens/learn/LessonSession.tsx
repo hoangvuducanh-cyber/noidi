@@ -3,12 +3,11 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { loadSituation } from '../../core/content'
 import { bump, db, getSettings, saveCard } from '../../core/db'
 import { Confetti, sfx } from '../../core/fx'
-import { Mascot } from '../../core/Mascot'
+import { mascotLine, mascotSrc } from '../../core/Mascot'
 import { speak } from '../../core/speech'
 import { grade, markKnown, markSpoken, newCard } from '../../core/srs'
 import { today } from '../../core/text'
 import type { Phrase, Situation } from '../../core/types'
-import HeroScene from '../home/HeroScene'
 import { segmentChunks } from './lessonHelpers'
 import {
   StepBuild,
@@ -19,17 +18,19 @@ import {
   StepTranslate,
 } from './LessonSteps'
 
+const iconSrc = (name: string) => `${import.meta.env.BASE_URL}icons/${name}.png`
+
 type StepKey = 'listen' | 'shadow' | 'build' | 'fill' | 'translate' | 'substitute'
 
 const BASE_STEPS: StepKey[] = ['listen', 'shadow', 'build', 'fill', 'translate']
 
 const STEP_CHIP: Record<StepKey, { label: string; cls: string }> = {
-  listen: { label: '🎧 Nghe', cls: 'step-listen' },
-  shadow: { label: '🗣️ Nói theo', cls: 'step-shadow' },
-  build: { label: '🧩 Ráp câu', cls: 'step-build' },
-  fill: { label: '✍️ Điền từ', cls: 'step-fill' },
-  translate: { label: '🚀 Việt → Anh', cls: 'step-translate' },
-  substitute: { label: '✨ Thay từ', cls: 'step-substitute' },
+  listen: { label: 'Nghe & hiểu', cls: 'step-listen' },
+  shadow: { label: 'Nói theo', cls: 'step-shadow' },
+  build: { label: 'Ráp câu', cls: 'step-build' },
+  fill: { label: 'Điền từ', cls: 'step-fill' },
+  translate: { label: 'Việt → Anh', cls: 'step-translate' },
+  substitute: { label: 'Thay từ', cls: 'step-substitute' },
 }
 
 function useCountUp(target: number, active: boolean) {
@@ -74,6 +75,7 @@ export default function LessonSession() {
   const [spokenCount, setSpokenCount] = useState(0)
   const [combo, setCombo] = useState(0)
   const [comboPop, setComboPop] = useState(0)
+  const [doneLine] = useState(() => mascotLine('done'))
 
   const displayXp = useCountUp(earnedXp, done)
 
@@ -172,16 +174,22 @@ export default function LessonSession() {
         </div>
 
         <div className="nd-session-body">
-          <div className="dusk-finish">
-            <HeroScene variant="cafe" />
-            <div className="dusk-finish-inner">
-              <Mascot
-                mood="perfect"
-                size={84}
-                line="Bạn đã học hết tình huống này rồi! Đội vương miện luôn 👑"
+          <div className="mc-finish">
+            <div className="mc-finish-inner">
+              <img
+                className="sticker mc-finish-sticker"
+                src={mascotSrc('trophy')}
+                width={112}
+                height={112}
+                alt=""
+                draggable={false}
               />
-              <h2 className="dusk-finish-title">Hoàn thành tình huống!</h2>
-              <p className="dusk-finish-sub">
+              <span className="label">HOÀN THÀNH TÌNH HUỐNG</span>
+              <h2 className="mc-finish-title">Học trọn bộ rồi!</h2>
+              <div className="mascot-bubble">
+                Bạn đã học hết tình huống này rồi! Thử nhập vai AI để chốt phản xạ nha!
+              </div>
+              <p className="mc-finish-sub">
                 Thử nhập vai với AI để dùng ngay các câu vừa học, hoặc luyện lại một lượt.
               </p>
             </div>
@@ -191,10 +199,11 @@ export default function LessonSession() {
         <div className="nd-session-foot">
           <button
             type="button"
-            className="btn speak block"
+            className="btn primary block"
             onClick={() => navigate(`/talk/${situation.id}`)}
           >
-            🎙️ Nhập vai với AI
+            <img src={iconSrc('mic')} width={20} height={20} alt="" draggable={false} />
+            <span>Nhập vai với AI</span>
           </button>
           <button
             type="button"
@@ -223,38 +232,46 @@ export default function LessonSession() {
       <main className="nd-session">
         <Confetti />
         <div className="nd-session-body" style={{ justifyContent: 'flex-start' }}>
-          <div className="dusk-finish">
-            <HeroScene variant="cafe" />
-            <div className="dusk-finish-inner">
-              <Mascot mood={perfect ? 'perfect' : 'done'} size={86} />
-              <h1 className="dusk-finish-title">Xong bài rồi! 🎉</h1>
-              <p className="dusk-finish-sub">
+          <div className="mc-finish">
+            <div className="mc-finish-inner">
+              <img
+                className="sticker mc-finish-sticker"
+                src={mascotSrc(perfect ? 'party' : 'cat-love')}
+                width={112}
+                height={112}
+                alt=""
+                draggable={false}
+              />
+              <span className="label">XUẤT QUAN THÀNH CÔNG</span>
+              <h1 className="mc-finish-title">Xong bài rồi!</h1>
+              <p className="mc-finish-sub">
                 Bạn vừa chinh phục bài <strong>{situation.emoji} {situation.titleVi}</strong>
               </p>
+              <div className="mascot-bubble">{doneLine}</div>
             </div>
           </div>
 
-          <div className="dusk-finish-stats">
-            <div className="tile tile-sky dusk-stat-chip">
-              <div className="dusk-stat-val">{learnedCount}</div>
-              <div className="dusk-stat-lbl">Câu mới</div>
+          <div className="mc-finish-stats">
+            <div className="tile tile-sky mc-stat-chip">
+              <div className="mc-stat-val">{learnedCount}</div>
+              <div className="mc-stat-lbl">Câu mới</div>
             </div>
-            <div className="tile tile-gold dusk-stat-chip">
-              <div className="dusk-stat-val">+{displayXp}</div>
-              <div className="dusk-stat-lbl">XP</div>
+            <div className="tile tile-gold mc-stat-chip">
+              <div className="mc-stat-val">+{displayXp}</div>
+              <div className="mc-stat-lbl">XP</div>
             </div>
-            <div className="tile tile-mint dusk-stat-chip">
-              <div className="dusk-stat-val">{spokenCount}</div>
-              <div className="dusk-stat-lbl">Nói tốt</div>
+            <div className="tile tile-mint mc-stat-chip">
+              <div className="mc-stat-val">{spokenCount}</div>
+              <div className="mc-stat-lbl">Nói tốt</div>
             </div>
           </div>
 
           <div className="card stack">
-            <span className="caption">✨ Các câu vừa học</span>
+            <span className="caption">Các câu vừa học</span>
             {phrases.map(p => (
               <div key={p.id} className="row" style={{ justifyContent: 'space-between' }}>
                 <div className="grow">
-                  <div style={{ fontWeight: 700 }}>
+                  <div style={{ fontWeight: 800 }}>
                     {segmentChunks(p.en, p.chunks).map((seg, i) =>
                       seg.chunk ? (
                         <span key={i} className="hl">{seg.text}</span>
@@ -281,10 +298,11 @@ export default function LessonSession() {
         <div className="nd-session-foot">
           <button
             type="button"
-            className="btn speak block"
+            className="btn primary block"
             onClick={() => navigate(`/talk/${situation.id}`)}
           >
-            🎙️ Nhập vai với AI
+            <img src={iconSrc('mic')} width={20} height={20} alt="" draggable={false} />
+            <span>Nhập vai với AI</span>
           </button>
           <button type="button" className="btn sun block" onClick={() => navigate('/')}>
             Về trang chủ
@@ -396,7 +414,8 @@ export default function LessonSession() {
             className={`nd-combo-pill${combo >= 4 ? ' hot' : ''}`}
             aria-label={`Chuỗi đúng ${combo}`}
           >
-            🔥 {combo}
+            <img src={iconSrc('flame')} width={14} height={14} alt="" draggable={false} />
+            <span>{combo}</span>
           </span>
         )}
       </div>
