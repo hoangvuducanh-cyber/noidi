@@ -42,7 +42,7 @@
       "alt": ["What gate am I at?", "Where's my departure gate?"] },
     { "id": "airport-checkin-9", "en": "Boarding starts at two thirty.", "vi": "Giờ lên máy bay bắt đầu lúc 2 giờ rưỡi.",
       "chunks": [{ "text": "Boarding starts", "vi": "bắt đầu lên máy bay" }],
-      "slots": [{ "pattern": "Boarding starts at ___.", "options": ["ten fifteen", "four o'clock", "gate B12"] }],
+      "slots": [{ "pattern": "Boarding starts at ___.", "options": ["ten fifteen", "four o'clock", "six forty-five"] }],
       "alt": ["They start boarding at two thirty.", "Be at the gate by two thirty."] },
     { "id": "airport-checkin-10", "en": "Is the flight on time?", "vi": "Chuyến bay có đúng giờ không bạn?",
       "chunks": [{ "text": "on time", "vi": "đúng giờ" }],

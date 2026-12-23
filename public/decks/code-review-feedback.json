@@ -110,7 +110,7 @@
         { "text": "so it's clearer", "vi": "để rõ nghĩa hơn" }
       ],
       "slots": [
-        { "pattern": "I'd suggest ___ so it's clearer.", "options": ["renaming this variable", "adding a null check", "simplifying this loop"] }
+        { "pattern": "I'd suggest ___ so it's clearer.", "options": ["renaming this variable", "using an early return", "simplifying this loop"] }
       ],
       "alt": ["Maybe we could give this variable a clearer name?"]
     },

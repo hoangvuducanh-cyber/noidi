@@ -121,7 +121,7 @@
         { "text": "post-mortem", "vi": "báo cáo tổng kết rút kinh nghiệm sau sự cố" }
       ],
       "slots": [
-        { "pattern": "Let's add ___ so this doesn't happen again.", "options": ["a regression test", "an automated alert", "a short post-mortem"] }
+        { "pattern": "Let's add ___ so this doesn't happen again.", "options": ["a regression test", "an automated alert", "better input validation"] }
       ],
       "alt": ["I'll draft a quick post-mortem once everything settles down."]
     }

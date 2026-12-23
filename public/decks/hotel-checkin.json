@@ -15,7 +15,7 @@
   "phrases": [
     { "id": "hotel-checkin-1", "en": "Hi, I have a reservation under Nguyen.", "vi": "Chào bạn, mình có đặt phòng tên Nguyễn.",
       "chunks": [{ "text": "have a reservation", "vi": "có đặt trước" }, { "text": "under", "vi": "dưới tên" }],
-      "slots": [{ "pattern": "Hi, I have a reservation under ___.", "options": ["Tran", "Minh Le", "Booking.com"] }],
+      "slots": [{ "pattern": "Hi, I have a reservation under ___.", "options": ["Tran", "Minh Le", "Minh Nguyen"] }],
       "alt": ["Hi, I booked a room under Nguyen.", "Checking in — the name's Nguyen."] },
     { "id": "hotel-checkin-2", "en": "Could I see your ID and a card?", "vi": "Cho mình xem giấy tờ tùy thân với thẻ nhé.",
       "chunks": [{ "text": "your ID", "vi": "giấy tờ tùy thân" }],

@@ -107,10 +107,10 @@
     {
       "id": "professor-office-hours-9",
       "en": "Is there any chance I could get partial credit for this?",
-      "vi": "Không biết phần này em có cơ hội được tính điểm thành phần không ạ?",
+      "vi": "Không biết phần này em có cơ hội được tính một phần điểm không ạ?",
       "chunks": [
         { "text": "any chance", "vi": "có cơ hội / khả năng nào không" },
-        { "text": "partial credit", "vi": "điểm thành phần (đúng một phần)" }
+        { "text": "partial credit", "vi": "một phần điểm (khi làm đúng một phần)" }
       ],
       "slots": [
         { "pattern": "Is there any chance I could ___?", "options": ["get partial credit", "submit a regrade request", "redo the bonus part"] }

@@ -13,9 +13,9 @@
     "opener": "Hey there! Going to the airport, right?"
   },
   "phrases": [
-    { "id": "taxi-grab-1", "en": "Hi, are you my Grab for Minh?", "vi": "Chào anh, anh đón chuyến của Minh đúng không?",
-      "chunks": [{ "text": "my Grab for", "vi": "xe Grab đón tên" }],
-      "slots": [{ "pattern": "Hi, are you my ___ for Minh?", "options": ["Uber", "driver", "taxi"] }],
+    { "id": "taxi-grab-1", "en": "Hi, are you the Grab for Minh?", "vi": "Chào anh, anh đón chuyến của Minh đúng không?",
+      "chunks": [{ "text": "the Grab for", "vi": "xe Grab đón tên" }],
+      "slots": [{ "pattern": "Hi, are you the ___ for Minh?", "options": ["Uber", "driver", "taxi"] }],
       "alt": ["Hey, are you picking up Minh?", "Hi, is this for Minh?"] },
     { "id": "taxi-grab-2", "en": "Could you take me to this address?", "vi": "Anh chở em tới địa chỉ này nhé.",
       "chunks": [{ "text": "take me to", "vi": "chở tôi tới" }],

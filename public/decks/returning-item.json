@@ -29,7 +29,7 @@
       "alt": ["May I ask why you're returning it?", "Was there an issue with it?"] },
     { "id": "returning-item-5", "en": "The zipper's stuck and won't budge.", "vi": "Khóa kéo bị kẹt cứng, kéo không lên.",
       "chunks": [{ "text": "stuck", "vi": "bị kẹt" }, { "text": "won't budge", "vi": "không nhúc nhích" }],
-      "slots": [{ "pattern": "___ and doesn't work right.", "options": ["It's defective", "The seam came loose", "The button fell off"] }],
+      "slots": [{ "pattern": "___ and doesn't work right.", "options": ["It's defective", "It arrived damaged", "It's missing a part"] }],
       "alt": ["It turned out to be defective.", "It actually doesn't fit quite right."] },
     { "id": "returning-item-6", "en": "Could I exchange it for a smaller size?", "vi": "Mình đổi sang size nhỏ hơn được không?",
       "chunks": [{ "text": "exchange it for", "vi": "đổi lấy" }],

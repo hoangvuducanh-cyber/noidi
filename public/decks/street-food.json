@@ -44,7 +44,7 @@
     { "id": "street-food-9", "en": "Cash only, sorry!", "vi": "Chỉ nhận tiền mặt thôi nha, xin lỗi!",
       "chunks": [{ "text": "Cash only", "vi": "chỉ nhận tiền mặt" }],
       "alt": ["Sorry, we don't take card.", "Only cash here."] },
-    { "id": "street-food-10", "en": "That hits the spot!", "vi": "Ăn đã cái nư ghê!",
+    { "id": "street-food-10", "en": "That hits the spot!", "vi": "Ăn đã miệng ghê!",
       "chunks": [{ "text": "hits the spot", "vi": "đúng gu / ăn quá đã" }],
       "alt": ["So good!", "Best thing I've eaten all day!"] }
   ]

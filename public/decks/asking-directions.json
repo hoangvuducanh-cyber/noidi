@@ -10,7 +10,7 @@
     "userRole": "a traveler looking for the train station",
     "goal": "Politely ask for directions to a landmark, check how far it is, and confirm you understood the way",
     "goalVi": "Hỏi đường tới ga, hỏi xa không và nhắc lại cho chắc",
-    "opener": "Oh, hi! Look a bit lost — can I help you find something?"
+    "opener": "Oh, hi! You look a bit lost — can I help you find something?"
   },
   "phrases": [
     { "id": "asking-directions-1", "en": "Excuse me, could you help me?", "vi": "Xin lỗi, bạn giúp mình một chút được không?",

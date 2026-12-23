@@ -124,7 +124,7 @@
         { "text": "backup video", "vi": "video dự phòng" }
       ],
       "slots": [
-        { "pattern": "Sorry, ___ froze — let me switch to our backup.", "options": ["the live demo", "the Wi-Fi", "the test server"] }
+        { "pattern": "Sorry, ___ froze — let me switch to our backup.", "options": ["the live demo", "my screen", "the test server"] }
       ],
       "alt": ["Looks like Wi-Fi dropped — good thing we recorded a backup demo!"]
     }

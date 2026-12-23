@@ -68,7 +68,7 @@
         { "text": "a few matches", "vi": "vài trận / vài ván" }
       ],
       "slots": [
-        { "pattern": "Want to hop on ___ tonight?", "options": ["Valorant", "League", "a few co-op matches"] }
+        { "pattern": "Want to hop on ___ tonight?", "options": ["Valorant", "League", "Discord"] }
       ],
       "alt": ["Down to queue a couple games tonight?"]
     },

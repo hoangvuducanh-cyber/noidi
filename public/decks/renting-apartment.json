@@ -61,7 +61,7 @@
         { "text": "twelve-month lease", "vi": "hợp đồng thuê nhà 12 tháng" }
       ],
       "slots": [
-        { "pattern": "Is it a ___ lease, or is it flexible?", "options": ["six-month", "one-year", "month-to-month"] }
+        { "pattern": "Is it a ___ lease, or is it flexible?", "options": ["six-month", "one-year", "two-year"] }
       ],
       "alt": ["What's the minimum lease term here?"]
     },

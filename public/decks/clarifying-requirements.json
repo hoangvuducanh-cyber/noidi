@@ -36,7 +36,7 @@
         { "text": "this sprint", "vi": "sprint này" }
       ],
       "slots": [
-        { "pattern": "Is ___ in scope for this sprint, or later?", "options": ["exporting to CSV", "email notifications", "role permissions"] }
+        { "pattern": "Is ___ in scope for this sprint, or later?", "options": ["exporting to CSV", "sending email notifications", "adding role permissions"] }
       ],
       "alt": ["Are we shipping that in this sprint, or pushing it to v2?"]
     },

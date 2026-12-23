@@ -61,7 +61,7 @@
         { "text": "breaking up", "vi": "bị giật tiếng, đứt quãng" }
       ],
       "slots": [
-        { "pattern": "Sorry, ___ a little.", "options": ["your audio is lagging", "your screen is frozen", "there's an echo"] }
+        { "pattern": "Sorry, ___ a little.", "options": ["your audio is lagging", "your video is freezing", "you're cutting out"] }
       ],
       "alt": ["You cut out there for a second."]
     },
@@ -113,7 +113,7 @@
     {
       "id": "online-meeting-10",
       "en": "I have to hop off for another call. Talk soon!",
-      "vi": "Mình phải rời cuộc họp để qua ca khác rồi. Nói chuyện sau nhé!",
+      "vi": "Mình phải rời cuộc họp để sang cuộc gọi khác rồi. Nói chuyện sau nhé!",
       "chunks": [
         { "text": "hop off", "vi": "rời cuộc gọi/cuộc họp" },
         { "text": "Talk soon", "vi": "nói chuyện sau nhé" }

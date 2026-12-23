@@ -25,7 +25,7 @@
       "alt": ["You really saved me.", "I owe you a coffee for this!"] },
     { "id": "thanking-complimenting-4", "en": "I love your jacket! Where'd you get it?", "vi": "Áo khoác đẹp quá! Bạn mua ở đâu thế?",
       "chunks": [{ "text": "Where'd you get it", "vi": "bạn mua ở đâu vậy" }],
-      "slots": [{ "pattern": "I love your ___! Where'd you get it?", "options": ["bag", "sneakers", "haircut"] }],
+      "slots": [{ "pattern": "I love your ___! Where'd you get it?", "options": ["bag", "watch", "haircut"] }],
       "alt": ["Awesome jacket! Looks great on you.", "That jacket is super cool!"] },
     { "id": "thanking-complimenting-5", "en": "You did an amazing job on this.", "vi": "Phần này bạn làm quá xuất sắc luôn.",
       "chunks": [{ "text": "an amazing job", "vi": "làm cực kỳ tốt" }],

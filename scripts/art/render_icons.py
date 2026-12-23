@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Render all hand-written SVG icons in scripts/art/icons-src/*.svg to crisp
-transparent PNGs using headless Chromium (Playwright), and build a contact
+transparent WebP files using headless Chromium (Playwright), and build a contact
 sheet at scripts/art/icons-sheet.png showing every icon on #fffaf0 and #171e19
 at both large and 24px preview sizes.
 """
@@ -28,20 +28,13 @@ ICON_NAMES = [
     "library",
     "notebook",
     "flame",
-    "gear",
-    "level",
     "music",
     "music-off",
     "read",
     "play",
     "check",
-    "lock",
     "game",
     "chat",
-    "target",
-    "clock",
-    "calendar",
-    "heart",
     "sparkle",
 ]
 
@@ -49,37 +42,23 @@ MASCOT_NAMES = [
     "fire",
     "trophy",
     "100",
-    "star",
-    "sparkles",
-    "seedling",
-    "tree",
-    "book",
-    "headphone",
     "speak",
 ]
 
 
-def save_optimized_png(png_bytes: bytes, out_path: Path, max_kb: int = 120) -> int:
+def save_webp(png_bytes: bytes, out_path: Path) -> int:
     img = Image.open(io.BytesIO(png_bytes)).convert("RGBA")
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    buf = io.BytesIO()
-    img.save(buf, format="PNG", optimize=True, compress_level=9)
-    data = buf.getvalue()
-    if len(data) > max_kb * 1024:
-        q = img.quantize(colors=256, method=Image.Quantize.FASTOCTREE)
-        buf = io.BytesIO()
-        q.save(buf, format="PNG", optimize=True, compress_level=9)
-        data = buf.getvalue()
-    out_path.write_bytes(data)
-    return len(data)
+    img.save(out_path, format="WEBP", quality=90, method=6)
+    return out_path.stat().st_size
 
 
 def render_all() -> list[tuple[str, Path, int]]:
     jobs: list[tuple[str, Path, int]] = []
     for name in ICON_NAMES:
-        jobs.append((name, ICONS_DIR / f"{name}.png", 192))
+        jobs.append((name, ICONS_DIR / f"{name}.webp", 192))
     for name in MASCOT_NAMES:
-        jobs.append((name, MASCOT_DIR / f"{name}.png", 256))
+        jobs.append((name, MASCOT_DIR / f"{name}.webp", 256))
 
     missing = [name for name, _, _ in jobs if not (SRC_DIR / f"{name}.svg").exists()]
     if missing:
@@ -103,8 +82,8 @@ def render_all() -> list[tuple[str, Path, int]]:
             )
             page.set_content(html)
             raw = page.screenshot(omit_background=True, type="png")
-            nbytes = save_optimized_png(raw, out_path)
-            print(f"[svg->png] {out_path.relative_to(ROOT)}: {size}x{size}, {nbytes / 1024:.1f} KB")
+            nbytes = save_webp(raw, out_path)
+            print(f"[svg->webp] {out_path.relative_to(ROOT)}: {size}x{size}, {nbytes / 1024:.1f} KB")
 
         browser.close()
     return jobs

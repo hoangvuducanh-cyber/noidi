@@ -41,7 +41,7 @@
     { "id": "greetings-small-talk-8", "en": "Glad to hear it!", "vi": "Nghe vậy là mừng rồi!",
       "chunks": [{ "text": "Glad to hear", "vi": "mừng khi nghe tin" }],
       "alt": ["That's great to hear!", "Awesome, good for you!"] },
-    { "id": "greetings-small-talk-9", "en": "Anyway, I gotta run.", "vi": "Thôi, mình phải chạy đi rồi.",
+    { "id": "greetings-small-talk-9", "en": "Anyway, I gotta run.", "vi": "Thôi, mình phải đi gấp rồi.",
       "chunks": [{ "text": "Anyway", "vi": "thôi thì (chuyển ý / kết thúc)" }, { "text": "gotta run", "vi": "phải đi gấp" }],
       "slots": [{ "pattern": "Anyway, I gotta ___.", "options": ["head back", "get going", "catch a meeting"] }],
       "alt": ["I should get going.", "Well, I better head off."] },

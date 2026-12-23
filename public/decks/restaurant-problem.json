@@ -25,7 +25,7 @@
       "alt": ["My food is kind of cold.", "Could you warm this up a bit?"] },
     { "id": "restaurant-problem-4", "en": "We've been waiting about forty minutes.", "vi": "Tụi mình đợi cũng gần 40 phút rồi đó.",
       "chunks": [{ "text": "We've been waiting", "vi": "chúng tôi đã đợi" }],
-      "slots": [{ "pattern": "We've been waiting about ___.", "options": ["twenty minutes", "half an hour", "a while now"] }],
+      "slots": [{ "pattern": "We've been waiting about ___.", "options": ["twenty minutes", "half an hour", "an hour"] }],
       "alt": ["Could you check on our food?", "Any idea how much longer our mains will be?"] },
     { "id": "restaurant-problem-5", "en": "I asked for no cilantro.", "vi": "Lúc nãy mình có dặn không bỏ ngò.",
       "chunks": [{ "text": "asked for no", "vi": "đã dặn không bỏ" }],

@@ -39,7 +39,7 @@
       "alt": ["Can you ask him to give me a ring?", "Please tell him to call me when he's free."] },
     { "id": "phone-call-basics-8", "en": "The best number to reach me is this one.", "vi": "Số tiện liên lạc với mình nhất là số này luôn.",
       "chunks": [{ "text": "reach me", "vi": "liên lạc với tôi" }],
-      "slots": [{ "pattern": "The best ___ to reach me is this one.", "options": ["number", "time", "email"] }],
+      "slots": [{ "pattern": "The best way to reach me is ___.", "options": ["on this number", "in the afternoon", "by email"] }],
       "alt": ["You can reach me on this number.", "He can call me back at this number."] },
     { "id": "phone-call-basics-9", "en": "Can we reschedule for Thursday afternoon?", "vi": "Mình dời lịch sang chiều thứ Năm được không?",
       "chunks": [{ "text": "reschedule for", "vi": "dời lịch sang" }],

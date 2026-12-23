@@ -25,7 +25,7 @@
     {
       "id": "asking-clarification-2",
       "en": "Wait, what does EOD mean here?",
-      "vi": "Khoan đã, EOD ở đây nghĩa là mấy giờ vậy?",
+      "vi": "Khoan đã, EOD ở đây nghĩa là gì vậy?",
       "chunks": [
         { "text": "what does", "vi": "cái ... nghĩa là gì" },
         { "text": "mean here", "vi": "nghĩa là gì trong trường hợp này" }

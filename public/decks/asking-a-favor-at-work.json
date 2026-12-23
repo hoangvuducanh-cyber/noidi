@@ -61,7 +61,7 @@
         { "text": "No rush at all", "vi": "không gấp chút nào đâu" }
       ],
       "slots": [
-        { "pattern": "No rush at all — anytime ___ works.", "options": ["this afternoon", "by Friday", "when you're free"] }
+        { "pattern": "No rush at all — anytime ___ works.", "options": ["this afternoon", "before Friday", "you're free"] }
       ],
       "alt": ["Whenever you get a chance is totally fine."]
     },
