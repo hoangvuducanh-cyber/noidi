@@ -1,181 +1,66 @@
 import { describe, expect, it } from 'vitest'
 import { HOUR, newCard } from '../../core/srs'
 import type { Card, DayStat, SituationMeta } from '../../core/types'
-import {
-  buildLearningPath,
-  claimDailySealConfetti,
-  formatSealDate,
-  getDailyChecklist,
-  getTimeGreeting,
-  orderSituationsForPath,
-  pickContinueAction,
-  pickHeroVariant,
-} from './homeHelpers'
-import { cardFallbackEmoji, getUpcomingCards } from '../review/reviewHelpers'
 import { loadLibraryTab, saveLibraryTab } from '../library/libraryHelpers'
+import { cardFallbackEmoji, getUpcomingCards } from '../review/reviewHelpers'
+import { claimToday, dailyChecklist, dayPart, learnedSentences, learningPath, pathWindow } from './homeHelpers'
 
-function makeSit(id: string, category: string, count = 10): SituationMeta {
-  return {
-    id,
-    title: `Title ${id}`,
-    titleVi: `Tiêu đề ${id}`,
-    emoji: '💬',
-    level: 'A2',
-    category,
-    count,
-  }
-}
-
-function makeCard(id: string, overrides: Partial<Card> = {}): Card {
-  return newCard(
-    {
-      id,
-      en: `Hello ${id}`,
-      vi: `Xin chào ${id}`,
-      source: 'lesson',
-      ...overrides,
-    },
-    0,
-  )
-}
-
-function makeMemoryStorage() {
-  const map = new Map<string, string>()
-  return {
-    getItem: (k: string) => map.get(k) ?? null,
-    setItem: (k: string, v: string) => {
-      map.set(k, v)
-    },
-  }
+const sit = (id: string, category: string, count = 2): SituationMeta => ({ id, title: id, titleVi: id, emoji: '💬', level: 'A2', category, count })
+const card = (id: string, o: Partial<Card> = {}): Card => newCard({ id, en: id, vi: id, source: 'lesson', ...o }, 0)
+const memory = () => {
+  const m = new Map<string, string>()
+  return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) }
 }
 
 describe('home helpers', () => {
-  it('picks hero scene variant by category', () => {
-    expect(pickHeroVariant('travel')).toBe('airport')
-    expect(pickHeroVariant('shopping')).toBe('market')
-    expect(pickHeroVariant('work')).toBe('bookshop')
-    expect(pickHeroVariant('interview')).toBe('bookshop')
-    expect(pickHeroVariant('food')).toBe('cafe')
-    expect(pickHeroVariant(undefined)).toBe('cafe')
+  it('knows the part of the day', () => expect([3, 5, 11, 12, 17, 18, 23].map(dayPart)).toEqual(['evening', 'morning', 'morning', 'afternoon', 'afternoon', 'evening', 'evening']))
+
+  it('ticks the three daily jobs', () => {
+    const none: DayStat = { day: 'd', xp: 0, learned: 0, reviewed: 0, spoken: 0, minutes: 0 }
+    expect(dailyChecklist(3, none)).toEqual({ review: false, lesson: false, speak: false, done: 0 })
+    expect(dailyChecklist(0, undefined).review).toBe(true)
+    expect(dailyChecklist(2, { ...none, learned: 1, reviewed: 5, spoken: 1 }).done).toBe(3)
   })
 
-  it('picks continue action for vocab-first, in-progress lesson, or library fallback', () => {
-    const sit = makeSit('cafe-order', 'food')
-    expect(pickContinueAction(sit, 6, 0).to).toBe('/vocab/cafe-order/learn')
-    expect(pickContinueAction(sit, 6, 2).to).toBe('/learn/cafe-order')
-    expect(pickContinueAction(sit, 0, 0).to).toBe('/learn/cafe-order')
-    expect(pickContinueAction(undefined, 0, 0).to).toBe('/library')
+  it('does not count words as learned sentences', () => {
+    const cards = [card('a', { situationId: 's1', level: 1 }), card('w', { situationId: 's1', level: 3, kind: 'word' }), card('b', { situationId: 's1' })]
+    expect(learnedSentences(cards).get('s1')).toBe(1)
   })
 
-  it('computes daily checklist status accurately', () => {
-    const emptyStat: DayStat = { day: '2026-12-01', xp: 0, learned: 0, reviewed: 0, spoken: 0, minutes: 0 }
-    expect(getDailyChecklist(3, emptyStat)).toEqual({
-      review: false,
-      lesson: false,
-      speak: false,
-      doneCount: 0,
-      allDone: false,
-    })
-
-    // No due cards counts review step as done
-    expect(getDailyChecklist(0, emptyStat).review).toBe(true)
-
-    // Reviewed today counts even if more due cards remain
-    const doneStat: DayStat = { day: '2026-12-01', xp: 40, learned: 2, reviewed: 5, spoken: 1, minutes: 8 }
-    expect(getDailyChecklist(2, doneStat)).toEqual({
-      review: true,
-      lesson: true,
-      speak: true,
-      doneCount: 3,
-      allDone: true,
-    })
+  it('puts finished situations first, then the started one, then chosen topics', () => {
+    const sits = [sit('s1', 'food'), sit('s2', 'food'), sit('s3', 'travel'), sit('s4', 'travel')]
+    const done = [card('a', { situationId: 's1', level: 1 }), card('b', { situationId: 's1', level: 2 })]
+    const ids = (cards: Card[], pref: string[]) => learningPath(sits, cards, pref).map(n => `${n.situation.id}:${n.status}`)
+    expect(ids(done, ['travel'])).toEqual(['s1:done', 's3:current', 's4:next', 's2:next'])
+    expect(ids([...done, card('c', { situationId: 's2', level: 1 })], ['travel'])).toEqual(['s1:done', 's2:current', 's3:next', 's4:next'])
+    expect(ids(sits.flatMap(s => [card(s.id + 1, { situationId: s.id, level: 1 }), card(s.id + 2, { situationId: s.id, level: 1 })]), [])).toEqual(['s1:done', 's2:done', 's3:done', 's4:done'])
   })
 
-  it('formats postcard seal date and fires daily confetti once per day', () => {
-    expect(formatSealDate('2026-12-01')).toBe('01·12·2026')
-    const mem = makeMemoryStorage()
-    expect(claimDailySealConfetti('2026-12-01', mem)).toBe(true)
-    expect(claimDailySealConfetti('2026-12-01', mem)).toBe(false)
-    expect(claimDailySealConfetti('2026-12-02', mem)).toBe(true)
+  it('shows one finished stop before the current one', () => {
+    const sits = Array.from({ length: 9 }, (_, i) => sit(`s${i}`, 'food', 1))
+    const cards = [0, 1, 2].map(i => card(`c${i}`, { situationId: `s${i}`, level: 1 }))
+    expect(pathWindow(learningPath(sits, cards, [])).map(n => n.situation.id)).toEqual(['s2', 's3', 's4', 's5', 's6'])
   })
 
-  it('orders preferred categories first and builds Manae learning path capped at 8 cards', () => {
-    const sits = Array.from({ length: 12 }, (_, i) =>
-      makeSit(`s${i + 1}`, i % 3 === 0 ? 'travel' : 'food', 2),
-    )
-    const ordered = orderSituationsForPath(sits, ['travel'])
-    expect(ordered.slice(0, 4).every(s => s.category === 'travel')).toBe(true)
-    expect(ordered[4].category).toBe('food')
-
-    // Mark first situation (s1) completed
-    const cards = [
-      makeCard('s1-1', { situationId: 's1', level: 2 }),
-      makeCard('s1-2', { situationId: 's1', level: 1 }),
-    ]
-    const path = buildLearningPath(sits, cards, ['travel'], 8)
-    expect(path.completedTotal).toBe(1)
-    expect(path.totalSituations).toBe(12)
-    expect(path.nodes).toHaveLength(8)
-    expect(path.nodes.map(n => n.status)).toEqual([
-      'completed',
-      'current',
-      'upcoming',
-      'upcoming',
-      'locked',
-      'locked',
-      'locked',
-      'locked',
-    ])
-    expect(path.nodes[0].situation.id).toBe('s1')
-    expect(path.nodes[1].situation.id).toBe('s4')
-  })
-
-  it('slides the 8-card learning path window when many lessons are completed', () => {
-    const sits = Array.from({ length: 12 }, (_, i) => makeSit(`s${i + 1}`, 'daily', 1))
-    const cards = sits.slice(0, 5).map(s => makeCard(`${s.id}-1`, { situationId: s.id, level: 2 }))
-    const path = buildLearningPath(sits, cards, [], 8)
-    expect(path.nodes).toHaveLength(8)
-    expect(path.nodes.some(n => n.status === 'current' && n.situation.id === 's6')).toBe(true)
-    expect(path.nodes[0].situation.id).toBe('s4')
+  it('celebrates once a day', () => {
+    const m = memory()
+    expect([claimToday('d1', m), claimToday('d1', m), claimToday('d2', m)]).toEqual([true, false, true])
   })
 })
 
 describe('review and library helpers', () => {
-  it('returns up to 10 soonest upcoming cards excluding due and new cards', () => {
+  it('lists the soonest upcoming cards, not due or new ones', () => {
     const now = 10 * HOUR
-    const cards = [
-      makeCard('new', { level: 0, due: now + HOUR }),
-      makeCard('due', { level: 1, due: now - 1000 }),
-      ...Array.from({ length: 12 }, (_, i) =>
-        makeCard(`u${i}`, { level: 2, due: now + (12 - i) * HOUR }),
-      ),
-    ]
-    const upcoming = getUpcomingCards(cards, now, 10)
-    expect(upcoming).toHaveLength(10)
-    expect(upcoming[0].id).toBe('u11')
-    expect(upcoming[9].id).toBe('u2')
+    const list = getUpcomingCards([card('new', { due: now + HOUR }), card('due', { level: 1, due: now - 1 }), card('b', { level: 1, due: now + 2 * HOUR }), card('a', { level: 1, due: now + HOUR })], now, 5)
+    expect(list.map(c => c.id)).toEqual(['a', 'b'])
   })
-
-  it('resolves fallback emojis for word and sentence cards', () => {
-    expect(cardFallbackEmoji(makeCard('a', { emoji: '☕' }))).toBe('☕')
-    expect(cardFallbackEmoji(makeCard('b', { kind: 'word' }))).toBe('📝')
-    expect(cardFallbackEmoji(makeCard('c', { kind: 'sentence' }))).toBe('💬')
-  })
-
-  it('persists and restores library tab safely', () => {
-    const mem = makeMemoryStorage()
-    expect(loadLibraryTab(mem)).toBe('vocab')
-    saveLibraryTab('listen', mem)
-    expect(loadLibraryTab(mem)).toBe('listen')
-    saveLibraryTab('read', mem)
-    expect(loadLibraryTab(mem)).toBe('read')
-    mem.setItem('noidi.library.tab', 'invalid')
-    expect(loadLibraryTab(mem)).toBe('vocab')
-  })
-
-  it('picks Vietnamese time greeting by hour', () => {
-    expect(getTimeGreeting(8)).toBe('CHÀO BUỔI SÁNG')
-    expect(getTimeGreeting(14)).toBe('CHÀO BUỔI CHIỀU')
-    expect(getTimeGreeting(21)).toBe('CHÀO BUỔI TỐI')
+  it('falls back to an emoji per kind', () => expect([card('a', { emoji: '☕' }), card('b', { kind: 'word' }), card('c')].map(cardFallbackEmoji)).toEqual(['☕', '📝', '💬']))
+  it('remembers the library tab and ignores junk', () => {
+    const m = memory()
+    expect(loadLibraryTab(m)).toBe('vocab')
+    saveLibraryTab('read', m)
+    expect(loadLibraryTab(m)).toBe('read')
+    m.setItem('noidi.library.tab', 'x')
+    expect(loadLibraryTab(m)).toBe('vocab')
   })
 })

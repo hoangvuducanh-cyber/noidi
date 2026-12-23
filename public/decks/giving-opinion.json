@@ -9,6 +9,7 @@
     "aiRole": "a product manager discussing whether to launch a feature now or wait two weeks",
     "userRole": "a team member sharing your point of view",
     "goal": "State your opinion clearly, give one concrete reason or trade-off, and suggest a practical next step",
+    "goalVi": "Nêu ý kiến, đưa một lý do cụ thể và gợi ý bước tiếp theo",
     "opener": "We're deciding whether to launch on Friday or push it back two weeks. What's your take?"
   },
   "phrases": [

@@ -2,8 +2,8 @@
 import { createClient } from 'jsr:@supabase/supabase-js@2'
 
 const KEY = Deno.env.get('GEMINI_API_KEY')!
-// Tried in order; overloaded (503/429) or slow models fall through to the next.
-const MODELS = (Deno.env.get('GEMINI_MODELS') ?? 'gemini-flash-latest,gemini-flash-lite-latest,gemini-flash-latest').split(',')
+// Fastest first: a learner is waiting. Overloaded (503/429) or slow models get backed up by the next one.
+const MODELS = (Deno.env.get('GEMINI_MODELS') ?? 'gemini-flash-lite-latest,gemini-flash-latest,gemini-3.5-flash-lite,gemini-3.6-flash').split(',')
 const DAILY_LIMIT = Number(Deno.env.get('AI_DAILY_LIMIT') ?? 300)
 
 export const cors = {
@@ -25,27 +25,45 @@ export async function underLimit(req: Request): Promise<boolean> {
 
 type Part = { text: string } | { inline_data: { mime_type: string; data: string } }
 
+/**
+ * Speaking practice cannot wait for one overloaded model: the next one starts as soon as the current one fails
+ * or takes longer than SLOW ms, and the first good answer wins.
+ */
+const SLOW = 4_000
+function firstGood(body: string): Promise<Response> {
+  const stop = new AbortController()
+  const errors: string[] = []
+  return new Promise<Response>((resolve, reject) => {
+    let next = 0, running = 0, won = false
+    const start = () => {
+      if (won) return
+      if (next >= MODELS.length) { if (!running) reject(new Error(`AI đang bận, thử lại sau nhé (${errors.join(' | ')})`)); return }
+      const model = MODELS[next++].trim()
+      running++
+      const slow = setTimeout(start, SLOW)
+      fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY }, body,
+        signal: AbortSignal.any([stop.signal, AbortSignal.timeout(20_000)]),
+      }).then(async r => {
+        if (!r.ok) throw new Error(`${r.status} ${(await r.text()).slice(0, 160)}`)
+        // Read the whole answer before stopping the others.
+        const answer = new Response(await r.text())
+        if (won) return
+        won = true; clearTimeout(slow); stop.abort(); resolve(answer)
+      }).catch(e => { errors.push(`${model}: ${e instanceof Error ? e.message : e}`); running--; clearTimeout(slow); if (!won) setTimeout(start, 300) })
+    }
+    start()
+  })
+}
+
 /** Call Gemini and get JSON matching `schema` back. */
 export async function gemini<T>(system: string, parts: Part[], schema: unknown): Promise<T> {
   const body = JSON.stringify({
     system_instruction: { parts: [{ text: system }] },
     contents: [{ role: 'user', parts }],
-    generationConfig: { temperature: 0.6, responseMimeType: 'application/json', responseSchema: schema },
+    generationConfig: { temperature: 0.6, responseMimeType: 'application/json', responseSchema: schema, thinkingConfig: { thinkingLevel: 'low' } },
   })
-  let r: Response | undefined, last = ''
-  for (const model of MODELS) {
-    try {
-      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model.trim()}:generateContent`, {
-        method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY }, body,
-        signal: AbortSignal.timeout(20_000),
-      })
-    } catch (e) { last = `${model}: ${e}`; r = undefined; continue }
-    if (r.ok) break
-    last = `${model} ${r.status}: ${(await r.text()).slice(0, 300)}`
-    if (![429, 500, 503, 504].includes(r.status)) break
-    r = undefined
-  }
-  if (!r?.ok) throw new Error(`AI đang bận, thử lại sau nhé (${last})`)
+  const r = await firstGood(body)
   const out = await r.json()
   const text = out?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? '').join('')
   if (!text) throw new Error('Gemini returned no content')

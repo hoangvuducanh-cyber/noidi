@@ -9,6 +9,7 @@
     "aiRole": "a friendly coworker running into you in the hallway",
     "userRole": "a colleague",
     "goal": "Greet them naturally, ask how they are doing, share a quick update, and wrap up politely",
+    "goalVi": "Chào, hỏi thăm, kể một chuyện nhỏ rồi tạm biệt",
     "opener": "Hey! Long time no see. How's it going?"
   },
   "phrases": [

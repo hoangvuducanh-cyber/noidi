@@ -9,6 +9,7 @@
     "aiRole": "a friend looking for something new to watch or listen to this weekend",
     "userRole": "someone recommending a movie, show, or artist you love",
     "goal": "Recommend one movie, show, or artist, say why you liked it without spoiling it, and ask what they are into",
+    "goalVi": "Giới thiệu một phim hoặc ca sĩ, nói vì sao thích và hỏi gu của bạn kia",
     "opener": "I have nothing to watch tonight! Seen any good movies or shows lately?"
   },
   "phrases": [

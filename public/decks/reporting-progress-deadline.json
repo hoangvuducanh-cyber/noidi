@@ -10,6 +10,7 @@
     "aiRole": "an engineering manager checking in before Friday's release",
     "userRole": "a developer whose feature hit an unexpected API change",
     "goal": "Give a clear status update, flag a delay early with the reason, and propose a realistic new deadline or reduced scope",
+    "goalVi": "Báo tiến độ, nói sớm là sẽ trễ kèm lý do và đề xuất hạn mới",
     "opener": "Hey! Quick check-in on the payment integration — how's it looking for our Thursday code freeze?"
   },
   "phrases": [

@@ -1,3 +1,4 @@
+import Icon from '../../ui/Icon'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { checkSpeech } from '../../core/ai'
@@ -213,7 +214,7 @@ export default function CafeGame() {
       const nextHearts = Math.max(0, heartsRef.current - 1)
       heartsRef.current = nextHearts
       setHearts(nextHearts)
-      showPop(reason === 'timeout' ? 'Khách đi mất! -1 ❤️' : 'Nhầm cốc! -1 ❤️', 'bad')
+      showPop(reason === 'timeout' ? 'Khách đi mất! mất 1 tim' : 'Nhầm cốc! mất 1 tim', 'bad')
 
       if (nextHearts <= 0) {
         endGame()
@@ -413,13 +414,13 @@ export default function CafeGame() {
       if (voiceDouble) {
         spokenRef.current += 1
         sfx.levelUp()
-        showPop(`🎙️ 2× +${gained}${targets.length > 1 ? ' Quét làn!' : ''}`, 'golden')
+        showPop(`Nói đúng! 2× +${gained}${targets.length > 1 ? ' Quét làn!' : ''}`, 'golden')
       } else if (nextLv > prevLv) {
         sfx.levelUp()
-        showPop(`⚡ Giờ cao điểm Lv.${nextLv}! +${gained}`, 'golden')
+        showPop(`Đông khách hơn rồi! +${gained}`, 'golden')
       } else {
         sfx.correct()
-        showPop(`+${gained}${nextCombo >= 3 ? ` · ⚡x${nextCombo}` : ''}`, 'good')
+        showPop(`+${gained}${nextCombo >= 3 ? `, liền ${nextCombo} ly` : ''}`, 'good')
       }
 
       // Mark happy & leaving so they fade out smoothly
@@ -485,7 +486,7 @@ export default function CafeGame() {
     if (phaseRef.current !== 'playing' || checkingVoice || recording || !frontCustomer) return
     setMicHint(null)
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
-      setMicHint('Trình duyệt không hỗ trợ mic — chạm cốc để chơi tiếp nhé.')
+      setMicHint('Trình duyệt không hỗ trợ mic, chạm cốc để chơi tiếp nhé.')
       return
     }
     holdActiveRef.current = true
@@ -502,7 +503,7 @@ export default function CafeGame() {
     } catch {
       holdActiveRef.current = false
       micPausedRef.current = false
-      setMicHint('Không mở được micro — chạm cốc để phục vụ tiếp nhé.')
+      setMicHint('Không mở được micro, chạm cốc để phục vụ tiếp nhé.')
     }
   }
 
@@ -541,10 +542,10 @@ export default function CafeGame() {
         setMicHint(null)
       } else {
         sfx.wrong()
-        setMicHint(`Chưa rõ "${res.heard || '...'}" — chạm cốc hoặc giữ mic thử lại nhé.`)
+        setMicHint(`Chưa rõ "${res.heard || '...'}", chạm cốc hoặc giữ mic thử lại nhé.`)
       }
     } catch {
-      setMicHint('Không chấm được giọng lúc này — chạm cốc để chơi tiếp nhé.')
+      setMicHint('Không chấm được giọng lúc này, chạm cốc để chơi tiếp nhé.')
     } finally {
       setCheckingVoice(false)
       micPausedRef.current = false
@@ -567,8 +568,8 @@ export default function CafeGame() {
     return (
       <main className="gm-page">
         <div className="gm-topbar">
-          <Link to="/review/game" className="gm-back" aria-label="Quay lại chọn trò chơi">←</Link>
-          <h1 style={{ margin: 0, fontSize: 20 }}>Quán cà phê giờ cao điểm</h1>
+          <Link to="/review/game" className="gm-back" aria-label="Quay lại chọn trò chơi"><Icon name="back" /></Link>
+          <h1>Quán cà phê giờ cao điểm</h1>
         </div>
         <div className="card gm-empty">
           <Mascot mood="thinking" size={64} line="Tiểu Vân đang pha cà phê, chờ xíu nha…" />
@@ -582,8 +583,8 @@ export default function CafeGame() {
     return (
       <main className="gm-page">
         <div className="gm-topbar">
-          <Link to="/review/game" className="gm-back" aria-label="Quay lại chọn trò chơi">←</Link>
-          <h1 style={{ margin: 0, fontSize: 20 }}>Quán cà phê giờ cao điểm</h1>
+          <Link to="/review/game" className="gm-back" aria-label="Quay lại chọn trò chơi"><Icon name="back" /></Link>
+          <h1>Quán cà phê giờ cao điểm</h1>
         </div>
         <div className="card gm-empty">
           <Mascot mood="empty" size={76} line="Quán cần ít nhất 4 từ để mở ca!" />
@@ -601,8 +602,8 @@ export default function CafeGame() {
       <main className="gm-page">
         {isNewBest && <Confetti pieces={48} />}
         <div className="gm-topbar">
-          <Link to="/review/game" className="gm-back" aria-label="Quay lại chọn trò chơi">←</Link>
-          <h1 style={{ margin: 0, fontSize: 20 }}>Hết ca giờ cao điểm</h1>
+          <Link to="/review/game" className="gm-back" aria-label="Quay lại chọn trò chơi"><Icon name="back" /></Link>
+          <h1>Hết ca giờ cao điểm</h1>
         </div>
 
         <section className="gm-end-hero">
@@ -614,7 +615,7 @@ export default function CafeGame() {
             alt=""
             draggable={false}
           />
-          {isNewBest && <span className="tag" style={{ background: 'var(--t-gold)', color: 'var(--t-gold-ink)' }}>🏆 Kỷ lục mới!</span>}
+          {isNewBest && <span className="tag" style={{ background: 'var(--t-gold)', color: 'var(--t-gold-ink)' }}>Kỷ lục mới!</span>}
           <div className="gm-end-score">{score.toLocaleString('vi-VN')}</div>
           <div className="gm-end-sub">
             Kỷ lục cao nhất: <strong>{bestScore.toLocaleString('vi-VN')}</strong>
@@ -623,12 +624,12 @@ export default function CafeGame() {
 
         <div className="gm-stats-row">
           <div className="gm-stat-box">
-            <div className="gm-stat-val">☕ {correctCount}</div>
+            <div className="gm-stat-val">{correctCount}</div>
             <div className="gm-stat-lbl">Ly đã giao</div>
           </div>
           <div className="gm-stat-box">
-            <div className="gm-stat-val">⚡ x{maxCombo}</div>
-            <div className="gm-stat-lbl">Combo đỉnh</div>
+            <div className="gm-stat-val">{maxCombo}</div>
+            <div className="gm-stat-lbl">Liền tay nhất</div>
           </div>
           <div className="gm-stat-box">
             <div className="gm-stat-val">+{earnedXp} XP</div>
@@ -645,7 +646,7 @@ export default function CafeGame() {
             <div className="gm-word-list">
               {missedWords.map(w => (
                 <div key={w.id} className="gm-word-row">
-                  <span className="gm-word-mark no" aria-hidden>✗</span>
+                  <span className="gm-word-mark no" aria-hidden><Icon name="close" size={16} /></span>
                   <div className="gm-word-main">
                     <div className="gm-word-en">
                       {w.emoji} {w.word} {w.ipa && <span className="caption">{w.ipa}</span>}
@@ -658,7 +659,7 @@ export default function CafeGame() {
                     onClick={() => void speak(w.word)}
                     aria-label={`Nghe phát âm ${w.word}`}
                   >
-                    🔊
+                    <Icon name="speaker" />
                   </button>
                 </div>
               ))}
@@ -666,7 +667,7 @@ export default function CafeGame() {
           </section>
         ) : (
           <div className="tile tile-mint small" style={{ textAlign: 'center', fontWeight: 700 }}>
-            ✨ Quá đỉnh — không trượt từ nào!
+            Không trượt từ nào!
           </div>
         )}
 
@@ -692,7 +693,7 @@ export default function CafeGame() {
           onClick={togglePause}
           aria-label={phase === 'paused' ? 'Tiếp tục' : 'Tạm dừng'}
         >
-          {phase === 'paused' ? '▶' : '⏸'}
+          {phase === 'paused' ? <Icon name="play" /> : <svg className="ic" width={20} height={20} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="2" /><rect x="14" y="4" width="5" height="16" rx="2" /></svg>}
         </button>
 
         <div className="gm-hud-pills">
@@ -704,22 +705,20 @@ export default function CafeGame() {
             </span>
           </span>
           <span className="gm-hud-pill combo" aria-label={`Combo ${combo}`}>
-            ⚡x{combo}
+            x{combo}
           </span>
           <span className="gm-hud-pill score" aria-label={`Điểm ${score}`}>
             {score}
           </span>
         </div>
 
-        <Link to="/review/game" className="gm-hud-btn" aria-label="Thoát về chọn trò chơi">
-          ✕
-        </Link>
+        <Link to="/review/game" className="gm-hud-btn" aria-label="Thoát về chọn trò chơi"><Icon name="close" /></Link>
       </header>
 
       {/* Daytime Café 3-lane Playfield */}
       <section className="gm-cafe-stage" aria-label="Sân chơi quán cà phê">
         <CafeBackdrop />
-        <span className="gm-speed-pill">Tốc độ Lv.{speedLevel}</span>
+        <span className="gm-speed-pill">Tốc độ {speedLevel}</span>
 
         <div className="gm-cafe-lanes" ref={lanesRef}>
           {customers.map(c => {
@@ -740,7 +739,7 @@ export default function CafeGame() {
                   <span>{c.word.vi}</span>
                 </div>
                 <CustomerSprite variant={c.variant} mood={c.mood} />
-                {isFront && <span className="gm-front-tag">▲ PHỤC VỤ</span>}
+                {isFront && <span className="gm-front-tag">Phục vụ</span>}
               </div>
             )
           })}
@@ -838,13 +837,13 @@ export default function CafeGame() {
               }
             }}
           >
-            <span>{recording ? '🔴' : '🎙️'}</span>
+            <Icon name={recording ? 'stop' : 'mic'} />
             <span>
               {checkingVoice
                 ? 'Đang nghe giọng bạn…'
                 : recording
                   ? 'Đang nghe… thả tay để giao 2×'
-                  : 'Giữ để nói · 2× điểm & quét làn'}
+                  : 'Giữ để nói, gấp đôi điểm'}
             </span>
           </button>
         </div>

@@ -1,509 +1,233 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { loadSituation } from '../../core/content'
 import { bump, db, getSettings, saveCard } from '../../core/db'
-import { Confetti, sfx } from '../../core/fx'
-import { mascotLine, mascotSrc } from '../../core/Mascot'
-import { speak } from '../../core/speech'
+import { mascotSrc } from '../../core/Mascot'
+import { prefetchSpeech, speak } from '../../core/speech'
 import { grade, markKnown, markSpoken, newCard } from '../../core/srs'
 import { today } from '../../core/text'
 import type { Phrase, Situation } from '../../core/types'
-import { segmentChunks } from './lessonHelpers'
-import {
-  StepBuild,
-  StepFill,
-  StepListen,
-  StepShadow,
-  StepSubstitute,
-  StepTranslate,
-} from './LessonSteps'
+import { BuildExercise, FillExercise } from '../../ui/Exercises'
+import { FeedbackSheet, FinishCard, SessionShell, SoundButtons, SpeakerButton, useOnce } from '../../ui/Session'
+import SpeakDrill, { SpeakResult, type DrillResult } from '../../ui/SpeakDrill'
+import PhraseText from './PhraseText'
+import SwapDrill from './SwapDrill'
+import { askAgain, buildLessonSteps, checkBlank, dropPhrase, makeBlankExercise, type LessonStep, type LessonStepKind } from './lessonHelpers'
 
-const iconSrc = (name: string) => `${import.meta.env.BASE_URL}icons/${name}.png`
-
-type StepKey = 'listen' | 'shadow' | 'build' | 'fill' | 'translate' | 'substitute'
-
-const BASE_STEPS: StepKey[] = ['listen', 'shadow', 'build', 'fill', 'translate']
-
-const STEP_CHIP: Record<StepKey, { label: string; cls: string }> = {
-  listen: { label: 'Nghe & hiểu', cls: 'step-listen' },
-  shadow: { label: 'Nói theo', cls: 'step-shadow' },
-  build: { label: 'Ráp câu', cls: 'step-build' },
-  fill: { label: 'Điền từ', cls: 'step-fill' },
-  translate: { label: 'Việt → Anh', cls: 'step-translate' },
-  substitute: { label: 'Thay từ', cls: 'step-substitute' },
+const TITLE: Record<LessonStepKind, string> = {
+  listen: 'Nghe và hiểu', shadow: 'Nói theo', build: 'Ráp lại câu', fill: 'Nghe rồi điền', recall: 'Tự nói câu này',
 }
-
-function useCountUp(target: number, active: boolean) {
-  const reduced =
-    typeof window !== 'undefined' &&
-    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-  const [val, setVal] = useState(0)
-  useEffect(() => {
-    if (!active || target <= 0 || reduced) return
-    let raf = 0
-    const start = performance.now()
-    const dur = 380
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / dur)
-      setVal(Math.round(target * t))
-      if (t < 1) raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [target, active, reduced])
-  return !active ? 0 : reduced || target <= 0 ? target : val
-}
+type Answer = { ok: boolean; drill?: DrillResult }
 
 export default function LessonSession() {
-  const { id } = useParams()
+  const { id = '' } = useParams()
+  return <Lesson key={id} id={id} />
+}
+
+function Lesson({ id }: { id: string }) {
   const navigate = useNavigate()
-
-  const [situation, setSituation] = useState<Situation | null>(null)
+  const once = useOnce()
+  const [sit, setSit] = useState<Situation | null>(null)
+  const [error, setError] = useState('')
   const [phrases, setPhrases] = useState<Phrase[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
-  const [allLearned, setAllLearned] = useState(false)
-
-  const [phraseIdx, setPhraseIdx] = useState(0)
-  const [stepIdx, setStepIdx] = useState(0)
-  const [pendingOkE, setPendingOkE] = useState(false)
-  const [done, setDone] = useState(false)
-  const [confirmClose, setConfirmClose] = useState(false)
-
-  const [earnedXp, setEarnedXp] = useState(0)
-  const [learnedCount, setLearnedCount] = useState(0)
-  const [spokenCount, setSpokenCount] = useState(0)
+  const [steps, setSteps] = useState<LessonStep[]>([])
+  const [at, setAt] = useState(0)
+  const [answer, setAnswer] = useState<Answer | null>(null)
+  const [attempt, setAttempt] = useState(0)
+  const [swap, setSwap] = useState(false)
   const [combo, setCombo] = useState(0)
-  const [comboPop, setComboPop] = useState(0)
-  const [doneLine] = useState(() => mascotLine('done'))
+  const [practice, setPractice] = useState(false)
+  const [xp, setXp] = useState(0)
+  const [spoken, setSpoken] = useState<Set<string>>(new Set())
+  const [left, setLeft] = useState(0)
+  const heard = useRef('')
 
-  const displayXp = useCountUp(earnedXp, done)
+  const start = useCallback((list: Phrase[], isPractice: boolean) => {
+    setPhrases(list); setPractice(isPractice); setSteps(buildLessonSteps(list.length, isPractice))
+    setAt(0); setAnswer(null); setCombo(0); setXp(0); setSpoken(new Set())
+    prefetchSpeech(list.slice(0, 3).map(p => p.en))
+  }, [])
 
+  const load = useCallback(async () => {
+    try {
+      const [s, settings, cards] = await Promise.all([loadSituation(id), getSettings(), db.cards.where('situationId').equals(id).toArray()])
+      const known = new Set(cards.filter(c => c.level > 0).map(c => c.id))
+      const fresh = s.phrases.filter(p => !known.has(p.id))
+      const batch = fresh.slice(0, Math.max(1, settings.newPerDay || 5))
+      setSit(s); setLeft(fresh.length - batch.length); start(batch, false)
+    } catch { setError('Không tải được bài học. Kiểm tra mạng rồi thử lại nhé.') }
+  }, [id, start])
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => { void load() }, [load])
+
+  const step = steps[at]
+  const phrase = step ? phrases[step.phrase] : undefined
+  const isDone = phrases.length > 0 && at >= steps.length
+
+  // Play the sentence when a listening step opens, and have the next ones ready.
   useEffect(() => {
-    if (done) sfx.done()
-  }, [done])
+    if (!phrase || !step || (step.kind !== 'listen' && step.kind !== 'fill')) return
+    const key = `${at}`
+    if (heard.current === key) return
+    heard.current = key
+    void speak(phrase.en)
+    const next = phrases[step.phrase + 1]
+    if (next) prefetchSpeech([next.en])
+  }, [at, step, phrase, phrases])
 
-  useEffect(() => {
-    let active = true
-    async function init() {
-      if (!id) return
-      setLoading(true)
-      setError(null)
-      try {
-        const [sit, settings, existing] = await Promise.all([
-          loadSituation(id),
-          getSettings(),
-          db.cards.where('situationId').equals(id).toArray(),
-        ])
-        if (!active) return
-        setSituation(sit)
-        const learnedIds = new Set(existing.filter(c => c.level > 0).map(c => c.id))
-        const unlearned = sit.phrases.filter(p => !learnedIds.has(p.id))
-        const limit = Math.max(1, settings.newPerDay || 5)
-        if (unlearned.length === 0) {
-          setAllLearned(true)
-          setPhrases([])
-        } else {
-          setAllLearned(false)
-          setPhrases(unlearned.slice(0, limit))
-        }
-      } catch (err) {
-        if (active) setError(err instanceof Error ? err.message : 'Không tải được bài học.')
-      } finally {
-        if (active) setLoading(false)
-      }
-    }
-    void init()
-    return () => {
-      active = false
-    }
-  }, [id])
+  if (error) return (
+    <SessionShell onClose={() => navigate('/learn')} foot={<button type="button" className="btn primary block" onClick={() => { setError(''); void load() }}>Thử lại</button>}>
+      <div className="nd-step-card"><p style={{ margin: 0 }}>{error}</p></div>
+    </SessionShell>
+  )
+  if (!sit) return <SessionShell onClose={() => navigate('/learn')}><p className="muted" style={{ textAlign: 'center' }}>Đang mở bài…</p></SessionShell>
 
-  function handleStepResult(ok: boolean) {
-    if (ok) {
-      setCombo(c => {
-        const next = c + 1
-        if (next >= 3 && next % 3 === 0) sfx.levelUp()
-        return next
-      })
-      setComboPop(k => k + 1)
-    } else {
-      setCombo(0)
-    }
-  }
-
-  if (loading) {
-    return (
-      <main className="nd-session">
-        <div className="nd-session-body">
-          <p className="muted" style={{ textAlign: 'center' }}>Đang tải bài học…</p>
-        </div>
-      </main>
-    )
-  }
-
-  if (error || !situation) {
-    return (
-      <main className="nd-session">
-        <div className="nd-session-body">
-          <div className="card stack">
-            <h2>Không mở được bài học</h2>
-            <p className="muted">{error ?? 'Tình huống này không tồn tại.'}</p>
-            <button type="button" className="btn primary block" onClick={() => navigate('/learn')}>
-              Quay lại danh sách
-            </button>
-          </div>
-        </div>
-      </main>
-    )
-  }
-
-  if (allLearned && phrases.length === 0) {
-    return (
-      <main className="nd-session">
-        <div className="nd-session-top">
-          <button
-            type="button"
-            className="icon-btn"
-            aria-label="Đóng"
-            onClick={() => navigate('/learn')}
-          >
-            ✕
-          </button>
-          <strong className="grow display">{situation.emoji} {situation.titleVi}</strong>
-        </div>
-
-        <div className="nd-session-body">
-          <div className="mc-finish">
-            <div className="mc-finish-inner">
-              <img
-                className="sticker mc-finish-sticker"
-                src={mascotSrc('trophy')}
-                width={112}
-                height={112}
-                alt=""
-                draggable={false}
-              />
-              <span className="label">HOÀN THÀNH TÌNH HUỐNG</span>
-              <h2 className="mc-finish-title">Học trọn bộ rồi!</h2>
-              <div className="mascot-bubble">
-                Bạn đã học hết tình huống này rồi! Thử nhập vai AI để chốt phản xạ nha!
-              </div>
-              <p className="mc-finish-sub">
-                Thử nhập vai với AI để dùng ngay các câu vừa học, hoặc luyện lại một lượt.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="nd-session-foot">
-          <button
-            type="button"
-            className="btn primary block"
-            onClick={() => navigate(`/talk/${situation.id}`)}
-          >
-            <img src={iconSrc('mic')} width={20} height={20} alt="" draggable={false} />
-            <span>Nhập vai với AI</span>
-          </button>
-          <button
-            type="button"
-            className="btn sun block"
-            onClick={() => {
-              setAllLearned(false)
-              setPhrases(situation.phrases.slice(0, 5))
-              setPhraseIdx(0)
-              setStepIdx(0)
-              setCombo(0)
-            }}
-          >
-            Luyện lại các câu trong bài
-          </button>
-          <button type="button" className="btn ghost block" onClick={() => navigate('/')}>
-            Về trang chủ
-          </button>
-        </div>
-      </main>
-    )
-  }
-
-  if (done) {
-    const perfect = learnedCount > 0 && spokenCount === learnedCount
-    return (
-      <main className="nd-session">
-        <Confetti />
-        <div className="nd-session-body" style={{ justifyContent: 'flex-start' }}>
-          <div className="mc-finish">
-            <div className="mc-finish-inner">
-              <img
-                className="sticker mc-finish-sticker"
-                src={mascotSrc(perfect ? 'party' : 'cat-love')}
-                width={112}
-                height={112}
-                alt=""
-                draggable={false}
-              />
-              <span className="label">XUẤT QUAN THÀNH CÔNG</span>
-              <h1 className="mc-finish-title">Xong bài rồi!</h1>
-              <p className="mc-finish-sub">
-                Bạn vừa chinh phục bài <strong>{situation.emoji} {situation.titleVi}</strong>
-              </p>
-              <div className="mascot-bubble">{doneLine}</div>
-            </div>
-          </div>
-
-          <div className="mc-finish-stats">
-            <div className="tile tile-sky mc-stat-chip">
-              <div className="mc-stat-val">{learnedCount}</div>
-              <div className="mc-stat-lbl">Câu mới</div>
-            </div>
-            <div className="tile tile-gold mc-stat-chip">
-              <div className="mc-stat-val">+{displayXp}</div>
-              <div className="mc-stat-lbl">XP</div>
-            </div>
-            <div className="tile tile-mint mc-stat-chip">
-              <div className="mc-stat-val">{spokenCount}</div>
-              <div className="mc-stat-lbl">Nói tốt</div>
-            </div>
-          </div>
-
-          <div className="card stack">
-            <span className="caption">Các câu vừa học</span>
-            {phrases.map(p => (
-              <div key={p.id} className="row" style={{ justifyContent: 'space-between' }}>
-                <div className="grow">
-                  <div style={{ fontWeight: 800 }}>
-                    {segmentChunks(p.en, p.chunks).map((seg, i) =>
-                      seg.chunk ? (
-                        <span key={i} className="hl">{seg.text}</span>
-                      ) : (
-                        <span key={i}>{seg.text}</span>
-                      ),
-                    )}
-                  </div>
-                  <div className="small muted">{p.vi}</div>
-                </div>
-                <button
-                  type="button"
-                  className="icon-btn"
-                  aria-label={`Nghe câu ${p.en}`}
-                  onClick={() => void speak(p.en, 1)}
-                >
-                  🔊
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="nd-session-foot">
-          <button
-            type="button"
-            className="btn primary block"
-            onClick={() => navigate(`/talk/${situation.id}`)}
-          >
-            <img src={iconSrc('mic')} width={20} height={20} alt="" draggable={false} />
-            <span>Nhập vai với AI</span>
-          </button>
-          <button type="button" className="btn sun block" onClick={() => navigate('/')}>
-            Về trang chủ
-          </button>
-        </div>
-      </main>
-    )
-  }
-
-  const currentPhrase = phrases[phraseIdx]
-  const steps: StepKey[] = currentPhrase.slots?.length
-    ? [...BASE_STEPS, 'substitute']
-    : BASE_STEPS
-  const currentStep = steps[stepIdx] ?? 'listen'
-
-  const progressPct = Math.round(
-    ((phraseIdx + stepIdx / steps.length) / Math.max(1, phrases.length)) * 100,
+  if (!phrases.length) return (
+    <SessionShell onClose={() => navigate('/learn')} foot={<>
+      <button type="button" className="btn primary block" onClick={() => navigate(`/talk/${id}`)}>Nhập vai với AI</button>
+      <button type="button" className="btn block" onClick={() => start(sit.phrases, true)}>Nói lại {sit.phrases.length} câu</button>
+    </>}>
+      <FinishCard art="trophy" celebrate={false} title="Bạn đã học hết bài này" sub={`Đem ${sit.phrases.length} câu của "${sit.titleVi}" ra dùng thử với AI nhé.`} />
+    </SessionShell>
   )
 
-  async function finishPhrase(okOfStepE: boolean) {
-    const base = newCard({
-      id: currentPhrase.id,
-      en: currentPhrase.en,
-      vi: currentPhrase.vi,
-      source: 'lesson',
-      situationId: situation!.id,
-    })
+  if (isDone) return (
+    <SessionShell onClose={() => navigate('/learn')} foot={<>
+      <button type="button" className="btn primary block" onClick={() => navigate(`/talk/${id}`)}>Dùng ngay với AI</button>
+      <div className="row">
+        {left > 0 && !practice && <button type="button" className="btn grow" onClick={() => void load()}>Học tiếp {left} câu</button>}
+        <button type="button" className="btn grow" onClick={() => navigate('/')}>Về trang chủ</button>
+      </div>
+    </>}>
+      <FinishCard art={spoken.size === phrases.length ? 'party' : 'cat-love'} title={practice ? 'Luyện xong rồi!' : 'Xong bài!'} sub={sit.titleVi}
+        stats={[{ value: phrases.length, label: practice ? 'câu đã luyện' : 'câu mới' }, { value: `${spoken.size}/${phrases.length}`, label: 'tự nói được' }, { value: `+${xp}`, label: 'XP' }]} />
+      <ul className="fin-list">
+        {phrases.map(p => (
+          <li key={p.id}>
+            <div className="grow"><strong lang="en">{p.en}</strong><span>{p.vi}</span></div>
+            <SpeakerButton text={p.en} />
+          </li>
+        ))}
+      </ul>
+    </SessionShell>
+  )
+  if (!step || !phrase) return null
+
+  const go = () => { setAnswer(null); setSwap(false); setAttempt(0); setAt(i => i + 1) }
+  const gain = (n: number) => setXp(x => x + n)
+  const answered = (a: Answer) => {
+    if (answer) return
+    setAnswer(a)
+    setCombo(c => (a.ok ? c + 1 : 0))
+    if (a.ok && (step.kind === 'build' || step.kind === 'fill')) void speak(phrase.en)
+  }
+
+  async function storedCard(p: Phrase) {
+    const base = newCard({ id: p.id, en: p.en, vi: p.vi, source: 'lesson', situationId: id })
     await saveCard(base)
-    const saved = (await db.cards.get(currentPhrase.id)) ?? base
-    let updated = grade(saved, okOfStepE)
-    if (okOfStepE) {
-      updated = markSpoken(updated, today())
-    }
-    await db.cards.put(updated)
-    await bump({ learned: 1, xp: 10, ...(okOfStepE ? { spoken: 1 } : {}) })
-
-    setLearnedCount(n => n + 1)
-    setEarnedXp(n => n + 10)
-    if (okOfStepE) setSpokenCount(n => n + 1)
-
-    if (phraseIdx + 1 < phrases.length) {
-      const nextPhrase = phrases[phraseIdx + 1]
-      setPhraseIdx(i => i + 1)
-      setStepIdx(0)
-      setPendingOkE(false)
-      void speak(nextPhrase.en, 1)
-    } else {
-      setDone(true)
-    }
+    return (await db.cards.get(p.id)) ?? base
   }
 
-  /** "Đã thuộc, bỏ qua" (MochiVocab): mark it known without the drills. */
-  async function skipKnownPhrase() {
-    const base = newCard({ id: currentPhrase.id, en: currentPhrase.en, vi: currentPhrase.vi, source: 'lesson', situationId: situation!.id })
-    await saveCard(base)
-    await db.cards.put(markKnown((await db.cards.get(currentPhrase.id)) ?? base))
-    await bump({ xp: 1 })
-    if (phraseIdx + 1 < phrases.length) {
-      setPhraseIdx(i => i + 1)
-      setStepIdx(0)
-      setPendingOkE(false)
-      void speak(phrases[phraseIdx + 1].en, 1)
-    } else {
-      setDone(true)
+  /** Leave the current step; what was learned is stored here, so quitting midway keeps finished sentences. */
+  const next = () => once(async () => {
+    if (!step || !phrase) return
+    if (!practice && (step.kind === 'build' || step.kind === 'fill')) {
+      const card = await storedCard(phrase)
+      if (card.level === 0) {
+        await db.cards.put(grade(card, true))
+        await bump({ learned: 1, xp: 10 }); gain(10)
+      }
     }
-  }
-
-  function advanceFromStep(nextStepIndex: number) {
-    const nextStep = steps[nextStepIndex]
-    setStepIdx(nextStepIndex)
-    if (nextStep === 'fill') {
-      void speak(currentPhrase.en, 1)
+    if (step.kind === 'recall' && answer) {
+      if (answer.ok) {
+        const card = await storedCard(phrase)
+        if (answer.drill?.viaVoice) {
+          await db.cards.put(markSpoken(card, today()))
+          await bump({ spoken: 1, xp: 5 })
+        } else await bump({ xp: 5 })
+        gain(5)
+        setSpoken(s => new Set(s).add(phrase.id))
+      } else setSteps(s => askAgain(s, at))
     }
-  }
+    go()
+  })
 
-  function handleTranslateDone(understood: boolean) {
-    if (currentPhrase.slots?.length) {
-      setPendingOkE(understood)
-      setStepIdx(steps.indexOf('substitute'))
-    } else {
-      void finishPhrase(understood)
-    }
-  }
+  const skip = () => once(async () => {
+    await db.cards.put(markKnown(await storedCard(phrase)))
+    const rest = dropPhrase(steps, at)
+    setSpoken(s => new Set(s).add(phrase.id))
+    setSteps(rest); setAnswer(null); setAttempt(0)
+    heard.current = ''
+  })
 
-  const midLesson = phraseIdx > 0 || stepIdx > 0
-  const chip = STEP_CHIP[currentStep]
+  const blank = step.kind === 'fill' ? makeBlankExercise(phrase) : null
+  const drill = answer?.drill
+  const slot = phrase.slots?.[0]
 
   return (
-    <main className="nd-session">
-      <div className="nd-session-top">
-        <button
-          type="button"
-          className="icon-btn"
-          aria-label="Đóng bài học"
-          onClick={() => {
-            if (midLesson) setConfirmClose(true)
-            else navigate('/learn')
-          }}
-        >
-          ✕
-        </button>
-        <div className="nd-session-progress grow" aria-label={`Tiến độ ${progressPct}%`}>
-          <i style={{ width: `${Math.max(6, progressPct)}%` }} />
-        </div>
-        <span className={`nd-step-label ${chip.cls}`}>{chip.label}</span>
-        {combo >= 2 && (
-          <span
-            key={comboPop}
-            className={`nd-combo-pill${combo >= 4 ? ' hot' : ''}`}
-            aria-label={`Chuỗi đúng ${combo}`}
-          >
-            <img src={iconSrc('flame')} width={14} height={14} alt="" draggable={false} />
-            <span>{combo}</span>
-          </span>
-        )}
-      </div>
+    <SessionShell progress={at / steps.length} combo={combo} dirty={at > 0} onClose={() => navigate('/learn')} label={TITLE[step.kind]}
+      counter={step.kind === 'recall' ? 'Ôn cuối bài' : `Câu ${step.phrase + 1}/${phrases.length}`}
+      foot={!answer && step.kind === 'listen' ? <>
+        <button type="button" className="btn primary block" onClick={() => void next()}>Nói theo</button>
+        <button type="button" className="link-btn" onClick={() => void skip()}>Câu này mình nói được rồi, bỏ qua</button>
+      </> : undefined}>
 
-      <div className="nd-session-meta">
-        <span className="caption">
-          {situation.emoji} {situation.titleVi}
-        </span>
-        <span className="caption" style={{ fontVariantNumeric: 'tabular-nums' }}>
-          Câu {phraseIdx + 1}/{phrases.length}
-        </span>
-      </div>
-
-      {currentStep === 'listen' && (
-        <StepListen
-          key={`${currentPhrase.id}-listen`}
-          phrase={currentPhrase}
-          onNext={() => advanceFromStep(1)}
-          onSkip={() => void skipKnownPhrase()}
-        />
-      )}
-      {currentStep === 'shadow' && (
-        <StepShadow
-          key={`${currentPhrase.id}-shadow`}
-          phrase={currentPhrase}
-          onNext={() => advanceFromStep(2)}
-          onResult={handleStepResult}
-        />
-      )}
-      {currentStep === 'build' && (
-        <StepBuild
-          key={`${currentPhrase.id}-build`}
-          phrase={currentPhrase}
-          onNext={() => advanceFromStep(3)}
-          onResult={handleStepResult}
-        />
-      )}
-      {currentStep === 'fill' && (
-        <StepFill
-          key={`${currentPhrase.id}-fill`}
-          phrase={currentPhrase}
-          onNext={() => advanceFromStep(4)}
-          onResult={handleStepResult}
-        />
-      )}
-      {currentStep === 'translate' && (
-        <StepTranslate
-          key={`${currentPhrase.id}-translate`}
-          phrase={currentPhrase}
-          onDone={handleTranslateDone}
-          onResult={handleStepResult}
-        />
-      )}
-      {currentStep === 'substitute' && (
-        <StepSubstitute
-          key={`${currentPhrase.id}-sub`}
-          phrase={currentPhrase}
-          onDone={() => void finishPhrase(pendingOkE)}
-          onResult={handleStepResult}
-        />
-      )}
-
-      {confirmClose && (
-        <div className="nd-overlay" role="dialog" aria-modal="true" aria-label="Xác nhận thoát bài học">
-          <div className="nd-dialog">
-            <h3>Dừng bài học?</h3>
-            <p className="muted" style={{ margin: 0 }}>
-              Các câu đã học xong vẫn được lưu, còn câu hiện tại sẽ chưa tính.
-            </p>
-            <div className="row">
-              <button
-                type="button"
-                className="btn grow"
-                onClick={() => setConfirmClose(false)}
-              >
-                Học tiếp
-              </button>
-              <button
-                type="button"
-                className="btn primary grow"
-                onClick={() => navigate('/learn')}
-              >
-                Thoát
-              </button>
-            </div>
-          </div>
+      {step.kind === 'listen' && (
+        <div className="nd-step-card" key={at}>
+          <PhraseText phrase={phrase} tap />
+          <p className="nd-vi">{phrase.vi}</p>
+          <SoundButtons text={phrase.en} label="Nghe lại" />
+          {!!phrase.alt?.length && (
+            <details className="nd-alts">
+              <summary>Cách nói khác</summary>
+              {phrase.alt.map(a => <div key={a} className="row"><span className="grow" lang="en">{a}</span><SpeakerButton text={a} /></div>)}
+            </details>
+          )}
         </div>
       )}
-    </main>
+
+      {step.kind === 'shadow' && (
+        <div className="nd-step-card" key={`${at}-${attempt}`}>
+          <PhraseText phrase={phrase} />
+          <p className="nd-vi">{phrase.vi}</p>
+          <SoundButtons text={phrase.en} label="Nghe mẫu" />
+          {!answer && <SpeakDrill target={phrase.en} mode="repeat" placeholder="Gõ lại câu trên…" onResult={d => answered({ ok: d.ok, drill: d })} />}
+          {!answer && <button type="button" className="link-btn" onClick={go}>Để sau, sang bước tiếp</button>}
+        </div>
+      )}
+
+      {step.kind === 'build' && (
+        <BuildExercise key={`${at}-${attempt}`} target={phrase.en} locked={!!answer} onResult={ok => answered({ ok })} prompt={<p className="nd-prompt">{phrase.vi}</p>} />
+      )}
+
+      {blank && (
+        <FillExercise key={`${at}-${attempt}`} {...blank} locked={!!answer} check={t => checkBlank(t, blank.blank)} onResult={ok => answered({ ok })}
+          prompt={<SoundButtons text={phrase.en} label="Nghe câu" />} hint={phrase.vi} />
+      )}
+
+      {step.kind === 'recall' && (
+        <div className="nd-step-card" key={`${at}-${attempt}`}>
+          <img className="nd-coach" src={mascotSrc('van-study')} width={96} height={96} alt="" draggable={false} />
+          <p className="nd-prompt" style={{ textAlign: 'center' }}>{phrase.vi}</p>
+          {!answer && <SpeakDrill target={phrase.en} mode="translate" onResult={d => answered({ ok: d.ok, drill: d })} />}
+          {!answer && <button type="button" className="link-btn" onClick={() => answered({ ok: false })}>Quên mất rồi, cho xem đáp án</button>}
+        </div>
+      )}
+
+      {answer && !swap && (
+        <FeedbackSheet key={`fb-${at}-${attempt}`} ok={answer.ok} onNext={() => void next()}
+          onRetry={drill || (!answer.ok && step.kind !== 'recall') ? () => { setAnswer(null); setAttempt(n => n + 1) } : undefined}
+          retryLabel={drill ? 'Nói lại' : 'Làm lại'}>
+          {drill && <SpeakResult target={phrase.en} result={drill} />}
+          {(!drill || step.kind === 'recall') && (
+            <div className="fb-answer"><div className="grow"><strong lang="en">{phrase.en}</strong><span>{phrase.vi}</span></div><SpeakerButton text={phrase.en} /></div>
+          )}
+          {step.kind === 'recall' && answer.ok && slot && (
+            <button type="button" className="link-btn" onClick={() => setSwap(true)}>Thử thay từ để thành câu của mình</button>
+          )}
+        </FeedbackSheet>
+      )}
+      {swap && slot && <SwapDrill slot={slot} onClose={() => void next()} />}
+    </SessionShell>
   )
 }

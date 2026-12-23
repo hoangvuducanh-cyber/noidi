@@ -14,6 +14,10 @@ db.version(1).stores({
   kv: 'key',
 })
 db.version(2).stores({ tomb: 'id' })
+// Cards saved from chats, videos and articles used to sit at level 0, which reviews never look at.
+db.version(3).upgrade(tx => tx.table<Card, string>('cards')
+  .filter(c => c.level === 0 && !c.known && !['lesson', 'vocab'].includes(c.source))
+  .modify(c => { const now = Date.now(); c.level = 1; c.due = now; c.updatedAt = now }))
 
 export const DEFAULT_SETTINGS: Settings = {
   onboarded: false, categories: [], minutesPerDay: 15, remindAt: '20:00', newPerDay: 5, freezes: 0,
@@ -55,6 +59,10 @@ export async function importBackup(json: string) {
   const d = JSON.parse(json)
   if (d?.v !== 1 || !Array.isArray(d.cards)) throw new Error('File backup không hợp lệ')
   await db.transaction('rw', db.cards, db.stats, db.kv, async () => {
-    await db.cards.bulkPut(d.cards); await db.stats.bulkPut(d.stats ?? []); await db.kv.bulkPut(d.kv ?? [])
+    const now = Date.now()
+    // Stamped as changed now so the restored data also reaches the cloud; another device's sync cursors must not come along.
+    await db.cards.bulkPut((d.cards as Card[]).map(c => ({ ...c, updatedAt: now })))
+    await db.stats.bulkPut(((d.stats ?? []) as DayStat[]).map(s => ({ ...s, at: now })))
+    await db.kv.bulkPut(((d.kv ?? []) as { key: string; value: unknown }[]).filter(k => !k.key.startsWith('sync:')))
   })
 }

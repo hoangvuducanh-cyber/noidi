@@ -16,7 +16,7 @@ export function validate(d, file) {
   if (!LEVELS.includes(d.level)) e(`bad level ${d.level}`)
   if (!CATS.includes(d.category)) e(`bad category ${d.category}`)
   if (d.order !== undefined && !(Number.isInteger(d.order) && d.order > 0)) e('order must be a positive integer (1 = learn first)')
-  ;['aiRole', 'userRole', 'goal', 'opener'].forEach(k => str(d.roleplay?.[k], `roleplay.${k}`))
+  ;['aiRole', 'userRole', 'goal', 'goalVi', 'opener'].forEach(k => str(d.roleplay?.[k], `roleplay.${k}`))
   if (!Array.isArray(d.phrases) || d.phrases.length < 6) e('need >= 6 phrases')
   const seen = new Set()
   ;(d.phrases ?? []).forEach((p, i) => {

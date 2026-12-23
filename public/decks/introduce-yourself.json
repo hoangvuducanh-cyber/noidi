@@ -9,6 +9,7 @@
     "aiRole": "a friendly attendee at a local meetup event",
     "userRole": "a first-time guest",
     "goal": "Introduce your name, where you're from, what you do for work, and ask the other person about themselves",
+    "goalVi": "Nói tên, quê, công việc rồi hỏi lại người kia",
     "opener": "Hi! I don't think we've met yet. I'm Alex."
   },
   "phrases": [

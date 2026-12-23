@@ -11,7 +11,7 @@ Per file:
 - chunks: 1-3 key chunks that appear verbatim in `en`, each with a short vi.
 - slots: on ~half the phrases, a reusable pattern with "___" and 3 options so the learner can make their own sentences.
 - alt: 1-2 other natural ways to say it.
-- roleplay: aiRole, userRole, goal (English, one sentence the AI can check), opener (the AI's first line).
+- roleplay: aiRole, userRole, goal (English, one sentence the AI can check), goalVi (the same goal in short everyday Vietnamese, shown to the learner), opener (the AI's first line).
 - level A2/B1/B2, category one of: work, travel, food, social, interview, online, daily, shopping, health.
 
 After writing, run `node scripts/decks.mjs` and fix every reported problem until it prints OK. Then commit.

@@ -9,6 +9,7 @@
     "aiRole": "a polite hotel receptionist at the front desk",
     "userRole": "a guest arriving at the hotel",
     "goal": "Give your reservation name, ask about Wi-Fi and breakfast hours, and request one extra thing like late checkout",
+    "goalVi": "Đọc tên đặt phòng, hỏi Wi-Fi và giờ ăn sáng, xin thêm một việc như trả phòng muộn",
     "opener": "Welcome to The Harbor Hotel! Are you checking in?"
   },
   "phrases": [

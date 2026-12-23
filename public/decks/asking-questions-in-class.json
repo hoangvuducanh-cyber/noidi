@@ -10,6 +10,7 @@
     "aiRole": "a friendly computer science lecturer explaining recursion to an undergraduate class",
     "userRole": "an IT student listening in class",
     "goal": "Ask the lecturer to repeat a point, ask for a concrete example, and check your understanding",
+    "goalVi": "Nhờ thầy cô nói lại một ý, xin ví dụ và kiểm tra mình hiểu đúng chưa",
     "opener": "Alright, so every recursive call pushes a new frame onto the call stack until we hit the base case. Does everyone follow so far?"
   },
   "phrases": [

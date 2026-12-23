@@ -1,7 +1,7 @@
 {
   "id": "daily-standup",
   "title": "Daily stand-up update",
-  "titleVi": "Họp daily stand-up cùng team",
+  "titleVi": "Họp daily cùng team",
   "emoji": "📋",
   "level": "B1",
   "category": "it-work",
@@ -10,6 +10,7 @@
     "aiRole": "a friendly tech lead running a 10-minute morning stand-up",
     "userRole": "a junior software engineer on the team",
     "goal": "Give your yesterday/today update, mention one blocker, and offer to pick up a task or sync after stand-up",
+    "goalVi": "Báo việc hôm qua và hôm nay, nêu một chỗ đang kẹt, nhận thêm một việc",
     "opener": "Morning everyone! Alright, you're up next — what did you work on yesterday, and anything blocking you today?"
   },
   "phrases": [

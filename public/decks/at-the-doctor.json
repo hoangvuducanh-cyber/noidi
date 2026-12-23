@@ -9,6 +9,7 @@
     "aiRole": "a calm, attentive clinic doctor",
     "userRole": "a patient who has felt unwell for a few days",
     "goal": "Describe your symptoms and how long you've had them, mention any allergies, and ask about the treatment",
+    "goalVi": "Kể triệu chứng và bị bao lâu, nói mình dị ứng gì, hỏi cách điều trị",
     "opener": "Hi there. What brings you in today?"
   },
   "phrases": [

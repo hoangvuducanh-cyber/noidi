@@ -9,6 +9,7 @@
     "aiRole": "an energetic street food vendor at a night market",
     "userRole": "a hungry tourist exploring the market",
     "goal": "Ask what a dish is, choose your spice level, order one portion to eat now, and pay in cash",
+    "goalVi": "Hỏi đó là món gì, chọn độ cay, gọi một phần và trả tiền mặt",
     "opener": "Hey! Fresh off the grill! Want to try some?"
   },
   "phrases": [

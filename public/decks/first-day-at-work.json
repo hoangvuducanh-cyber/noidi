@@ -9,6 +9,7 @@
     "aiRole": "a welcoming teammate showing a new hire around the office",
     "userRole": "a new employee on their first day",
     "goal": "Introduce yourself, ask where one office area is, and ask a practical question about your setup",
+    "goalVi": "Giới thiệu bản thân, hỏi một chỗ trong văn phòng và một việc về máy móc",
     "opener": "Hey! Welcome to the team. I'm Alex — how's your first morning going?"
   },
   "phrases": [

@@ -10,6 +10,7 @@
     "aiRole": "an on-call senior engineer jumping into an incident channel",
     "userRole": "a developer who spotted a production login outage",
     "goal": "Report the bug with clear impact, give steps to reproduce, and propose a rollback or hotfix",
+    "goalVi": "Báo lỗi ảnh hưởng tới ai, nêu cách tái hiện và đề xuất rollback hoặc hotfix",
     "opener": "Hey, I just saw the alert fire! What's breaking in production right now?"
   },
   "phrases": [

@@ -9,6 +9,7 @@
     "aiRole": "a friendly new acquaintance chatting over coffee",
     "userRole": "someone sharing what they enjoy doing in their free time",
     "goal": "Share two things you enjoy doing in your free time, say how often you do one, and ask about their hobbies",
+    "goalVi": "Kể hai sở thích, bao lâu làm một lần và hỏi lại bạn kia",
     "opener": "So outside of work, what do you usually do for fun?"
   },
   "phrases": [

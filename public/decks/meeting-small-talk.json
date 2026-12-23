@@ -9,6 +9,7 @@
     "aiRole": "a friendly coworker waiting with you on a video call for others to join",
     "userRole": "a remote colleague who joined the call early",
     "goal": "Chat briefly about your week or weekend, ask how they are doing, and transition when others arrive",
+    "goalVi": "Kể chuyện tuần này, hỏi thăm lại rồi chuyển vào họp khi đủ người",
     "opener": "Hey! Looks like we're the early birds today. How's your week going so far?"
   },
   "phrases": [

@@ -9,6 +9,7 @@
     "aiRole": "a close friend texting or talking to set up a weekend hangout",
     "userRole": "a friend",
     "goal": "Suggest an activity, agree on a day and time, and confirm the meeting spot",
+    "goalVi": "Rủ một hoạt động, chốt ngày giờ và chỗ gặp",
     "opener": "Hey! Are you free at all this weekend?"
   },
   "phrases": [

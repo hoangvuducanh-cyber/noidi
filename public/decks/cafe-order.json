@@ -9,6 +9,7 @@
     "aiRole": "a friendly barista at a busy café",
     "userRole": "a customer",
     "goal": "Order a drink with one change (size/milk/sugar), ask the price, and pay",
+    "goalVi": "Gọi một món có đổi size, sữa hoặc đường, hỏi giá rồi trả tiền",
     "opener": "Hi there! What can I get for you today?"
   },
   "phrases": [

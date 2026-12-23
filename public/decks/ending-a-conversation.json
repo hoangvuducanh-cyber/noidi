@@ -9,6 +9,7 @@
     "aiRole": "a chatty coworker or friend you bumped into on your way to another appointment",
     "userRole": "someone who enjoyed chatting but really needs to leave soon",
     "goal": "Politely signal you need to go, give a short reason, and close warmly with a plan to stay in touch",
+    "goalVi": "Báo khéo là bạn phải đi, nói lý do ngắn và hẹn gặp lại",
     "opener": "Oh, and I totally forgot to tell you about my trip to Thailand! We stayed at this tiny hotel..."
   },
   "phrases": [

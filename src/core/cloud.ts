@@ -23,7 +23,7 @@ export function onAuth(cb: (s: Session | null) => void) {
 }
 const authError = (m: string) => {
   if (/invalid login/i.test(m)) return 'Sai email hoặc mật khẩu'
-  if (/not confirmed/i.test(m)) return 'Email chưa xác nhận — mở thư Supabase gửi và bấm link xác nhận'
+  if (/not confirmed/i.test(m)) return 'Email chưa xác nhận. Mở thư được gửi tới và bấm link xác nhận nhé'
   if (/already registered/i.test(m)) return 'Email này đã có tài khoản, đăng nhập luôn nhé'
   if (/at least/i.test(m)) return 'Mật khẩu cần ít nhất 6 ký tự'
   if (/rate limit/i.test(m)) return 'Gửi email quá nhiều lần, đợi một lúc rồi thử lại'
@@ -80,7 +80,7 @@ export async function applyRemote(rows: Row[]) {
       } else if (r.kind === 'kv' && r.id === 'settings') {
         const local = await kvGet<{ _at?: number }>('settings')
         if ((local?._at ?? 0) < r.updated_at) await kvSet('settings', r.data)
-      }
+      } else if (r.kind === 'kv' && r.id.startsWith('read:')) await kvSet(r.id, r.data)
     }
   })
 }
@@ -91,7 +91,9 @@ export async function collectLocal(since: number): Promise<Row[]> {
   const tombs = (await db.tomb.toArray()).filter(t => t.at > since)
   const stats = (await db.stats.toArray()).filter(s => (s.at ?? 0) > since)
   const settings = await kvGet<{ _at?: number }>('settings')
+  const read = (await db.kv.where('key').startsWith('read:').toArray()).map(k => ({ id: k.key, value: k.value as { at?: number } })).filter(k => (k.value.at ?? 0) > since)
   return [
+    ...read.map(k => ({ kind: 'kv' as const, id: k.id, data: k.value, updated_at: k.value.at!, deleted: false })),
     ...cards.map(c => ({ kind: 'card' as const, id: c.id, data: c, updated_at: c.updatedAt, deleted: false })),
     ...tombs.map(t => ({ kind: 'card' as const, id: t.id, data: null, updated_at: t.at, deleted: true })),
     ...stats.map(s => ({ kind: 'stat' as const, id: s.day, data: s, updated_at: s.at ?? 0, deleted: false })),
@@ -108,9 +110,10 @@ export function sync(): Promise<void> {
     try {
       const started = Date.now()
       let cursor = (await kvGet<string>('sync:pull')) ?? '1970-01-01T00:00:00Z'
-      for (;;) {
-        const { data, error } = await sb.from('sync_items').select('kind,id,data,updated_at,deleted,server_at')
-          .gt('server_at', cursor).order('server_at').limit(500)
+      for (let page = 0; ; page++) {
+        // Rows pushed together share one server_at, so later pages start *at* the last one seen (re-applying is harmless).
+        const q = sb.from('sync_items').select('kind,id,data,updated_at,deleted,server_at')
+        const { data, error } = await (page ? q.gte('server_at', cursor) : q.gt('server_at', cursor)).order('server_at').limit(500)
         if (error) throw error
         if (!data.length) break
         await applyRemote(data as Row[])
@@ -160,7 +163,7 @@ const b64ToBytes = (b64: string) => {
 export async function enablePush(): Promise<void> {
   if (!sb || !(await getSession())) throw new Error('Đăng nhập trước để bật nhắc học')
   if (!pushSupported()) throw new Error(isStandalone() ? 'Máy này chưa hỗ trợ thông báo' : 'Trên iPhone: Thêm vào Màn hình chính rồi mở app từ đó để bật thông báo')
-  if ((await Notification.requestPermission()) !== 'granted') throw new Error('Mày đã chặn thông báo — vào Cài đặt > Thông báo > Nói Đi để bật lại')
+  if ((await Notification.requestPermission()) !== 'granted') throw new Error('Thông báo đang bị chặn. Vào Cài đặt > Thông báo > Nói Đi để bật lại')
   const reg = await navigator.serviceWorker.ready
   const sub = (await reg.pushManager.getSubscription()) ?? await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(VAPID!) })
   const j = sub.toJSON()

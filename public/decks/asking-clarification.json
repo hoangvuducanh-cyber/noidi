@@ -9,6 +9,7 @@
     "aiRole": "a busy manager giving fast instructions about a client report",
     "userRole": "an employee making sure they understood every detail",
     "goal": "Ask the manager to repeat or clarify one detail, confirm the deadline, and recap what you will do",
+    "goalVi": "Nhờ sếp nói lại một chi tiết, chốt hạn nộp và tóm tắt việc bạn sẽ làm",
     "opener": "Hey, can you pull the Q3 numbers, clean up the charts, and send the deck to Sarah before EOD?"
   },
   "phrases": [

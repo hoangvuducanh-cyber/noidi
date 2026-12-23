@@ -9,6 +9,7 @@
     "aiRole": "a friendly hiring manager starting a 30-minute job interview",
     "userRole": "a job candidate applying for a role in your field",
     "goal": "Give a clear 3-part intro covering your background, one recent achievement, and why you want this role",
+    "goalVi": "Giới thiệu ba ý: nền tảng, một thành tích gần đây, vì sao muốn vị trí này",
     "opener": "Thanks for making the time today! To kick things off, could you tell me a bit about yourself?"
   },
   "phrases": [

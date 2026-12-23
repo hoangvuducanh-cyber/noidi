@@ -9,6 +9,7 @@
     "aiRole": "a friend who just cooked dinner for you and is wearing a new jacket",
     "userRole": "a dinner guest",
     "goal": "Thank them warmly for hosting, give a genuine compliment on the food or their style, and respond gracefully to a compliment",
+    "goalVi": "Cảm ơn bữa tối, khen món ăn hoặc áo mới và đáp lại lời khen",
     "opener": "Hey, welcome in! Love your shoes by the way — are those new?"
   },
   "phrases": [

@@ -9,6 +9,7 @@
     "aiRole": "a store customer service clerk at the returns counter",
     "userRole": "a customer bringing back a recent purchase",
     "goal": "Explain why you're returning the item, show your receipt, and choose between a refund or an exchange",
+    "goalVi": "Nói vì sao trả hàng, đưa hóa đơn và chọn hoàn tiền hay đổi món khác",
     "opener": "Hi! How can I help you today?"
   },
   "phrases": [

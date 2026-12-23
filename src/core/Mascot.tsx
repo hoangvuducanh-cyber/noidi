@@ -81,7 +81,7 @@ const LINES: Record<Mood, string[]> = {
 
 const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)]
 export const mascotLine = (mood: Mood) => pick(LINES[mood])
-export const mascotSrc = (name: string) => `${base}mascot/${name}.png`
+export const mascotSrc = (name: string) => `${base}mascot/${name}.webp`
 
 export function Mascot({ mood, size = 72, line, bubble = true }: { mood: Mood; size?: number; line?: string; bubble?: boolean }) {
   const img = pick(ART[mood])

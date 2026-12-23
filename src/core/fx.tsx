@@ -1,5 +1,12 @@
 /** Tiny feedback effects: synthesized sounds (no audio files) and CSS confetti. */
+import { onFirstGesture } from './audio-unlock'
+
 let ctx: AudioContext | undefined
+onFirstGesture(async () => {
+  ctx ??= new AudioContext()
+  if (ctx.state !== 'running') await ctx.resume()
+  return ctx.state === 'running'
+})
 const muted = () => localStorage.getItem('sfx') === 'off'
 export const setMuted = (off: boolean) => localStorage.setItem('sfx', off ? 'off' : 'on')
 
@@ -7,6 +14,7 @@ function tone(freqs: number[], dur = 0.09, type: OscillatorType = 'sine', gain =
   if (muted()) return
   try {
     ctx ??= new AudioContext()
+    if (ctx.state !== 'running') void ctx.resume() // iOS suspends it after a call or a trip to the background
     const t0 = ctx.currentTime
     freqs.forEach((f, i) => {
       const o = ctx!.createOscillator(), g = ctx!.createGain()

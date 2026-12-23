@@ -9,6 +9,7 @@
     "aiRole": "a helpful bank teller at a local branch",
     "userRole": "a customer opening an account or checking a card issue",
     "goal": "State what banking help you need, ask about fees or required documents, and confirm when your card will be ready",
+    "goalVi": "Nói bạn cần làm gì, hỏi phí hoặc giấy tờ và hỏi khi nào có thẻ",
     "opener": "Hello! Welcome to City Bank. What can I help you with today?"
   },
   "phrases": [

@@ -1,6 +1,7 @@
-import type { Mood } from '../../core/Mascot'
+import { db } from '../../core/db'
+import { newCard } from '../../core/srs'
 import { shuffle } from '../../core/text'
-import type { Card, DayStat, Word } from '../../core/types'
+import type { Card, Word } from '../../core/types'
 
 export interface LevelTier {
   min: number
@@ -8,11 +9,11 @@ export interface LevelTier {
 }
 
 export const XP_LEVELS: readonly LevelTier[] = [
-  { min: 0, title: 'Gà mờ 🐣' },
+  { min: 0, title: 'Gà mờ' },
   { min: 100, title: 'Biết chút chút' },
   { min: 300, title: 'Nói được rồi' },
   { min: 700, title: 'Chém gió' },
-  { min: 1500, title: 'Tây con 😎' },
+  { min: 1500, title: 'Tây con' },
   { min: 3000, title: 'Thần đồng' },
 ] as const
 
@@ -65,39 +66,6 @@ export function getLevelInfo(totalXp: number): LevelInfo {
     progressPct: Math.min(100, Math.round((inLevel / span) * 100)),
     isMax: false,
   }
-}
-
-export interface DayDot {
-  day: string
-  label: string
-  studied: boolean
-  isToday: boolean
-}
-
-const WEEKDAY_VI = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']
-
-export function getLast7Days(todayStr: string, stats: DayStat[]): DayDot[] {
-  const studiedSet = new Set(stats.filter(s => (s.xp || 0) > 0).map(s => s.day))
-  const out: DayDot[] = []
-  const base = new Date(todayStr + 'T12:00:00')
-  for (let offset = 6; offset >= 0; offset--) {
-    const d = new Date(base)
-    d.setDate(base.getDate() - offset)
-    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-    out.push({
-      day: key,
-      label: WEEKDAY_VI[d.getDay()],
-      studied: studiedSet.has(key),
-      isToday: offset === 0,
-    })
-  }
-  return out
-}
-
-export function pickTodayHeroMood(currentStreak: number, todayXp: number, hour: number): Mood {
-  if (currentStreak >= 2) return 'streak'
-  if (todayXp === 0 && hour >= 20) return 'tired'
-  return 'hello'
 }
 
 export const isWordCard = (card: Card): boolean => card.kind === 'word'
@@ -160,24 +128,10 @@ export function highlightWordInSentence(sentence: string, word: string): Highlig
   return out
 }
 
-export function makeLetterHint(word: string): string {
-  return word
-    .trim()
-    .split(/\s+/)
-    .map(part =>
-      part
-        .split('')
-        .map(ch => (/[a-zA-Z0-9]/.test(ch) ? '_' : ch))
-        .join(' '),
-    )
-    .join('   ')
-}
-
 export interface WordBlankExercise {
   before: string
   blank: string
   after: string
-  letterHint: string
 }
 
 export function makeWordBlank(sentence: string, word: string): WordBlankExercise {
@@ -187,14 +141,12 @@ export function makeWordBlank(sentence: string, word: string): WordBlankExercise
       before: sentence.slice(0, hit.start),
       blank: hit.matched,
       after: sentence.slice(hit.end),
-      letterHint: makeLetterHint(hit.matched),
     }
   }
   return {
     before: sentence ? `${sentence} (` : '',
     blank: word,
     after: sentence ? ')' : '',
-    letterHint: makeLetterHint(word),
   }
 }
 
@@ -300,24 +252,6 @@ export function buildReviewWordChoices(
   ])
 }
 
-export type WordReviewMode = 'type-or-pick' | 'listen-pick' | 'example-blank'
-
-export function pickWordReviewMode(wordOrdinal: number, card: Card): WordReviewMode {
-  const mod = ((wordOrdinal % 3) + 3) % 3
-  if (mod === 0) return 'type-or-pick'
-  if (mod === 1) return 'listen-pick'
-  return card.example?.trim() ? 'example-blank' : 'type-or-pick'
-}
-
-export function computeLevelBuckets(levels: number[]): [number, number, number, number, number] {
-  const counts: [number, number, number, number, number] = [0, 0, 0, 0, 0]
-  for (const lv of levels) {
-    const clamped = Math.max(1, Math.min(5, Math.round(lv)))
-    counts[clamped - 1] += 1
-  }
-  return counts
-}
-
 export const POS_LABEL: Record<string, string> = {
   n: 'danh từ',
   v: 'động từ',
@@ -333,11 +267,40 @@ export const POS_LABEL: Record<string, string> = {
 
 /** The stored card for a word: existing progress kept, word fields refreshed from content. */
 export async function wordCard(word: Word, situationId: string): Promise<Card> {
-  const { db } = await import('../../core/db')
-  const { newCard } = await import('../../core/srs')
   const stored = await db.cards.get(word.id)
   const fields = { kind: 'word' as const, en: word.word, vi: word.vi, ipa: word.ipa, pos: word.pos, emoji: word.emoji, example: word.example, exampleVi: word.exampleVi }
   return stored
     ? { ...stored, ...fields, situationId: stored.situationId ?? situationId }
     : newCard({ id: word.id, ...fields, source: 'vocab', situationId })
+}
+
+export type WordStepKind = 'card' | 'listen' | 'meaning' | 'fill' | 'say'
+export interface WordStep { word: number; kind: WordStepKind; again?: boolean }
+const GROUP = 5
+
+/**
+ * Meet five words (card, then a quick choice), then fill them into their sentences in mixed order,
+ * and say two of those sentences aloud. Small groups keep every word coming back a few minutes later.
+ */
+export function buildWordSteps(count: number): WordStep[] {
+  const out: WordStep[] = []
+  for (let from = 0; from < count; from += GROUP) {
+    const group = Array.from({ length: Math.min(GROUP, count - from) }, (_, i) => from + i)
+    for (const word of group) out.push({ word, kind: 'card' }, { word, kind: word % 2 ? 'meaning' : 'listen' })
+    const mixed = shuffle(group)
+    for (const word of mixed) out.push({ word, kind: 'fill' })
+    for (const word of mixed.slice(0, 2)) out.push({ word, kind: 'say' })
+  }
+  return out
+}
+
+/** "Đã thuộc": drop what is left of this word. */
+export const dropWord = (steps: WordStep[], at: number) => steps.filter((s, i) => i < at || s.word !== steps[at].word)
+
+/** Ask a missed word again three steps later (or at the end). */
+export function repeatWord(steps: WordStep[], at: number): WordStep[] {
+  const s = steps[at]
+  if (s.again) return steps
+  const pos = Math.min(at + 4, steps.length)
+  return [...steps.slice(0, pos), { ...s, again: true }, ...steps.slice(pos)]
 }

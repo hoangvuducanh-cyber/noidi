@@ -1,5 +1,4 @@
 /* Games hub + "Quán cà phê giờ cao điểm" + "Câu đèn ở bến cảng" — Bright Daytime Mochi Sticker palette. */
-@import '../learn/dusk.css';
 
 .gm-page {
   min-height: 100dvh;
@@ -35,7 +34,6 @@
 }
 .gm-back:active { transform: scale(0.95); }
 .gm-back:focus-visible,
-.gm-card:focus-visible,
 .gm-cup-btn:focus-visible,
 .gm-bottle-btn:focus-visible,
 .gm-mic-hold:focus-visible,
@@ -46,23 +44,6 @@
 }
 
 /* ---------- Picker screen ---------- */
-.gm-cards {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-}
-
-.gm-card {
-  display: flex;
-  flex-direction: column;
-  text-decoration: none;
-  color: inherit;
-  padding: 0;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  transition: transform .14s ease-out;
-}
-.gm-card:active { transform: scale(0.985); }
 
 .gm-picker-art {
   position: relative;
@@ -72,111 +53,7 @@
   border-bottom: 1.5px solid var(--edge, var(--border));
 }
 
-.gm-card-body {
-  padding: 15px 16px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.gm-card-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-}
-.gm-card-head h2 {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 900;
-  color: var(--tink, var(--text));
-}
-.gm-card-head .tag {
-  white-space: nowrap;
-  flex: none;
-}
-.gm-card-desc {
-  margin: 0;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: color-mix(in srgb, var(--tink, var(--text)) 84%, var(--muted));
-  line-height: 1.42;
-}
-.gm-card-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 4px;
-}
-.gm-pill-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 11px;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  font-size: 12.5px;
-  font-weight: 800;
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
-}
-.gm-play-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 38px;
-  padding: 0 16px;
-  border-radius: 999px;
-  background: var(--cta);
-  color: #ffffff;
-  font-size: 13.5px;
-  font-weight: 800;
-  box-shadow: 0 2px 0 var(--cta-lip);
-}
-
 /* Topic selector tray */
-.gm-topic-tray {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.gm-topic-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-}
-.gm-topic-head h3 { margin: 0; font-size: 16px; }
-.gm-topic-chips {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 4px;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-.gm-topic-chips::-webkit-scrollbar { display: none; }
-.gm-topic-chips .chip {
-  flex: none;
-  min-height: 44px;
-  padding: 6px 14px;
-  white-space: nowrap;
-}
-.gm-topic-expand {
-  align-self: flex-start;
-  min-height: 44px;
-  padding: 0 12px;
-  font-size: 13.5px;
-}
-.gm-topic-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.gm-topic-grid .chip {
-  min-height: 44px;
-}
 
 /* Collectible stamps grid */
 .gm-stamps-grid {
@@ -213,11 +90,6 @@
   background: var(--surface-2);
   color: var(--muted);
 }
-.gm-stamp-lg .gm-stamp-inner {
-  padding: 14px 16px;
-  min-height: 94px;
-  gap: 6px;
-}
 .gm-stamp-postmark {
   position: absolute;
   top: 4px;
@@ -229,7 +101,6 @@
   font-size: 22px;
   line-height: 1.1;
 }
-.gm-stamp-lg .gm-stamp-emoji { font-size: 32px; }
 .gm-stamp-title {
   font-size: 11px;
   font-weight: 800;
@@ -239,10 +110,6 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   padding-bottom: .06em;
-}
-.gm-stamp-lg .gm-stamp-title {
-  font-size: 13.5px;
-  -webkit-line-clamp: 2;
 }
 
 /* ---------- Empty / insufficient words state ---------- */
@@ -927,13 +794,7 @@
   font-variant-numeric: tabular-nums;
   color: var(--text);
 }
-.gm-stat-lbl {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
+.gm-stat-lbl { margin-top: 2px; font-size: 13px; font-weight: 700; color: var(--muted); }
 
 .gm-word-list {
   display: flex;
@@ -1032,11 +893,10 @@
   .gm-golden-catch-fx {
     animation-duration: .01ms !important;
   }
-  .gm-card,
   .gm-cup-btn,
-  .gm-back,
-  .gm-harbor-mic,
-  .gm-mic-hold {
+.gm-back,
+.gm-harbor-mic,
+.gm-mic-hold {
     transition: none !important;
   }
 }
@@ -1048,3 +908,6 @@
   .gm-bottle-btn { min-width: 96px; max-width: 140px; font-size: 13px; }
   .gm-hud-pill { padding: 4px 8px; font-size: 12.5px; }
 }
+
+.gm-hud-topic { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gm-topbar h1 { margin: 0; font-size: 22px; text-wrap: balance; }

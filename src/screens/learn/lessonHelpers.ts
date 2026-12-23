@@ -1,4 +1,4 @@
-import type { Card, Chunk, Phrase, SituationMeta } from '../../core/types'
+import type { Card, Chunk, Phrase } from '../../core/types'
 import { shuffle, words } from '../../core/text'
 
 export interface TextSegment {
@@ -146,35 +146,6 @@ export function buildChoices(
   ])
 }
 
-export function pickNextSituation(
-  situations: SituationMeta[],
-  cards: Card[],
-  preferredCategories: string[],
-): SituationMeta | undefined {
-  if (!situations.length) return undefined
-
-  const learnedBySit = new Map<string, number>()
-  for (const c of cards) {
-    if (c.situationId && c.level > 0) {
-      learnedBySit.set(c.situationId, (learnedBySit.get(c.situationId) ?? 0) + 1)
-    }
-  }
-
-  const unfinished = situations.filter(s => (learnedBySit.get(s.id) ?? 0) < s.count)
-  if (!unfinished.length) return undefined
-
-  const inProgress = unfinished.find(s => (learnedBySit.get(s.id) ?? 0) > 0)
-  if (inProgress) return inProgress
-
-  if (preferredCategories.length > 0) {
-    const prefSet = new Set(preferredCategories)
-    const matched = unfinished.find(s => prefSet.has(s.category))
-    if (matched) return matched
-  }
-
-  return unfinished[0]
-}
-
 function escapeCsvCell(value: string): string {
   if (/[",\r\n]/.test(value)) {
     return `"${value.replace(/"/g, '""')}"`
@@ -188,4 +159,29 @@ export function cardsToCsv(cards: Card[]): string {
     [escapeCsvCell(c.en), escapeCsvCell(c.vi), escapeCsvCell(c.note ?? '')].join(','),
   )
   return '\uFEFF' + [header, ...rows].join('\r\n')
+}
+
+export type LessonStepKind = 'listen' | 'shadow' | 'build' | 'fill' | 'recall'
+export interface LessonStep { phrase: number; kind: LessonStepKind; again?: boolean }
+
+/**
+ * Learn each sentence (listen, say it after the speaker, one written drill), then bring all of them back
+ * mixed up and say them from the Vietnamese only: recalling later is what makes a sentence stick.
+ */
+export function buildLessonSteps(count: number, practice = false): LessonStep[] {
+  const all = Array.from({ length: count }, (_, i) => i)
+  const learn = practice ? [] : all.flatMap((phrase): LessonStep[] => [
+    { phrase, kind: 'listen' }, { phrase, kind: 'shadow' }, { phrase, kind: phrase % 2 ? 'fill' : 'build' },
+  ])
+  return [...learn, ...shuffleDistinct(all).map((phrase): LessonStep => ({ phrase, kind: 'recall' }))]
+}
+
+/** "Biết rồi": drop what is left of this sentence. */
+export const dropPhrase = (steps: LessonStep[], at: number) =>
+  steps.filter((s, i) => i < at || s.phrase !== steps[at].phrase)
+
+/** Ask a missed sentence once more at the very end. */
+export function askAgain(steps: LessonStep[], at: number): LessonStep[] {
+  const s = steps[at]
+  return s.again ? steps : [...steps, { ...s, again: true }]
 }

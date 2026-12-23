@@ -10,6 +10,7 @@
     "aiRole": "a helpful senior engineer on your team who expects you to show what you already tried",
     "userRole": "a junior developer stuck on a build or API bug",
     "goal": "Explain what is broken, share two things you already tried, and ask for a quick pointer or screen share",
+    "goalVi": "Nói rõ lỗi gì, kể hai cách đã thử rồi xin gợi ý hoặc share màn hình",
     "opener": "Hey! What's up? I saw your Slack message — what's giving you trouble?"
   },
   "phrases": [

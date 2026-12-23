@@ -10,6 +10,7 @@
     "aiRole": "a product manager explaining a new feature ticket",
     "userRole": "a developer clarifying scope before coding",
     "goal": "Confirm what is in scope for this sprint, ask about one edge case, and check priority",
+    "goalVi": "Chốt sprint này làm những gì, hỏi một trường hợp khó và độ ưu tiên",
     "opener": "Hey, thanks for picking up the search filter ticket! Did you get a chance to read the spec? Any questions before you dive in?"
   },
   "phrases": [

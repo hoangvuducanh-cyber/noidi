@@ -9,6 +9,7 @@
     "aiRole": "a friendly waiter at a casual restaurant",
     "userRole": "a diner eating out with a friend",
     "goal": "Ask for a table, ask for a recommendation, order a main dish and drink, and ask for the check",
+    "goalVi": "Xin bàn, hỏi món ngon, gọi món và đồ uống rồi xin tính tiền",
     "opener": "Good evening! Welcome in. Table for two?"
   },
   "phrases": [
