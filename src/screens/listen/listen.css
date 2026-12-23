@@ -27,6 +27,6 @@
 .vp-dock .icon-btn.send { background: var(--cta); }
 .vp-dock .icon-btn:disabled { opacity: .35; }
 .vp-speeds { display: flex; margin-left: auto; }
-@media (max-width: 350px) { .vp-dock { gap: 5px; padding: 9px 8px; } .vp-speeds button { min-width: 38px; padding: 0 3px; font-size: 13.5px; } }
 .vp-speeds button { min-width: 46px; min-height: 44px; padding: 0 6px; border: 0; border-radius: 99px; background: none; color: var(--sage); font-size: 14.5px; font-weight: 800; }
 .vp-speeds button.on { background: var(--sun); color: var(--sun-ink); }
+@media (max-width: 350px) { .vp-dock { gap: 5px; padding: 9px 8px; } .vp-speeds button { min-width: 38px; padding: 0 3px; font-size: 13.5px; } }

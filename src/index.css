@@ -136,6 +136,7 @@ p { margin: 0 0 .6em; }
 .btn.good { background: var(--good); color: #fff; border-color: var(--good-shade); box-shadow: 0 3px 0 var(--good-shade); }
 .btn.speak { background: var(--accent); color: #fff; border-color: var(--accent-shade); box-shadow: 0 3px 0 var(--accent-shade); }
 .btn.ghost { background: transparent; border-color: transparent; box-shadow: none; }
+@media (max-width: 350px) { .btn { padding: 0 14px; } }
 .btn.block { width: 100%; }
 .btn:disabled { background: var(--border); border-color: var(--border); box-shadow: none; color: var(--muted); }
 .icon-btn { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--surface); box-shadow: var(--shadow-sm);
