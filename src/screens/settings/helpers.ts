@@ -1,7 +1,12 @@
 /** Pure helpers for the Settings screen. */
 
-export const NEW_PER_DAY_OPTIONS = [3, 5, 8, 10] as const
-export const MINUTES_PER_DAY_OPTIONS = [5, 10, 15, 20] as const
+/** New sentences a day (and twice as many words). */
+export const PACES = [
+  { value: 3, name: 'Nhẹ nhàng', minutes: 5 },
+  { value: 5, name: 'Vừa sức', minutes: 10 },
+  { value: 8, name: 'Chăm chỉ', minutes: 15 },
+  { value: 10, name: 'Bế quan tu luyện', minutes: 20 },
+] as const
 
 declare const __BUILD_TIME__: string
 export const BUILD_DATE = typeof __BUILD_TIME__ === 'string' ? __BUILD_TIME__ : 'dev'
@@ -41,9 +46,9 @@ export function validateAuthForm(
   password: string,
 ): string | null {
   const trimmed = email.trim()
-  if (!trimmed) return 'Nhập email của mày trước đã nhé'
+  if (!trimmed) return 'Bạn nhập email trước nhé'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) return 'Email chưa đúng định dạng'
-  if (!password) return 'Nhập mật khẩu nữa nha'
+  if (!password) return 'Bạn nhập mật khẩu nữa nhé'
   if (mode === 'signup' && password.length < 6) return 'Mật khẩu cần ít nhất 6 ký tự'
   return null
 }
@@ -69,9 +74,9 @@ export function parseBackupPreview(json: string): BackupPreview {
   return { cardCount: d.cards.length, statCount }
 }
 
-/** Trigger browser download of a JSON string. */
-export function downloadJson(content: string, filename: string) {
-  const blob = new Blob([content], { type: 'application/json' })
+/** Save text as a file on the device. */
+export function downloadFile(content: string, filename: string, type = 'application/json') {
+  const blob = new Blob([content], { type })
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url

@@ -10,6 +10,7 @@
     "aiRole": "a supportive engineering manager running a bi-weekly 1-on-1",
     "userRole": "a junior software engineer discussing progress, workload, and growth",
     "goal": "Ask for honest feedback on your work, flag one workload concern, and ask what it takes to grow to the next level",
+    "goalVi": "Xin góp ý thật, nói một điều lo về khối lượng việc và hỏi cách lên cấp",
     "opener": "Hey, good to catch up! Before we jump into projects, how are you feeling about work this week?"
   },
   "phrases": [

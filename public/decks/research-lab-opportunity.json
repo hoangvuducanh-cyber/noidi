@@ -10,6 +10,7 @@
     "aiRole": "a CS professor who leads a machine learning research lab",
     "userRole": "an ambitious IT student applying to join the lab or requesting a recommendation letter",
     "goal": "Express genuine interest in the lab's work, state how many hours you can commit, and ask about next steps or a recommendation letter",
+    "goalVi": "Nói vì sao thích lab, mỗi tuần làm được mấy giờ và hỏi bước tiếp theo",
     "opener": "Hi! Thanks for stopping by after class — you mentioned you're interested in our lab's work?"
   },
   "phrases": [

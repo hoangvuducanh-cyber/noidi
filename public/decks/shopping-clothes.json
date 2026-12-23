@@ -9,6 +9,7 @@
     "aiRole": "a helpful sales associate in a clothing store",
     "userRole": "a shopper looking for a jacket or shirt",
     "goal": "Ask for a different size or color, ask where the fitting room is, and decide whether to buy it",
+    "goalVi": "Hỏi size hoặc màu khác, hỏi phòng thử đồ và quyết định mua hay không",
     "opener": "Hi there! Let me know if you need help finding anything."
   },
   "phrases": [

@@ -9,6 +9,7 @@
     "aiRole": "a landlord showing a sunny one-bedroom apartment to a prospective tenant",
     "userRole": "a renter touring the apartment and asking practical questions",
     "goal": "Ask what is included in the rent, check the deposit or lease length, and ask about one practical detail like pets or laundry",
+    "goalVi": "Hỏi giá thuê gồm gì, tiền cọc hay thời hạn và một điều như nuôi thú cưng",
     "opener": "Come on in! This is the living room — feel free to look around and ask me anything."
   },
   "phrases": [

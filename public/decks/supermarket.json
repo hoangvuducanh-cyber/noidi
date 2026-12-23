@@ -9,6 +9,7 @@
     "aiRole": "a supermarket staff member and cashier",
     "userRole": "a shopper picking up groceries",
     "goal": "Ask where an item is located, check a price or deal, and finish checking out with your own bag",
+    "goalVi": "Hỏi món đồ ở đâu, hỏi giá hoặc khuyến mãi rồi thanh toán",
     "opener": "Hi! Finding everything okay?"
   },
   "phrases": [

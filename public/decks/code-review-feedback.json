@@ -10,6 +10,7 @@
     "aiRole": "a senior teammate reviewing your pull request in a quick huddle",
     "userRole": "a developer responding to PR comments and asking one clarifying question",
     "goal": "Acknowledge a bug catch, discuss one suggested refactor politely, and ask for a re-review",
+    "goalVi": "Cảm ơn vì đã bắt được bug, bàn một góp ý sửa code và nhờ review lại",
     "opener": "Hey! I just left a few comments on your PR — overall looks super clean, just had one question on the error handling."
   },
   "phrases": [

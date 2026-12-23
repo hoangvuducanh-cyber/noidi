@@ -10,6 +10,7 @@
     "aiRole": "a professor attending your final capstone demo and asking sharp Q&A questions",
     "userRole": "an IT student presenting a web or mobile project live",
     "goal": "Open your presentation, walk through one key feature of your demo, and handle a tough Q&A question smoothly",
+    "goalVi": "Mở đầu, demo một tính năng chính và trả lời một câu hỏi khó",
     "opener": "Alright, next team up! Whenever your screen is ready, go ahead and kick off your presentation."
   },
   "phrases": [

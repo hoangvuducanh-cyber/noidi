@@ -10,6 +10,7 @@
     "aiRole": "a friendly classmate in your software engineering course group project",
     "userRole": "an IT student coordinating tasks before next week's demo",
     "goal": "Split the remaining tasks, gently follow up on your teammate's unfinished part, and agree on a deadline to merge code",
+    "goalVi": "Chia việc còn lại, nhắc khéo phần bạn kia chưa xong và chốt hạn gộp code",
     "opener": "Hey! Sorry I've been swamped with exams this week — where are we at with the web app project?"
   },
   "phrases": [

@@ -9,6 +9,7 @@
     "aiRole": "a friendly regular at your neighborhood gym",
     "userRole": "a gym member working out nearby",
     "goal": "Ask if they are using a machine or can alternate sets, chat briefly about your workout routine, and wish them a good workout",
+    "goalVi": "Hỏi máy có ai dùng không hoặc xin tập xen, nói chuyện chút về lịch tập",
     "opener": "Hey! Need the bench next? I've only got one set left."
   },
   "phrases": [

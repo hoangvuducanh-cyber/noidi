@@ -10,6 +10,7 @@
     "aiRole": "a friendly exchange student from Germany who just arrived on campus this week",
     "userRole": "a Vietnamese IT student chatting before a computer science lecture",
     "goal": "Ask where they are from, talk about majors and courses, ask how they like Vietnam, and exchange socials",
+    "goalVi": "Hỏi bạn đến từ đâu, học ngành gì, thấy Việt Nam sao và xin liên lạc",
     "opener": "Hey! Is this seat taken? I'm Jonas — it's actually my first week here on exchange!"
   },
   "phrases": [

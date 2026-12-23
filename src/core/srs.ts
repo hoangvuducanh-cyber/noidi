@@ -68,6 +68,10 @@ export function markSpoken(card: Card, day: string): Card {
   return card.spokenDays.includes(day) ? card : { ...card, spokenDays: [...card.spokenDays, day], updatedAt: Date.now() }
 }
 
+/** Something the learner chose to keep (from a chat, a video, an article or typed in): it joins the review schedule at once. */
+export const newSavedCard = (p: Parameters<typeof newCard>[0], now = Date.now()): Card =>
+  newCard({ ...p, level: 1, due: now + LEVEL_WAIT[0], reviewedAt: now }, now)
+
 export function newCard(p: Pick<Card, 'id' | 'en' | 'vi' | 'source'> & Partial<Card>, now = Date.now()): Card {
   return { level: 0, due: now, wrong: 0, spokenDays: [], createdAt: now, updatedAt: now, ...p }
 }

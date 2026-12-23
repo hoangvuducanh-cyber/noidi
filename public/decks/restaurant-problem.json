@@ -9,6 +9,7 @@
     "aiRole": "a busy restaurant server trying to fix a mistake",
     "userRole": "a customer whose order came out wrong",
     "goal": "Politely flag a wrong or cold dish, ask for a fix or replacement, and check a mistake on the bill",
+    "goalVi": "Báo món sai hoặc nguội, xin đổi và nhờ kiểm tra lại hóa đơn",
     "opener": "Here's your pasta! Everything looking okay over here?"
   },
   "phrases": [

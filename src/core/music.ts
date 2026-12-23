@@ -247,6 +247,7 @@ let timer: ReturnType<typeof setInterval> | undefined
 let nextAt = 0, sectionNo = 0
 let rng: Rng = mulberry32(Date.now())
 let duckLevel = 1
+let hushed = 0
 const listeners = new Set<() => void>()
 
 export const musicOn = () => localStorage.getItem(KEY) !== 'off'
@@ -256,7 +257,7 @@ function applyGain(ramp = 0.6) {
   if (!ac || !engine) return
   const g = engine.out.gain
   g.cancelScheduledValues(ac.currentTime)
-  g.setTargetAtTime(VOLUME * duckLevel * (musicOn() ? 1 : 0), ac.currentTime, ramp / 3)
+  g.setTargetAtTime(VOLUME * duckLevel * (musicOn() && !hushed ? 1 : 0), ac.currentTime, ramp / 3)
 }
 
 function start() {
@@ -297,6 +298,13 @@ export function setMusicOn(on: boolean) {
 export function duckMusic(mode: 'normal' | 'speech' | 'mute') {
   duckLevel = mode === 'normal' ? 1 : mode === 'speech' ? 0.25 : 0
   applyGain(mode === 'normal' ? 1.2 : 0.15)
+}
+
+/** Keep the music silent while a screen with its own sound (video) is open. Returns the release. */
+export function hushMusic() {
+  hushed++
+  applyGain(0.4)
+  return () => { hushed--; applyGain(1.5) }
 }
 
 /** Call once at startup: begins on the first tap (browsers need a gesture) and pauses in the background. */

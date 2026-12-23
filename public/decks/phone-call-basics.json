@@ -9,6 +9,7 @@
     "aiRole": "a receptionist answering a busy office phone line",
     "userRole": "a caller trying to confirm or reschedule an appointment",
     "goal": "State who you are and why you're calling, handle a bad connection or hold, and leave a callback number",
+    "goalVi": "Xưng tên và lý do gọi, xử lý lúc nghe không rõ, để lại số gọi lại",
     "opener": "Hello, Downtown Dental, Sarah speaking. How can I help you?"
   },
   "phrases": [

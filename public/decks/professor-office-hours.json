@@ -10,6 +10,7 @@
     "aiRole": "an approachable CS professor during weekly office hours",
     "userRole": "an IT student asking about a homework problem and midterm grading",
     "goal": "Ask for help on a concept you tried yourself, ask politely about a grade deduction, and thank the professor",
+    "goalVi": "Hỏi chỗ bạn đã tự thử mà chưa hiểu, hỏi khéo vì sao bị trừ điểm, cảm ơn",
     "opener": "Hey, come on in! Take a seat — what brings you to office hours today?"
   },
   "phrases": [

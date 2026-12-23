@@ -1,749 +1,295 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { chatTurn, type Feedback, type Roleplay, type Turn } from '../../core/ai'
+import { AiError, chatTurn, define, type Roleplay } from '../../core/ai'
 import { loadSituation } from '../../core/content'
-import { bump, saveCard } from '../../core/db'
-import { Confetti, sfx } from '../../core/fx'
-import { mascotLine, mascotSrc } from '../../core/Mascot'
-import { speak, startRecording, type Recording } from '../../core/speech'
-import { newCard } from '../../core/srs'
-import { diff } from '../../core/text'
+import { bump, db, saveCard } from '../../core/db'
+import { sfx } from '../../core/fx'
+import { mascotSrc } from '../../core/Mascot'
+import { speak } from '../../core/speech'
+import { markSpoken, newSavedCard } from '../../core/srs'
+import { diff, today } from '../../core/text'
+import Icon from '../../ui/Icon'
+import { FinishCard, SessionShell, SpeakerButton } from '../../ui/Session'
+import { Meter, isQuiet, useMic } from '../../ui/SpeakInput'
+import { useBlocker } from '../../ui/useBlocker'
+import { partnerArt } from './partner'
 import { getTopicOfTheDay } from './topics'
 
-const base = import.meta.env.BASE_URL
-const iconSrc = (name: string) => `${base}icons/${name}.png`
-const stickerSrc = (name: string) => `${base}stickers/${name}.png`
+const MAX_TURNS = 8
 
-const MAX_USER_TURNS = 8
-const HOLD_THRESHOLD_MS = 450
-
-interface ChatMessage {
-  id: string
+interface Msg {
+  id: number
   role: 'ai' | 'user'
   text: string
+  viaVoice?: boolean
   understood?: boolean
   better?: string
+  betterVi?: string
   tip?: string
+  saved?: boolean
 }
+interface Scene { title: string; goalVi: string; art: string; rp: Roleplay; opener: string; hints: string[] }
+type Said = { audio: Blob } | { text: string }
 
-interface SavedItem {
-  en: string
-  vi: string
-}
-
-interface SessionConfig {
-  title: string
-  rp: Roleplay
-  opener: string
-  initialHints: string[]
-}
-
-function normWord(tok: string): string {
-  return tok.toLowerCase().replace(/[^a-z0-9']/g, '')
-}
-
-function HighlightedBetter({ said, better }: { said: string; better: string }) {
-  const pool = new Map<string, number>()
-  for (const raw of said.split(/\s+/)) {
-    const w = normWord(raw)
-    if (w) pool.set(w, (pool.get(w) ?? 0) + 1)
-  }
-
-  return (
-    <>
-      {better.split(/(\s+)/).map((part, idx) => {
-        if (!part.trim()) return <span key={idx}>{part}</span>
-        const w = normWord(part)
-        const left = w ? (pool.get(w) ?? 0) : 0
-        if (left > 0) {
-          pool.set(w, left - 1)
-          return <span key={idx}>{part}</span>
-        }
-        return (
-          <span key={idx} className="hl">
-            {part}
-          </span>
-        )
-      })}
-    </>
-  )
-}
-
-function useCountUp(target: number, active: boolean) {
-  const reduced =
-    typeof window !== 'undefined' &&
-    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-  const [val, setVal] = useState(0)
-  useEffect(() => {
-    if (!active || target <= 0 || reduced) return
-    let raf = 0
-    const start = performance.now()
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / 360)
-      setVal(Math.round(target * t))
-      if (t < 1) raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [target, active, reduced])
-  return !active ? 0 : reduced || target <= 0 ? target : val
-}
-
-function buildFreeConfig(): SessionConfig {
-  const topic = getTopicOfTheDay()
-  return {
-    title: `Nói tự do — ${topic.vi}`,
-    rp: {
-      aiRole: 'a friendly English-speaking friend',
-      userRole: 'me',
-      goal: topic.goal,
-      targetPhrases: [],
-    },
-    opener: topic.opener,
-    initialHints: topic.starters,
-  }
+/** Mark the words of `better` that the learner did not say. */
+function Better({ said, better }: { said: string; better: string }) {
+  const norm = (w: string) => w.toLowerCase().replace(/[^a-z0-9']/g, '')
+  const parts = useMemo(() => {
+    const pool = new Map<string, number>()
+    for (const w of said.split(/\s+/).map(norm)) if (w) pool.set(w, (pool.get(w) ?? 0) + 1)
+    return better.split(/(\s+)/).map(text => {
+      const w = norm(text), have = pool.get(w) ?? 0
+      if (w && have) pool.set(w, have - 1)
+      return { text, fresh: !!w && !have }
+    })
+  }, [said, better])
+  return <strong lang="en">{parts.map((p, i) => p.fresh ? <span key={i} className="hl">{p.text}</span> : <span key={i}>{p.text}</span>)}</strong>
 }
 
 export default function RoleplaySession() {
   const { situationId = 'free' } = useParams()
-  return <RoleplayInner key={situationId} situationId={situationId} />
+  return <Chat key={situationId} situationId={situationId} />
 }
 
-function RoleplayInner({ situationId }: { situationId: string }) {
+function Chat({ situationId }: { situationId: string }) {
   const navigate = useNavigate()
-  const isFree = situationId === 'free'
-  const [initialFree] = useState<SessionConfig | null>(() => (isFree ? buildFreeConfig() : null))
-
-  const [config, setConfig] = useState<SessionConfig | null>(initialFree)
-  const [loading, setLoading] = useState(!isFree)
-  const [loadError, setLoadError] = useState('')
-
-  const [messages, setMessages] = useState<ChatMessage[]>(() =>
-    initialFree ? [{ id: 'opener', role: 'ai', text: initialFree.opener }] : [],
-  )
-  const [hideAiText, setHideAiText] = useState(false)
-  const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({})
-  const [showHints, setShowHints] = useState(false)
-  const [hints, setHints] = useState<string[]>(() => initialFree?.initialHints ?? [])
-  const [showType, setShowType] = useState(false)
+  const [scene, setScene] = useState<Scene | null>(null)
+  const [loadError, setLoadError] = useState(false)
+  const [msgs, setMsgs] = useState<Msg[]>([])
+  const [hints, setHints] = useState<string[]>([])
+  const [open, setOpen] = useState<'hints' | 'type' | null>(() => (isQuiet() ? 'type' : null))
   const [typed, setTyped] = useState('')
-  const [recording, setRecording] = useState(false)
   const [sending, setSending] = useState(false)
-  const [micError, setMicError] = useState('')
-  const [savedMsgIds, setSavedMsgIds] = useState<Record<string, boolean>>({})
-  const [savedSentences, setSavedSentences] = useState<SavedItem[]>([])
+  const [error, setError] = useState('')
+  const [unsent, setUnsent] = useState<Said | null>(null)
+  const [hideText, setHideText] = useState(false)
+  const [shown, setShown] = useState<Set<number>>(new Set())
+  const [over, setOver] = useState(false)
   const [done, setDone] = useState(false)
-  const [doneLine] = useState(() => mascotLine('done'))
-  const [toast, setToast] = useState('')
+  const [leaving, setLeaving] = useState(false)
+  const nextId = useRef(1)
+  const locked = useRef(false)
+  const alive = useRef(true)
+  const end = useRef<HTMLDivElement>(null)
+  useEffect(() => { alive.current = true; return () => { alive.current = false } }, [])
 
-  const recorderRef = useRef<{ stop: () => Promise<Recording> } | null>(null)
-  const pressStartRef = useRef<number>(0)
-  const startedOnPressRef = useRef<boolean>(false)
-  const bottomRef = useRef<HTMLDivElement | null>(null)
-  const toastTimerRef = useRef<number | null>(null)
-  const bumpedSummaryRef = useRef(false)
-
-  const displayXp = useCountUp(20, done)
-
-  useEffect(() => {
-    if (done) sfx.done()
-  }, [done])
-
-  const showToast = useCallback((msg: string) => {
-    setToast(msg)
-    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current)
-    toastTimerRef.current = window.setTimeout(() => setToast(''), 2200)
-  }, [])
-
-  useEffect(() => {
-    return () => {
-      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current)
-      if (recorderRef.current) {
-        void recorderRef.current.stop()
-        recorderRef.current = null
-      }
-    }
-  }, [])
-
-  useEffect(() => {
-    if (isFree) {
-      if (initialFree) void speak(initialFree.opener)
-      return
-    }
-    let active = true
-    loadSituation(situationId)
-      .then(s => {
-        if (!active) return
-        const targetPhrases = s.phrases.map(p => p.en)
-        const cfg: SessionConfig = {
-          title: `${s.emoji} ${s.titleVi}`,
-          rp: {
-            aiRole: s.roleplay.aiRole,
-            userRole: s.roleplay.userRole,
-            goal: s.roleplay.goal,
-            targetPhrases,
-          },
-          opener: s.roleplay.opener,
-          initialHints: targetPhrases.slice(0, 3),
-        }
-        setConfig(cfg)
-        setMessages([{ id: 'opener', role: 'ai', text: cfg.opener }])
-        setHints(cfg.initialHints)
-        setLoading(false)
-        void speak(cfg.opener)
-      })
-      .catch(err => {
-        if (!active) return
-        setLoadError(err instanceof Error ? err.message : 'Không tải được tình huống')
-        setLoading(false)
-      })
-
-    return () => { active = false }
-  }, [situationId, isFree, initialFree])
-
-  useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
-  }, [messages.length, sending])
-
-  const userMessages = messages.filter(m => m.role === 'user')
-  const userTurnCount = userMessages.length
-
-  const finishSession = useCallback((finalMessages: ChatMessage[]) => {
-    setDone(true)
-    if (!bumpedSummaryRef.current) {
-      bumpedSummaryRef.current = true
-      const understoodTurns = finalMessages.filter(m => m.role === 'user' && m.understood).length
-      void bump({ xp: 20, spoken: understoodTurns })
-    }
-  }, [])
-
-  async function sendTurn(said: { audio: Blob } | { text: string }) {
-    if (!config || sending || done) return
-    setSending(true)
-    setMicError('')
-    const history: Turn[] = messages.map(m => ({ role: m.role, text: m.text }))
-
+  const load = useCallback(async () => {
+    setLoadError(false)
     try {
-      const fb: Feedback = await chatTurn(config.rp, history, said)
-      if (fb.understood) sfx.correct()
-      else sfx.wrong()
-      const userMsg: ChatMessage = {
-        id: `u-${Date.now()}`,
-        role: 'user',
-        text: fb.heard,
-        understood: fb.understood,
-        better: fb.better,
-        tip: fb.tip,
+      let s: Scene
+      if (situationId === 'free') {
+        const t = getTopicOfTheDay()
+        s = { title: t.vi, goalVi: 'Kể gì cũng được, bí thì chạm Gợi ý', art: partnerArt('free'), opener: t.opener, hints: t.starters, rp: { aiRole: 'a friendly English-speaking friend', userRole: 'me', goal: t.goal, targetPhrases: [] } }
+      } else {
+        const [sit, cards] = await Promise.all([loadSituation(situationId), db.cards.where('situationId').equals(situationId).toArray()])
+        // Lead the conversation towards sentences the learner already studied.
+        const known = new Set(cards.filter(c => c.level > 0).map(c => c.id))
+        const target = [...sit.phrases].sort((a, b) => Number(known.has(b.id)) - Number(known.has(a.id))).map(p => p.en)
+        s = { title: sit.titleVi, goalVi: sit.roleplay.goalVi, art: partnerArt(sit.category), opener: sit.roleplay.opener, hints: target.slice(0, 3), rp: { aiRole: sit.roleplay.aiRole, userRole: sit.roleplay.userRole, goal: sit.roleplay.goal, targetPhrases: target } }
       }
-      const aiMsg: ChatMessage = {
-        id: `a-${Date.now() + 1}`,
-        role: 'ai',
-        text: fb.reply,
-      }
-      const nextMessages = [...messages, userMsg, aiMsg]
-      setMessages(nextMessages)
+      if (!alive.current) return
+      setScene(s); setHints(s.hints); setMsgs([{ id: 0, role: 'ai', text: s.opener }])
+      setOver(false); setDone(false); setError(''); setUnsent(null); setShown(new Set())
+      void speak(s.opener)
+    } catch { if (alive.current) setLoadError(true) }
+  }, [situationId])
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => { void load() }, [load])
+  useEffect(() => { end.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }) }, [msgs.length, sending, error])
+
+  const mine = msgs.filter(m => m.role === 'user')
+
+  const send = useCallback(async (said: Said) => {
+    if (!scene || locked.current) return
+    locked.current = true
+    setSending(true); setError(''); setUnsent(said); setOpen(o => (o === 'hints' ? null : o))
+    try {
+      const fb = await chatTurn(scene.rp, msgs.map(m => ({ role: m.role, text: m.text })), said)
+      if (!alive.current) return
+      setUnsent(null)
+      if (!fb.heard?.trim()) { setError('Mình chưa nghe rõ câu nào, bạn nói lại gần micro hơn nhé.'); return }
+      const user: Msg = { id: nextId.current++, role: 'user', text: fb.heard, viaVoice: 'audio' in said, understood: fb.understood, better: fb.better?.trim() || undefined, betterVi: fb.betterVi?.trim() || undefined, tip: fb.tip?.trim() || undefined }
+      setMsgs(list => [...list, user, { id: nextId.current++, role: 'ai', text: fb.reply }])
       if (fb.hints?.length) setHints(fb.hints)
+      sfx.flip()
       void speak(fb.reply)
-
-      const nextUserCount = userTurnCount + 1
-      if (fb.done || nextUserCount >= MAX_USER_TURNS) {
-        finishSession(nextMessages)
-      }
+      if (fb.done || mine.length + 1 >= MAX_TURNS) setOver(true)
     } catch (err) {
-      setMicError(err instanceof Error ? err.message : 'Không gửi được lượt nói. Bạn thử lại hoặc gõ phím nhé.')
-    } finally {
-      setSending(false)
-    }
-  }
+      if (alive.current) setError(err instanceof AiError ? err.message : 'Chưa gửi được câu này.')
+    } finally { locked.current = false; if (alive.current) setSending(false) }
+  }, [scene, msgs, mine.length])
 
-  async function beginRecording() {
-    setMicError('')
+  const mic = useMic(
+    useCallback((audio, url) => { URL.revokeObjectURL(url); void send({ audio }) }, [send]),
+    useCallback(() => setOpen('type'), []),
+  )
+
+  const used = useMemo(() => {
+    const said = msgs.filter(m => m.role === 'user')
+    return (scene?.rp.targetPhrases ?? []).map(en => ({ en, by: said.find(m => diff(en, m.text).score > 0.7) })).filter(x => x.by)
+  }, [msgs, scene])
+
+  async function finish() {
+    if (locked.current) return
+    locked.current = true
     try {
-      if (!navigator.mediaDevices?.getUserMedia) {
-        throw new Error('Trình duyệt không hỗ trợ ghi âm.')
-      }
-      recorderRef.current = await startRecording()
-      setRecording(true)
-      return true
-    } catch {
-      setMicError('Không mở được micro (có thể bạn chưa cấp quyền). Dùng nút "⌨️" để gõ phím thay nhé.')
-      setShowType(true)
-      return false
+      await bump({ xp: 20, spoken: mine.filter(m => m.understood && m.viaVoice).length })
+      // A studied sentence used in a real conversation counts towards "nói được".
+      const spoken = new Set(used.filter(u => u.by?.viaVoice).map(u => u.en))
+      if (spoken.size) await db.cards.where('situationId').equals(situationId).filter(c => c.level > 0 && spoken.has(c.en)).modify(c => { Object.assign(c, markSpoken(c, today())) })
+      setDone(true)
+    } finally { locked.current = false }
+  }
+
+  async function save(m: Msg) {
+    if (!m.better || m.saved) return
+    setMsgs(list => list.map(x => (x.id === m.id ? { ...x, saved: true } : x)))
+    const vi = m.betterVi ?? await define(m.better).then(d => d.vi, () => '')
+    if (!vi) {
+      setMsgs(list => list.map(x => (x.id === m.id ? { ...x, saved: false } : x)))
+      return setError('Chưa lấy được nghĩa tiếng Việt nên chưa lưu, thử lại sau nhé.')
     }
+    await saveCard(newSavedCard({ id: `u:${crypto.randomUUID()}`, en: m.better, vi, source: 'ai', note: m.tip }))
+    sfx.correct()
   }
 
-  async function stopAndSendRecording() {
-    const rec = recorderRef.current
-    recorderRef.current = null
-    setRecording(false)
-    if (!rec) return
-    const out = await rec.stop()
-    URL.revokeObjectURL(out.url)
-    await sendTurn({ audio: out.blob })
-  }
-
-  async function handleMicPointerDown() {
-    if (sending || done) return
-    pressStartRef.current = Date.now()
-    if (recording) {
-      startedOnPressRef.current = false
-      return
-    }
-    startedOnPressRef.current = true
-    await beginRecording()
-  }
-
-  async function handleMicPointerUp() {
-    if (sending || done) return
-    const heldMs = Date.now() - pressStartRef.current
-    if (!startedOnPressRef.current) {
-      if (recording) await stopAndSendRecording()
-      return
-    }
-    if (heldMs >= HOLD_THRESHOLD_MS && recording) {
-      await stopAndSendRecording()
-    }
-  }
-
-  function handleMicKeyDown(e: React.KeyboardEvent<HTMLButtonElement>) {
-    if (e.key !== 'Enter' && e.key !== ' ') return
-    e.preventDefault()
-    if (sending || done) return
-    if (recording) void stopAndSendRecording()
-    else void beginRecording()
-  }
-
-  async function handleTypeSubmit(e: FormEvent) {
+  const submit = (e: FormEvent) => {
     e.preventDefault()
     const text = typed.trim()
-    if (!text) return
-    setTyped('')
-    await sendTurn({ text })
+    if (!text || sending) return
+    setTyped(''); void send({ text })
   }
+  const leave = () => navigate('/talk')
+  useBlocker(mine.length > 0 && !done && !leaving, () => setLeaving(true))
 
-  async function handleSaveBetter(msg: ChatMessage) {
-    if (!msg.better || savedMsgIds[msg.id]) return
-    const vi = msg.tip ?? ''
-    await saveCard(newCard({ id: `u:${crypto.randomUUID()}`, en: msg.better, vi, source: 'ai' }))
-    sfx.correct()
-    setSavedMsgIds(prev => ({ ...prev, [msg.id]: true }))
-    setSavedSentences(prev => [...prev, { en: msg.better!, vi }])
-    showToast('Đã lưu vào Sổ tay')
-  }
-
-  function restart() {
-    if (!config) return
-    setDone(false)
-    setMessages([{ id: 'opener', role: 'ai', text: config.opener }])
-    setHints(config.initialHints)
-    setSavedMsgIds({})
-    setSavedSentences([])
-    setRevealedIds({})
-    setMicError('')
-    bumpedSummaryRef.current = false
-    void speak(config.opener)
-  }
-
-  if (loading) {
-    return (
-      <main className="page full">
-        <div className="card muted">Đang chuẩn bị hội thoại…</div>
-      </main>
-    )
-  }
-
-  if (loadError || !config) {
-    return (
-      <main className="page full stack">
-        <div className="card no">{loadError || 'Không tìm thấy tình huống'}</div>
-        <button type="button" className="btn block" onClick={() => navigate('/talk')}>
-          ← Quay lại mục Nói
-        </button>
-      </main>
-    )
-  }
+  if (loadError) return (
+    <SessionShell onClose={leave} foot={<button type="button" className="btn primary block" onClick={() => void load()}>Thử lại</button>}>
+      <FinishCard art="cat-cry" celebrate={false} title="Chưa vào được" sub="Không tải được tình huống này. Kiểm tra mạng rồi thử lại nhé." />
+    </SessionShell>
+  )
+  if (!scene) return <SessionShell onClose={leave}><p className="muted" style={{ textAlign: 'center' }}>Đang gọi bạn diễn…</p></SessionShell>
 
   if (done) {
-    const understoodCount = userMessages.filter(m => m.understood).length
-    const phrasesUsed = config.rp.targetPhrases.filter(tp =>
-      userMessages.some(u => diff(tp, u.text).score > 0.7),
-    )
-    const lastAi = [...messages].reverse().find(m => m.role === 'ai')
-    const isPerfect = userTurnCount > 0 && understoodCount === userTurnCount
-
+    const fixes = mine.filter(m => m.better)
     return (
-      <main className="page full stack" style={{ gap: 14 }}>
-        <Confetti />
-        <div className="row">
-          <button
-            type="button"
-            className="icon-btn"
-            aria-label="Quay lại mục Nói"
-            onClick={() => navigate('/talk')}
-          >
-            ←
-          </button>
-          <h1 style={{ margin: 0, fontSize: 21 }}>Tổng kết hội thoại</h1>
-        </div>
-
-        <div className="mc-finish">
-          <div className="mc-finish-inner">
-            <img
-              className="sticker mc-finish-sticker"
-              src={mascotSrc(isPerfect ? 'party' : 'cat-happy')}
-              width={112}
-              height={112}
-              alt=""
-              draggable={false}
-            />
-            <span className="label">HOÀN THÀNH HỘI THOẠI</span>
-            <h2 className="mc-finish-title">
-              {isPerfect ? 'Nói quá tự nhiên!' : 'Hoàn thành hội thoại!'}
-            </h2>
-            <p className="mc-finish-sub">{config.title}</p>
-            <div className="mascot-bubble">{doneLine}</div>
-            {lastAi && (
-              <p className="mc-finish-sub" style={{ fontStyle: 'italic' }}>
-                Sư phụ Hạc: “{lastAi.text}”
-              </p>
-            )}
-          </div>
-        </div>
-
-        <div className="mc-finish-stats">
-          <div className="tile tile-sky mc-stat-chip">
-            <div className="mc-stat-val">{userTurnCount}</div>
-            <div className="mc-stat-lbl">Lượt nói</div>
-          </div>
-          <div className="tile tile-mint mc-stat-chip">
-            <div className="mc-stat-val">{understoodCount}</div>
-            <div className="mc-stat-lbl">Nghe hiểu</div>
-          </div>
-          <div className="tile tile-gold mc-stat-chip">
-            <div className="mc-stat-val">+{displayXp}</div>
-            <div className="mc-stat-lbl">XP</div>
-          </div>
-        </div>
-
-        {config.rp.targetPhrases.length > 0 && (
-          <div className="card stack">
-            <h3>
-              Câu mục tiêu đã dùng ({phrasesUsed.length}/{config.rp.targetPhrases.length})
-            </h3>
-            {phrasesUsed.length > 0 ? (
-              <div className="stack" style={{ gap: 6 }}>
-                {phrasesUsed.map(p => (
-                  <div key={p} className="row">
-                    <span className="ok">✓</span>
-                    <span>{p}</span>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="muted small" style={{ margin: 0 }}>
-                Chưa khớp câu mẫu nào trong tình huống này — thử nói lại và dùng nút “Gợi ý” nhé!
-              </p>
-            )}
-          </div>
-        )}
-
-        <div className="card stack">
-          <h3>Câu đã lưu vào Sổ tay ({savedSentences.length})</h3>
-          {savedSentences.length > 0 ? (
-            <div className="stack" style={{ gap: 8 }}>
-              {savedSentences.map((s, idx) => (
-                <div key={`${s.en}-${idx}`}>
-                  <div style={{ fontWeight: 800 }}>{s.en}</div>
-                  {s.vi && <div className="muted small">{s.vi}</div>}
-                </div>
-              ))}
-            </div>
-          ) : (
-            <p className="muted small" style={{ margin: 0 }}>Chưa lưu câu nào trong buổi nói này.</p>
-          )}
-        </div>
-
-        <div className="stack">
-          <button type="button" className="btn primary block" onClick={restart}>
-            Nói lại tình huống này
-          </button>
-          <button type="button" className="btn sun block" onClick={() => navigate('/talk')}>
-            Về danh sách Nói
-          </button>
-        </div>
-      </main>
+      <SessionShell onClose={leave} foot={<>
+        <button type="button" className="btn primary block" onClick={leave}>Chọn tình huống khác</button>
+        <button type="button" className="btn block" onClick={() => void load()}>Nói lại lần nữa</button>
+      </>}>
+        <FinishCard art={mine.every(m => m.understood) ? 'party' : 'cat-happy'} title="Nói chuyện xong!" sub={scene.title}
+          stats={[{ value: mine.length, label: 'lượt nói' }, { value: mine.filter(m => m.understood).length, label: 'nghe hiểu' }, { value: '+20', label: 'XP' }]} />
+        {used.length > 0 && <section className="fin-note"><strong>Bạn đã dùng được {used.length} câu trong bài</strong>{used.map(u => <span key={u.en} lang="en">{u.en}</span>)}</section>}
+        {fixes.length > 0 && <>
+          <h2 style={{ margin: 0 }}>Nói thế này tự nhiên hơn</h2>
+          <ul className="fin-list">
+            {fixes.map(m => (
+              <li key={m.id}>
+                <div className="grow"><Better said={m.text} better={m.better!} /><span>{m.betterVi ?? m.tip}</span></div>
+                <button type="button" className="chip" disabled={m.saved} onClick={() => void save(m)}>{m.saved ? <><Icon name="check" size={16} /> Đã lưu</> : 'Lưu'}</button>
+              </li>
+            ))}
+          </ul>
+        </>}
+      </SessionShell>
     )
   }
 
-  const turnPct = Math.max(8, Math.round((userTurnCount / MAX_USER_TURNS) * 100))
-
+  const status = sending ? 'Đang nghe câu của bạn…' : mic.recorder ? `Nói xong thì chạm để gửi (${mic.seconds}s)` : 'Chạm micro rồi trả lời'
   return (
     <main className="chat-page">
       <header className="chat-header">
-        <div className="row" style={{ gap: 8 }}>
-          <button
-            type="button"
-            className="icon-btn"
-            aria-label="Quay lại mục Nói"
-            onClick={() => navigate('/talk')}
-          >
-            ✕
-          </button>
-          <div className="grow stack" style={{ gap: 4, minWidth: 0 }}>
-            <div
-              className="display"
-              style={{ fontWeight: 900, fontSize: 16, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}
-            >
-              {config.title}
-            </div>
-            <div className="row" style={{ gap: 8 }}>
-              <div className="chat-progress grow">
-                <i style={{ width: `${turnPct}%` }} />
-              </div>
-              <span className="caption" style={{ whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>
-                {userTurnCount}/{MAX_USER_TURNS}
-              </span>
-            </div>
+        <div className="row">
+          <button type="button" className="icon-btn" aria-label="Thoát hội thoại" onClick={() => (mine.length ? setLeaving(true) : leave())}><Icon name="close" /></button>
+          <div className="grow">
+            <h1 className="chat-title">{scene.title}</h1>
+            <div className="chat-progress" role="progressbar" aria-valuenow={mine.length} aria-valuemin={0} aria-valuemax={MAX_TURNS} aria-label="Số lượt đã nói"><i style={{ transform: `scaleX(${mine.length / MAX_TURNS})` }} /></div>
           </div>
-          <button
-            type="button"
-            className={`chip${hideAiText ? ' on' : ''}`}
-            style={{ minHeight: 44, padding: '6px 12px', fontSize: 13 }}
-            aria-pressed={hideAiText}
-            onClick={() => setHideAiText(v => !v)}
-          >
-            {hideAiText ? 'Hiện' : 'Ẩn chữ'}
-          </button>
-          {userTurnCount > 0 && (
-            <button
-              type="button"
-              className="btn sun small"
-              style={{ minHeight: 44, padding: '0 14px' }}
-              onClick={() => finishSession(messages)}
-            >
-              Xong
-            </button>
-          )}
-        </div>
-
-        <div className="chat-goal-bar">
-          <strong>Mục tiêu:</strong> {config.rp.goal}
+          <button type="button" className={`icon-btn${hideText ? ' on' : ''}`} aria-pressed={hideText} aria-label="Ẩn chữ để luyện nghe" onClick={() => setHideText(h => !h)}><Icon name="eye" /></button>
         </div>
       </header>
 
-      <section className="chat-feed" aria-label="Hội thoại">
-        {messages.map(msg => {
-          if (msg.role === 'ai') {
-            const hidden = hideAiText && !revealedIds[msg.id]
-            return (
-              <div key={msg.id} className="bubble-row ai">
-                <div className="chat-ai-wrap">
-                  <img
-                    className="chat-avatar"
-                    src={stickerSrc('master-teach')}
-                    width={40}
-                    height={40}
-                    alt="Sư phụ Hạc"
-                    draggable={false}
-                  />
-                  <div className="bubble ai">
-                    {hidden ? (
-                      <div className="stack" style={{ gap: 6 }}>
-                        <span className="small muted">Đã ẩn chữ để luyện nghe. Bấm 🔊 để nghe lại.</span>
-                        <button
-                          type="button"
-                          className="btn ghost small"
-                          style={{ minHeight: 44, padding: '0 8px', alignSelf: 'flex-start' }}
-                          onClick={() => setRevealedIds(prev => ({ ...prev, [msg.id]: true }))}
-                        >
-                          Hiện câu này
-                        </button>
-                      </div>
-                    ) : (
-                      msg.text
-                    )}
-                  </div>
-                  <button
-                    type="button"
-                    className="bubble-speak"
-                    aria-label="Nghe lại câu của AI"
-                    onClick={() => void speak(msg.text)}
-                  >
-                    🔊
-                  </button>
-                </div>
-              </div>
-            )
-          }
-
-          const hasFeedback = Boolean(msg.better || msg.tip)
-          const isSaved = !!savedMsgIds[msg.id]
-
-          return (
-            <div key={msg.id} className="bubble-row user">
-              <div className="bubble user">
-                <div>{msg.text}</div>
-                {msg.understood === false && (
-                  <div className="bubble-user-warn">
-                    Hơi lệch xíu — xem gợi ý bên dưới nhé!
-                  </div>
-                )}
-              </div>
-
-              {hasFeedback && (
-                <div className="tile tile-gold feedback-card">
-                  {msg.better && (
-                    <div className="row" style={{ alignItems: 'flex-start' }}>
-                      <div className="grow">
-                        <div className="feedback-label">Người bản xứ hay nói</div>
-                        <div style={{ fontWeight: 800, fontSize: 15.5, lineHeight: 1.48 }}>
-                          <HighlightedBetter said={msg.text} better={msg.better} />
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        className="icon-btn"
-                        aria-label="Nghe câu bản xứ"
-                        onClick={() => void speak(msg.better!)}
-                      >
-                        🔊
-                      </button>
+      <section className="chat-feed" aria-label="Hội thoại" aria-live="polite">
+        <div className="chat-stage">
+          <img src={scene.art} width={132} height={132} alt="" draggable={false} />
+          <p>{scene.goalVi}</p>
+        </div>
+        {msgs.map(m => m.role === 'ai' ? (
+          <div key={m.id} className="bubble-row ai">
+            <img className="chat-avatar" src={scene.art} width={44} height={44} alt="" draggable={false} />
+            {hideText && !shown.has(m.id)
+              ? <button type="button" className="bubble ai hidden-text" onClick={() => setShown(s => new Set(s).add(m.id))}>Nghe thử trước, chạm để hiện chữ</button>
+              : <div className="bubble ai" lang="en">{m.text}</div>}
+            <SpeakerButton text={m.text} label="Nghe lại" />
+          </div>
+        ) : (
+          <div key={m.id} className="bubble-row user">
+            <div className={`bubble user${m.understood === false ? ' unclear' : ''}`} lang="en">{m.text}</div>
+            {(m.better || m.tip) && (
+              <div className="coach">
+                <img src={mascotSrc('dog')} width={48} height={48} alt="" draggable={false} />
+                <div className="grow">
+                  {m.better && <><span className="coach-lead">Nói thế này tự nhiên hơn</span><Better said={m.text} better={m.better} /></>}
+                  {m.betterVi && <span className="nd-sub">{m.betterVi}</span>}
+                  {m.tip && <p>{m.tip}</p>}
+                  {m.better && (
+                    <div className="row">
+                      <button type="button" className="chip" onClick={() => void speak(m.better!)}><Icon name="speaker" size={18} /> Nghe</button>
+                      <button type="button" className="chip" disabled={m.saved} onClick={() => void save(m)}>{m.saved ? <><Icon name="check" size={18} /> Đã lưu</> : <><Icon name="plus" size={18} /> Lưu để ôn</>}</button>
                     </div>
                   )}
-                  {msg.tip && <div className="feedback-tip">💡 {msg.tip}</div>}
-                  {msg.better && (
-                    <button
-                      type="button"
-                      className={`btn ${isSaved ? 'good' : 'primary'}`}
-                      style={{ minHeight: 44, alignSelf: 'flex-start', padding: '0 16px', fontSize: 13.5 }}
-                      disabled={isSaved}
-                      onClick={() => void handleSaveBetter(msg)}
-                    >
-                      {isSaved ? '✓ Đã lưu vào Sổ tay' : '+ Lưu câu này'}
-                    </button>
-                  )}
                 </div>
-              )}
-            </div>
-          )
-        })}
-
-        {sending && (
-          <div className="bubble-row ai">
-            <div className="chat-ai-wrap">
-              <img
-                className="chat-avatar"
-                src={stickerSrc('master-teach')}
-                width={40}
-                height={40}
-                alt=""
-                draggable={false}
-              />
-              <div className="bubble ai" style={{ opacity: 0.85 }}>Đang nghe và phản hồi…</div>
-            </div>
+              </div>
+            )}
           </div>
-        )}
-
-        <div ref={bottomRef} />
+        ))}
+        {sending && <div className="bubble-row ai"><img className="chat-avatar" src={scene.art} width={44} height={44} alt="" draggable={false} /><div className="bubble ai typing" aria-label="Đang trả lời"><i /><i /><i /></div></div>}
+        <div ref={end} />
       </section>
 
-      <div className="chat-dock-wrap">
-        {showHints && hints.length > 0 && (
-          <div className="hints-bar" aria-label="Gợi ý câu trả lời">
-            {hints.map((h, i) => (
-              <button
-                key={`${h}-${i}`}
-                type="button"
-                className="chip"
-                onClick={() => void speak(h)}
-              >
-                🔊 {h}
-              </button>
-            ))}
+      <footer className="chat-dock-wrap">
+        {(error || mic.error) && (
+          <div className="chat-error" role="alert"><span className="grow">{error || mic.error}</span>
+            {unsent && !sending && <button type="button" className="chip" onClick={() => void send(unsent)}>Gửi lại</button>}
           </div>
         )}
-
-        {micError && (
-          <div className="small no" style={{ padding: '8px 14px 0', fontWeight: 700 }}>
-            {micError}
+        {over ? (
+          <div className="chat-over"><button type="button" className="btn primary block" onClick={() => void finish()}>Xem tổng kết</button></div>
+        ) : <>
+          {open === 'hints' && (
+            <div className="chat-hints">
+              {hints.map(h => <button key={h} type="button" onClick={() => void speak(h)}><Icon name="speaker" size={18} /><span lang="en">{h}</span></button>)}
+            </div>
+          )}
+          {open === 'type' && (
+            <form className="chat-type" onSubmit={submit}>
+              <input className="input" value={typed} onChange={e => setTyped(e.target.value)} placeholder="Gõ câu tiếng Anh" aria-label="Câu trả lời" autoCapitalize="sentences" autoComplete="off" enterKeyHint="send" />
+              <button type="submit" className="icon-btn send" aria-label="Gửi" disabled={!typed.trim() || sending}><Icon name="up" /></button>
+            </form>
+          )}
+          <div className="chat-dock">
+            <button type="button" className={`dock-side${open === 'hints' ? ' on' : ''}`} aria-expanded={open === 'hints'} disabled={!hints.length || !!mic.recorder} onClick={() => setOpen(o => (o === 'hints' ? null : 'hints'))}><Icon name="bulb" size={24} />Gợi ý</button>
+            <div className="chat-mic">
+              {mic.recorder && <Meter recorder={mic.recorder} />}
+              <button type="button" className={`btn primary speak-mic-btn${mic.recorder ? ' recording' : ''}${sending ? ' busy' : ''}`} disabled={sending} aria-label={mic.recorder ? 'Dừng và gửi' : 'Bắt đầu nói'} onClick={() => { setError(''); void mic.toggle() }}><Icon name={mic.recorder ? 'stop' : 'mic'} size={32} /></button>
+            </div>
+            <button type="button" className={`dock-side${open === 'type' ? ' on' : ''}`} aria-expanded={open === 'type'} disabled={!!mic.recorder} onClick={() => setOpen(o => (o === 'type' ? null : 'type'))}><Icon name="keyboard" size={24} />Gõ phím</button>
           </div>
-        )}
+          <p className="chat-status" role="status">{status}</p>
+          {mine.length >= 2 && !sending && !mic.recorder && <button type="button" className="link-btn" onClick={() => void finish()}>Kết thúc và xem tổng kết</button>}
+        </>}
+      </footer>
 
-        {showType && (
-          <form className="chat-type-form" onSubmit={e => void handleTypeSubmit(e)}>
-            <input
-              type="text"
-              className="input grow"
-              value={typed}
-              onChange={e => setTyped(e.target.value)}
-              placeholder="Gõ câu trả lời tiếng Anh của bạn…"
-              aria-label="Gõ câu trả lời thay cho micro"
-              disabled={sending}
-            />
-            <button type="submit" className="btn primary" disabled={!typed.trim() || sending}>
-              Gửi
-            </button>
-          </form>
-        )}
-
-        <div className="chat-dock">
-          <button
-            type="button"
-            className={`chip${showHints ? ' on' : ''}`}
-            style={{ minHeight: 46 }}
-            disabled={hints.length === 0}
-            aria-expanded={showHints}
-            onClick={() => {
-              sfx.flip()
-              setShowHints(v => !v)
-            }}
-          >
-            Gợi ý
-          </button>
-
-          <button
-            type="button"
-            className={`btn primary speak-mic-btn talk-mic-btn${recording ? ' recording' : ''}`}
-            disabled={sending}
-            aria-label={recording ? 'Dừng ghi âm và gửi' : 'Giữ hoặc chạm để nói'}
-            onPointerDown={() => void handleMicPointerDown()}
-            onPointerUp={() => void handleMicPointerUp()}
-            onKeyDown={handleMicKeyDown}
-          >
-            {recording ? (
-              '⏹'
-            ) : (
-              <img src={iconSrc('mic')} width={30} height={30} alt="" draggable={false} />
-            )}
-          </button>
-
-          <button
-            type="button"
-            className={`chip${showType ? ' on' : ''}`}
-            style={{ minHeight: 46 }}
-            aria-label="Gõ phím thay"
-            aria-pressed={showType}
-            onClick={() => {
-              sfx.flip()
-              setShowType(v => !v)
-            }}
-          >
-            ⌨️
-          </button>
-        </div>
-
-        <div className="chat-status">
-          {sending
-            ? 'AI đang nghe và trả lời…'
-            : recording
-              ? 'Đang thu âm — thả tay hoặc bấm lại để gửi'
-              : 'Giữ hoặc chạm micro đỏ để nói • chạm ⌨️ để gõ thay'}
-        </div>
-      </div>
-
-      {toast && (
-        <div className="talk-toast" role="status" aria-live="polite">
-          {toast}
+      {leaving && (
+        <div className="nd-overlay" role="dialog" aria-modal="true" aria-label="Dừng hội thoại?">
+          <div className="nd-dialog">
+            <h2 style={{ margin: 0 }}>Dừng cuộc nói chuyện?</h2>
+            <p className="muted" style={{ margin: 0 }}>Xem tổng kết để nhận XP và lưu lại câu hay trước khi đi.</p>
+            <button type="button" className="btn primary block" onClick={() => { setLeaving(false); void finish() }}>Xem tổng kết</button>
+            <div className="row">
+              <button type="button" className="btn grow" onClick={leave}>Thoát</button>
+              <button type="button" className="btn grow" onClick={() => setLeaving(false)}>Nói tiếp</button>
+            </div>
+          </div>
         </div>
       )}
     </main>

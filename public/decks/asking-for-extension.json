@@ -10,6 +10,7 @@
     "aiRole": "a fair but structured CS professor reviewing a student's extension request",
     "userRole": "an IT student who was sick and needs 48 extra hours for a programming lab",
     "goal": "Ask politely for a short extension, give an honest reason, and offer a clear plan with a new submission date",
+    "goalVi": "Xin nộp trễ vài ngày, nói lý do thật và đưa ra ngày nộp mới",
     "opener": "Hi there — you mentioned you wanted to talk about Friday's lab deadline. What's going on?"
   },
   "phrases": [

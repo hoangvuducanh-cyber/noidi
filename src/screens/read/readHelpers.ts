@@ -1,5 +1,5 @@
 import type { ArticleMeta, ArticleTerm, Card } from '../../core/types'
-import { newCard } from '../../core/srs'
+import { newSavedCard } from '../../core/srs'
 
 export const SUBJECT_ORDER: readonly string[] = [
   'comp-arch',
@@ -182,7 +182,7 @@ export function buildReadingWordCard(
     }
   }
 
-  const card = newCard(
+  const card = newSavedCard(
     {
       id,
       kind: 'word',

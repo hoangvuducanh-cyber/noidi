@@ -9,6 +9,7 @@
     "aiRole": "a team lead running a quick morning stand-up",
     "userRole": "a teammate giving a status update",
     "goal": "Share what you finished, mention one blocker or delay, and state what you will do next",
+    "goalVi": "Báo việc đã xong, một chỗ đang vướng và việc sẽ làm tiếp",
     "opener": "Morning! Let's do a quick round of updates — how's your task coming along?"
   },
   "phrases": [

@@ -9,6 +9,7 @@
     "aiRole": "a teammate on a Zoom call whose audio briefly glitches while reviewing a slide deck",
     "userRole": "a team member participating in the online meeting",
     "goal": "Check audio or screen sharing, handle one connection hiccup politely, and wrap up with a clear next step",
+    "goalVi": "Thử mic hoặc share màn hình, xử lý lúc rớt mạng và chốt bước tiếp theo",
     "opener": "Hey, can you hear me okay? I'm about to share my screen."
   },
   "phrases": [

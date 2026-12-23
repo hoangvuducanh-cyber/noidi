@@ -9,6 +9,7 @@
     "aiRole": "an airline check-in agent at the counter",
     "userRole": "a passenger checking in for an international flight",
     "goal": "Check in with your passport, check one bag, request a seat preference, and confirm your gate and boarding time",
+    "goalVi": "Đưa hộ chiếu, ký gửi một vali, xin chỗ ngồi và hỏi cổng, giờ lên máy bay",
     "opener": "Good morning! Where are you flying to today?"
   },
   "phrases": [

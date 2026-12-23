@@ -10,6 +10,7 @@
     "aiRole": "a friendly international classmate packing up after a long afternoon lecture",
     "userRole": "a Vietnamese IT student inviting them to hang out",
     "goal": "Invite your friend out, suggest a place and time, and either confirm the plan or handle a rain check nicely",
+    "goalVi": "Rủ bạn đi chơi, chọn chỗ và giờ, bạn bận thì hẹn hôm khác",
     "opener": "Phew, that three-hour lecture was intense! Are you heading straight home, or doing anything after this?"
   },
   "phrases": [

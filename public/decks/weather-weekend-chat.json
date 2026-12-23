@@ -9,6 +9,7 @@
     "aiRole": "a friendly coworker chatting by the coffee machine on Monday morning",
     "userRole": "a colleague",
     "goal": "Comment on today's weather, share what you did over the weekend, and ask about their weekend or upcoming plans",
+    "goalVi": "Nói về thời tiết, kể cuối tuần rồi hỏi lại bạn kia",
     "opener": "Morning! Crazy rain out there today, huh? How was your weekend?"
   },
   "phrases": [

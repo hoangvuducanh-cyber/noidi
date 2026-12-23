@@ -9,6 +9,7 @@
     "aiRole": "a friendly stranger or neighbor nearby",
     "userRole": "someone whose hands are full and who needs a quick favor",
     "goal": "Politely ask for a quick favor, clarify what you need, and thank them afterward",
+    "goalVi": "Nhờ một việc nhỏ, nói rõ bạn cần gì rồi cảm ơn",
     "opener": "Whoa, looks like you've got your hands full there!"
   },
   "phrases": [

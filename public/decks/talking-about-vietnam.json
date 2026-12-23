@@ -9,6 +9,7 @@
     "aiRole": "a curious foreign friend planning their first two-week trip to Vietnam",
     "userRole": "a Vietnamese local sharing authentic tips about home",
     "goal": "Recommend one dish to try, one place to visit, and one local tip about getting around or culture",
+    "goalVi": "Gợi ý một món ăn, một nơi nên đi và một mẹo của dân bản địa",
     "opener": "I'm finally booking a trip to Vietnam this fall! What do I absolutely have to eat and see?"
   },
   "phrases": [

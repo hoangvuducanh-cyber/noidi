@@ -10,6 +10,7 @@
     "aiRole": "a non-technical operations director asking why a database migration takes a whole week",
     "userRole": "an engineer explaining the technical trade-offs in plain English",
     "goal": "Explain the technical decision without jargon, use a simple analogy, and clearly state the trade-off and recommendation",
+    "goalVi": "Giải thích không dùng thuật ngữ, ví von một câu và nêu được cái được, cái mất",
     "opener": "Hey, I saw on the roadmap that we're spending a full week on caching and refactoring — why can't we just build the new dashboard right away?"
   },
   "phrases": [

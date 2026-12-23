@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { DAY, HOUR, KNOWN_WAIT, markKnown, unmarkKnown, dueQueue, grade, isDue, isSpeakable, levelCounts, markSpoken, newCard, nextGolden, untilText } from './srs'
-import { diff, sameSentence, toTiles, words } from './text'
+import { diff, sameSentence, toTiles, words, markWords } from './text'
 import { streak } from './streak'
 
 describe('srs (thời điểm vàng)', () => {
@@ -59,6 +59,9 @@ describe('text', () => {
     const r = diff('Can I get the bill, please?', 'can i get bill please')
     expect(r.marks.filter(m => !m.ok).map(m => m.word)).toEqual(['the'])
     expect(r.score).toBeCloseTo(5 / 6)
+  })
+  it('shows marks on the words as written', () => {
+    expect(markWords("Hey, how's it going?", 'hey how is going').map(m => `${m.word}:${m.ok}`)).toEqual(['Hey:true', "how's:true", 'it:false', 'going:true'])
   })
   it('diff penalizes extra words', () => {
     expect(diff('see you', 'okay see you').score).toBeCloseTo(2 / 3)

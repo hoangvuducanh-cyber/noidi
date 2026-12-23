@@ -9,6 +9,7 @@
     "aiRole": "a helpful pharmacist behind the counter",
     "userRole": "a customer looking for over-the-counter medicine",
     "goal": "Ask for medicine for a minor symptom, check if it makes you drowsy, and confirm how to take it",
+    "goalVi": "Xin thuốc cho triệu chứng nhẹ, hỏi có buồn ngủ không và cách uống",
     "opener": "Hi! What can I help you find today?"
   },
   "phrases": [

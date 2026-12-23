@@ -10,6 +10,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      injectRegister: false, // src/core/update.ts registers it and decides when to reload
       includeAssets: ['pwa-64x64.png', 'favicon.ico', 'apple-touch-icon-180x180.png'],
       manifest: {
         name: 'Nói Đi — Học nói tiếng Anh',
@@ -29,7 +30,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,json,woff2}'], // decks + videos JSON cached for offline
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,json}', '**/nunito-{latin,latin-ext,vietnamese}-*.woff2'], // decks + videos JSON cached for offline
         navigateFallback: 'index.html',
         clientsClaim: true,
         skipWaiting: true,

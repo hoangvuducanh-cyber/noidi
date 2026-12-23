@@ -9,6 +9,7 @@
     "aiRole": "a customer service agent handling an issue with a delayed or wrong delivery",
     "userRole": "a calm customer asking for a fair fix",
     "goal": "Explain the problem clearly without getting rude, ask for a specific solution, and confirm the next step",
+    "goalVi": "Nói rõ vấn đề mà vẫn lịch sự, đề nghị cách xử lý và chốt bước tiếp theo",
     "opener": "Hi, welcome to customer support. How can I help you today?"
   },
   "phrases": [

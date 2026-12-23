@@ -14,6 +14,7 @@ export interface Feedback {
   heard: string          // transcript of what the user said
   understood: boolean    // would a native speaker get it?
   better?: string        // how a native would say it (only if notably better)
+  betterVi?: string      // Vietnamese meaning of `better`, used as the flashcard's meaning
   tip?: string           // the ONE most important fix, in Vietnamese
   reply: string          // the AI character's next line
   hints: string[]        // 2-3 things the user could say next
@@ -27,14 +28,24 @@ async function blobToBase64(b: Blob) {
   return btoa(s)
 }
 
+/** An error whose message can be shown to the learner as is. */
+export class AiError extends Error {}
+
 async function call<T>(fn: string, body: unknown): Promise<T> {
-  const r = await fetch(`${URL_}/functions/v1/${fn}`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', authorization: `Bearer ${ANON}`, apikey: ANON ?? '' },
-    body: JSON.stringify(body),
-  })
-  if (!r.ok) throw new Error((await r.text()) || `AI lỗi ${r.status}`)
-  return r.json()
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) throw new AiError('Đang mất mạng nên AI chưa nghe được.')
+  let r: Response
+  try {
+    r = await fetch(`${URL_}/functions/v1/${fn}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${ANON}`, apikey: ANON ?? '' },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(45_000),
+    })
+  } catch { throw new AiError('Không kết nối được tới AI. Kiểm tra mạng rồi thử lại nhé.') }
+  if (r.ok) return r.json()
+  const msg = await r.json().then((j: { error?: string }) => j.error ?? '', () => '')
+  // Server messages carry a technical part in parentheses; keep only the human sentence.
+  throw new AiError(msg.startsWith('Hết lượt') || msg.startsWith('Ghi âm quá dài') ? msg : 'AI đang bận, thử lại sau ít giây nhé.')
 }
 
 type Said = { audio: Blob } | { text: string }
@@ -49,7 +60,14 @@ export async function checkSpeech(target: string, said: Said, mode: 'repeat' | '
     const d = diff(target, heard)
     return { heard, score: d.score, wrongWords: d.marks.filter(m => !m.ok).map(m => m.word), understood: d.score > 0.6 }
   }
-  return call('speak-check', { target, mode, ...(await payload(said)) })
+  return tidyCheck(await call<SpeakCheck>('speak-check', { target, mode, ...(await payload(said)) }))
+}
+
+/** Model output is untrusted: clamp the score and drop empty fields. */
+export function tidyCheck(c: SpeakCheck): SpeakCheck {
+  const raw = Number(c.score)
+  const score = Number.isFinite(raw) ? Math.min(1, Math.max(0, raw > 1 ? raw / 100 : raw)) : c.understood ? 0.8 : 0.3
+  return { heard: String(c.heard ?? '').trim(), score, wrongWords: c.wrongWords ?? [], understood: !!c.understood && !!String(c.heard ?? '').trim(), tip: c.tip?.trim() || undefined }
 }
 
 /** One roleplay / free-talk turn. history excludes the current user turn. */

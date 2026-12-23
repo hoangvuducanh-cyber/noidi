@@ -29,7 +29,7 @@ def trimmed(path):
 def icon(scale):
     """scale < 1 keeps the art inside the maskable safe zone."""
     bg = background().convert('RGBA')
-    van = trimmed(PUB / 'mascot' / 'cat.png')
+    van = trimmed(PUB / 'mascot' / 'cat.webp')
     w = int(S * .80 * scale)
     van = van.resize((w, int(van.height * w / van.width)), Image.LANCZOS)
     top = int(S * (.13 + (1 - scale) * .35))
@@ -38,7 +38,7 @@ def icon(scale):
     shadow.putalpha(van.getchannel('A').point(lambda a: int(a * .22)))
     bg.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(14)), (x + 10, top + 18))
     bg.alpha_composite(van, (x, top))  # bottom of the body runs off the edge: she "peeks" into the icon
-    pet = trimmed(PUB / 'stickers' / 'pet.png')
+    pet = trimmed(PUB / 'stickers' / 'pet.webp')
     pw = int(S * .26 * scale)
     pet = pet.resize((pw, int(pet.height * pw / pet.width)), Image.LANCZOS).rotate(-8, expand=True, resample=Image.BICUBIC)
     bg.alpha_composite(pet, (int(S * (.70 - (1 - scale) * .2)), int(S * (.08 + (1 - scale) * .25))))

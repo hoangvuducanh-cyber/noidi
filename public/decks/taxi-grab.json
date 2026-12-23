@@ -9,6 +9,7 @@
     "aiRole": "a chatty taxi or Grab driver",
     "userRole": "a passenger heading to the airport",
     "goal": "Confirm your destination, ask about travel time and route, ask to adjust the AC, and pay or ask to stop",
+    "goalVi": "Xác nhận điểm đến, hỏi mất bao lâu, nhờ chỉnh máy lạnh và trả tiền",
     "opener": "Hey there! Going to the airport, right?"
   },
   "phrases": [

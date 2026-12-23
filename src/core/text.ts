@@ -7,6 +7,10 @@ const CONTRACTIONS: Record<string, string> = {
   "don't": 'do not', "doesn't": 'does not', "didn't": 'did not', "can't": 'can not', cannot: 'can not',
   "won't": 'will not', "isn't": 'is not', "aren't": 'are not', "wasn't": 'was not', "weren't": 'were not',
   "couldn't": 'could not', "shouldn't": 'should not', "wouldn't": 'would not', "haven't": 'have not', "hasn't": 'has not',
+  "how's": 'how is', "where's": 'where is', "who's": 'who is', "here's": 'here is', "when's": 'when is', "why's": 'why is',
+  "that'll": 'that will', "there'll": 'there will', "that'd": 'that would', "it'd": 'it would', "there'd": 'there would',
+  "should've": 'should have', "could've": 'could have', "would've": 'would have', "might've": 'might have', "must've": 'must have',
+  "hadn't": 'had not', "mustn't": 'must not', "needn't": 'need not',
   gonna: 'going to', wanna: 'want to', gotta: 'got to',
 }
 
@@ -34,6 +38,19 @@ export function diff(expected: string, attempt: string): { marks: WordMark[]; sc
   }
   const hits = marks.filter(m => m.ok).length
   return { marks, score: hits / (Math.max(a.length, b.length) || 1) }
+}
+
+/** The same marks on the sentence as it is written ("how's", not "hows"). */
+export function markWords(expected: string, attempt: string): WordMark[] {
+  const { marks } = diff(expected, attempt)
+  let at = 0
+  return expected.split(/\s+/).flatMap(raw => {
+    const n = words(raw).length
+    if (!n) return []
+    const ok = marks.slice(at, at + n).every(m => m.ok)
+    at += n
+    return [{ word: raw.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''), ok }]
+  })
 }
 
 export const sameSentence = (a: string, b: string) => words(a).join(' ') === words(b).join(' ')

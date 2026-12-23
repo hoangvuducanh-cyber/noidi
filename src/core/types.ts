@@ -17,7 +17,7 @@ export interface Situation {
   level: 'A2' | 'B1' | 'B2'
   category: string      // work | travel | food | social | interview | online | daily | shopping | health | it-work | it-school | it-friends
   order?: number        // priority inside its category: 1 = the most useful, learn first
-  roleplay: { aiRole: string; userRole: string; goal: string; opener: string }
+  roleplay: { aiRole: string; userRole: string; goal: string; goalVi: string; opener: string }
   phrases: Phrase[]
 }
 export type SituationMeta = Omit<Situation, 'phrases' | 'roleplay'> & { count: number }

@@ -6,6 +6,7 @@ const schema = {
     heard: { type: 'string' },
     understood: { type: 'boolean' },
     better: { type: 'string' },
+    betterVi: { type: 'string' },
     tip: { type: 'string' },
     reply: { type: 'string' },
     hints: { type: 'array', items: { type: 'string' } },
@@ -31,7 +32,8 @@ ${transcript || '(none)'}
 The learner's new turn follows (audio or text). Return JSON:
 - heard: transcript of the learner's turn.
 - understood: would a native speaker understand them?
-- better: how a native speaker would naturally say the same thing — ONLY if clearly more natural or correct; otherwise omit.
+- better: what a native speaker would really say in this situation to mean the same thing (rephrase, do not just fix the grammar: "I want buy one coffee big" becomes "Can I get a large coffee, please?"). ONLY if clearly more natural or correct; otherwise omit.
+- betterVi: meaning of "better" in everyday spoken Vietnamese, like friends talk ("cho mình", "bạn", never "tôi"; a translation, not advice); omit when better is omitted.
 - tip: the ONE most important fix in short Vietnamese (grammar, word choice or a sound); omit if fine. Never list many errors.
 - reply: your next line in character. Natural spoken English, 1-2 short sentences, B1 level, end with something the learner can answer.
 - hints: 2-3 short things the learner could say next (English).

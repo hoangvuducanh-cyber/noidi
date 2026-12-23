@@ -1,0 +1,25 @@
+# Generates natural voice clips for lines that have none yet; download the artifacts and upload them to the `tts` bucket.
+name: Voice clips
+on:
+  workflow_dispatch:
+  push:
+    branches: ['voice/**']
+permissions:
+  contents: read
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: mkdir -p /tmp/k && cd /tmp/k && npm init -y >/dev/null && npm i --no-audit --no-fund kokoro-js && ln -s /tmp/k/node_modules "$GITHUB_WORKSPACE/node_modules"
+      - run: node scripts/voice.mjs make ${{ matrix.shard }} 12
+      - uses: actions/upload-artifact@v4
+        with: { name: 'voice-${{ matrix.shard }}', path: voice-out/tts, retention-days: 3 }

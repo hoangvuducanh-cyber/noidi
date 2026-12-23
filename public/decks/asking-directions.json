@@ -9,6 +9,7 @@
     "aiRole": "a helpful local walking on the street",
     "userRole": "a traveler looking for the train station",
     "goal": "Politely ask for directions to a landmark, check how far it is, and confirm you understood the way",
+    "goalVi": "Hỏi đường tới ga, hỏi xa không và nhắc lại cho chắc",
     "opener": "Oh, hi! Look a bit lost — can I help you find something?"
   },
   "phrases": [

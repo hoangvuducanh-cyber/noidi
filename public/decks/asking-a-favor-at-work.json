@@ -9,6 +9,7 @@
     "aiRole": "a helpful coworker who is moderately busy today",
     "userRole": "a teammate needing a quick favor before a client meeting",
     "goal": "Check if they have time, ask for a specific favor without being pushy, and thank them warmly",
+    "goalVi": "Hỏi đồng nghiệp có rảnh không, nhờ một việc cụ thể rồi cảm ơn",
     "opener": "Hey! What's up? I've got about ten minutes before my next meeting."
   },
   "phrases": [

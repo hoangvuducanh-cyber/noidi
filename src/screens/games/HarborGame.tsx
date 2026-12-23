@@ -1,3 +1,4 @@
+import Icon from '../../ui/Icon'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { checkSpeech } from '../../core/ai'
@@ -296,10 +297,10 @@ export default function HarborGame() {
         if (opts.golden) {
           spokenRef.current += 1
           sfx.levelUp()
-          setPop({ id: Date.now(), text: `✨ Golden Catch! +${gained}`, tone: 'golden' })
+          setPop({ id: Date.now(), text: `Cá vàng! +${gained}`, tone: 'golden' })
         } else {
           sfx.correct()
-          setPop({ id: Date.now(), text: `🎣 Bắt trúng! +${gained}`, tone: 'good' })
+          setPop({ id: Date.now(), text: `Bắt trúng! +${gained}`, tone: 'good' })
         }
         void recordGameAnswer(currentWord.id, true).then(res => {
           if (res.graded) reviewedRef.current += 1
@@ -335,7 +336,7 @@ export default function HarborGame() {
     if (!currentWord || roundLocked || recording || checkingVoice) return
     setMicNote(null)
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
-      setMicNote('Trình duyệt không hỗ trợ mic — chạm chai phát sáng để câu nhé.')
+      setMicNote('Trình duyệt không hỗ trợ mic, chạm chai phát sáng để câu nhé.')
       return
     }
     holdActiveRef.current = true
@@ -349,7 +350,7 @@ export default function HarborGame() {
       setRecording(true)
     } catch {
       holdActiveRef.current = false
-      setMicNote('Không mở được micro — chạm chai phát sáng để câu nhé.')
+      setMicNote('Không mở được micro, chạm chai phát sáng để câu nhé.')
     }
   }
 
@@ -382,10 +383,10 @@ export default function HarborGame() {
         })
       } else {
         sfx.wrong()
-        setMicNote(`Nghe như "${res.heard || '...'}" — nói lại hoặc chạm chai nhé.`)
+        setMicNote(`Nghe như "${res.heard || '...'}", nói lại hoặc chạm chai nhé.`)
       }
     } catch {
-      setMicNote('Không chấm được giọng lúc này — chạm chai để câu tiếp nhé.')
+      setMicNote('Không chấm được giọng lúc này, chạm chai để câu tiếp nhé.')
     } finally {
       setCheckingVoice(false)
     }
@@ -400,8 +401,8 @@ export default function HarborGame() {
     return (
       <main className="gm-page">
         <div className="gm-topbar">
-          <Link to="/review/game" className="gm-back" aria-label="Quay lại chọn trò chơi">←</Link>
-          <h1 style={{ margin: 0, fontSize: 20 }}>Câu đèn ở bến cảng</h1>
+          <Link to="/review/game" className="gm-back" aria-label="Quay lại chọn trò chơi"><Icon name="back" /></Link>
+          <h1>Câu đèn ở bến cảng</h1>
         </div>
         <div className="card gm-empty">
           <Mascot mood="thinking" size={64} line="Sư phụ Hạc đang treo đèn ở bến cảng…" />
@@ -414,8 +415,8 @@ export default function HarborGame() {
     return (
       <main className="gm-page">
         <div className="gm-topbar">
-          <Link to="/review/game" className="gm-back" aria-label="Quay lại chọn trò chơi">←</Link>
-          <h1 style={{ margin: 0, fontSize: 20 }}>Câu đèn ở bến cảng</h1>
+          <Link to="/review/game" className="gm-back" aria-label="Quay lại chọn trò chơi"><Icon name="back" /></Link>
+          <h1>Câu đèn ở bến cảng</h1>
         </div>
         <div className="card gm-empty">
           <Mascot mood="empty" size={76} line="Bến cảng cần ít nhất 4 từ để thả chai đèn!" />
@@ -437,8 +438,8 @@ export default function HarborGame() {
       <main className="gm-page">
         {stars === 3 && <Confetti pieces={45} />}
         <div className="gm-topbar">
-          <Link to="/review/game" className="gm-back" aria-label="Quay lại chọn trò chơi">←</Link>
-          <h1 style={{ margin: 0, fontSize: 20 }}>Thu hoạch ở bến cảng</h1>
+          <Link to="/review/game" className="gm-back" aria-label="Quay lại chọn trò chơi"><Icon name="back" /></Link>
+          <h1>Thu hoạch ở bến cảng</h1>
         </div>
 
         <section className="gm-end-hero">
@@ -458,7 +459,7 @@ export default function HarborGame() {
           <div className="gm-end-score">{score.toLocaleString('vi-VN')}</div>
           <div className="gm-end-sub">
             Đúng {correctCnt}/{TOTAL_ROUNDS} câu
-            {goldenCnt > 0 ? ` · ✨ ${goldenCnt} Golden Catch` : ''}
+            {goldenCnt > 0 ? `, ${goldenCnt} cá vàng` : ''}
           </div>
         </section>
 
@@ -466,23 +467,23 @@ export default function HarborGame() {
         {stars === 3 ? (
           <section className="tile tile-gold stack" style={{ alignItems: 'center', textAlign: 'center' }}>
             <span className="caption" style={{ color: 'var(--t-gold-ink)' }}>
-              {unlockedStamp === 'new' ? '📮 MỞ KHÓA TEM BƯU THIẾP MỚI!' : '📮 GIỮ VỮNG TEM 3 SAO!'}
+              {unlockedStamp === 'new' ? 'Mở được tem mới!' : 'Vẫn giữ được 3 sao!'}
             </span>
             <PostcardStamp emoji={topicEmoji} title={topicTitle} unlocked size="lg" />
           </section>
         ) : (
           <div className="tile tile-sky small" style={{ textAlign: 'center', fontWeight: 600 }}>
-            💡 Đạt 9/{TOTAL_ROUNDS} câu (3 sao) để sưu tầm tem bưu thiếp <strong>{topicEmoji} {topicTitle}</strong> nhé!
+            Đạt 9/{TOTAL_ROUNDS} câu (3 sao) để sưu tầm tem bưu thiếp <strong>{topicEmoji} {topicTitle}</strong> nhé!
           </div>
         )}
 
         <div className="gm-stats-row">
           <div className="gm-stat-box">
-            <div className="gm-stat-val">🎣 {correctCnt}/{TOTAL_ROUNDS}</div>
+            <div className="gm-stat-val">{correctCnt}/{TOTAL_ROUNDS}</div>
             <div className="gm-stat-lbl">Câu trúng</div>
           </div>
           <div className="gm-stat-box">
-            <div className="gm-stat-val">✨ {goldenCnt}</div>
+            <div className="gm-stat-val">{goldenCnt}</div>
             <div className="gm-stat-lbl">Cá vàng</div>
           </div>
           <div className="gm-stat-box">
@@ -494,7 +495,7 @@ export default function HarborGame() {
         <section className="tray stack">
           <div className="row" style={{ justifyContent: 'space-between' }}>
             <h3 style={{ margin: 0 }}>Danh sách 10 từ</h3>
-            <span className="caption">Chạm 🔊 để nghe lại</span>
+            <span className="caption"></span>
           </div>
           <div className="gm-word-list">
             {outcomes.map((o, idx) => (
@@ -503,7 +504,7 @@ export default function HarborGame() {
                   className={`gm-word-mark ${o.golden ? 'golden' : o.ok ? 'ok' : 'no'}`}
                   aria-label={o.ok ? 'Đúng' : 'Sai'}
                 >
-                  {o.golden ? '✨' : o.ok ? '✓' : '✗'}
+                  <Icon name={o.ok ? 'check' : 'close'} size={16} />
                 </span>
                 <div className="gm-word-main">
                   <div className="gm-word-en">
@@ -517,7 +518,7 @@ export default function HarborGame() {
                   onClick={() => void speak(o.word.word)}
                   aria-label={`Nghe phát âm ${o.word.word}`}
                 >
-                  🔊
+                  <Icon name="speaker" />
                 </button>
               </div>
             ))}
@@ -540,14 +541,12 @@ export default function HarborGame() {
     <main className="gm-game-shell">
       {/* Calm Progress HUD */}
       <header className="gm-hud" aria-label="Tiến độ câu đèn">
-        <Link to="/review/game" className="gm-hud-btn" aria-label="Quay lại chọn trò chơi">
-          ←
-        </Link>
+        <Link to="/review/game" className="gm-hud-btn" aria-label="Quay lại chọn trò chơi"><Icon name="back" /></Link>
 
         <div className="grow stack" style={{ gap: 4, padding: '0 4px' }}>
           <div className="row" style={{ justifyContent: 'space-between', gap: 6 }}>
-            <span className="caption">Câu {roundIdx + 1}/{TOTAL_ROUNDS}</span>
-            <span className="caption">{topicEmoji} {topicTitle}</span>
+            <span className="caption">{roundIdx + 1}/{TOTAL_ROUNDS}</span>
+            <span className="caption gm-hud-topic">{topicEmoji} {topicTitle}</span>
           </div>
           <div className="progress" aria-label={`Tiến độ ${roundIdx + 1} trên ${TOTAL_ROUNDS}`}>
             <i style={{ width: `${Math.round(((roundIdx + (roundLocked ? 1 : 0)) / TOTAL_ROUNDS) * 100)}%` }} />
@@ -584,7 +583,7 @@ export default function HarborGame() {
                 onClick={() => void speak(currentWord.example, 1)}
                 aria-label="Nghe lại câu ví dụ"
               >
-                🔊 Nghe
+                <Icon name="speaker" size={18} /> Nghe
               </button>
               <button
                 type="button"
@@ -592,7 +591,7 @@ export default function HarborGame() {
                 onClick={() => void speak(currentWord.example, 0.75)}
                 aria-label="Nghe chậm"
               >
-                🐢
+                <Icon name="slow" />
               </button>
             </div>
           </div>
@@ -603,7 +602,7 @@ export default function HarborGame() {
       <section className="gm-harbor-stage" ref={stageRef} aria-label="Bến cảng nắng xanh">
         <HarborBackdrop rodTip={ROD_TIP} castTarget={castTarget} castState={castState} />
 
-        {/* Golden Catch rising fish effect */}
+        {/* cá vàng rising fish effect */}
         {castState === 'golden' && (
           <div className="gm-golden-catch-fx" aria-hidden>
             <GoldenFishSprite />
@@ -671,18 +670,18 @@ export default function HarborGame() {
               }
             }}
           >
-            {recording ? '🔴' : '🎙️'}
+            <Icon name={recording ? 'stop' : 'mic'} size={28} />
           </button>
           <div className="gm-harbor-mic-meta">
             <span className="gm-harbor-mic-title">
               {checkingVoice
                 ? 'Đang kéo cần câu…'
                 : recording
-                  ? 'Đang nghe… thả để câu ✨'
-                  : '🎙️ Câu bằng giọng'}
+                  ? 'Đang nghe… thả tay để câu'
+                  : 'Câu bằng giọng'}
             </span>
             <span className="gm-harbor-mic-sub">
-              {micNote ?? 'Giữ nút nói từ cần điền → Golden Catch 2× điểm'}
+              {micNote ?? 'Giữ nút rồi nói từ còn thiếu, được gấp đôi điểm'}
             </span>
           </div>
         </div>
@@ -697,7 +696,7 @@ export default function HarborGame() {
               goNextRound(outcomes)
             }}
           >
-            Tiếp →
+            Tiếp
           </button>
         )}
       </section>
